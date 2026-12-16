@@ -1,17 +1,69 @@
 symbols:
   # region models
 
+  'ApiPartialClaimErrorBody@jv.challenge.mod':
+    id: 'ApiPartialClaimErrorBody@jv.challenge.mod'
+    name: 'ApiPartialClaimErrorBody'
+    type: 'model'
+    fields:
+      'attributes':
+        type: 'Map<String, String>'
+        required: true
+        description: |-
+          Key-value attributes providing context about the error.
+      'errorCode':
+        type: 'Integer'
+        required: true
+        description: |-
+          Numeric error code identifying the error.
+      'errorMessage':
+        type: 'String'
+        required: true
+        description: |-
+          Human-readable message describing the error.
+      'failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: true
+        description: |-
+          Rewards not granted, each with a stable reason code.
+      'granted':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards granted by this call.
+      'message':
+        type: 'String'
+        required: true
+        description: |-
+          Detailed error message providing further context.
+      'name':
+        type: 'String'
+        required: true
+        description: |-
+          Short name or code for the error type.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ApiPartialClaimErrorBody.java'
+
   'IamErrorResponse@jv.challenge.mod':
     id: 'IamErrorResponse@jv.challenge.mod'
     name: 'IamErrorResponse'
     type: 'model'
+    description: |-
+      Error response returned by IAM authentication and authorization operations.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
+        description: |-
+          Numeric error code identifying the error.
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable message describing the error.
       'requiredPermission':
         type: 'IamPermission'
         required: false
@@ -25,13 +77,19 @@ symbols:
     id: 'IamPermission@jv.challenge.mod'
     name: 'IamPermission'
     type: 'model'
+    description: |-
+      IAM permission definition specifying a resource and the permitted action.
     fields:
       'action':
         type: 'Integer'
         required: true
+        description: |-
+          Bitmask value representing the permitted action on the resource.
       'resource':
         type: 'String'
         required: true
+        description: |-
+          Resource identifier the permission applies to.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -42,13 +100,19 @@ symbols:
     id: 'ModelChallengeReference@jv.challenge.mod'
     name: 'ModelChallengeReference'
     type: 'model'
+    description: |-
+      Reference linking an ecommerce item to a specific challenge goal.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'goalCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal within the challenge.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -59,58 +123,127 @@ symbols:
     id: 'ModelChallengeResponse@jv.challenge.mod'
     name: 'ModelChallengeResponse'
     type: 'model'
+    description: |-
+      Challenge configuration and metadata returned from challenge operations.
     fields:
       'activeGoalsPerRotation':
         type: 'Integer'
         required: true
+        description: |-
+          Number of goals active per rotation period. Used when the challenge uses the RANDOMIZED assignment rule.
       'assignmentRule':
         type: 'String'
         required: true
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'autoClaim':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether the rewards of a completed goal are granted without a claim call.
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge. Uses only lowercase letters, numbers, and hyphens, starting and ending with a letter.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Challenge creation timestamp. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: true
+        description: |-
+          Optional text description of the challenge.
       'goalsVisibility':
         type: 'String'
         required: true
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
+      'model':
+        type: 'String'
+        required: true
+        description: |-
+          How progress through the cycles is counted. Valid values: fixedCalendar, cumulative, streak.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the challenge.
+      'onTrackEnd':
+        type: 'String'
+        required: true
+        description: |-
+          What happens after the last step of a track. Valid values: stop, restart.
       'randomizedPerRotation':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether goals randomize to a new period each rotation. When false, each goal stays in the same period.
       'resetConfig':
         type: 'ModelResetConfig'
         required: true
       'rotation':
         type: 'String'
         required: true
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'startDate':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
+      'startMode':
+        type: 'String'
+        required: true
+        description: |-
+          How a player's days are counted. Valid values: calendar, player.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the challenge. Valid values: INIT, TIED, RETIRED.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the challenge was last updated. Format: ISO 8601 (RFC 3339).
+      'autoClaimEnabledAt':
+        type: 'String'
+        required: false
+        description: |-
+          When autoClaim was last turned on. Format: ISO 8601 (RFC 3339). Absent when never on.
       'endAfter':
         type: 'Integer'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires. Omit to use endDate or create a challenge that never ends.
       'endDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
+      'holdWindow':
+        type: 'String'
+        required: false
+        description: |-
+          How long a recoverable streak break is held. Valid values: endOfDay, endOfCycle. Present only for the streak model.
+      'recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config in force. Absent when the challenge has none.
       'repeatAfter':
         type: 'Integer'
         required: false
+        description: |-
+          Number of periods after which the challenge goals repeat.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
       'templateSlots':
         type: 'List<ModelChallengeSlotResponse>'
         required: false
@@ -138,28 +271,44 @@ symbols:
     id: 'ModelClaimableUserReward@jv.challenge.mod'
     name: 'ModelClaimableUserReward'
     type: 'model'
+    description: |-
+      A reward that is available for a user to claim upon completing a goal.
     fields:
       'goalProgressionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the goal progression record associated with this reward.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the claimable reward.
       'itemId':
         type: 'String'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'itemName':
         type: 'String'
         required: true
+        description: |-
+          Display name of the reward item.
       'qty':
         type: 'Float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current claim status of the reward. Valid values: CLAIMED, UNCLAIMED.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -170,10 +319,14 @@ symbols:
     id: 'ModelClaimUserRewardsByGoalCodeRequest@jv.challenge.mod'
     name: 'ModelClaimUserRewardsByGoalCodeRequest'
     type: 'model'
+    description: |-
+      Request to claim a user's rewards for a specific goal code within a challenge.
     fields:
       'goalCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal whose rewards to claim.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -184,12 +337,14 @@ symbols:
     id: 'ModelClaimUserRewardsReq@jv.challenge.mod'
     name: 'ModelClaimUserRewardsReq'
     type: 'model'
+    description: |-
+      Request to claim specific rewards by their IDs for the current user.
     fields:
       'rewardIDs':
         type: 'List<String>'
         required: true
         description: |-
-          max 100 items
+          Max 100 items
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -200,13 +355,19 @@ symbols:
     id: 'ModelClaimUsersRewardsRequest@jv.challenge.mod'
     name: 'ModelClaimUsersRewardsRequest'
     type: 'model'
+    description: |-
+      Request to claim rewards for a specific user.
     fields:
       'rewardIds':
         type: 'List<String>'
         required: true
+        description: |-
+          List of reward IDs to claim for the user.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user whose rewards to claim.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -217,19 +378,32 @@ symbols:
     id: 'ModelClaimUsersRewardsResponse@jv.challenge.mod'
     name: 'ModelClaimUsersRewardsResponse'
     type: 'model'
+    description: |-
+      Result of a reward claim operation for a specific user.
     fields:
       'isSuccess':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the reward claim succeeded for this user.
       'rewards':
         type: 'List<ModelUserReward>'
         required: true
+        description: |-
+          Rewards claimed by this operation.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user.
       'errorDetail':
         type: 'ResponseError'
         required: false
+      'failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: false
+        description: |-
+          Rewards not granted, each with a stable reason code. Present only when some rewards were not granted.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -240,53 +414,107 @@ symbols:
     id: 'ModelCreateChallengeRequest@jv.challenge.mod'
     name: 'ModelCreateChallengeRequest'
     type: 'model'
+    description: |-
+      Configuration for creating a new challenge.
     fields:
       'assignmentRule':
         type: 'String'
         required: true
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'autoClaim':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Grant the rewards of a completed goal without a claim call. Default false.
       'code':
         type: 'String'
         required: true
         description: |-
-          only lowercase letters, numbers, and the separator - are allowed; must start and end with letter
+          Challenge code using only lowercase letters, numbers, and hyphens, starting and ending with a letter.
       'goalsVisibility':
         type: 'String'
         required: true
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the challenge.
       'rotation':
         type: 'String'
         required: true
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'startDate':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
       'activeGoalsPerRotation':
         type: 'Integer'
         required: false
+        description: |-
+          Number of goals to activate per rotation. Used when the challenge uses the RANDOMIZED assignment rule.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Optional text description of the challenge.
       'endAfter':
         type: 'Integer'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires. Omit to use endDate or create a challenge that never ends.
       'endDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
+      'holdWindow':
+        type: 'String'
+        required: false
+        description: |-
+          How long a recoverable streak break is held before it becomes a new run (streak with recovery only): endOfDay (default, the end of the UTC day of the return activity) or endOfCycle (the end of the return cycle). Cannot change once the challenge is live.
+      'model':
+        type: 'String'
+        required: false
+        description: |-
+          How progress through the cycles is counted. fixedCalendar (default); cumulative (the Nth reward for the Nth active cycle) or streak (one step per cycle in a row; a missed cycle starts a new run). cumulative and streak always start on the player's first cycle. Cannot change once the challenge is live.
+      'onTrackEnd':
+        type: 'String'
+        required: false
+        description: |-
+          What happens after the last step of a cumulative or streak track. stop (default) or restart. Cannot change once the challenge is live.
       'randomizedPerRotation':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether goals randomize to a new period each rotation. When false, each goal stays in the same period.
+      'recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config (startMode player only). A change of a live challenge applies from the next reset.
       'repeatAfter':
         type: 'Integer'
         required: false
         description: |-
-          number of days to repeat the challenge; when set, goals cannot include the 'schedule' field in the request body — use PUT /challenges/{challengeCode}/goals/{code}/slots to assign goals to slots instead
+          Number of periods after which the challenge goals repeat.
       'resetConfig':
         type: 'ModelResetConfig'
         required: false
+      'startMode':
+        type: 'String'
+        required: false
+        description: |-
+          How a player's days are counted. calendar (default): every player follows the challenge calendar. player: each player's Day 1 is their own first day (DAILY, FIXED assignment with repeatAfter only; cannot change once the challenge is live).
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -297,31 +525,47 @@ symbols:
     id: 'ModelCreateGoalRequest@jv.challenge.mod'
     name: 'ModelCreateGoalRequest'
     type: 'model'
+    description: |-
+      Configuration for creating a new goal within a challenge.
     fields:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal within the challenge.
       'isActive':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the goal is active for player progression when assigned to a schedule period.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the goal.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Optional text description of the goal.
       'requirementGroups':
         type: 'List<ModelRequirement>'
         required: false
+        description: |-
+          Groups of requirements players must meet to complete this goal. Groups combine using OR logic.
       'rewards':
         type: 'List<ModelReward>'
         required: false
+        description: |-
+          Rewards granted to players upon goal completion.
       'schedule':
         type: 'ModelGoalScheduleRequest'
         required: false
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the goal for filtering and categorisation.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -351,28 +595,252 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelCurrentRoundSlotResponse.java'
 
+  'ModelCycleCost@jv.challenge.mod':
+    id: 'ModelCycleCost@jv.challenge.mod'
+    name: 'ModelCycleCost'
+    type: 'model'
+    fields:
+      'cost':
+        type: 'Long'
+        required: true
+        description: |-
+          Cost in minor units, 0 is free.
+      'cycle':
+        type: 'Integer'
+        required: true
+        description: |-
+          Cycle number in the loop, starting at 1.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelCycleCost.java'
+
+  'ModelCycleStateResponse@jv.challenge.mod':
+    id: 'ModelCycleStateResponse@jv.challenge.mod'
+    name: 'ModelCycleStateResponse'
+    type: 'model'
+    fields:
+      'cycle':
+        type: 'Integer'
+        required: true
+        description: |-
+          Cycle number in the loop, starting at 1.
+      'cycleStart':
+        type: 'String'
+        required: true
+        description: |-
+          Start of the cycle. Format: ISO 8601 (RFC 3339). It is the cycleStart of a recovery request.
+      'state':
+        type: 'String'
+        required: true
+        description: |-
+          State of the cycle. Valid values: UPCOMING, IN_PROGRESS, READY_TO_CLAIM, CLAIMED, MISSED, RECOVERING, EXPIRED.
+      'cost':
+        type: 'Long'
+        required: false
+        description: |-
+          Cost of recovering a MISSED cycle, in minor units of the recovery currency (0 is free).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelCycleStateResponse.java'
+
   'ModelEvaluatePlayerProgressionRequest@jv.challenge.mod':
     id: 'ModelEvaluatePlayerProgressionRequest@jv.challenge.mod'
     name: 'ModelEvaluatePlayerProgressionRequest'
     type: 'model'
+    description: |-
+      Request to trigger progression evaluation for a set of users.
     fields:
       'userIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of user IDs whose progressions to assess, limited to 10 users per request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelEvaluatePlayerProgressionRequest.java'
 
+  'ModelFailedClaimReward@jv.challenge.mod':
+    id: 'ModelFailedClaimReward@jv.challenge.mod'
+    name: 'ModelFailedClaimReward'
+    type: 'model'
+    fields:
+      'id':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the reward that was not granted.
+      'reason':
+        type: 'String'
+        required: true
+        description: |-
+          Stable reason code. Valid values: ITEM_NOT_FOUND, INVALID_ITEM, PLATFORM_ERROR, STATISTIC_ERROR, GRANT_IN_PROGRESS (another grant of this reward is running; retry later).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelFailedClaimReward.java'
+
+  'ModelFailedGrant@jv.challenge.mod':
+    id: 'ModelFailedGrant@jv.challenge.mod'
+    name: 'ModelFailedGrant'
+    type: 'model'
+    fields:
+      'ambiguous':
+        type: 'Boolean'
+        required: true
+        description: |-
+          True for a statistic grant that was sent and whose outcome is unknown: a regrant needs confirmAmbiguous.
+      'attempts':
+        type: 'Integer'
+        required: true
+        description: |-
+          Number of grant attempts.
+      'challengeCode':
+        type: 'String'
+        required: true
+        description: |-
+          Challenge of the reward.
+      'goalCode':
+        type: 'String'
+        required: true
+        description: |-
+          Goal of the reward.
+      'id':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier of the reward.
+      'itemId':
+        type: 'String'
+        required: true
+        description: |-
+          Item SKU (entitlement) or stat code (statistic).
+      'nextRetryAt':
+        type: 'String'
+        required: true
+        description: |-
+          Next automatic retry (RFC 3339). Null for a permanent failure.
+      'qty':
+        type: 'Float'
+        required: true
+        description: |-
+          Quantity of the reward item.
+      'status':
+        type: 'String'
+        required: true
+        description: |-
+          Always GRANT_FAILED in this list.
+      'type':
+        type: 'String'
+        required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, ENTITLEMENT.
+      'userId':
+        type: 'String'
+        required: true
+        description: |-
+          User the reward belongs to.
+      'failureReason':
+        type: 'String'
+        required: false
+        description: |-
+          Stable reason code of the last failure: ITEM_NOT_FOUND, INVALID_ITEM, PLATFORM_ERROR, STATISTIC_ERROR.
+      'lastError':
+        type: 'String'
+        required: false
+        description: |-
+          Last error text with URLs and credentials removed, size capped. Admin view only.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelFailedGrant.java'
+
+  'ModelFixStreakReq@jv.challenge.mod':
+    id: 'ModelFixStreakReq@jv.challenge.mod'
+    name: 'ModelFixStreakReq'
+    type: 'model'
+    fields:
+      'grantRewards':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Complete the goals of the steps above the current step up to the new step and grant their rewards. A step paid before is never paid again. Default false: only the counter changes.
+      'reason':
+        type: 'String'
+        required: true
+        description: |-
+          Why the streak is fixed, for the audit log. Required, at most 500 characters, no control characters.
+      'step':
+        type: 'Integer'
+        required: true
+        description: |-
+          Steps of the current run after the fix (the streak), 1 to the number of goals; it must differ from the current step.
+      'grantFromStep':
+        type: 'Integer'
+        required: false
+        description: |-
+          First step to complete with grantRewards (default: the step above the current one). With step equal to the current step it re-runs the grant of an earlier fix (for example one that failed partway) without changing the streak.
+      'lastStepCycle':
+        type: 'String'
+        required: false
+        description: |-
+          Start of the cycle of the latest step after the fix. Format: ISO 8601 (RFC 3339), in UTC. Optional: defaults to the previous cycle (the current cycle when the player already has a step in it). It cannot be in the future, before the player's start, or before the current lastStepCycle.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelFixStreakReq.java'
+
+  'ModelFixStreakResponse@jv.challenge.mod':
+    id: 'ModelFixStreakResponse@jv.challenge.mod'
+    name: 'ModelFixStreakResponse'
+    type: 'model'
+    fields:
+      'after':
+        type: 'ModelStreakState'
+        required: true
+        description: |-
+          The player's state after the fix.
+      'before':
+        type: 'ModelStreakState'
+        required: true
+        description: |-
+          The player's state before the fix.
+      'grantedRewardIds':
+        type: 'List<String>'
+        required: true
+        description: |-
+          Rewards granted by the fix (grantRewards).
+      'notGrantedRewardIds':
+        type: 'List<String>'
+        required: true
+        description: |-
+          Rewards of the granted steps that are still owed (their grant failed, or another grant of them was still running; the grant worker, a claim or the admin regrant finishes them).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelFixStreakResponse.java'
+
   'ModelGetGoalsResponse@jv.challenge.mod':
     id: 'ModelGetGoalsResponse@jv.challenge.mod'
     name: 'ModelGetGoalsResponse'
     type: 'model'
+    description: |-
+      Paginated list of goals for a challenge.
     fields:
       'data':
         type: 'List<ModelGoalResponse>'
         required: true
+        description: |-
+          Goals on the current page.
       'meta':
         type: 'ModelChallengeResponse'
         required: true
@@ -406,40 +874,64 @@ symbols:
     id: 'ModelGoalInSchedulesResponse@jv.challenge.mod'
     name: 'ModelGoalInSchedulesResponse'
     type: 'model'
+    description: |-
+      Goal details as included in a schedule response.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge this goal belongs to.
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Goal creation timestamp. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: true
+        description: |-
+          Optional text description of the goal.
       'isActive':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the goal is currently active for player progression.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the goal.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the goal belongs to.
       'requirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the goal was last updated. Format: ISO 8601 (RFC 3339).
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -450,25 +942,39 @@ symbols:
     id: 'ModelGoalMeta@jv.challenge.mod'
     name: 'ModelGoalMeta'
     type: 'model'
+    description: |-
+      Metadata summary of a goal, including its code, name, and requirements.
     fields:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'description':
         type: 'String'
         required: true
+        description: |-
+          Optional text description of the goal.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the goal.
       'requirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -479,6 +985,8 @@ symbols:
     id: 'ModelGoalOrder@jv.challenge.mod'
     name: 'ModelGoalOrder'
     type: 'model'
+    description: |-
+      Pairing of a goal with its display order within a schedule.
     fields:
       'goal':
         type: 'ModelGoalResponse'
@@ -486,6 +994,8 @@ symbols:
       'order':
         type: 'Integer'
         required: true
+        description: |-
+          Display order position of the goal within the schedule.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -496,31 +1006,47 @@ symbols:
     id: 'ModelGoalProgressionResponse@jv.challenge.mod'
     name: 'ModelGoalProgressionResponse'
     type: 'model'
+    description: |-
+      A user's progression record for a specific goal within a challenge.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge this progression belongs to.
       'goal':
         type: 'ModelGoalMeta'
         required: true
       'goalCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'goalProgressionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the goal progression record.
       'requirementProgressions':
         type: 'List<ModelRequirementProgressionResponse>'
         required: true
+        description: |-
+          Current progress values for each predicate in the goal.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Completion status of the goal for this user. Valid values: COMPLETED, IN_PROGRESS.
       'completedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the user completed the goal. Format: ISO 8601 (RFC 3339).
       'toClaimRewards':
         type: 'List<ModelClaimableUserReward>'
         required: false
+        description: |-
+          Rewards available for the user to claim after completing this goal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -531,45 +1057,69 @@ symbols:
     id: 'ModelGoalResponse@jv.challenge.mod'
     name: 'ModelGoalResponse'
     type: 'model'
+    description: |-
+      Full goal configuration and metadata returned from goal operations.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge this goal belongs to.
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Goal creation timestamp. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: true
+        description: |-
+          Optional text description of the goal.
       'isActive':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the goal is currently active for player progression.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the goal.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the goal belongs to.
       'requirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the goal was last updated. Format: ISO 8601 (RFC 3339).
       'schedule':
         type: 'ModelGoalSchedule'
         required: false
         description: |-
-          this field will be deprecated
+          Time range during which this goal is available to players. Used with the FIXED assignment rule.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -580,22 +1130,24 @@ symbols:
     id: 'ModelGoalSchedule@jv.challenge.mod'
     name: 'ModelGoalSchedule'
     type: 'model'
+    description: |-
+      Time range defining when a goal is available within a challenge rotation.
     fields:
       'order':
         type: 'Integer'
         required: true
         description: |-
-          this field will be deprecated
+          Display order position of the goal within the schedule.
       'startTime':
         type: 'String'
         required: true
         description: |-
-          this field will be deprecated
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'endTime':
         type: 'String'
         required: false
         description: |-
-          this field will be deprecated
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -606,16 +1158,24 @@ symbols:
     id: 'ModelGoalScheduleRequest@jv.challenge.mod'
     name: 'ModelGoalScheduleRequest'
     type: 'model'
+    description: |-
+      Schedule time range for a goal within a challenge rotation.
     fields:
       'order':
         type: 'Integer'
         required: true
+        description: |-
+          Display order position of the goal within the schedule.
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'endTime':
         type: 'String'
         required: false
+        description: |-
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -626,13 +1186,19 @@ symbols:
     id: 'ModelItemReference@jv.challenge.mod'
     name: 'ModelItemReference'
     type: 'model'
+    description: |-
+      Ecommerce item and its associated challenge goal references.
     fields:
       'module':
         type: 'String'
         required: true
+        description: |-
+          The module or service that owns the item reference.
       'references':
         type: 'List<ModelChallengeReference>'
         required: true
+        description: |-
+          Challenge goal references that use this item as a reward.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -643,10 +1209,14 @@ symbols:
     id: 'ModelItemReferenceResponse@jv.challenge.mod'
     name: 'ModelItemReferenceResponse'
     type: 'model'
+    description: |-
+      Response containing the list of challenge goal references for an ecommerce item.
     fields:
       'references':
         type: 'List<ModelItemReference>'
         required: true
+        description: |-
+          Challenge goal references that use the queried item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -657,10 +1227,14 @@ symbols:
     id: 'ModelListChallengeResponse@jv.challenge.mod'
     name: 'ModelListChallengeResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenges.
     fields:
       'data':
         type: 'List<ModelChallengeResponse>'
         required: true
+        description: |-
+          Challenges on the current page.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -670,14 +1244,37 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelListChallengeResponse.java'
 
+  'ModelListFailedGrantsResponse@jv.challenge.mod':
+    id: 'ModelListFailedGrantsResponse@jv.challenge.mod'
+    name: 'ModelListFailedGrantsResponse'
+    type: 'model'
+    fields:
+      'data':
+        type: 'List<ModelFailedGrant>'
+        required: true
+        description: |-
+          Failed grants on the current page.
+      'paging':
+        type: 'ModelPagination'
+        required: true
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelListFailedGrantsResponse.java'
+
   'ModelListPeriodsResponse@jv.challenge.mod':
     id: 'ModelListPeriodsResponse@jv.challenge.mod'
     name: 'ModelListPeriodsResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenge rotation periods.
     fields:
       'data':
         type: 'List<ModelsPeriod>'
         required: true
+        description: |-
+          Rotation periods on the current page.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -691,10 +1288,14 @@ symbols:
     id: 'ModelListScheduleByGoalResponse@jv.challenge.mod'
     name: 'ModelListScheduleByGoalResponse'
     type: 'model'
+    description: |-
+      Paginated list of schedules for a specific goal.
     fields:
       'data':
         type: 'List<ModelScheduleByGoalResponse>'
         required: true
+        description: |-
+          Schedule entries on the current page.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -708,10 +1309,14 @@ symbols:
     id: 'ModelListSchedulesResponse@jv.challenge.mod'
     name: 'ModelListSchedulesResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenge schedules.
     fields:
       'data':
         type: 'List<ModelScheduleResponse>'
         required: true
+        description: |-
+          Schedule entries on the current page.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -725,10 +1330,14 @@ symbols:
     id: 'ModelListUserRewardsResponse@jv.challenge.mod'
     name: 'ModelListUserRewardsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's rewards.
     fields:
       'data':
         type: 'List<ModelUserReward>'
         required: true
+        description: |-
+          Rewards on the current page.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -756,33 +1365,68 @@ symbols:
     id: 'ModelPagination@jv.challenge.mod'
     name: 'ModelPagination'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating through paged result sets.
     fields:
       'first':
         type: 'String'
         required: true
+        description: |-
+          URL to the first page of results.
       'last':
         type: 'String'
         required: true
+        description: |-
+          URL to the last page of results.
       'next':
         type: 'String'
         required: true
+        description: |-
+          URL to the next page of results.
       'previous':
         type: 'String'
         required: true
+        description: |-
+          URL to the previous page of results.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelPagination.java'
 
+  'ModelPendingBreakResponse@jv.challenge.mod':
+    id: 'ModelPendingBreakResponse@jv.challenge.mod'
+    name: 'ModelPendingBreakResponse'
+    type: 'model'
+    fields:
+      'holdUntil':
+        type: 'String'
+        required: true
+        description: |-
+          When the hold ends. Format: ISO 8601 (RFC 3339), in UTC.
+      'recoverableCycles':
+        type: 'List<ModelRecoverableCycleResponse>'
+        required: true
+        description: |-
+          Missed cycles still to recover, oldest first.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelPendingBreakResponse.java'
+
   'ModelPluginAsignmentAppConfig@jv.challenge.mod':
     id: 'ModelPluginAsignmentAppConfig@jv.challenge.mod'
     name: 'ModelPluginAsignmentAppConfig'
     type: 'model'
+    description: |-
+      Configuration for an AccelByte-hosted assignment plugin app.
     fields:
       'appName':
         type: 'String'
         required: true
+        description: |-
+          Name of the hosted app implementing the assignment plugin.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -793,10 +1437,14 @@ symbols:
     id: 'ModelPluginAssignmentCustomConfig@jv.challenge.mod'
     name: 'ModelPluginAssignmentCustomConfig'
     type: 'model'
+    description: |-
+      Configuration for a custom gRPC-based assignment plugin.
     fields:
       'grpcServerAddress':
         type: 'String'
         required: true
+        description: |-
+          gRPC server address for the custom assignment plugin.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -807,16 +1455,24 @@ symbols:
     id: 'ModelPluginAssignmentRequest@jv.challenge.mod'
     name: 'ModelPluginAssignmentRequest'
     type: 'model'
+    description: |-
+      Request to create or update the assignment plugin configuration for a namespace.
     fields:
       'extendType':
         type: 'String'
         required: true
+        description: |-
+          Plugin hosting type. Valid values: APP (AccelByte-hosted), CUSTOM (gRPC server).
       'appName':
         type: 'String'
         required: false
+        description: |-
+          Name of the AccelByte-hosted app implementing the assignment plugin. Required when extendType is APP.
       'grpcServerAddress':
         type: 'String'
         required: false
+        description: |-
+          gRPC server address for the custom assignment plugin. Required when extendType is CUSTOM.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -827,10 +1483,14 @@ symbols:
     id: 'ModelPluginAssignmentResponse@jv.challenge.mod'
     name: 'ModelPluginAssignmentResponse'
     type: 'model'
+    description: |-
+      Assignment plugin configuration for a namespace.
     fields:
       'extendType':
         type: 'String'
         required: true
+        description: |-
+          Plugin hosting type. Valid values: APP (AccelByte-hosted), CUSTOM (gRPC server).
       'appConfig':
         type: 'ModelPluginAsignmentAppConfig'
         required: false
@@ -847,44 +1507,254 @@ symbols:
     id: 'ModelPredicate@jv.challenge.mod'
     name: 'ModelPredicate'
     type: 'model'
+    description: |-
+      A single measurable criterion within a goal group, tracking a specific player attribute.
     fields:
       'matcher':
         type: 'String'
         required: true
+        description: |-
+          Comparison operator used to compare the predicate against the target value. Valid values: EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, GREATER_THAN_EQUAL.
       'parameterName':
         type: 'String'
         required: true
+        description: |-
+          The specific parameter to track, such as a stat code, achievement code, platform ID, or item SKU depending on the parameterType.
       'parameterType':
         type: 'String'
         required: true
+        description: |-
+          Player attribute to track. Valid values: STATISTIC, STATISTIC_CYCLE, ACHIEVEMENT, USERACCOUNT, ENTITLEMENT.
       'targetValue':
         type: 'Float'
         required: true
+        description: |-
+          Target value the tracked parameter must reach to pass this predicate.
       'id':
         type: 'String'
         required: false
         description: |-
-          this is only required for updating existing predicates, it will be ignored when creating goals
+          Unique identifier for the predicate. Required when updating an existing predicate; ignored on creation.
       'statCycleId':
         type: 'String'
         required: false
+        description: |-
+          Statistic cycle ID to track. Required when parameterType is STATISTIC_CYCLE.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelPredicate.java'
 
+  'ModelPreviousRunResponse@jv.challenge.mod':
+    id: 'ModelPreviousRunResponse@jv.challenge.mod'
+    name: 'ModelPreviousRunResponse'
+    type: 'model'
+    fields:
+      'run':
+        type: 'Integer'
+        required: true
+        description: |-
+          The previous run.
+      'states':
+        type: 'List<ModelTrackStateRange>'
+        required: true
+        description: |-
+          State of the steps of the run, as ranges.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelPreviousRunResponse.java'
+
+  'ModelRecoverableCycleResponse@jv.challenge.mod':
+    id: 'ModelRecoverableCycleResponse@jv.challenge.mod'
+    name: 'ModelRecoverableCycleResponse'
+    type: 'model'
+    fields:
+      'cost':
+        type: 'Long'
+        required: true
+        description: |-
+          Cost of recovering it, in minor units of the recovery currency (0 is free).
+      'cycleStart':
+        type: 'String'
+        required: true
+        description: |-
+          Start of the missed cycle; the cycleStart of a recover request. Format: ISO 8601 (RFC 3339).
+      'state':
+        type: 'String'
+        required: true
+        description: |-
+          Valid values: MISSED, RECOVERING.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRecoverableCycleResponse.java'
+
+  'ModelRecoverCycleResponse@jv.challenge.mod':
+    id: 'ModelRecoverCycleResponse@jv.challenge.mod'
+    name: 'ModelRecoverCycleResponse'
+    type: 'model'
+    fields:
+      'rewards':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards of the recovered cycle that were granted at once.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRecoverCycleResponse.java'
+
+  'ModelRecoveryConfig@jv.challenge.mod':
+    id: 'ModelRecoveryConfig@jv.challenge.mod'
+    name: 'ModelRecoveryConfig'
+    type: 'model'
+    fields:
+      'enabled':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Turn on recovery of missed cycles.
+      'currencyCode':
+        type: 'String'
+        required: false
+        description: |-
+          Currency of the costs. Required when a cost is above 0.
+      'cycleCosts':
+        type: 'List<ModelCycleCost>'
+        required: false
+        description: |-
+          Cost overrides of single cycles of the loop.
+      'defaultCost':
+        type: 'Long'
+        required: false
+        description: |-
+          Cost of every cycle without an override, in minor units (0 is free). Without it and without an override a cycle cannot be recovered.
+      'freePerMonth':
+        type: 'Integer'
+        required: false
+        description: |-
+          Free recoveries a player can make per UTC month. Omit for unlimited.
+      'lookBack':
+        type: 'Integer'
+        required: false
+        description: |-
+          How many cycles back a player can recover: 1 is the last cycle only, N the last N cycles. Omit for the whole current loop.
+      'maxPerDay':
+        type: 'Integer'
+        required: false
+        description: |-
+          Recoveries a player can make per UTC day. Omit for unlimited.
+      'paidPerMonth':
+        type: 'Integer'
+        required: false
+        description: |-
+          Paid recoveries a player can make per UTC month. Omit for unlimited.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRecoveryConfig.java'
+
+  'ModelRecoveryStatusResponse@jv.challenge.mod':
+    id: 'ModelRecoveryStatusResponse@jv.challenge.mod'
+    name: 'ModelRecoveryStatusResponse'
+    type: 'model'
+    fields:
+      'enabled':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether recovery is on for the challenge.
+      'currencyCode':
+        type: 'String'
+        required: false
+        description: |-
+          Currency of the costs.
+      'freeRemaining':
+        type: 'Integer'
+        required: false
+        description: |-
+          Free recoveries left this UTC month.
+      'paidRemaining':
+        type: 'Integer'
+        required: false
+        description: |-
+          Paid recoveries left this UTC month.
+      'perDayRemaining':
+        type: 'Integer'
+        required: false
+        description: |-
+          Recoveries left today (UTC).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRecoveryStatusResponse.java'
+
+  'ModelRegrantRewardsReq@jv.challenge.mod':
+    id: 'ModelRegrantRewardsReq@jv.challenge.mod'
+    name: 'ModelRegrantRewardsReq'
+    type: 'model'
+    fields:
+      'confirmAmbiguous':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Must be true to send a statistic grant of unknown outcome again; the update may then be applied twice.
+      'rewardIds':
+        type: 'List<String>'
+        required: true
+        description: |-
+          Rewards to grant again. Max 100 items.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRegrantRewardsReq.java'
+
+  'ModelRegrantRewardsResponse@jv.challenge.mod':
+    id: 'ModelRegrantRewardsResponse@jv.challenge.mod'
+    name: 'ModelRegrantRewardsResponse'
+    type: 'model'
+    fields:
+      'failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: true
+        description: |-
+          Always empty on 200.
+      'granted':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards granted by this call.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRegrantRewardsResponse.java'
+
   'ModelRequirement@jv.challenge.mod':
     id: 'ModelRequirement@jv.challenge.mod'
     name: 'ModelRequirement'
     type: 'model'
+    description: |-
+      A group of predicates within a goal. The group's operator determines how predicates combine.
     fields:
       'operator':
         type: 'String'
         required: true
+        description: |-
+          Logical operator applied to the predicates. Valid values: AND, OR.
       'predicates':
         type: 'List<ModelPredicate>'
         required: true
+        description: |-
+          List of measurable requirements tracked for this group.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -895,31 +1765,49 @@ symbols:
     id: 'ModelRequirementProgressionResponse@jv.challenge.mod'
     name: 'ModelRequirementProgressionResponse'
     type: 'model'
+    description: |-
+      A user's current progress toward passing a single predicate within a goal.
     fields:
       'currentValue':
         type: 'Float'
         required: true
+        description: |-
+          Current value of the tracked parameter for this user.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for this progression record.
       'matcher':
         type: 'String'
         required: true
+        description: |-
+          Comparison operator used to compare progress against the target value.
       'parameterName':
         type: 'String'
         required: true
+        description: |-
+          The specific parameter this predicate tracks.
       'parameterType':
         type: 'String'
         required: true
+        description: |-
+          Player attribute this predicate tracks.
       'targetValue':
         type: 'Float'
         required: true
+        description: |-
+          Target value the user must reach to pass this predicate.
       'completedAt':
         type: 'String'
         required: false
+        description: |-
+          Predicate completion timestamp. Format: ISO 8601 (RFC 3339).
       'statCycleId':
         type: 'String'
         required: false
+        description: |-
+          Statistic cycle ID this predicate tracks. Applies when the parameter type is STATISTIC_CYCLE.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -930,45 +1818,171 @@ symbols:
     id: 'ModelResetConfig@jv.challenge.mod'
     name: 'ModelResetConfig'
     type: 'model'
+    description: |-
+      Configuration controlling when a challenge rotation resets.
     fields:
       'resetDate':
         type: 'Integer'
         required: false
         description: |-
-          valid value are 1 to 31, default to 1 for MONTHLY rotation
+          Valid value are 1 to 31, default to 1 for MONTHLY rotation
       'resetDay':
         type: 'Integer'
         required: false
         description: |-
-          valid value are 1 (Monday) to 7 (Sunday), default to 1 for WEEKLY rotation
+          Valid value are 1 (Monday) to 7 (Sunday), default to 1 for WEEKLY rotation
       'resetTime':
         type: 'String'
         required: false
         description: |-
-          format hh:mm, must be in UTC timezone, default '00:00' for all rotation
+          Format hh:mm, must be in UTC timezone, default '00:00' for all rotation
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelResetConfig.java'
 
+  'ModelResolveFailedGrantsReq@jv.challenge.mod':
+    id: 'ModelResolveFailedGrantsReq@jv.challenge.mod'
+    name: 'ModelResolveFailedGrantsReq'
+    type: 'model'
+    fields:
+      'reason':
+        type: 'String'
+        required: true
+        description: |-
+          Why the rewards are not granted, for the audit log and the row. Required, at most 500 characters, no control characters.
+      'rewardIds':
+        type: 'List<String>'
+        required: true
+        description: |-
+          GRANT_FAILED rewards of the user to resolve without a grant. Max 100 items.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelResolveFailedGrantsReq.java'
+
+  'ModelResolveFailedGrantsResponse@jv.challenge.mod':
+    id: 'ModelResolveFailedGrantsResponse@jv.challenge.mod'
+    name: 'ModelResolveFailedGrantsResponse'
+    type: 'model'
+    fields:
+      'notResolved':
+        type: 'List<ModelResolveSkippedReward>'
+        required: true
+        description: |-
+          Rewards left as they are, each with a stable reason: NOT_FOUND, NOT_GRANT_FAILED, ALREADY_VOIDED, GRANT_IN_PROGRESS (a grant holds the row; try again later).
+      'resolved':
+        type: 'List<String>'
+        required: true
+        description: |-
+          Rewards set to VOIDED by this call.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelResolveFailedGrantsResponse.java'
+
+  'ModelResolveSkippedReward@jv.challenge.mod':
+    id: 'ModelResolveSkippedReward@jv.challenge.mod'
+    name: 'ModelResolveSkippedReward'
+    type: 'model'
+    fields:
+      'id':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the reward.
+      'reason':
+        type: 'String'
+        required: true
+        description: |-
+          Stable reason code: NOT_FOUND, NOT_GRANT_FAILED, ALREADY_VOIDED, GRANT_IN_PROGRESS.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelResolveSkippedReward.java'
+
+  'ModelRetentionSettingsResponse@jv.challenge.mod':
+    id: 'ModelRetentionSettingsResponse@jv.challenge.mod'
+    name: 'ModelRetentionSettingsResponse'
+    type: 'model'
+    fields:
+      'cleanupMode':
+        type: 'String'
+        required: true
+        description: |-
+          Effective cleanup mode. Valid values: off, report, delete.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace.
+      'readFilter':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether rows past their retention date are hidden from reads.
+      'source':
+        type: 'String'
+        required: true
+        description: |-
+          default when the namespace has no stored settings (the service default applies), stored when settings were saved.
+      'firstDeleteAt':
+        type: 'String'
+        required: false
+        description: |-
+          When the cleanup job first deleted rows in the namespace. Absent until then.
+      'updatedAt':
+        type: 'String'
+        required: false
+        description: |-
+          When the stored settings were last changed. Absent for default settings.
+      'updatedBy':
+        type: 'String'
+        required: false
+        description: |-
+          User ID that last changed the stored settings. Absent for default settings.
+      'warning':
+        type: 'String'
+        required: false
+        description: |-
+          Set when the request was applied with a caveat, for example readFilter kept on because rows were already deleted.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelRetentionSettingsResponse.java'
+
   'ModelReward@jv.challenge.mod':
     id: 'ModelReward@jv.challenge.mod'
     name: 'ModelReward'
     type: 'model'
+    description: |-
+      A reward granted to a player upon goal completion.
     fields:
       'itemId':
         type: 'String'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'itemName':
         type: 'String'
         required: true
+        description: |-
+          Display name of the reward item.
       'qty':
         type: 'Float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -979,28 +1993,44 @@ symbols:
     id: 'ModelSchedule@jv.challenge.mod'
     name: 'ModelSchedule'
     type: 'model'
+    description: |-
+      A rotation schedule period for a challenge, including the active goals and time window.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge this schedule belongs to.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Schedule creation timestamp. Format: ISO 8601 (RFC 3339).
       'endTime':
         type: 'String'
         required: true
+        description: |-
+          End of the schedule period. Format: ISO 8601 (RFC 3339).
       'goals':
         type: 'List<ModelGoalOrder>'
         required: true
+        description: |-
+          Goals that are active during this schedule period.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the schedule belongs to.
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the schedule period. Format: ISO 8601 (RFC 3339).
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the schedule was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1011,13 +2041,19 @@ symbols:
     id: 'ModelScheduleByGoalResponse@jv.challenge.mod'
     name: 'ModelScheduleByGoalResponse'
     type: 'model'
+    description: |-
+      Time window for a goal's scheduled availability within a challenge rotation.
     fields:
       'endTime':
         type: 'String'
         required: true
+        description: |-
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1028,21 +2064,81 @@ symbols:
     id: 'ModelScheduleResponse@jv.challenge.mod'
     name: 'ModelScheduleResponse'
     type: 'model'
+    description: |-
+      A challenge rotation period with its time window and active goals.
     fields:
       'endTime':
         type: 'String'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'goals':
         type: 'List<ModelGoalInSchedulesResponse>'
         required: true
+        description: |-
+          Goals active during this rotation period.
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelScheduleResponse.java'
+
+  'ModelStreakRestartResponse@jv.challenge.mod':
+    id: 'ModelStreakRestartResponse@jv.challenge.mod'
+    name: 'ModelStreakRestartResponse'
+    type: 'model'
+    fields:
+      'lastStepCycle':
+        type: 'String'
+        required: true
+        description: |-
+          Start of the cycle of the latest step. Format: ISO 8601 (RFC 3339), in UTC.
+      'run':
+        type: 'Integer'
+        required: true
+        description: |-
+          Run of the player after the restart.
+      'step':
+        type: 'Integer'
+        required: true
+        description: |-
+          Steps done in the run (1: the held cycle is Day 1 of the new run).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelStreakRestartResponse.java'
+
+  'ModelStreakState@jv.challenge.mod':
+    id: 'ModelStreakState@jv.challenge.mod'
+    name: 'ModelStreakState'
+    type: 'model'
+    fields:
+      'lastStepCycle':
+        type: 'String'
+        required: true
+        description: |-
+          Start of the cycle of the latest step, empty before the first. Format: RFC 3339, UTC.
+      'run':
+        type: 'Integer'
+        required: true
+        description: |-
+          Run of the player.
+      'step':
+        type: 'Integer'
+        required: true
+        description: |-
+          Steps done in the run (the streak).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelStreakState.java'
 
   'ModelTemplateSlotResponse@jv.challenge.mod':
     id: 'ModelTemplateSlotResponse@jv.challenge.mod'
@@ -1061,50 +2157,203 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelTemplateSlotResponse.java'
 
+  'ModelTrackResponse@jv.challenge.mod':
+    id: 'ModelTrackResponse@jv.challenge.mod'
+    name: 'ModelTrackResponse'
+    type: 'model'
+    fields:
+      'advancedThisCycle':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether the player already took a step in the current cycle.
+      'model':
+        type: 'String'
+        required: true
+        description: |-
+          Challenge model. Valid values: cumulative, streak.
+      'nextStep':
+        type: 'Integer'
+        required: true
+        description: |-
+          The step the next active cycle gives, 0 when the run is complete.
+      'run':
+        type: 'Integer'
+        required: true
+        description: |-
+          Run of the player, starting at 1. A new run starts after the last step when onTrackEnd is restart.
+      'runComplete':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether the run has no step left.
+      'states':
+        type: 'List<ModelTrackStateRange>'
+        required: true
+        description: |-
+          State of the steps of the run, as ranges.
+      'step':
+        type: 'Integer'
+        required: true
+        description: |-
+          Steps done in the run.
+      'totalSteps':
+        type: 'Integer'
+        required: true
+        description: |-
+          Steps of the track.
+      'pendingBreak':
+        type: 'ModelPendingBreakResponse'
+        required: false
+        description: |-
+          A streak break held until the missed cycles are recovered, the player restarts, or holdUntil passes.
+      'previousRun':
+        type: 'ModelPreviousRunResponse'
+        required: false
+        description: |-
+          The run before the current one, while one of its steps still has a reward to claim.
+      'streak':
+        type: 'Integer'
+        required: false
+        description: |-
+          Consecutive cycles counted in the current streak; 0 once a cycle was missed (the next activity starts a new run).
+      'streakAtRisk':
+        type: 'Boolean'
+        required: false
+        description: |-
+          Whether the streak resets if the current cycle ends without a step: the previous cycle counted and this one not yet.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelTrackResponse.java'
+
+  'ModelTrackStateRange@jv.challenge.mod':
+    id: 'ModelTrackStateRange@jv.challenge.mod'
+    name: 'ModelTrackStateRange'
+    type: 'model'
+    fields:
+      'from':
+        type: 'Integer'
+        required: true
+        description: |-
+          First step of the range.
+      'state':
+        type: 'String'
+        required: true
+        description: |-
+          Valid values: CLAIMED, READY_TO_CLAIM, IN_PROGRESS, UPCOMING.
+      'to':
+        type: 'Integer'
+        required: true
+        description: |-
+          Last step of the range.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelTrackStateRange.java'
+
   'ModelUpdateChallengeRequest@jv.challenge.mod':
     id: 'ModelUpdateChallengeRequest@jv.challenge.mod'
     name: 'ModelUpdateChallengeRequest'
     type: 'model'
+    description: |-
+      Configuration fields for updating an existing challenge.
     fields:
       'activeGoalsPerRotation':
         type: 'Integer'
         required: false
+        description: |-
+          Number of goals to activate per rotation. Used when the challenge uses the RANDOMIZED assignment rule.
       'assignmentRule':
         type: 'String'
         required: false
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'autoClaim':
+        type: 'Boolean'
+        required: false
+        description: |-
+          Grant the rewards of a completed goal without a claim call. Omitted keeps the current value. Turning it on records autoClaimEnabledAt; only goals completed from then on are auto-claimed.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Optional text description of the challenge.
       'endAfter':
         type: 'Integer'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires.
       'endDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
       'goalsVisibility':
         type: 'String'
         required: false
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
+      'holdWindow':
+        type: 'String'
+        required: false
+        description: |-
+          How long a recoverable streak break is held before it becomes a new run (streak with recovery only): endOfDay (default, the end of the UTC day of the return activity) or endOfCycle (the end of the return cycle). Cannot change once the challenge is live.
+      'model':
+        type: 'String'
+        required: false
+        description: |-
+          How progress through the cycles is counted. fixedCalendar (default); cumulative (the Nth reward for the Nth active cycle) or streak (one step per cycle in a row; a missed cycle starts a new run). cumulative and streak always start on the player's first cycle. Cannot change once the challenge is live.
       'name':
         type: 'String'
         required: false
+        description: |-
+          Display name of the challenge.
+      'onTrackEnd':
+        type: 'String'
+        required: false
+        description: |-
+          What happens after the last step of a cumulative or streak track. stop (default) or restart. Cannot change once the challenge is live.
       'randomizedPerRotation':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether each goal is randomly assigned to a new period each rotation.
+      'recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config (startMode player only). A change of a live challenge applies from the next reset.
       'repeatAfter':
         type: 'Integer'
         required: false
+        description: |-
+          Number of periods after which the challenge goals repeat.
       'resetConfig':
         type: 'ModelResetConfig'
         required: false
       'rotation':
         type: 'String'
         required: false
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'startDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
+      'startMode':
+        type: 'String'
+        required: false
+        description: |-
+          How a player's days are counted. calendar (default) or player. Cannot change once the challenge is live.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1115,13 +2364,19 @@ symbols:
     id: 'ModelUpdateChallengeScheduleRequest@jv.challenge.mod'
     name: 'ModelUpdateChallengeScheduleRequest'
     type: 'model'
+    description: |-
+      Request to update the schedule of a TIED challenge.
     fields:
       'action':
         type: 'String'
         required: true
+        description: |-
+          Scheduled action to apply. Valid values: STOP (retires the challenge), `ACCELERATE` (advances the end time).
       'endDate':
         type: 'String'
         required: false
+        description: |-
+          New end timestamp for the challenge. Required when the action is `ACCELERATE`. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1132,45 +2387,81 @@ symbols:
     id: 'ModelUpdateGoalRequest@jv.challenge.mod'
     name: 'ModelUpdateGoalRequest'
     type: 'model'
+    description: |-
+      Configuration fields for updating an existing goal.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the goal.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Optional text description of the goal.
       'isActive':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the goal is active for player progression when assigned to a schedule period.
       'requirementGroups':
         type: 'List<ModelRequirement>'
         required: false
+        description: |-
+          Updated groups of requirements players must meet to complete this goal.
       'rewards':
         type: 'List<ModelReward>'
         required: false
+        description: |-
+          Updated rewards granted upon goal completion.
       'schedule':
         type: 'ModelGoalScheduleRequest'
         required: false
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Labels attached to the goal for filtering and categorisation.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelUpdateGoalRequest.java'
 
+  'ModelUpdateRetentionSettingsRequest@jv.challenge.mod':
+    id: 'ModelUpdateRetentionSettingsRequest@jv.challenge.mod'
+    name: 'ModelUpdateRetentionSettingsRequest'
+    type: 'model'
+    fields:
+      'cleanupMode':
+        type: 'String'
+        required: true
+        description: |-
+          What the retention cleanup job does in the namespace. Valid values: off (skip), report (count only), delete (delete expired rows).
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/models/ModelUpdateRetentionSettingsRequest.java'
+
   'ModelUserProgressionPeriodResponseMeta@jv.challenge.mod':
     id: 'ModelUserProgressionPeriodResponseMeta@jv.challenge.mod'
     name: 'ModelUserProgressionPeriodResponseMeta'
     type: 'model'
+    description: |-
+      Time window metadata for a user progression rotation period.
     fields:
       'endTime':
         type: 'String'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1181,16 +2472,35 @@ symbols:
     id: 'ModelUserProgressionResponse@jv.challenge.mod'
     name: 'ModelUserProgressionResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's goal progressions for a challenge.
     fields:
       'data':
         type: 'List<ModelGoalProgressionResponse>'
         required: true
+        description: |-
+          Goal progressions on the current page.
       'meta':
         type: 'ModelUserProgressionResponseMeta'
         required: true
       'paging':
         type: 'ModelPagination'
         required: true
+      'cycles':
+        type: 'List<ModelCycleStateResponse>'
+        required: false
+        description: |-
+          State of every cycle of the player's current loop (at most 366 entries).
+      'recovery':
+        type: 'ModelRecoveryStatusResponse'
+        required: false
+        description: |-
+          What the player can recover now.
+      'track':
+        type: 'ModelTrackResponse'
+        required: false
+        description: |-
+          The player's place on the track of a cumulative or streak challenge.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1201,30 +2511,42 @@ symbols:
     id: 'ModelUserProgressionResponseMeta@jv.challenge.mod'
     name: 'ModelUserProgressionResponseMeta'
     type: 'model'
+    description: |-
+      Challenge and user metadata included in a progression response.
     fields:
       'code':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Challenge code
       'description':
         type: 'String'
         required: true
+        description: |-
+          Optional text description of the challenge.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the challenge.
       'period':
         type: 'ModelUserProgressionPeriodResponseMeta'
         required: true
       'startDate':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user.
       'endDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1235,43 +2557,69 @@ symbols:
     id: 'ModelUserReward@jv.challenge.mod'
     name: 'ModelUserReward'
     type: 'model'
+    description: |-
+      A reward record for a user from completing a challenge goal.
     fields:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge the reward came from.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Reward record creation timestamp. Format: ISO 8601 (RFC 3339).
       'goalCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the goal that granted this reward.
       'goalProgressionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the goal progression record that generated this reward.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the reward record.
       'itemId':
         type: 'String'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'itemName':
         type: 'String'
         required: true
+        description: |-
+          Display name of the reward item.
       'qty':
         type: 'Float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current claim status of the reward. Valid values: CLAIMED, UNCLAIMED.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the reward record was last updated. Format: ISO 8601 (RFC 3339).
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user who earned the reward.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1282,16 +2630,24 @@ symbols:
     id: 'ModelsPeriod@jv.challenge.mod'
     name: 'ModelsPeriod'
     type: 'model'
+    description: |-
+      A rotation period slot within a challenge schedule.
     fields:
       'endTime':
         type: 'String'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'slot':
         type: 'Integer'
         required: true
+        description: |-
+          Slot index of this period within the challenge's rotation sequence.
       'startTime':
         type: 'String'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1302,22 +2658,34 @@ symbols:
     id: 'ResponseError@jv.challenge.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Generic error response returned by challenge service operations.
     fields:
       'attributes':
         type: 'Map<String, String>'
         required: true
+        description: |-
+          Key-value attributes providing context about the error.
       'errorCode':
         type: 'Integer'
         required: true
+        description: |-
+          Numeric error code identifying the error.
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable message describing the error.
       'message':
         type: 'String'
         required: true
+        description: |-
+          Detailed error message providing further context.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Short name or code for the error type.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.challenge.models.*;'
@@ -1333,7 +2701,7 @@ symbols:
     name: 'AdminClaimUserRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims pending rewards for the specified user from completed challenge goals.
     arguments:
       'body':
         type: 'ModelClaimUserRewardsReq'
@@ -1342,12 +2710,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'List<ModelUserReward>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1386,7 +2754,7 @@ symbols:
     name: 'AdminClaimUserRewardsByGoalCode'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims rewards for a single user from completed goals within a specific challenge.
     arguments:
       'body':
         type: 'ModelClaimUserRewardsByGoalCodeRequest'
@@ -1394,14 +2762,18 @@ symbols:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'List<ModelUserReward>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1444,7 +2816,7 @@ symbols:
     name: 'AdminClaimUsersRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims rewards for a group of users from their completed challenge goals.
     arguments:
       'body':
         type: 'List<ModelClaimUsersRewardsRequest>'
@@ -1453,7 +2825,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelClaimUsersRewardsResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1491,7 +2863,7 @@ symbols:
     name: 'AdminCreateAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [CREATE]
+      Creates an assignment plugin configuration for the namespace.
     arguments:
       'body':
         type: 'ModelPluginAssignmentRequest'
@@ -1500,7 +2872,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1537,29 +2909,9 @@ symbols:
     name: 'AdminCreateChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [CREATE]
-      Challenge is a collection of goals that can be completed by players. Challenge can have rules that specify what and when goals will be available for players to be taken.
-      #### Request body:
-      - code: only lowercase letters, numbers, and the separator - are allowed; must start and end with letter
-      - name: name of the challenge
-      - description: text describing about the challenge (optional)
-      - startDate: timestamp of when the challenge is started
-      - endDate: timestamp of when the challenge is ended (optional)
-      - endAfter: describe number of period challenge will be retired after (optional). To configure challenge that never end, leave the endDate and endAfter field null/empty.
-      - repeatAfter: number of periods after which the challenge's goals repeat. Leave empty if you don't want to repeat the challenge.
-      - note: when repeatAfter is set, goals cannot include the 'schedule' field when created via POST .../goals. Use PUT .../goals/{code}/slots to assign each goal to a specific slot instead.
-      - rotation: describe how long goals in a challenge will be available for players to progress before rotated with another goals. (DAILY|WEEKLY|MONTHLY|NONE)
-      - activeGoalsPerRotation: number of goals per rotation (currently only applicable for RANDOMIZE assignment)
-      - assignmentRule: describe how the goals will be assigned and scheduled to users. (FIXED|RANDOMIZED|UNSCHEDULED|CUSTOM)
-      - goalsVisibility: describe whether users can see all goals under challenge, or only active goal in one rotation period only. (SHOWALL|PERIODONLY)
-      - resetConfig: describe when rotation reset will happen (optional).
-      - resetTime: Reset time must follow hours:minutes in 24 hours format (e.g. 01:30, 23:15) and in UTC timezone. Default to "00:00"
-      - resetDay: Reset Day follows the ISO-8601 standard, from 1 (Monday) to 7 (Sunday). Default to 1 in WEEKLY rotation.
-      - resetDate: Reset Date must be a number 1 - 31. Default to 1 in MONTHLY rotation.
-      - randomizedPerRotation:
-      - true: each goal will be randomly assigned to multiple periods
-      - false: a goal will only be assigned to one period
-      - tags: challenge's labels.
+      Creates a new challenge in the namespace. A challenge is a collection of goals that players can complete on a configurable schedule.
+
+      The code must use only lowercase letters, numbers, and hyphens, starting and ending with a letter. Rotation (DAILY, WEEKLY, MONTHLY, NONE) controls how often the active goal set changes. Assignment rule (FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM) controls how the challenge distributes goals to users. To configure a challenge that never ends, omit both `endDate` and `endAfter`.
     arguments:
       'body':
         type: 'ModelCreateChallengeRequest'
@@ -1568,7 +2920,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1604,42 +2956,7 @@ symbols:
     name: 'AdminCreateGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [CREATE]
-      Request body:
-      - code: unique within a challenge.
-      - name: name of the goal.
-      - description: text describing the goal (optional).
-      - schedule: a time range that indicated the availability of a goal within a timeframe. Used in FIXED assignment rule, this will be required in that case.
-      - requirementGroups: contains array of objects consisting of operator and predicates attribute. When requirements evaluation happened, each item's predicates will be evaluated first, by operating the predicates with given operator.
-      After all items evaluated, the results of the evaluation on each item then will be logically evaluated using OR operator.
-      - operator: logical operator used to validate the completion of a goal. a goal is considered complete once complete predicates operated with operator result in true.
-      - predicates: list of progression parameters to be tracked.
-      - parameterType: the type of parameter for challenge to be progressed with. the available options are:
-      - STATISTIC: progress by user statistic item value.
-      - STATISTIC_CYCLE: progress user statistic cycle item value. statCycleId must be included.
-      - ACHIEVEMENT: progress by user achievement.
-      - USERACCOUNT: progress by user account event.
-      - ENTITLEMENT: progress by user's item entitlement ownership. Supported item types are APP, CODE, INGAMEITEM, LOOTBOX, MEDIA, and OPTIONBOX.
-      - parameterName: the name of the parameter for challenge to be progressed with.
-      - STATISTIC: refers to stat code.
-      - STATISTIC_CYCLE: refers to stat code with statCycleId must be included.
-      - ACHIEVEMENT: refers to achievement code.
-      - USERACCOUNT: refers to a specific event related to user accounts. The current possible events include: userAccountCreated, gameUserAccountCreated, userAccountVerified, userAccountLinked, userAccountUpgraded, thirdPartyAccountCreated, userLoggedIn, userThirdPartyLoggedIn and fullAccount.
-      - For the **userAccountLinked** event, **parameterName** will utilize **platformId** rather than the event name. This will be validated against the list of active third-party accounts configuration within the namespace, such as *psn*, *steam*, or *device*.
-      - ENTITLEMENT: ecommerce store's item SKU.
-      - matcher: the comparison operator used to compare the current value of a parameter and targetValue to validate the completion of a predicate. Possible values are EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, and GREATER_THAN_EQUAL.
-      - targetValue: the target number to be reached by the parameter.
-      - statCycleId: specify the statCycleId used to track statistic value in a cycle with STATISTIC_CYCLE parameterType (optional).
-      - rewards: list of rewards that will be claimable once a goal is complete.
-      - tags: goal's labels.
-      - isActive: when goal is in a schedule, isActive determine whether goal is active to progress or not.
-      Goal describe set of requirements that need to be fulfilled by players in order to complete it and describe what is the rewards given to player when they complete the goal.
-      The requirement will have target value and a operator that will evaluate that against an observable playerâs attribute (e.g. statistic, entitlement). Goal belongs to a challenge.
-      Supported item type for ENTITLEMENT reward type: APP, BUNDLE, CODE, COINS, EXTENSION, INGAMEITEM, LOOTBOX, MEDIA, OPTIONBOX.
-      Number of goals per challenge is **limited to 100 goals**.
-
-      **Important**
-      Add a new goal in a TIED challenge may affect users' data, please do not do this unless it's necessary. Then new goal will take effect in the next evaluation
+      Creates a new goal within the specified challenge. Goals define a set of completion criteria players must meet to earn rewards. Each group contains predicates that track player progression by statistic, achievement, account event, or entitlement; groups within a goal use OR logic. A challenge supports up to 100 goals. Adding a goal to a TIED challenge may affect existing user progress.
     arguments:
       'body':
         type: 'ModelCreateGoalRequest'
@@ -1648,12 +2965,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge to add the goal to.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1690,13 +3007,13 @@ symbols:
     name: 'AdminDeleteAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [DELETE]
+      Deletes the configured assignment plugin for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1732,18 +3049,18 @@ symbols:
     name: 'AdminDeleteChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
+      Deletes the specified challenge and all its associated goals and schedules.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          the code of the challenge data to be deleted
+          Unique code identifying the challenge to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1779,26 +3096,23 @@ symbols:
     name: 'AdminDeleteGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
-
-      **Important**
-      Delete a goal in a TIED challenge may affect/delete users' data, please do not delete a TIED goal unless it's necessary. User data will be deleted in the next evaluation
+      Deletes the specified goal from the challenge. Deleting a goal from a TIED challenge may affect or delete existing user progress data, which takes effect at the next evaluation cycle.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'code':
         type: 'String'
         required: true
         description: |-
-          goal code
+          Goal code
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1835,21 +3149,20 @@ symbols:
     name: 'AdminDeleteTiedChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
-      - This endpoint will delete the combination of related data: CHALLENGES, GOALS, SCHEDULES, PLAYER PROGRESSIONS
+      Deletes a TIED challenge along with all related data, including goals, schedules, and player progressions.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          the code of the challenge data to be deleted
+          Unique code identifying the tied challenge to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'safeDelete':
-        type: 'String'
+        type: 'Boolean'
         required: false
         description: |-
           Since the early goal progress data does not include the namespace, it may lead to accidental deletion. If you want to safely delete this data, please set it to true, and it will check whether have conflict data.
@@ -1890,8 +3203,7 @@ symbols:
     name: 'AdminEvaluateProgress'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
-      - Limited up to 10 users per request
+      Evaluates progressions for up to 10 users in the specified challenges. Recalculates goal completion status based on current user statistics and activity.
     arguments:
       'body':
         type: 'ModelEvaluatePlayerProgressionRequest'
@@ -1900,9 +3212,9 @@ symbols:
         type: 'List<String>'
         required: false
         description: |-
-          challenge code to be evaluated, comma separated value
+          Challenge codes to assess, supplied as a comma-separated list.
       'includeOneTimeEvent':
-        type: 'String'
+        type: 'Boolean'
         required: false
         description: |-
           Include one-time events (e.g. user achievement unlocks, platform linking). Normally this flag should be disabled and is only used to recover from failed one-time event processing.
@@ -1910,7 +3222,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1944,34 +3256,92 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]'
 
+  'AdminFixStreak@jv.challenge.fun':
+    id: 'AdminFixStreak@jv.challenge.fun'
+    name: 'AdminFixStreak'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
+      Support tool for a streak challenge: sets the player's streak (step) in the current run and the cycle of its latest step, and clears a held break. With grantRewards the corrected steps complete and pay (a step paid before is never paid again). Refused with 409 while a recovery of the player is in flight. Every call is audit logged with the admin, the states and the reason.
+    arguments:
+      'body':
+        type: 'ModelFixStreakReq'
+        required: true
+      'challengeCode':
+        type: 'String'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+      'userId':
+        type: 'String'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelFixStreakResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.challenge_progression.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/ChallengeProgression.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/challenge_progression/AdminFixStreak.java'
+    example: |-
+      try {
+          final AdminFixStreak operation = AdminFixStreak.builder()
+              .build(
+                  body,
+                  challengeCode,
+                  namespace,
+                  userId,
+              );
+
+          final ChallengeProgression wrapper = new ChallengeProgression(sdk);
+          final ModelFixStreakResponse response = wrapper.adminFixStreak(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'challenge'
+      - 'fix'
+      - 'progression'
+      - 'streak'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]'
+
   'AdminGetActiveChallenges@jv.challenge.fun':
     id: 'AdminGetActiveChallenges@jv.challenge.fun'
     name: 'AdminGetActiveChallenges'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-      The endpoint provides you an access to list of currently active challenges in which the player is participating
+      Lists the active challenges in which the specified user is currently participating. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2011,13 +3381,13 @@ symbols:
     name: 'AdminGetAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [READ]
+      Retrieves the assignment plugin configuration for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2053,18 +3423,18 @@ symbols:
     name: 'AdminGetChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves the details of the specified challenge by its code.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          the code of the challenge data to get
+          The code of the challenge data to get
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2100,44 +3470,44 @@ symbols:
     name: 'AdminGetChallenges'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists available challenges in the namespace, optionally filtered by code keyword, status, or tags. Supports cursor-based pagination via the `paging` field.
     arguments:
       'keyword':
         type: 'String'
         required: false
         description: |-
-          filter challenges by code with likes behavior
+          Filter challenges by code with likes behavior
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'status':
         type: 'String'
         required: false
         description: |-
-          challenge status
+          Challenge status
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter challenges by tags, comma separated value
+          Filter challenges by tags, comma separated value
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2196,7 +3566,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGetSlotsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2234,23 +3604,23 @@ symbols:
     name: 'AdminGetGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves the details of a specific goal within a challenge.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'code':
         type: 'String'
         required: true
         description: |-
-          goal code
+          Goal code
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2287,39 +3657,39 @@ symbols:
     name: 'AdminGetGoals'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the goals defined within the specified challenge. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter list by tags
+          Filter list by tags
     return_type: 'ModelGetGoalsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2360,18 +3730,18 @@ symbols:
     name: 'AdminGetItemReferences'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves challenges that reference a specific ecommerce item by its item ID.
     arguments:
       'itemId':
         type: 'String'
         required: true
         description: |-
-          the id of the ecommerce item
+          The id of the ecommerce item
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelItemReferenceResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2408,28 +3778,28 @@ symbols:
     name: 'AdminGetPeriods'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the rotation periods for the specified challenge. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListPeriodsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2463,53 +3833,96 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]'
 
+  'AdminGetRetentionSettings@jv.challenge.fun':
+    id: 'AdminGetRetentionSettings@jv.challenge.fun'
+    name: 'AdminGetRetentionSettings'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [READ]
+      Returns the effective retention settings of the namespace. source is default when the namespace has no stored settings (the service default cleanup mode applies) and stored otherwise.
+    arguments:
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRetentionSettingsResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.utilities.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/Utilities.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/utilities/AdminGetRetentionSettings.java'
+    example: |-
+      try {
+          final AdminGetRetentionSettings operation = AdminGetRetentionSettings.builder()
+              .build(
+                  namespace,
+              );
+
+          final Utilities wrapper = new Utilities(sdk);
+          final ModelRetentionSettingsResponse response = wrapper.adminGetRetentionSettings(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'get'
+      - 'retention'
+      - 'settings'
+      - 'utilities'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [READ]'
+
   'AdminGetUserProgression@jv.challenge.fun':
     id: 'AdminGetUserProgression@jv.challenge.fun'
     name: 'AdminGetUserProgression'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists goal progressions for the specified user within a challenge. Supports filtering by goal code, date, and tags. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'dateTime':
         type: 'String'
         required: false
         description: |-
-          specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
+          Specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
       'goalCode':
         type: 'String'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2552,49 +3965,49 @@ symbols:
     name: 'AdminGetUserRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists rewards earned by the specified user, optionally filtered by challenge, goal progression, or status. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: false
         description: |-
-          reward's challenge code
+          Reward's challenge code
       'goalProgressionId':
         type: 'String'
         required: false
         description: |-
-          reward's goal progression id
+          Reward's goal progression id
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'status':
         type: 'String'
         required: false
         description: |-
-          user reward status
+          User reward status
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelListUserRewardsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2633,45 +4046,117 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]'
 
+  'AdminListFailedGrants@jv.challenge.fun':
+    id: 'AdminListFailedGrants@jv.challenge.fun'
+    name: 'AdminListFailedGrants'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists the GRANT_FAILED rows of the namespace, oldest update first. A statistic grant that was sent and whose outcome is unknown is flagged ambiguous.
+    arguments:
+      'ambiguous':
+        type: 'Boolean'
+        required: false
+        description: |-
+          true: only ambiguous statistic grants, false: only the others
+      'challengeCode':
+        type: 'String'
+        required: false
+        description: |-
+          Only the rewards of this challenge
+      'limit':
+        type: 'Integer'
+        required: false
+        description: |-
+          Number of results to return, 1 to 100 (a larger value returns 100); 0 is rejected
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+      'offset':
+        type: 'Integer'
+        required: false
+        description: |-
+          Number of results to skip for pagination
+      'userId':
+        type: 'String'
+        required: false
+        description: |-
+          Only the rewards of this user
+    return_type: 'ModelListFailedGrantsResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.player_reward.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/PlayerReward.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/player_reward/AdminListFailedGrants.java'
+    example: |-
+      try {
+          final AdminListFailedGrants operation = AdminListFailedGrants.builder()
+              .ambiguous(...)
+              .challengeCode(...)
+              .limit(...)
+              .offset(...)
+              .userId(...)
+              .build(
+                  namespace,
+              );
+
+          final PlayerReward wrapper = new PlayerReward(sdk);
+          final ModelListFailedGrantsResponse response = wrapper.adminListFailedGrants(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'failed'
+      - 'grants'
+      - 'list'
+      - 'player'
+      - 'reward'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]'
+
   'AdminListSchedules@jv.challenge.fun':
     id: 'AdminListSchedules@jv.challenge.fun'
     name: 'AdminListSchedules'
     type: 'function'
     description: |-
-      * Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given challenge for specific user. To query schedules prior to specific date time, use dateTime parameter.
+      Lists the schedules for a challenge, optionally filtered by user and by a date cutoff. Use the `dateTime` parameter to retrieve schedules before a given time. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'dateTime':
         type: 'String'
         required: false
         description: |-
-          use RFC3339 format(2006-01-02T15:04:05Z).
+          Use RFC3339 format(2006-01-02T15:04:05Z).
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'userId':
         type: 'String'
         required: false
         description: |-
-          userId, UUIDv4 format without hyphen, required when querying CUSTOM challenge schedule
+          AccelByte user ID
     return_type: 'ModelListSchedulesResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2708,40 +4193,38 @@ symbols:
     name: 'AdminListSchedulesByGoal'
     type: 'function'
     description: |-
-      * Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given goal in a challenge for specific user.
+      Lists the schedules for a specific goal within a challenge, optionally filtered by user. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'code':
         type: 'String'
         required: true
         description: |-
-          goal code
+          Goal code
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'userId':
         type: 'String'
         required: false
         description: |-
-          userId, UUIDv4 format without hyphen, required when querying CUSTOM challenge schedule
+          AccelByte user ID
     return_type: 'ModelListScheduleByGoalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2806,7 +4289,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2846,19 +4329,18 @@ symbols:
     name: 'AdminRandomizeChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      This is a utility endpoint to execute randomize goals schedule on challenge that the assignmentRule is RANDOMIZED and RandomizePerRotation assigned with true.
+      Executes a randomized goal schedule assignment for a challenge that uses the RANDOMIZED assignment rule with `randomizedPerRotation` set to true.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge to randomize.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelSchedule>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2889,12 +4371,120 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]'
 
+  'AdminRegrantUserRewards@jv.challenge.fun':
+    id: 'AdminRegrantUserRewards@jv.challenge.fun'
+    name: 'AdminRegrantUserRewards'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Takes the row lease of each reward and runs the claim path. A statistic grant of unknown outcome needs confirmAmbiguous=true. Audit logged.
+    arguments:
+      'body':
+        type: 'ModelRegrantRewardsReq'
+        required: true
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+      'userId':
+        type: 'String'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelRegrantRewardsResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.player_reward.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/PlayerReward.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/player_reward/AdminRegrantUserRewards.java'
+    example: |-
+      try {
+          final AdminRegrantUserRewards operation = AdminRegrantUserRewards.builder()
+              .build(
+                  body,
+                  namespace,
+                  userId,
+              );
+
+          final PlayerReward wrapper = new PlayerReward(sdk);
+          final ModelRegrantRewardsResponse response = wrapper.adminRegrantUserRewards(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'player'
+      - 'regrant'
+      - 'reward'
+      - 'rewards'
+      - 'user'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
+  'AdminResolveFailedGrants@jv.challenge.fun':
+    id: 'AdminResolveFailedGrants@jv.challenge.fun'
+    name: 'AdminResolveFailedGrants'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Sets each GRANT_FAILED reward to VOIDED: it is no longer owed, claimed, retried by the grant worker or listed, and is kept by its retention date. Nothing is granted. A reward whose grant is in flight is left as it is (GRANT_IN_PROGRESS); while a claim of the user runs the call is 409 and changes nothing. A grant that was already in flight and succeeds afterwards turns the reward into CLAIMED. In the progress cycle states the cycle of a voided reward counts as claimed. VOIDED is a new value of the reward status. Audit logged with the reason.
+    arguments:
+      'body':
+        type: 'ModelResolveFailedGrantsReq'
+        required: true
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+      'userId':
+        type: 'String'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelResolveFailedGrantsResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.player_reward.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/PlayerReward.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/player_reward/AdminResolveFailedGrants.java'
+    example: |-
+      try {
+          final AdminResolveFailedGrants operation = AdminResolveFailedGrants.builder()
+              .build(
+                  body,
+                  namespace,
+                  userId,
+              );
+
+          final PlayerReward wrapper = new PlayerReward(sdk);
+          final ModelResolveFailedGrantsResponse response = wrapper.adminResolveFailedGrants(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'failed'
+      - 'grants'
+      - 'player'
+      - 'resolve'
+      - 'reward'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
   'AdminUpdateAssignmentPlugin@jv.challenge.fun':
     id: 'AdminUpdateAssignmentPlugin@jv.challenge.fun'
     name: 'AdminUpdateAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [UPDATE]
+      Updates the assignment plugin configuration for the namespace.
     arguments:
       'body':
         type: 'ModelPluginAssignmentRequest'
@@ -2903,7 +4493,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2940,26 +4530,7 @@ symbols:
     name: 'AdminUpdateChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      Request body:
-      - name: name of the challenge
-      - description: text describing about the challenge (optional)
-      - startDate: timestamp of when the challenge is started
-      - endDate: timestamp of when the challenge is ended (optional)
-      - endAfter: describe number of period challenge will be retired after (optional). To configure challenge that never end, leave the endDate and endAfter field null/empty.
-      - repeatAfter: describe number of period challenge's goals will be repeated after. Leave it empty if you don't want to repeat the challenge.
-      - rotation: describe how long goals in a challenge will be available for players to progress before rotated with another goals. (DAILY|WEEKLY|MONTHLY|NONE)
-      - activeGoalsPerRotation: number of goals per rotation (currently only applicable for RANDOMIZE assignment)
-      - assignmentRule: describe how the goals will be assigned and scheduled to users. (FIXED|RANDOMIZED|UNSCHEDULED|CUSTOM)
-      - goalsVisibility: describe whether users can see all goals under challenge, or only active goal in one rotation period only. (SHOWALL|PERIODONLY)
-      - resetConfig: describe when rotation reset will happen (optional).
-      - resetTime: Reset time must follow hours:minutes in 24 hours format (e.g. 01:30, 23:15) and in UTC timezone. Default to "00:00"
-      - resetDay: Reset Day follows the ISO-8601 standard, from 1 (Monday) to 7 (Sunday). Default to 1 in WEEKLY rotation.
-      - resetDate: Reset Date must be a number 1 - 31. Default to 1 in MONTHLY rotation.
-      - randomizedPerRotation:
-      - true: each goal will be randomly assigned to multiple periods
-      - false: a goal will only be assigned to one period
-      - tags: challenge's labels.
+      Updates the configuration of an existing challenge. Modifiable fields include name, description, schedule dates, rotation, assignment rule, goal visibility, reset configuration, and tags. The challenge code is immutable.
     arguments:
       'body':
         type: 'ModelUpdateChallengeRequest'
@@ -2968,12 +4539,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the code of the challenge data to update
+          The code of the challenge data to update
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3010,39 +4581,7 @@ symbols:
     name: 'AdminUpdateGoals'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      ### Request body:
-      - name: name of the goal.
-      - description: text describing the goal (optional).
-      - schedule: a time range that indicated the availability of a goal within a timeframe. Used in FIXED assignment rule, this will be required in that case.
-      - requirementGroups: contains array of objects consisting of operator and predicates attribute. When requirements evaluation happened, each item's predicates will be evaluated first, by operating the predicates with given operator. After all items evaluated, the results of the evaluation on each item then will be logically evaluated using OR operator.
-      - operator: logical operator used to validate the completion of a goal. a goal is considered complete once complete predicates operated with operator result in true.
-      - predicates: list of progression parameters to be tracked.
-      - parameterType: the type of parameter for challenge to be progressed with. the available options are:
-      - STATISTIC: progress by user statistic item value.
-      - STATISTIC_CYCLE: progress user statistic cycle item value. statCycleId must be included.
-      - ACHIEVEMENT: progress by user achievement.
-      - USERACCOUNT: progress by user account event.
-      - ENTITLEMENT: progress by user's item entitlement ownership. Supported item types are APP, CODE, INGAMEITEM, LOOTBOX, MEDIA, and OPTIONBOX.
-      - parameterName: the name of the parameter for challenge to be progressed with.
-      - STATISTIC: refers to stat code.
-      - STATISTIC_CYCLE: refers to stat code with statCycleId must be included.
-      - ACHIEVEMENT: refers to achievement code.
-      - USERACCOUNT: one of the user account event. Current possible values are (userAccountCreated, gameUserAccountCreated, userAccountVerified, userAccountLinked, userAccountUpgraded,thirdPartyAccountCreated).
-      - ENTITLEMENT: ecommerce store's item SKU.
-      - matcher: the comparison operator used to compare the current value of a parameter and targetValue to validate the completion of a predicate. Possible values are EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, and GREATER_THAN_EQUAL.
-      - targetValue: the target number to be reached by the parameter.
-      - statCycleId: specify the statCycleId used to track statistic value in a cycle with STATISTIC_CYCLE parameterType (optional).
-      - rewards: list of rewards that will be claimable once a goal is complete.
-      - tags: goal's labels.
-      - isActive: when goal is in a schedule, isActive determine whether goal is active to progress or not (optional).
-      Goal describe set of requirements that need to be fulfilled by players in order to complete it and describe what is the rewards given to player when they complete the goal.
-      The requirement will have target value and a operator that will evaluate that against an observable playerâs attribute (e.g. statistic, entitlement). Goal belongs to a challenge.
-      Supported item type for ENTITLEMENT reward type: APP, BUNDLE, CODE, COINS, EXTENSION, INGAMEITEM, LOOTBOX, MEDIA, OPTIONBOX
-
-      **Important**
-      - Update a goal in a TIED challenge may affect users' data, please do not update a TIED goal unless it's necessary. The updated goal will take effect in the next evaluation.
-      - When updating an existing predicate, ensure to put the predicate id in the request, otherwise a new predicate will be created with a new id
+      Updates the configuration of an existing goal within a challenge. Modifiable fields include name, description, schedule, criteria groups, rewards, tags, and active status.
     arguments:
       'body':
         type: 'ModelUpdateGoalRequest'
@@ -3051,17 +4590,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'code':
         type: 'String'
         required: true
         description: |-
-          goal code
+          Goal code
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3095,17 +4634,69 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]'
 
+  'AdminUpdateRetentionSettings@jv.challenge.fun':
+    id: 'AdminUpdateRetentionSettings@jv.challenge.fun'
+    name: 'AdminUpdateRetentionSettings'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [UPDATE]
+      Sets cleanupMode (off, report or delete) of the namespace; readFilter follows the mode (off turns it off unless rows were already deleted, then it stays on and a warning is returned). Needs a user token and a valid RETENTION_RELEASE_DATE on the service.
+      The namespace must have at least one challenge unless allowNew=true. If the settings changed between the read and the write the call fails with 409: read them again and retry.
+      A change is effective on all pods within about 30 seconds; the cleanup job uses the setting from its next run.
+      #### Request body:
+      - cleanupMode: one of off, report, delete. No other field is accepted.
+    arguments:
+      'allowNew':
+        type: 'Boolean'
+        required: false
+        description: |-
+          Allow creating settings for a namespace without any challenge
+      'body':
+        type: 'ModelUpdateRetentionSettingsRequest'
+        required: true
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRetentionSettingsResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.utilities.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/Utilities.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/utilities/AdminUpdateRetentionSettings.java'
+    example: |-
+      try {
+          final AdminUpdateRetentionSettings operation = AdminUpdateRetentionSettings.builder()
+              .allowNew(...)
+              .build(
+                  body,
+                  namespace,
+              );
+
+          final Utilities wrapper = new Utilities(sdk);
+          final ModelRetentionSettingsResponse response = wrapper.adminUpdateRetentionSettings(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'retention'
+      - 'settings'
+      - 'update'
+      - 'utilities'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [UPDATE]'
+
   'AdminUpdateTiedChallengeSchedule@jv.challenge.fun':
     id: 'AdminUpdateTiedChallengeSchedule@jv.challenge.fun'
     name: 'AdminUpdateTiedChallengeSchedule'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      ### Request body:
-      - action: Update the challenge schedule. The available options are:
-      - STOP: Ends the challenge, changing its status to RETIRED. This option supports all types of challenges.
-      - ACCELERATE: Speeds up the challenge's end time. Note that this option does not apply to challenges with an 'endAfter' value.
-      - endDate: The timestamp specifying when the challenge should end (required if the action is ACCELERATE).
+      Updates the schedule for a TIED challenge. Supported actions are STOP (retires the challenge) and `ACCELERATE` (advances the end time; not applicable to challenges with `endAfter` set).
     arguments:
       'body':
         type: 'ModelUpdateChallengeScheduleRequest'
@@ -3114,12 +4705,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the code of the challenge data to be updated
+          Unique code identifying the tied challenge to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3158,7 +4749,7 @@ symbols:
     name: 'PublicClaimUserRewards'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims pending rewards for the current user from completed challenge goals.
     arguments:
       'body':
         type: 'ModelClaimUserRewardsReq'
@@ -3167,7 +4758,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelUserReward>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3205,7 +4796,7 @@ symbols:
     name: 'PublicClaimUserRewardsByGoalCode'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims the current user's rewards from completed goals within a specific challenge.
     arguments:
       'body':
         type: 'ModelClaimUserRewardsByGoalCodeRequest'
@@ -3213,11 +4804,13 @@ symbols:
       'challengeCode':
         type: 'String'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelUserReward>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3259,15 +4852,15 @@ symbols:
     name: 'PublicEvaluateMyProgress'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
+      Evaluates the current user's progressions for the specified challenges.
     arguments:
       'challengeCode':
         type: 'List<String>'
         required: false
         description: |-
-          challenge code to be evaluated, comma separated value
+          Challenge codes to assess, supplied as a comma-separated list.
       'includeOneTimeEvent':
-        type: 'String'
+        type: 'Boolean'
         required: false
         description: |-
           Include one-time events (e.g. user achievement unlocks, platform linking). Normally this flag should be disabled and is only used to recover from failed one-time event processing.
@@ -3275,7 +4868,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3314,44 +4907,44 @@ symbols:
     name: 'PublicGetChallenges'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists challenges available in the namespace. Supports filtering by code keyword, status, and tags. Supports offset/limit pagination.
     arguments:
       'keyword':
         type: 'String'
         required: false
         description: |-
-          filter challenges by code with likes behavior
+          Filter challenges by code with likes behavior
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'status':
         type: 'String'
         required: false
         description: |-
-          challenge status
+          Challenge status
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter challenges by tags, comma separated value
+          Filter challenges by tags, comma separated value
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3393,43 +4986,43 @@ symbols:
     name: 'PublicGetPastUserProgression'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists the current user's goal progressions from a previous rotation of the challenge. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'goalCode':
         type: 'String'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'index':
         type: 'Integer'
         required: true
         description: |-
-          rotation index. Treat rotation as an array sorted by the start time of a rotation in descending manner. positive integer. 0 indicates current or latest active rotation. increment the value to refer to specific past rotation.
+          Rotation index. Treat rotation as an array sorted by the start time of a rotation in descending manner. positive integer. 0 indicates current or latest active rotation. increment the value to refer to specific past rotation.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3472,39 +5065,39 @@ symbols:
     name: 'PublicGetScheduledGoals'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the goals defined within the specified challenge. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           				default value: updatedAt:desc.
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter list by tags
+          Filter list by tags
     return_type: 'ModelGetGoalsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3546,43 +5139,43 @@ symbols:
     name: 'PublicGetUserProgression'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists the current user's goal progressions within a challenge. Supports filtering by goal code, date, and tags. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'dateTime':
         type: 'String'
         required: false
         description: |-
-          specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
+          Specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
       'goalCode':
         type: 'String'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3624,44 +5217,44 @@ symbols:
     name: 'PublicGetUserRewards'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists rewards earned by the current user, optionally filtered by challenge, goal progression, or status. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: false
         description: |-
-          reward's challenge code
+          Reward's challenge code
       'goalProgressionId':
         type: 'String'
         required: false
         description: |-
-          reward's goal progression id
+          Reward's goal progression id
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'status':
         type: 'String'
         required: false
         description: |-
-          user reward status
+          User reward status
     return_type: 'ModelListUserRewardsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3704,35 +5297,33 @@ symbols:
     name: 'PublicListSchedules'
     type: 'function'
     description: |-
-      * Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given challenge for specific user. To query schedules prior to specific date time, use dateTime parameter.
+      Lists the schedules for a challenge for the current user. Use the `dateTime` parameter to retrieve schedules before a given time. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'dateTime':
         type: 'String'
         required: false
         description: |-
-          use RFC3339 format(2006-01-02T15:04:05Z).
+          Use RFC3339 format(2006-01-02T15:04:05Z).
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListSchedulesResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3768,35 +5359,33 @@ symbols:
     name: 'PublicListSchedulesByGoal'
     type: 'function'
     description: |-
-      * Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given goal in a challenge for specific user.
+      Lists the schedules for a specific goal within a challenge for the current user. Supports offset/limit pagination.
     arguments:
       'challengeCode':
         type: 'String'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'code':
         type: 'String'
         required: true
         description: |-
-          goal code
+          Goal code
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListScheduleByGoalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3828,4 +5417,108 @@ symbols:
       - 'list'
       - 'public'
       - 'schedules'
+
+  'PublicRecoverCycle@jv.challenge.fun':
+    id: 'PublicRecoverCycle@jv.challenge.fun'
+    name: 'PublicRecoverCycle'
+    type: 'function'
+    description: |-
+      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      The cost is read from the challenge config; the request has no body. Every reason a cycle cannot be recovered returns the same 422.
+    arguments:
+      'challengeCode':
+        type: 'String'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'cycleStart':
+        type: 'String'
+        required: true
+        description: |-
+          Start of the missed cycle (RFC 3339, UTC), as listed in the cycles of the progress response.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRecoverCycleResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.player_reward.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/PlayerReward.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/player_reward/PublicRecoverCycle.java'
+    example: |-
+      try {
+          final PublicRecoverCycle operation = PublicRecoverCycle.builder()
+              .build(
+                  challengeCode,
+                  cycleStart,
+                  namespace,
+              );
+
+          final PlayerReward wrapper = new PlayerReward(sdk);
+          final ModelRecoverCycleResponse response = wrapper.publicRecoverCycle(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'cycle'
+      - 'player'
+      - 'public'
+      - 'recover'
+      - 'reward'
+    permissions:
+      - 'NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
+  'PublicRestartStreak@jv.challenge.fun':
+    id: 'PublicRestartStreak@jv.challenge.fun'
+    name: 'PublicRestartStreak'
+    type: 'function'
+    description: |-
+      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      The request has no body. A streak break that can still be recovered is held; this ends the hold as a new run whose Day 1 is the held cycle (recoveries already applied keep their rewards). Without a hold it returns 422.
+    arguments:
+      'challengeCode':
+        type: 'String'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelStreakRestartResponse'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.challenge.models.*;'
+      - 'import net.accelbyte.sdk.api.challenge.operations.player_reward.*;'
+      - 'import net.accelbyte.sdk.api.challenge.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/wrappers/PlayerReward.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/challenge/operations/player_reward/PublicRestartStreak.java'
+    example: |-
+      try {
+          final PublicRestartStreak operation = PublicRestartStreak.builder()
+              .build(
+                  challengeCode,
+                  namespace,
+              );
+
+          final PlayerReward wrapper = new PlayerReward(sdk);
+          final ModelStreakRestartResponse response = wrapper.publicRestartStreak(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'player'
+      - 'public'
+      - 'restart'
+      - 'reward'
+      - 'streak'
+    permissions:
+      - 'NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
   # endregion functions

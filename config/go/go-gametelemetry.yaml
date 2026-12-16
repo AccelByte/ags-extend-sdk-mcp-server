@@ -84,10 +84,10 @@ symbols:
         description: |-
           Game telemetry DeviceType.
       'EndTime':
-        type: 'string'
+        type: '*strfmt.DateTime'
         required: false
         description: |-
-          End time of data to be queried. Default: Current time in UTC.
+          End of the time window to query. Defaults to the current UTC time.
       'EventID':
         type: 'string'
         required: false
@@ -102,7 +102,7 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          Game telemetry payload to be query. Format: [foo].[bar]:[keyword]. e.g: player.username:tom*
+          Event data field to filter by. Format: [object].[field]:[keyword], for example player.username:tom*.
       'FlightID':
         type: 'string'
         required: false
@@ -112,25 +112,27 @@ symbols:
         type: 'int64'
         required: false
         description: |-
-          Limit of response data number.
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'int64'
         required: false
         description: |-
-          Offset of response data number.
+          Number of results to skip for pagination
       'StartTime':
-        type: 'string'
+        type: '*strfmt.DateTime'
         required: false
         description: |-
-          Start time of data to be queried. Default: Current time in UTC minus 1 day.
+          Start of the time window to query. Defaults to one day before the current UTC time.
       'UserID':
         type: 'string'
         required: false
         description: |-
-          Game telemetry UserId.
+          AccelByte user ID
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclient/telemetry'
     files:
@@ -153,9 +155,13 @@ symbols:
       'Cookie':
         type: 'string'
         required: false
+        description: |-
+          Session cookie containing the access token.
       'SteamID':
         type: 'string'
         required: true
+        description: |-
+          Steam account ID of the player.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclient/gametelemetry_operations'
     files:
@@ -172,6 +178,8 @@ symbols:
       'Cookie':
         type: 'string'
         required: false
+        description: |-
+          Session cookie containing the access token.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclient/gametelemetry_operations'
     files:
@@ -185,12 +193,18 @@ symbols:
       'Cookie':
         type: 'string'
         required: false
+        description: |-
+          Session cookie containing the access token.
       'Playtime':
         type: 'string'
         required: true
+        description: |-
+          Total playtime value to set, in minutes.
       'SteamID':
         type: 'string'
         required: true
+        description: |-
+          Steam account ID of the player.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclient/gametelemetry_operations'
     files:
@@ -204,13 +218,19 @@ symbols:
     id: 'BaseErrorResponse@go.gametelemetry.mod'
     name: 'BaseErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned when an operation fails.
     fields:
       'ErrorCode':
         type: 'int64'
         required: true
+        description: |-
+          Numeric error code identifying the failure reason.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable message describing the failure.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -220,31 +240,49 @@ symbols:
     id: 'GetNamespaceEventResponse@go.gametelemetry.mod'
     name: 'GetNamespaceEventResponse'
     type: 'model'
+    description: |-
+      A single telemetry event recorded under a game namespace.
     fields:
       'EventID':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the event.
       'EventName':
         type: 'string'
         required: true
+        description: |-
+          Name of the telemetry event, such as player_level_up or match_started.
       'EventNamespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace of the game that produced the event.
       'EventTimestamp':
-        type: 'string'
+        type: 'strfmt.DateTime'
         required: true
+        description: |-
+          Timestamp marking when the event occurred. Format: ISO 8601 (RFC 3339).
       'FlightID':
         type: 'string'
         required: false
+        description: |-
+          Identifier for the flight or session that produced this event.
       'Payload':
         type: 'interface{}'
         required: false
+        description: |-
+          Arbitrary JSON object containing the event-specific data.
       'UserID':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID of the player who generated the event.
       'UserNamespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the user belongs to.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -254,10 +292,14 @@ symbols:
     id: 'HTTPValidationError@go.gametelemetry.mod'
     name: 'HTTPValidationError'
     type: 'model'
+    description: |-
+      Error response returned when request validation fails.
     fields:
       'Detail':
         type: '[]*ValidationError'
         required: false
+        description: |-
+          List of individual validation errors describing which fields failed and why.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -267,10 +309,14 @@ symbols:
     id: 'ListBaseResponseStr@go.gametelemetry.mod'
     name: 'ListBaseResponseStr'
     type: 'model'
+    description: |-
+      Paginated list response wrapping a collection of string values.
     fields:
       'Data':
         type: '[]string'
         required: true
+        description: |-
+          List of string items returned in this response.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -280,10 +326,14 @@ symbols:
     id: 'PagedResponseGetNamespaceEventResponse@go.gametelemetry.mod'
     name: 'PagedResponseGetNamespaceEventResponse'
     type: 'model'
+    description: |-
+      Paginated response containing a page of telemetry events and cursor links.
     fields:
       'Data':
         type: '[]*GetNamespaceEventResponse'
         required: true
+        description: |-
+          Telemetry events on the current page.
       'Paging':
         type: '*Paging'
         required: true
@@ -296,13 +346,19 @@ symbols:
     id: 'Paging@go.gametelemetry.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor links for navigating paginated results.
     fields:
       'Next':
         type: 'string'
         required: false
+        description: |-
+          URL to the next page of results. Empty when there are no further pages.
       'Previous':
         type: 'string'
         required: false
+        description: |-
+          URL to the previous page of results. Empty when on the first page.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -312,10 +368,14 @@ symbols:
     id: 'PlayTimeResponse@go.gametelemetry.mod'
     name: 'PlayTimeResponse'
     type: 'model'
+    description: |-
+      Total Steam playtime for a player in a specific game.
     fields:
       'TotalPlaytime':
         type: 'float64'
         required: true
+        description: |-
+          Total time the player has spent in the game, in minutes.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -325,32 +385,44 @@ symbols:
     id: 'TelemetryBody@go.gametelemetry.mod'
     name: 'TelemetryBody'
     type: 'model'
+    description: |-
+      A telemetry event submitted by a game client to the streaming pipeline.
     fields:
       'ClientTimestamp':
         type: '*strfmt.DateTime'
         required: false
+        description: |-
+          Timestamp recorded by the client SDK when the event occurred. Format: ISO 8601 (RFC 3339).
       'DeviceType':
         type: 'string'
         required: false
+        description: |-
+          The device the player was using when the event occurred.
       'EventID':
         type: 'string'
         required: false
         description: |-
-          Adding this `EventID` field in the request body does not override the `EventID` generated by server which is saved in the data lake
+          Deprecated. The server generates its own `EventID` and stores it in the data lake, ignoring any value supplied here.
       'EventName':
         type: 'string'
         required: true
+        description: |-
+          Name of the event. Allowed characters: Aa-Zz0-9_.-
       'EventNamespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace of the relevant game in domain name format. Allowed characters: Aa-Zz0-9_.-
       'EventTimestamp':
         type: '*strfmt.DateTime'
         required: false
         description: |-
-          Adding this `EventTimestamp` field in the request body does not override the `EventTimestamp` generated by server which is saved in the data lake. To add specific timestamp of your telemetry data, please add it to ClientTimestamp field OR a new subfield in the `payload` field
+          Deprecated. The server generates its own `EventTimestamp` and stores it in the data lake, ignoring any value supplied here. To attach a specific timestamp, use `ClientTimestamp` or add a timestamp subfield to `Payload` instead.
       'Payload':
         type: 'interface{}'
         required: true
+        description: |-
+          Arbitrary JSON object containing event-specific data. Size limit: 1 MB.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -360,16 +432,24 @@ symbols:
     id: 'ValidationError@go.gametelemetry.mod'
     name: 'ValidationError'
     type: 'model'
+    description: |-
+      A single field-level validation error describing what failed and where.
     fields:
       'Loc':
         type: '[]string'
         required: true
+        description: |-
+          Path to the field that failed validation, represented as an ordered list of path segments.
       'Msg':
         type: 'string'
         required: true
+        description: |-
+          Human-readable message describing the validation failure.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Machine-readable error type identifier for the validation failure.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/gametelemetry-sdk/pkg/gametelemetryclientmodels'
     files:
@@ -384,8 +464,7 @@ symbols:
     name: 'GetEventsGameTelemetryV1AdminNamespacesNamespaceEventsGetShort'
     type: 'function'
     description: |-
-      This endpoint requires valid JWT token and telemetry permission
-      This endpoint retrieves event list
+      Retrieves the paginated list of telemetry events recorded under the specified namespace. Results sort by event timestamp and support offset/limit pagination.
     struct: 'TelemetryService'
     arguments:
       params:
@@ -422,8 +501,7 @@ symbols:
     name: 'GetNamespacesGameTelemetryV1AdminNamespacesGetShort'
     type: 'function'
     description: |-
-      This endpoint requires valid JWT token and telemetry permission
-      This endpoint retrieves namespace list
+      Retrieves the list of game telemetry namespaces available to the caller.
     struct: 'TelemetryService'
     arguments:
       params:
@@ -458,12 +536,7 @@ symbols:
     name: 'ProtectedGetPlaytimeGameTelemetryV1ProtectedSteamIdsSteamIDPlaytimeGetShort'
     type: 'function'
     description: |-
-      This endpoint requires valid JWT token.
-      This endpoint does not require permission.
-
-      This endpoint retrieves player's total playtime in Steam for a specific game (AppId) and store them in service's cache.
-
-      Players' Steam account must be set into public to enable the service fetch their total playtime data.
+      Retrieves the player's total Steam playtime for a specific game (AppId) and caches the result. The player's Steam account must be public for the service to access their playtime data.
     struct: 'GametelemetryOperationsService'
     arguments:
       params:
@@ -501,58 +574,19 @@ symbols:
     name: 'ProtectedSaveEventsGameTelemetryV1ProtectedEventsPostShort'
     type: 'function'
     description: |-
-      This endpoint requires valid JWT token.
-      This endpoint does not require permission.
+      Sends one or more telemetry events to the streaming pipeline. Each request may include a single event or a batch.
 
-      This endpoint send events into designated streaming pipeline and each request can contain single or multiple events.
+      Format of each event:
 
+      - **EventNamespace (required)**: Namespace of the relevant game in domain name format. Allowed characters: Aa-Zz0-9_.-
 
-      Format of the event:
+      - **EventName (required)**: Name of the event. Allowed characters: Aa-Zz0-9_.-
 
-      - **EventNamespace (required)**: Namespace of the relevant game with domain name format.
+      - **Payload (required)**: Arbitrary JSON object attached to the event. Maximum size: 1 MB.
 
+      - **ClientTimestamp (optional)**: Timestamp recorded by the client SDK.
 
-      Only accept input with valid characters. Allowed characters: Aa-Zz0-9_.-
-
-
-
-
-      It is encouraged to use alphanumeric only characters. _.- will be deprecated soon
-
-
-
-
-      Example: accelbyte
-
-
-
-      - **EventName (required)**: Name of the event.
-
-
-      Only accept input with valid characters. Allowed characters: Aa-Zz0-9_.-
-
-
-
-
-      It is encouraged to use alphanumeric only characters. _.- will be deprecated soon
-
-
-
-
-      Example: player_killed, mission_accomplished
-
-
-
-      - **Payload (required)**: An arbitrary json with the payload of the said event.
-
-
-      Default maximum payload size is 1MB
-
-
-
-      - **ClientTimestamp (optional)**: Timestamp of the event captured by the client SDK.
-
-      - **DeviceType (optional)**: The device type of the user.
+      - **DeviceType (optional)**: Device type of the submitting user..
     struct: 'GametelemetryOperationsService'
     arguments:
       params:
@@ -588,10 +622,7 @@ symbols:
     name: 'ProtectedUpdatePlaytimeGameTelemetryV1ProtectedSteamIdsSteamIDPlaytimePlaytimePutShort'
     type: 'function'
     description: |-
-      This endpoint requires valid JWT token.
-      This endpoint does not require permission.
-
-      This endpoint update player's total playtime in a specific game (AppId) from service's cache.
+      Updates the player's total Steam playtime in the cache for a specific game (AppId).
     struct: 'GametelemetryOperationsService'
     arguments:
       params:

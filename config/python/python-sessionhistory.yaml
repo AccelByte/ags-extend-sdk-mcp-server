@@ -5,10 +5,14 @@ symbols:
     id: 'ApimodelsXRayBulkTicketObservabilityRequest@py.sessionhistory.mod'
     name: 'ApimodelsXRayBulkTicketObservabilityRequest'
     type: 'model'
+    description: |-
+      Bulk request for submitting matchmaking observability records for a batch of tickets in a single call.
     fields:
       'ticket_observabilities':
         type: 'List[ApimodelsXRayTicketObservabilityRequest]'
         required: true
+        description: |-
+          List of individual ticket observability records to submit.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -21,10 +25,14 @@ symbols:
     id: 'ApimodelsXRayBulkTicketObservabilityResponse@py.sessionhistory.mod'
     name: 'ApimodelsXRayBulkTicketObservabilityResponse'
     type: 'model'
+    description: |-
+      Response returned after submitting a bulk ticket observability request, containing the IDs of the created records.
     fields:
       'ticket_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          Ticket IDs of the observability records the server created.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -37,64 +45,102 @@ symbols:
     id: 'ApimodelsXRayTicketObservabilityRequest@py.sessionhistory.mod'
     name: 'ApimodelsXRayTicketObservabilityRequest'
     type: 'model'
+    description: |-
+      Matchmaking observability record for a single ticket, capturing state at a specific point in the matchmaking process.
     fields:
       'action':
         type: 'str'
         required: true
+        description: |-
+          Matchmaking result at the time of this record. Valid values: `matchFound`, `matchNotFound`, `flexed`.
       'game_mode':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool this ticket targets.
       'is_backfill_match':
         type: 'bool'
         required: true
+        description: |-
+          Whether matchmaking processes this ticket as a backfill rather than a new match.
       'is_rule_set_flexed':
         type: 'bool'
         required: true
+        description: |-
+          Whether matchmaking flexed the rule set during this tick.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the ticket belongs to.
       'session_tick_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the matchmaking session tick, used to distinguish concurrent matching sessions.
       'tick_id':
         type: 'int'
         required: true
+        description: |-
+          Sequential tick counter identifying the matchmaking tick this record belongs to.
       'ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the matchmaking ticket.
       'timestamp':
         type: 'str'
         required: true
+        description: |-
+          Submission timestamp for this observability record. Format: ISO 8601 (RFC 3339).
       'active_alliance_rule':
         type: 'ModelsAllianceRule'
         required: false
       'active_matching_rule':
         type: 'List[ModelsMatchingRule]'
         required: false
+        description: |-
+          List of matching rules that were active during this matchmaking tick.
       'function':
         type: 'str'
         required: false
+        description: |-
+          Name of the matchmaking function that generated this record.
       'iteration':
         type: 'int'
         required: false
+        description: |-
+          Total matchmaking iterations run before finding a match.
       'match_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the match created for this ticket. Populated only when the action is `matchFound`.
       'remaining_players_per_ticket':
         type: 'List[int]'
         required: false
+        description: |-
+          Number of remaining players per ticket when matchmaking fails to find a match.
       'remaining_tickets':
         type: 'int'
         required: false
+        description: |-
+          Number of remaining tickets in the pool when matchmaking fails to find a match.
       'time_to_match_sec':
         type: 'float'
         required: false
+        description: |-
+          Time elapsed in seconds from ticket creation to match found. Populated only when the action is `matchFound`.
       'unbackfill_reason':
         type: 'str'
         required: false
+        description: |-
+          Reason why the backfill attempt could not complete.
       'unmatch_reason':
         type: 'str'
         required: false
+        description: |-
+          Reason why matchmaking failed to find a match for this ticket.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -107,10 +153,14 @@ symbols:
     id: 'ApimodelsXRayTicketObservabilityResponse@py.sessionhistory.mod'
     name: 'ApimodelsXRayTicketObservabilityResponse'
     type: 'model'
+    description: |-
+      Response returned after submitting a single ticket observability record.
     fields:
       'ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the newly created ticket observability record.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -123,19 +173,29 @@ symbols:
     id: 'ModelsAllianceRule@py.sessionhistory.mod'
     name: 'ModelsAllianceRule'
     type: 'model'
+    description: |-
+      Alliance size constraints used during matchmaking, specifying team count and players per team for a valid match.
     fields:
       'max_number':
         type: 'int'
         required: true
+        description: |-
+          Upper limit on the number of alliances (teams) in the match.
       'min_number':
         type: 'int'
         required: true
+        description: |-
+          Lower limit on the number of alliances (teams) needed to form a match.
       'player_max_number':
         type: 'int'
         required: true
+        description: |-
+          Upper limit on players per alliance in the match.
       'player_min_number':
         type: 'int'
         required: true
+        description: |-
+          Lower limit on players per alliance needed to form a match.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -148,16 +208,24 @@ symbols:
     id: 'ModelsMatchingRule@py.sessionhistory.mod'
     name: 'ModelsMatchingRule'
     type: 'model'
+    description: |-
+      A single matching rule that defines how the matchmaker compares player attributes to find compatible opponents.
     fields:
       'attribute':
         type: 'str'
         required: true
+        description: |-
+          Player attribute name used in this rule, such as a skill rating or region.
       'criteria':
         type: 'str'
         required: true
+        description: |-
+          Comparison operator applied to the attribute, such as "distance" or "equal".
       'reference':
         type: 'float'
         required: true
+        description: |-
+          Reference value used as the threshold or target for the comparison.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -170,22 +238,34 @@ symbols:
     id: 'ResponseError@py.sessionhistory.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error detail returned when an operation fails.
     fields:
       'attributes':
         type: 'Dict[str, str]'
         required: true
+        description: |-
+          Key-value metadata associated with the error.
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          AccelByte error code identifying the specific failure condition.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Detailed description of the error condition.
       'message':
         type: 'str'
         required: true
+        description: |-
+          Short human-readable summary of the error.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Error type name.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.sessionhistory.models as sessionhistory_models'
@@ -203,30 +283,28 @@ symbols:
     name: 'create_xray_bulk_ticket_observability'
     type: 'function'
     description: |-
-      Create bulk ticket observability request
-      Request body details (all attributes are optional):
-      Timestamp : timestamp when calling this endpoint
-      Action : support one of the following value:
-      1. "matchFound"
-      2. "matchNotFound"
-      3. "flexed"
-      PartyID : ticket Party ID
-      MatchID : match ID will be filled only when match found
-      Namespace : ticket current namespace
-      GameMode : ticket current matchpool
-      ActiveAllianceRule : current active alliance ruleset
-      ActiveMatchingRule : current active matching ruleset
-      Function : name of the function that called the endpoint
-      Iteration : total iteration before match found
-      TimeToMatchSec : time to match (in seconds) will be filled only when match found
-      UnmatchReason : reason when unable to find match
-      RemainingTickets : remaining ticket when unable to find match
-      RemainingPlayersPerTicket : remaining players when unable to find match
-      UnbackfillReason : reason when unable to backfill
-      IsBackfillMatch : flag to distinguish between new match and backfill match
-      IsRuleSetFlexed : flag if ruleset is getting flexed
-      TickID : tick id for the matchmaking tick
-      SessionTickID : session tick id for differentiate session when doing matches
+      Submits matchmaking observability records for a batch of tickets in a single call.
+
+      Each entry in `ticketObservabilities` may include the following attributes (all optional):
+      - timestamp: submission time for this record.
+      - action: matchmaking result. Valid values: `matchFound`, `matchNotFound`, `flexed`.
+      - ticketID: ticket ID.
+      - matchID: match ID; populated only when matchmaking finds a match.
+      - namespace: current namespace of the ticket.
+      - gameMode: current match pool of the ticket.
+      - activeAllianceRule: current active alliance rule set.
+      - activeMatchingRule: current active matching rule set.
+      - function: name of the caller function.
+      - iteration: total iterations before matchmaking finds a match.
+      - timeToMatchSec: time to match in seconds; populated only when matchmaking finds a match.
+      - unmatchReason: reason why matchmaking failed to find a match.
+      - remainingTickets: remaining tickets when matchmaking fails to find a match.
+      - remainingPlayersPerTicket: remaining players per ticket when matchmaking fails to find a match.
+      - unbackfillReason: reason why backfill could not complete.
+      - isBackfillMatch: true when this is a backfill match rather than a new match.
+      - isRuleSetFlexed: true when matchmaking flexes the rule set.
+      - tickID: tick ID for the matchmaking tick.
+      - sessionTickID: session tick ID to distinguish sessions when matching.
     arguments:
       'body':
         type: 'ApimodelsXRayBulkTicketObservabilityRequest'
@@ -235,7 +313,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsXRayBulkTicketObservabilityResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -264,30 +342,28 @@ symbols:
     name: 'create_xray_ticket_observability'
     type: 'function'
     description: |-
-      Create ticket observability request
-      Request body details (all attributes are optional):
-      Timestamp : timestamp when calling this endpoint
-      Action : support one of the following value:
-      1. "matchFound"
-      2. "matchNotFound"
-      3. "flexed"
-      TicketID : ticket ID
-      MatchID : match ID will be filled only when match found
-      Namespace : ticket current namespace
-      GameMode : ticket current matchpool
-      ActiveAllianceRule : current active alliance ruleset
-      ActiveMatchingRule : current active matching ruleset
-      Function : name of the function that called the endpoint
-      Iteration : total iteration before match found
-      TimeToMatchSec : time to match (in seconds) will be filled only when match found
-      UnmatchReason : reason when unable to find match
-      RemainingTickets : remaining ticket when unable to find match
-      RemainingPlayersPerTicket : remaining players when unable to find match
-      UnbackfillReason : reason when unable to backfill
-      IsBackfillMatch : flag to distinguish between new match and backfill match
-      IsRuleSetFlexed : flag if ruleset is getting flexed
-      TickID : tick id for the matchmaking tick
-      SessionTickID : session tick id for differentiate session when doing matches
+      Submits a matchmaking observability record for a single ticket in the given namespace.
+
+      All body attributes are optional:
+      - timestamp: submission time for this record.
+      - action: matchmaking result. Valid values: `matchFound`, `matchNotFound`, `flexed`.
+      - ticketID: ticket ID.
+      - matchID: match ID; populated only when matchmaking finds a match.
+      - namespace: current namespace of the ticket.
+      - gameMode: current match pool of the ticket.
+      - activeAllianceRule: current active alliance rule set.
+      - activeMatchingRule: current active matching rule set.
+      - function: name of the caller function.
+      - iteration: total iterations before matchmaking finds a match.
+      - timeToMatchSec: time to match in seconds; populated only when matchmaking finds a match.
+      - unmatchReason: reason why matchmaking failed to find a match.
+      - remainingTickets: remaining tickets when matchmaking fails to find a match.
+      - remainingPlayersPerTicket: remaining players per ticket when matchmaking fails to find a match.
+      - unbackfillReason: reason why backfill could not complete.
+      - isBackfillMatch: true when this is a backfill match rather than a new match.
+      - isRuleSetFlexed: true when matchmaking flexes the rule set.
+      - tickID: tick ID for the matchmaking tick.
+      - sessionTickID: session tick ID to distinguish sessions when matching.
     arguments:
       'body':
         type: 'ApimodelsXRayTicketObservabilityRequest'
@@ -296,7 +372,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsXRayTicketObservabilityResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

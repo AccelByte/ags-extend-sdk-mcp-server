@@ -5,16 +5,24 @@ symbols:
     id: 'AddCountryGroupRequest@py.basic.mod'
     name: 'AddCountryGroupRequest'
     type: 'model'
+    description: |-
+      Request to add a new country group.
     fields:
       'countries':
         type: 'List[CountryObject]'
         required: false
+        description: |-
+          List of countries to include in the group.
       'country_group_code':
         type: 'str'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'country_group_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -27,16 +35,24 @@ symbols:
     id: 'AddCountryGroupResponse@py.basic.mod'
     name: 'AddCountryGroupResponse'
     type: 'model'
+    description: |-
+      Newly created country group.
     fields:
       'countries':
         type: 'List[CountryObject]'
         required: false
+        description: |-
+          List of countries in the group.
       'country_group_code':
         type: 'str'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'country_group_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -49,17 +65,19 @@ symbols:
     id: 'ConfigCreate@py.basic.mod'
     name: 'ConfigCreate'
     type: 'model'
+    description: |-
+      Configuration entry for creation, with a key-value pair.
     fields:
       'key':
         type: 'str'
         required: true
         description: |-
-          key, only accept alphabet and numeric
+          Key, only accept alphabet and numeric
       'value':
         type: 'str'
         required: true
         description: |-
-          value
+          Configuration value to assign to the key.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -72,22 +90,34 @@ symbols:
     id: 'ConfigInfo@py.basic.mod'
     name: 'ConfigInfo'
     type: 'model'
+    description: |-
+      Configuration entry details, including the key, value, namespace, and timestamps.
     fields:
       'created_at':
         type: 'str'
         required: false
+        description: |-
+          Creation timestamp for the configuration entry. Format: ISO 8601 (RFC 3339).
       'key':
         type: 'str'
         required: false
+        description: |-
+          Configuration key. Only alphanumeric characters allowed.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the configuration belongs to.
       'updated_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the configuration entry was last updated. Format: ISO 8601.
       'value':
         type: 'str'
         required: false
+        description: |-
+          Configuration value assigned to the key.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -100,12 +130,14 @@ symbols:
     id: 'ConfigUpdate@py.basic.mod'
     name: 'ConfigUpdate'
     type: 'model'
+    description: |-
+      Configuration update with a new value.
     fields:
       'value':
         type: 'str'
         required: true
         description: |-
-          value
+          New configuration value to assign to the key.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -118,16 +150,24 @@ symbols:
     id: 'CountryGroupObject@py.basic.mod'
     name: 'CountryGroupObject'
     type: 'model'
+    description: |-
+      Country group with a code, name, and list of member countries.
     fields:
       'countries':
         type: 'List[CountryObject]'
         required: false
+        description: |-
+          List of countries in the group.
       'country_group_code':
         type: 'str'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'country_group_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -140,13 +180,19 @@ symbols:
     id: 'CountryObject@py.basic.mod'
     name: 'CountryObject'
     type: 'model'
+    description: |-
+      Country entry with an ISO 3166-1 alpha-2 code and display name.
     fields:
       'code':
         type: 'str'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code.
       'name':
         type: 'str'
         required: false
+        description: |-
+          Full display name of the country.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -159,27 +205,29 @@ symbols:
     id: 'ErrorEntity@py.basic.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Error response with an error code, message, and optional template variables.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable error description.
       'dev_stack_trace':
         type: 'str'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'message_variables':
         type: 'Dict[str, str]'
         required: false
         description: |-
-          message variables
+          Template variables substituted into the error message.
       'required_permission':
         type: 'Permission'
         required: false
@@ -195,22 +243,34 @@ symbols:
     id: 'FieldValidationError@py.basic.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation error for a specific field, including the field name, rejected value, and error details.
     fields:
       'error_code':
         type: 'str'
         required: false
+        description: |-
+          Error code identifying the validation rule that failed.
       'error_field':
         type: 'str'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'error_message':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the validation error.
       'error_value':
         type: 'str'
         required: false
+        description: |-
+          The value that caused the validation failure.
       'message_variables':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Template variables substituted into the error message.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -223,6 +283,8 @@ symbols:
     id: 'FileUploadUrlInfo@py.basic.mod'
     name: 'FileUploadUrlInfo'
     type: 'model'
+    description: |-
+      Pre-signed upload URL with content type and HTTP method for uploading a file.
     fields:
       'access_url':
         type: 'str'
@@ -257,28 +319,28 @@ symbols:
     name: 'NamespaceContext'
     type: 'model'
     description: |-
-      This model is used to indicate the context of a namespace
+      Contextual metadata for a namespace, including its associated publisher and studio namespaces.
     fields:
       'namespace':
         type: 'str'
         required: false
         description: |-
-          target namespace which need to get its context
+          Target namespace which need to get its context
       'publisher_namespace':
         type: 'str'
         required: false
         description: |-
-          publisher namespace
+          Publisher namespace associated with this namespace.
       'studio_namespace':
         type: 'str'
         required: false
         description: |-
-          studio namespace, it will be empty when input namespace is publisher namespace
+          Studio namespace, it will be empty when input namespace is publisher namespace
       'type_':
         type: 'Union[str, TypeEnum]'
         required: false
         description: |-
-          input namespace type
+          Input namespace type
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -291,17 +353,19 @@ symbols:
     id: 'NamespaceCreate@py.basic.mod'
     name: 'NamespaceCreate'
     type: 'model'
+    description: |-
+      Namespace creation details, including the namespace identifier and display name.
     fields:
       'display_name':
         type: 'str'
         required: true
         description: |-
-          display name
+          User-facing name displayed in the console and documentation.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric. Will be converted to lowercase
+          Namespace identifier. Only alphanumeric characters allowed. Converted to lowercase on creation.
       'is_testing':
         type: 'bool'
         required: false
@@ -319,25 +383,29 @@ symbols:
     id: 'NamespaceInfo@py.basic.mod'
     name: 'NamespaceInfo'
     type: 'model'
+    description: |-
+      Namespace details including display name, status, timestamps, and multi-tenant context.
     fields:
       'display_name':
         type: 'str'
         required: true
         description: |-
-          namespace display name
+          Namespace display name
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace identifier.
       'client_id':
         type: 'str'
         required: false
         description: |-
-          clientId is only present on multi tenant mode with namespace is not publisher namespace
+          ClientId is only present on multi tenant mode with namespace is not publisher namespace
       'created_at':
         type: 'str'
         required: false
+        description: |-
+          Creation timestamp for the namespace. Format: ISO 8601 (RFC 3339).
       'is_testing':
         type: 'bool'
         required: false
@@ -347,13 +415,17 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          parentNamespace is only present in multi tenant mode
+          ParentNamespace is only present in multi tenant mode
       'status':
         type: 'Union[str, StatusEnum]'
         required: false
+        description: |-
+          Current status of the namespace. Valid values: `ACTIVE`, `INACTIVE`, `DELETED`.
       'updated_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the namespace was last updated. Format: ISO 8601.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -366,17 +438,19 @@ symbols:
     id: 'NamespacePublisherInfo@py.basic.mod'
     name: 'NamespacePublisherInfo'
     type: 'model'
+    description: |-
+      Publisher namespace association info for a namespace.
     fields:
       'publisher':
         type: 'bool'
         required: false
         description: |-
-          inform whether the specified namespace is publisher namespace or not
+          Inform whether the specified namespace is publisher namespace or not
       'publisher_namespace':
         type: 'str'
         required: false
         description: |-
-          name of publisher namespace
+          Name of publisher namespace
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -389,12 +463,14 @@ symbols:
     id: 'NamespaceSimpleInfo@py.basic.mod'
     name: 'NamespaceSimpleInfo'
     type: 'model'
+    description: |-
+      Minimal namespace information containing only the display name.
     fields:
       'display_name':
         type: 'str'
         required: true
         description: |-
-          namespace display name
+          Namespace display name
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -414,7 +490,7 @@ symbols:
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          namespace status
+          Namespace status
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -447,12 +523,14 @@ symbols:
     id: 'NamespaceUpdate@py.basic.mod'
     name: 'NamespaceUpdate'
     type: 'model'
+    description: |-
+      Namespace update with a new display name.
     fields:
       'display_name':
         type: 'str'
         required: true
         description: |-
-          display name
+          New user-facing name for the namespace.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -465,13 +543,19 @@ symbols:
     id: 'Permission@py.basic.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      Permission entry with a resource identifier and the allowed action bitmask.
     fields:
       'action':
         type: 'int'
         required: false
+        description: |-
+          Bitmask of allowed actions (1=CREATE, 2=READ, 4=UPDATE, 8=DELETE).
       'resource':
         type: 'str'
         required: false
+        description: |-
+          Resource identifier string for the permission.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -484,16 +568,24 @@ symbols:
     id: 'RetrieveCountryGroupResponse@py.basic.mod'
     name: 'RetrieveCountryGroupResponse'
     type: 'model'
+    description: |-
+      Country group details returned from a retrieval operation.
     fields:
       'countries':
         type: 'List[CountryObject]'
         required: false
+        description: |-
+          List of countries in the group.
       'country_group_code':
         type: 'str'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'country_group_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -506,10 +598,14 @@ symbols:
     id: 'RetrieveTimeResponse@py.basic.mod'
     name: 'RetrieveTimeResponse'
     type: 'model'
+    description: |-
+      Server time response.
     fields:
       'current_time':
         type: 'str'
         required: false
+        description: |-
+          Current server time. Format: ISO 8601.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -522,13 +618,19 @@ symbols:
     id: 'UpdateCountryGroupRequest@py.basic.mod'
     name: 'UpdateCountryGroupRequest'
     type: 'model'
+    description: |-
+      Request to update an existing country group's name or member countries.
     fields:
       'countries':
         type: 'List[CountryObject]'
         required: false
+        description: |-
+          Updated list of member countries. Omit or pass an empty array to leave unchanged.
       'country_group_name':
         type: 'str'
         required: false
+        description: |-
+          New display name for the country group. Omit or pass a blank value to leave unchanged.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -548,56 +650,62 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's large avatar image. Must be a valid OWASP-compliant URL.
       'avatar_small_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's small avatar image. Must be a valid OWASP-compliant URL.
       'avatar_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's avatar image. Must be a valid OWASP-compliant URL.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'date_of_birth':
         type: 'str'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Preferred language in BCP 47 format, e.g. `en` or `en-US`. Supports RFC 5646 and IETF language tags.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'private_custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Private custom attributes visible only to the user and admins, as a JSON object.
       'status':
         type: 'Union[str, StatusEnum]'
         required: false
+        description: |-
+          Profile status. Valid values: `ACTIVE`, `INACTIVE`.
       'time_zone':
         type: 'str'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
       'zip_code':
         type: 'str'
         required: false
         description: |-
-          zip code
+          User's postal zip code.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -610,6 +718,8 @@ symbols:
     id: 'UserProfileBulkRequest@py.basic.mod'
     name: 'UserProfileBulkRequest'
     type: 'model'
+    description: |-
+      Bulk request containing a list of user IDs for profile retrieval.
     fields:
       'user_ids':
         type: 'List[str]'
@@ -635,45 +745,47 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's large avatar image. Must be a valid OWASP-compliant URL.
       'avatar_small_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's small avatar image. Must be a valid OWASP-compliant URL.
       'avatar_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's avatar image. Must be a valid OWASP-compliant URL.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'date_of_birth':
         type: 'str'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Preferred language in BCP 47 format, e.g. `en` or `en-US`. Supports RFC 5646 and IETF language tags.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'time_zone':
         type: 'str'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -686,53 +798,79 @@ symbols:
     id: 'UserProfileInfo@py.basic.mod'
     name: 'UserProfileInfo'
     type: 'model'
+    description: |-
+      User profile information including avatar URLs, personal details, custom attributes, and status.
     fields:
       'avatar_large_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's large avatar image.
       'avatar_small_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's small avatar image.
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's avatar image.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'date_of_birth':
         type: 'str'
         required: false
+        description: |-
+          User's date of birth in `YYYY-MM-DD` format.
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
+        description: |-
+          User's preferred language in BCP 47 format, e.g. `en` or `en-US`.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'public_id':
         type: 'str'
         required: false
+        description: |-
+          Publicly shareable identifier for the user profile.
       'status':
         type: 'Union[str, StatusEnum]'
         required: false
+        description: |-
+          Profile status. Valid values: `ACTIVE`, `INACTIVE`.
       'time_zone':
         type: 'str'
         required: false
+        description: |-
+          User's preferred time zone in IANA format, e.g. `Asia/Shanghai`.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID.
       'zip_code':
         type: 'str'
         required: false
+        description: |-
+          User's postal zip code.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -752,48 +890,52 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'avatar_small_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'avatar_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'date_of_birth':
         type: 'str'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Language value from language tag. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'private_custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'time_zone':
         type: 'str'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -806,56 +948,84 @@ symbols:
     id: 'UserProfilePrivateInfo@py.basic.mod'
     name: 'UserProfilePrivateInfo'
     type: 'model'
+    description: |-
+      Private user profile data including personal details, custom attributes, and account status.
     fields:
       'avatar_large_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's large avatar image. Must conform to the OWASP URL format.
       'avatar_small_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's small avatar image. Must conform to the OWASP URL format.
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's avatar image. Must conform to the OWASP URL format.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'date_of_birth':
         type: 'str'
         required: false
+        description: |-
+          User's date of birth. Format: yyyy-MM-dd. Valid range: 1905-01-01 to the current date.
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
+        description: |-
+          User's preferred language. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'private_custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'public_id':
         type: 'str'
         required: false
+        description: |-
+          Public identifier for the user profile.
       'status':
         type: 'Union[str, StatusEnum]'
         required: false
+        description: |-
+          Account status of the user profile. Valid values: ACTIVE, INACTIVE.
       'time_zone':
         type: 'str'
         required: false
+        description: |-
+          User's time zone in IANA format, e.g. Asia/Shanghai.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID.
       'zip_code':
         type: 'str'
         required: false
+        description: |-
+          User's postal ZIP code.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -868,31 +1038,49 @@ symbols:
     id: 'UserProfilePublicInfo@py.basic.mod'
     name: 'UserProfilePublicInfo'
     type: 'model'
+    description: |-
+      Publicly visible user profile data including avatar URLs and custom attributes.
     fields:
       'avatar_large_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's large avatar image. Must conform to the OWASP URL format.
       'avatar_small_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's small avatar image. Must conform to the OWASP URL format.
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the user's avatar image. Must conform to the OWASP URL format.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'public_id':
         type: 'str'
         required: false
+        description: |-
+          Public identifier for the user profile.
       'time_zone':
         type: 'str'
         required: false
+        description: |-
+          User's time zone in IANA format, e.g. Asia/Shanghai.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -912,7 +1100,7 @@ symbols:
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          status, ACTIVE or INACTIVE
+          Status, ACTIVE or INACTIVE
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -932,53 +1120,57 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'avatar_small_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'avatar_url':
         type: 'str'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'date_of_birth':
         type: 'str'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'first_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'language':
         type: 'str'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Language value from language tag. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'last_name':
         type: 'str'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'private_custom_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'time_zone':
         type: 'str'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
       'zip_code':
         type: 'str'
         required: false
         description: |-
-          zip code
+          User's postal ZIP code.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -991,10 +1183,14 @@ symbols:
     id: 'UserZipCode@py.basic.mod'
     name: 'UserZipCode'
     type: 'model'
+    description: |-
+      User's postal ZIP code.
     fields:
       'zip_code':
         type: 'str'
         required: false
+        description: |-
+          User's postal ZIP code.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -1007,12 +1203,14 @@ symbols:
     id: 'UserZipCodeUpdate@py.basic.mod'
     name: 'UserZipCodeUpdate'
     type: 'model'
+    description: |-
+      Request body for updating a user's postal ZIP code.
     fields:
       'zip_code':
         type: 'str'
         required: true
         description: |-
-          zip code, accept alphabet and numeric string default
+          Zip code, accept alphabet and numeric string default
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -1025,20 +1223,24 @@ symbols:
     id: 'ValidationErrorEntity@py.basic.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response containing a numeric error code, a human-readable message, and field-level validation errors.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable description of the error.
       'errors':
         type: 'List[FieldValidationError]'
         required: false
+        description: |-
+          List of field-level validation errors, each identifying the field and the reason it failed validation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.basic.models as basic_models'
@@ -1056,12 +1258,7 @@ symbols:
     name: 'add_country_group'
     type: 'function'
     description: |-
-      Add a country groups
-      Country code must follow ISO3166-1 alpha-2.
-      Other detail info:
-
-        * Action code : 11201
-        *  Returns : newly created country group
+      Adds a new country group to the namespace. Country codes must follow ISO 3166-1 alpha-2.
     arguments:
       'body':
         type: 'Optional[AddCountryGroupRequest]'
@@ -1070,7 +1267,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, AddCountryGroupResponse], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1096,12 +1293,7 @@ symbols:
     name: 'admin_get_user_profile_public_info_by_ids'
     type: 'function'
     description: |-
-      Admin get user public profile by ids.
-      Other detail info:
-
-        * Required permission : resource= "ADMIN:NAMESPACE:{namespace}:PROFILE" , action=2 (GET)
-        *  Action code : 11405
-        *  Returns : user public profiles
+      Retrieves public user profile information for a list of user IDs. Accepts up to 100 user IDs per request.
     arguments:
       'body':
         type: 'Optional[UserProfileBulkRequest]'
@@ -1110,7 +1302,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[UserProfilePublicInfo]], Union[None, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1138,21 +1330,18 @@ symbols:
     name: 'anonymize_user_profile'
     type: 'function'
     description: |-
-      Anonymize user profile.
-      Other detail info:
-
-        * Action code : 11501
+      Anonymizes the user profile by removing or obfuscating personally identifiable information.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1178,11 +1367,7 @@ symbols:
     name: 'change_namespace_status'
     type: 'function'
     description: |-
-      Change a namespace status.
-      Other detail info:
-
-        * Action code : 11306
-        *  Returns : updated namespace
+      Changes the status of the specified namespace to `ACTIVE` or `INACTIVE`.
     arguments:
       'body':
         type: 'Optional[NamespaceStatusUpdate]'
@@ -1191,7 +1376,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespaceInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1216,10 +1401,7 @@ symbols:
     name: 'create_config'
     type: 'function'
     description: |-
-      Create a config.
-      Other detail info:
-
-        * Returns : created config
+      Creates a namespace configuration entry with a key-value pair.
     arguments:
       'body':
         type: 'Optional[ConfigCreate]'
@@ -1227,6 +1409,8 @@ symbols:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1250,18 +1434,7 @@ symbols:
     name: 'create_my_profile'
     type: 'function'
     description: |-
-      Create my profile.
-       Client with user token can create user profile in target namespace
-      Other detail info:
-
-        * Action code : 11401
-        *  Returns : Created user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to create publisher user profile
-          * can be filled with game namespace in order to create game user profile
-        *  Language : allowed format: en, en-US
-        *  Country : ISO3166-1 alpha-2 two letter, e.g. US
-        * Timezone : IANA time zone, e.g. Asia/Shanghai
+      Creates the authenticated user's profile in the specified namespace. Use the publisher namespace to create a publisher user profile, or the game namespace for a game user profile. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'body':
         type: 'Optional[UserProfilePrivateCreate]'
@@ -1270,7 +1443,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1296,22 +1469,7 @@ symbols:
     name: 'create_namespace'
     type: 'function'
     description: |-
-      Create a namespace.
-      By default the namespace is enabled.
-      In multi tenant mode, parentNamespace will be automatically filled with requester namespace if the requester is using studio or publisher token, and it will be filled with studio namespace if the requester uses game token. An oauth client will also be created and the id will be returned.
-      displayName rule:
-
-
-        * Alphanumeric lowercase and uppercase are allowed
-        * Allowed Special Character: ',. -
-        * Must start and end with alphanumeric
-        * Spaces and special character are allowed but cannot appear twice in a row
-
-
-      Other detail info:
-
-        * Action code : 11301
-        *  Returns : created namespace
+      Creates a new namespace, enabled by default. In multi-tenant mode, AccelByte fills `parentNamespace` automatically: studio or publisher tokens use the requester's namespace, game tokens use the studio namespace. The operation also creates an OAuth client and returns its ID. `displayName` rules: alphanumeric characters (upper and lowercase) and the special characters `'`, `,`, `.`, `-`. Must start and end with an alphanumeric character. Spaces and special characters cannot appear consecutively.
     arguments:
       'body':
         type: 'Optional[NamespaceCreate]'
@@ -1339,17 +1497,18 @@ symbols:
     name: 'delete_config'
     type: 'function'
     description: |-
-      Delete a config.
-      Other detail info:
-
-        * Returns : created config
+      Deletes the specified configuration entry from the namespace.
     arguments:
       'config_key':
         type: 'str'
         required: true
+        description: |-
+          Configuration key to delete.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1373,18 +1532,18 @@ symbols:
     name: 'delete_country_group'
     type: 'function'
     description: |-
-      Delete a country groups by its country group code. This endpoint usually used for testing purpose to cleanup test data.
+      Deletes a country group by its country group code. Typically used to remove test data.
     arguments:
       'country_group_code':
         type: 'str'
         required: true
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1410,17 +1569,13 @@ symbols:
     name: 'delete_namespace'
     type: 'function'
     description: |-
-      Delete a namespace.
-      Other detail info:
-
-        * Action code : 11307
-        *  Returns : deleted namespace
+      Deletes the specified namespace and returns its details.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespaceInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1444,22 +1599,18 @@ symbols:
     name: 'delete_user_profile'
     type: 'function'
     description: |-
-      Delete user profile.
-      Other detail info:
-
-        * Action code : 11407
-        *  Returns : Delete user profile
+      Deletes the profile of the specified user.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1484,27 +1635,23 @@ symbols:
     name: 'generated_upload_url'
     type: 'function'
     description: |-
-      Generate an upload URL. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11101
-        *  Returns : URL data
+      Generates a pre-signed upload URL for the specified folder. The URL is valid for 10 minutes.
     arguments:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
       'folder':
         type: 'str'
         required: true
         description: |-
-          the name of folder where the file will be uploaded, must be between 1-256 characters, all characters allowed no whitespace
+          Destination folder for the uploaded file. Must be 1–6 characters; `\` and `<>` are not allowed.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, FileUploadUrlInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1530,11 +1677,7 @@ symbols:
     name: 'generated_user_upload_content_url'
     type: 'function'
     description: |-
-      Generate an upload URL for user content. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11102
-        *  Returns : URL data
+      Generates a pre-signed upload URL for user content. The URL is valid for 10 minutes.
     arguments:
       'category':
         type: 'Optional[str]'
@@ -1545,17 +1688,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, FileUploadUrlInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1583,21 +1726,18 @@ symbols:
     name: 'get_child_namespaces'
     type: 'function'
     description: |-
-      Get child namespaces.
-      If input namespace is publisher namespace, then it will return its all studio namespace.
-      If input namespace is studio namespace, then it will return its all game namespace.
-      Other detail info:
-
-        * Returns : list of child namespaces
+      Retrieves the child namespaces of the specified namespace. Publisher namespaces return their studio namespaces; studio namespaces return their game namespaces. Use the `activeOnly` parameter to filter results to active namespaces only.
     arguments:
       'active_only':
         type: 'Optional[bool]'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
     return_type: 'Tuple[Union[None, List[NamespaceInfo]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1623,19 +1763,18 @@ symbols:
     name: 'get_config'
     type: 'function'
     description: |-
-      Get a config.
-      Other detail info:
-
-        * Returns : config
+      Retrieves a configuration entry by key from the specified namespace.
     arguments:
       'config_key':
         type: 'str'
         required: true
+        description: |-
+          Configuration key to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1659,11 +1798,7 @@ symbols:
     name: 'get_countries'
     type: 'function'
     description: |-
-      List countries.
-      Other detail info:
-
-        * Action code : 11204
-        *  Returns : country code list
+      Lists available countries with their ISO 3166-1 alpha-2 codes and display names. Pass lang to return display names in the requested language.
     arguments:
       'lang':
         type: 'Optional[str]'
@@ -1697,22 +1832,18 @@ symbols:
     name: 'get_country_groups'
     type: 'function'
     description: |-
-      List country groups. Will return all available country groups if the query param is not specified
-      Other detail info:
-
-        * Action code : 11203
-        *  Returns : list of country groups
+      Lists country groups in the namespace. Returns all country groups if `groupCode` is not specified.
     arguments:
       'group_code':
         type: 'Optional[str]'
         required: false
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[RetrieveCountryGroupResponse]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1738,22 +1869,18 @@ symbols:
     name: 'get_custom_attributes_info'
     type: 'function'
     description: |-
-      Get user custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the custom attributes of the specified user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1781,21 +1908,18 @@ symbols:
     name: 'get_game_namespaces'
     type: 'function'
     description: |-
-      Get game namespaces.
-      In multi tenant mode, a given super admin namespace will return all game namespaces of studio namespaces
-      Other detail info:
-
-        * Action code : 11308
-        *  Returns : list of namespaces
+      Retrieves game namespaces. In multi-tenant mode, a super admin namespace returns all game namespaces across its studio namespaces. Use `activeOnly` to filter results to active namespaces.
     arguments:
       'active_only':
         type: 'Optional[bool]'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
     return_type: 'Tuple[Union[None, List[NamespaceInfo]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1821,17 +1945,13 @@ symbols:
     name: 'get_languages'
     type: 'function'
     description: |-
-      List languages.
-      Other detail info:
-
-        * Action code : 11206
-        *  Returns : language list
+      Lists all supported languages available in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, Dict[str, str]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1854,17 +1974,13 @@ symbols:
     name: 'get_my_private_custom_attributes_info'
     type: 'function'
     description: |-
-      Get my private custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the private custom attributes of the authenticated user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1894,23 +2010,13 @@ symbols:
     name: 'get_my_profile_info'
     type: 'function'
     description: |-
-      Get my profile
-       Client with user token can get user profile in target namespace
-      Other detail info:
-
-        * Action code : 11403
-        *  Returns : user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to get publisher user profile
-          * can be filled with game namespace in order to get game user profile
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
+      Retrieves the profile of the authenticated user in the specified namespace. Use the publisher namespace to get the publisher user profile, or the game namespace to get the game user profile. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1937,17 +2043,13 @@ symbols:
     name: 'get_my_zip_code'
     type: 'function'
     description: |-
-      Get my zip code.
-      Other detail info:
-
-        * Action code : 11407
-        *  Returns : user zip code
+      Retrieves the zip code from the authenticated user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, UserZipCode], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1975,23 +2077,18 @@ symbols:
     name: 'get_namespace'
     type: 'function'
     description: |-
-      Get a namespace.
-      In multi tenant mode, parentNamespace will be returned.
-      Other detail info:
-
-        * Action code : 11304
-        *  Returns : namespace
+      Retrieves the specified namespace. In multi-tenant mode, the response includes the `parentNamespace` field.
     arguments:
       'active_only':
         type: 'Optional[bool]'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespaceInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2015,16 +2112,13 @@ symbols:
     name: 'get_namespace_1'
     type: 'function'
     description: |-
-      Get a namespace info.
-      Other detail info:
-
-        * Returns : namespace info
+      Retrieves information about the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespaceSimpleInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2047,17 +2141,18 @@ symbols:
     name: 'get_namespace_context'
     type: 'function'
     description: |-
-      Get context of namespace.
-      Other detail info:
-
-        * Returns : context of namespace
+      Retrieves contextual metadata for the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'refresh_on_cache_miss':
         type: 'Optional[bool]'
         required: false
+        description: |-
+          Whether to refresh the context when absent from the cache.
     return_type: 'Tuple[Union[None, NamespaceContext], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2082,17 +2177,13 @@ symbols:
     name: 'get_namespace_publisher'
     type: 'function'
     description: |-
-      Get namespace info related publisher namespace.
-      Other detail info:
-
-        * Action code : 11305
-        *  Returns : Namespace info related publisher namespace
+      Retrieves information about the publisher namespace associated with the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespacePublisherInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2117,17 +2208,13 @@ symbols:
     name: 'get_namespaces'
     type: 'function'
     description: |-
-      Get all namespaces.
-      Other detail info:
-
-        * Action code : 11303
-        *  Returns : list of namespaces
+      Retrieves all game namespaces. Use the `activeOnly` query parameter to filter results to active namespaces only.
     arguments:
       'active_only':
         type: 'Optional[bool]'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'is_testing':
         type: 'Optional[bool]'
         required: false
@@ -2157,22 +2244,18 @@ symbols:
     name: 'get_private_custom_attributes_info'
     type: 'function'
     description: |-
-      Get user private custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the private custom attributes of the specified user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2201,20 +2284,18 @@ symbols:
     name: 'get_publisher_config'
     type: 'function'
     description: |-
-      Get a publisher config.
-      It will return a publisher namespace config of the given namespace and key.
-      Other detail info:
-
-        * Returns : config
+      Retrieves a configuration entry from the publisher namespace by key.
     arguments:
       'config_key':
         type: 'str'
         required: true
+        description: |-
+          Configuration key to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2239,17 +2320,13 @@ symbols:
     name: 'get_time_zones'
     type: 'function'
     description: |-
-      List time zones.
-      Other detail info:
-
-        * Action code : 11205
-        *  Returns : time zones
+      Lists all supported time zones available in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[str]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2273,22 +2350,18 @@ symbols:
     name: 'get_user_profile_info'
     type: 'function'
     description: |-
-      Get user profile.
-      Other detail info:
-
-        * Returns : user profile
-        *  Action code : 11403
+      Retrieves the profile of the specified user.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2314,21 +2387,18 @@ symbols:
     name: 'get_user_profile_info_by_public_id'
     type: 'function'
     description: |-
-      Get user profile by public id.
-      Other detail info:
-
-        * Returns : user profile info
+      Retrieves a user profile by its public ID.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'public_id':
         type: 'str'
         required: true
         description: |-
-          user public id
+          User public id
     return_type: 'Tuple[Union[None, UserProfileInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2357,10 +2427,7 @@ symbols:
     name: 'public_bulk_get_user_profile_public_info'
     type: 'function'
     description: |-
-      Bulk get user public profile by ids.
-      Other detail info:
-
-        * Returns : user public profiles
+      Retrieves public profile information for a list of user IDs.
     arguments:
       'body':
         type: 'Optional[UserProfileBulkRequest]'
@@ -2369,7 +2436,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[UserProfilePublicInfo]], Union[None, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2395,13 +2462,7 @@ symbols:
     name: 'public_create_user_profile'
     type: 'function'
     description: |-
-      Create user profile.
-      Other detail info:
-
-        * Action code : 11401
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
-        *  Returns : Created user profile
+      Creates a profile for the specified user. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'body':
         type: 'Optional[UserProfileCreate]'
@@ -2410,12 +2471,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfileInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2441,27 +2502,23 @@ symbols:
     name: 'public_generated_upload_url'
     type: 'function'
     description: |-
-      Generate an upload URL. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11101
-        *  Returns : URL data
+      Generates a pre-signed upload URL for the specified folder. The URL is valid for 10 minutes.
     arguments:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
       'folder':
         type: 'str'
         required: true
         description: |-
-          the name of folder where the file will be uploaded, must be between 1-256 characters, all characters allowed no whitespace
+          Destination folder for the uploaded file. Must be 1–6 characters; `\` and `<>` are not allowed.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, FileUploadUrlInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2488,22 +2545,10 @@ symbols:
     name: 'public_generated_user_upload_content_url'
     type: 'function'
     description: |-
-      Generate an upload URL for user content. It's valid for 10 minutes.
-      There are two types of storage limits per user: maximum file count and maximum total file size.
-      These limits vary depending on the upload category used.
+      Generates a pre-signed upload URL for user content. The URL is valid for 10 minutes. Storage limits vary by upload category:
 
-       1. Default category:
-      - Maximum file count per user: 10 files
-      - Maximum total file size per user: 100MB
-       2. Reporting category:
-      - Maximum file count per user: 3 files every 1 hour
-      - Maximum total file size per user: 30MB every 1 hour
-
-
-      Other detail info:
-
-        * Action code : 11102
-        *  Returns : URL data
+      - **Default**: 10 files and 100 MB per user.
+      - **Reporting**: 3 files and 30 MB per user per hour.
     arguments:
       'category':
         type: 'Optional[str]'
@@ -2514,17 +2559,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, FileUploadUrlInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2553,10 +2598,7 @@ symbols:
     name: 'public_get_countries'
     type: 'function'
     description: |-
-      List countries.
-      Other detail info:
-
-        * Returns : country code list
+      Lists available countries with their ISO 3166-1 alpha-2 codes and display names. Pass lang to return display names in the requested language.
     arguments:
       'lang':
         type: 'Optional[str]'
@@ -2591,22 +2633,18 @@ symbols:
     name: 'public_get_custom_attributes_info'
     type: 'function'
     description: |-
-      Get custom attributes info.
-      Other detail info:
-
-        * Action code : 11404
-        *  Returns : user custom attributes
+      Retrieves the custom attributes of the specified user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2633,16 +2671,13 @@ symbols:
     name: 'public_get_languages'
     type: 'function'
     description: |-
-      List languages.
-      Other detail info:
-
-        * Returns : language list
+      Lists all supported languages available in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2666,17 +2701,13 @@ symbols:
     name: 'public_get_namespace_publisher'
     type: 'function'
     description: |-
-      Get namespace info related publisher namespace.
-      Other detail info:
-
-        * Action code : 11305
-        *  Returns : Namespace info related publisher namespace
+      Retrieves information about the publisher namespace associated with the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespacePublisherInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2702,17 +2733,13 @@ symbols:
     name: 'public_get_namespaces'
     type: 'function'
     description: |-
-      Get all namespaces.
-      Other detail info:
-
-        * Action code : 11303
-        *  Returns : list of namespaces
+      Retrieves all game namespaces. Use the `activeOnly` query parameter to filter results to active namespaces only.
     arguments:
       'active_only':
         type: 'Optional[bool]'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
     return_type: 'Tuple[Union[None, List[NamespaceInfo]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2736,7 +2763,7 @@ symbols:
     name: 'public_get_time'
     type: 'function'
     description: |-
-      Get server time
+      Returns the current server time as an ISO 8601 timestamp. Useful for clock synchronisation and validating time-sensitive operations.
     return_type: 'Tuple[Union[None, RetrieveTimeResponse], Union[None, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2760,16 +2787,13 @@ symbols:
     name: 'public_get_time_zones'
     type: 'function'
     description: |-
-      List time zones.
-      Other detail info:
-
-        * Returns : time zones
+      Lists all supported time zones available in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[str]], Union[None, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2794,22 +2818,18 @@ symbols:
     name: 'public_get_user_profile_info'
     type: 'function'
     description: |-
-      Get user profile.
-      Other detail info:
-
-        * Action code : 11403
-        *  Returns : user profile
+      Retrieves the profile of the specified user.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfileInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2836,21 +2856,18 @@ symbols:
     name: 'public_get_user_profile_info_by_public_id'
     type: 'function'
     description: |-
-      Get user public profile by public id.
-      Other detail info:
-
-        * Returns : user public profile
+      Retrieves the public user profile associated with the given public ID.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'public_id':
         type: 'str'
         required: true
         description: |-
-          user public id
+          User public id
     return_type: 'Tuple[Union[None, UserProfilePublicInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2877,22 +2894,18 @@ symbols:
     name: 'public_get_user_profile_public_info'
     type: 'function'
     description: |-
-      Get user profile public info.
-      Other detail info:
-
-        * Action code : 11404
-        *  Returns : user public profile
+      Retrieves the public profile of the specified user.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfilePublicInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2917,17 +2930,13 @@ symbols:
     name: 'public_get_user_profile_public_info_by_ids'
     type: 'function'
     description: |-
-      Get user public profile by ids.
-      Other detail info:
-
-        * Action code : 11405
-        *  Returns : user public profiles
+      Retrieves public profile information for the specified user IDs.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_ids':
         type: 'str'
         required: true
@@ -2959,12 +2968,7 @@ symbols:
     name: 'public_update_custom_attributes_partially'
     type: 'function'
     description: |-
-      Update partially custom attributes tied to user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'body':
         type: 'Optional[Dict[str, Any]]'
@@ -2973,12 +2977,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3007,13 +3011,7 @@ symbols:
     name: 'public_update_user_profile'
     type: 'function'
     description: |-
-      Update user profile.
-      Other detail info:
-
-        * Action code : 11402
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
-        *  Returns : Updated user profile
+      Updates the profile of the specified user. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'body':
         type: 'Optional[UserProfileUpdate]'
@@ -3022,12 +3020,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfileInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3053,11 +3051,7 @@ symbols:
     name: 'public_update_user_profile_status'
     type: 'function'
     description: |-
-      Update user profile status.
-      Other detail info:
-
-        * Action code : 11406
-        *  Returns : user profile
+      Updates the status of the specified user's profile to `ACTIVE` or `INACTIVE`.
     arguments:
       'body':
         type: 'Optional[UserProfileStatusUpdate]'
@@ -3066,12 +3060,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfileInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3098,10 +3092,7 @@ symbols:
     name: 'update_config'
     type: 'function'
     description: |-
-      Update a config.
-      Other detail info:
-
-        * Returns : created config
+      Updates the value of the specified configuration entry in the namespace.
     arguments:
       'body':
         type: 'Optional[ConfigUpdate]'
@@ -3109,9 +3100,13 @@ symbols:
       'config_key':
         type: 'str'
         required: true
+        description: |-
+          Configuration key to update.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3135,14 +3130,7 @@ symbols:
     name: 'update_country_group'
     type: 'function'
     description: |-
-      Update a country groups. The countryGroupCode must be exist beforehand.
-      Valid update behaviour :
-      - To update countryGroupName only, do not include countries key or just specify it with empty array.
-      - To update countries only, do not include countryGroupName key or just specify it with blank value.
-      Other detail info:
-
-        * Action code : 11202
-        *  Returns : updated country group
+      Updates a country group. The group identified by `countryGroupCode` must already exist. To update only `countryGroupName`, omit `countries` or pass an empty array. To update only `countries`, omit `countryGroupName` or pass a blank value.
     arguments:
       'body':
         type: 'Optional[UpdateCountryGroupRequest]'
@@ -3151,12 +3139,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, CountryGroupObject], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3182,12 +3170,7 @@ symbols:
     name: 'update_custom_attributes_partially'
     type: 'function'
     description: |-
-      Update partially custom attributes tied to the user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'body':
         type: 'Optional[Dict[str, Any]]'
@@ -3196,12 +3179,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3229,12 +3212,7 @@ symbols:
     name: 'update_my_private_custom_attributes_partially'
     type: 'function'
     description: |-
-      Update partially private custom attributes tied to me.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the private custom attributes of the authenticated user's profile. The body must be a JSON object.
     arguments:
       'body':
         type: 'Optional[Dict[str, Any]]'
@@ -3243,7 +3221,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3273,17 +3251,7 @@ symbols:
     name: 'update_my_profile'
     type: 'function'
     description: |-
-      Update my profile.
-      Updates user profile in the target namespace (namespace in the path). If token's namespace doesn't match the target namespace, the service automatically maps the token's user ID into the user ID in the target namespace. The endpoint returns the updated user profile on a successful call.
-      Other detail info:
-
-        * Action code : 11402
-        *  Returns : user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to update publisher user profile
-          * can be filled with game namespace in order to update game user profile
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
+      Updates the authenticated user's profile in the target namespace. If the token's namespace differs from the target namespace, AccelByte automatically maps the user ID. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'body':
         type: 'Optional[UserProfileUpdate]'
@@ -3292,7 +3260,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3318,17 +3286,13 @@ symbols:
     name: 'update_my_zip_code'
     type: 'function'
     description: |-
-      Update my zip code.
-      Other detail info:
-
-        * Action code : 11408
-        *  Returns : user zip code
+      Updates the zip code in the authenticated user's profile.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_zip_code_update':
         type: 'UserZipCodeUpdate'
         required: true
@@ -3359,20 +3323,7 @@ symbols:
     name: 'update_namespace'
     type: 'function'
     description: |-
-      Update namespace basic info.
-      displayName rule:
-
-
-        * Alphanumeric lowercase and uppercase are allowed
-        * Allowed Special Character: ',. -
-        * Must start and end with alphanumeric
-        * Spaces and special character are allowed but cannot appear twice in a row
-
-
-      Other detail info:
-
-        * Action code : 11302
-        *  Returns : updated namespace
+      Updates the display name of the specified namespace. `displayName` rules: alphanumeric characters (upper and lowercase) and the special characters `'`, `,`, `.`, `-`. Must start and end with an alphanumeric character. Spaces and special characters cannot appear consecutively.
     arguments:
       'body':
         type: 'Optional[NamespaceUpdate]'
@@ -3381,7 +3332,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, NamespaceInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3405,12 +3356,7 @@ symbols:
     name: 'update_private_custom_attributes_partially'
     type: 'function'
     description: |-
-      Update partially private custom attributes tied to the user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the private custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'body':
         type: 'Optional[Dict[str, Any]]'
@@ -3419,12 +3365,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Dict[str, Any]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3492,11 +3438,7 @@ symbols:
     name: 'update_user_profile'
     type: 'function'
     description: |-
-      Update user profile.
-      Other detail info:
-
-        * Action code : 11402
-        *  Returns : Updated user profile
+      Updates the profile of the specified user.
     arguments:
       'body':
         type: 'Optional[UserProfileAdmin]'
@@ -3505,12 +3447,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3535,11 +3477,7 @@ symbols:
     name: 'update_user_profile_status'
     type: 'function'
     description: |-
-      Update user profile status.
-      Other detail info:
-
-        * Action code : 11406
-        *  Returns : user profile
+      Updates the status of the specified user's profile to `ACTIVE` or `INACTIVE`.
     arguments:
       'body':
         type: 'Optional[UserProfileStatusUpdate]'
@@ -3548,12 +3486,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserProfilePrivateInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

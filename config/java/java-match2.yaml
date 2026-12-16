@@ -5,16 +5,24 @@ symbols:
     id: 'ApiBackFillAcceptRequest@jv.match2.mod'
     name: 'ApiBackFillAcceptRequest'
     type: 'model'
+    description: |-
+      Request body for accepting a backfill proposal, specifying which tickets to accept.
     fields:
       'proposalId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the backfill proposal to accept.
       'stop':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to stop the backfill ticket after accepting the proposal.
       'acceptedTicketIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of ticket IDs within the proposal to accept. The matchmaker rejects and reactivates any unlisted tickets for future proposals. Omit or set to nil to accept all tickets.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -25,13 +33,19 @@ symbols:
     id: 'ApiBackFillCreateRequest@jv.match2.mod'
     name: 'ApiBackFillCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating a backfill ticket.
     fields:
       'matchPool':
         type: 'String'
         required: true
+        description: |-
+          Name of the match pool to create the backfill ticket for.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the game session requesting backfill.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -42,10 +56,14 @@ symbols:
     id: 'ApiBackfillCreateResponse@jv.match2.mod'
     name: 'ApiBackfillCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after successfully creating a backfill ticket.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the created backfill ticket.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -56,22 +74,32 @@ symbols:
     id: 'ApiBackfillGetResponse@jv.match2.mod'
     name: 'ApiBackfillGetResponse'
     type: 'model'
+    description: |-
+      A backfill ticket representing an open slot in an existing game session, awaiting more players.
     fields:
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp of backfill ticket creation. Format: ISO 8601 (RFC 3339).
       'matchPool':
         type: 'String'
         required: false
+        description: |-
+          Name of the match pool the backfill ticket belongs to.
       'matchSessionID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this backfill ticket.
       'partialMatch':
         type: 'ApiMatch'
         required: false
       'ticketID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of the backfill ticket.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -82,28 +110,44 @@ symbols:
     id: 'ApiBackfillProposalResponse@jv.match2.mod'
     name: 'ApiBackfillProposalResponse'
     type: 'model'
+    description: |-
+      Proposed backfill match for an active backfill ticket.
     fields:
       'backfillTicketID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of the backfill ticket this proposal belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp of backfill proposal creation. Format: ISO 8601 (RFC 3339).
       'matchPool':
         type: 'String'
         required: false
+        description: |-
+          Name of the match pool for this backfill proposal.
       'matchSessionID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this proposal.
       'proposalID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of this backfill proposal.
       'proposedTeams':
         type: 'List<ApiTeam>'
         required: false
+        description: |-
+          Proposed team assignments for the backfill match.
       'tickets':
         type: 'List<ApiTicket>'
         required: false
+        description: |-
+          Tickets included in this backfill proposal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -114,13 +158,19 @@ symbols:
     id: 'ApiBackFillRejectRequest@jv.match2.mod'
     name: 'ApiBackFillRejectRequest'
     type: 'model'
+    description: |-
+      Request body for rejecting a backfill match proposal.
     fields:
       'proposalId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the backfill proposal to reject.
       'stop':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to stop the backfill process entirely after rejecting this proposal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -131,10 +181,14 @@ symbols:
     id: 'ApiExternalFailureMetricRecord@jv.match2.mod'
     name: 'ApiExternalFailureMetricRecord'
     type: 'model'
+    description: |-
+      Record of an external flow failure metric for a match pool.
     fields:
       'type':
         type: 'String'
         required: true
+        description: |-
+          The external failure category. Valid values: connectDS, getExternalDS.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -145,10 +199,14 @@ symbols:
     id: 'ApiListBackfillQueryResponse@jv.match2.mod'
     name: 'ApiListBackfillQueryResponse'
     type: 'model'
+    description: |-
+      Paginated list of backfill tickets.
     fields:
       'data':
         type: 'List<ApiBackfillGetResponse>'
         required: true
+        description: |-
+          List of backfill ticket records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -162,10 +220,14 @@ symbols:
     id: 'ApiListEnvironmentVariablesResponse@jv.match2.mod'
     name: 'ApiListEnvironmentVariablesResponse'
     type: 'model'
+    description: |-
+      List of environment variables and their current values.
     fields:
       'data':
         type: 'List<ConfigEnvironmentVariable>'
         required: true
+        description: |-
+          List of environment variable definitions.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -176,16 +238,22 @@ symbols:
     id: 'ApiListMatchFunctionsResponse@jv.match2.mod'
     name: 'ApiListMatchFunctionsResponse'
     type: 'model'
+    description: |-
+      Paginated list of match functions.
     fields:
       'functions':
         type: 'List<String>'
         required: true
+        description: |-
+          List of registered match function names.
       'pagination':
         type: 'ModelsPagination'
         required: true
       'configs':
         type: 'List<ApiMatchFunctionConfig>'
         required: false
+        description: |-
+          List of match function configurations.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -196,10 +264,14 @@ symbols:
     id: 'ApiListMatchPoolsResponse@jv.match2.mod'
     name: 'ApiListMatchPoolsResponse'
     type: 'model'
+    description: |-
+      Paginated list of match pools.
     fields:
       'data':
         type: 'List<ApiMatchPool>'
         required: false
+        description: |-
+          List of match pool records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -213,13 +285,19 @@ symbols:
     id: 'ApiListMatchPoolTicketsResponse@jv.match2.mod'
     name: 'ApiListMatchPoolTicketsResponse'
     type: 'model'
+    description: |-
+      Paginated list of tickets in a match pool queue.
     fields:
       'data':
         type: 'List<MatchmakerMatchTicketRecord>'
         required: true
+        description: |-
+          List of match ticket records currently in the queue.
       'totalData':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of tickets currently in the match pool queue.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -233,10 +311,14 @@ symbols:
     id: 'ApiListRuleSetsResponse@jv.match2.mod'
     name: 'ApiListRuleSetsResponse'
     type: 'model'
+    description: |-
+      Paginated list of rule sets.
     fields:
       'data':
         type: 'List<ApiMatchRuleSetNameData>'
         required: false
+        description: |-
+          List of rule set name records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -250,28 +332,44 @@ symbols:
     id: 'ApiMatch@jv.match2.mod'
     name: 'ApiMatch'
     type: 'model'
+    description: |-
+      A completed or in-progress match, including teams, tickets, and server information.
     fields:
       'backfill':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether backfill created this match.
       'clientVersion':
         type: 'String'
         required: false
+        description: |-
+          Client version required for this match.
       'matchAttributes':
         type: 'Map<String, ?>'
         required: false
+        description: |-
+          Arbitrary attributes associated with this match, used by the match function.
       'regionPreference':
         type: 'List<String>'
         required: false
+        description: |-
+          Ordered list of preferred regions for the match server.
       'serverName':
         type: 'String'
         required: false
+        description: |-
+          Name of the dedicated server assigned to this match.
       'teams':
         type: 'List<ApiTeam>'
         required: false
+        description: |-
+          Teams assigned in this match.
       'tickets':
         type: 'List<ApiTicket>'
         required: false
+        description: |-
+          Matchmaking tickets included in this match.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -282,16 +380,24 @@ symbols:
     id: 'ApiMatchFunctionConfig@jv.match2.mod'
     name: 'ApiMatchFunctionConfig'
     type: 'model'
+    description: |-
+      Configuration for a registered match function, including its name and service address.
     fields:
       'matchFunction':
         type: 'String'
         required: true
+        description: |-
+          Name of the match function.
       'url':
         type: 'String'
         required: true
+        description: |-
+          URL of the gRPC service implementing this match function.
       'serviceAppName':
         type: 'String'
         required: false
+        description: |-
+          Name of the service application hosting this match function.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -302,22 +408,34 @@ symbols:
     id: 'ApiMatchFunctionOverride@jv.match2.mod'
     name: 'ApiMatchFunctionOverride'
     type: 'model'
+    description: |-
+      Per-phase match function overrides, allowing custom logic for specific matchmaking stages.
     fields:
       'backfillMatches':
         type: 'String'
         required: false
+        description: |-
+          Match function to use for the backfill matches phase.
       'enrichment':
         type: 'List<String>'
         required: false
+        description: |-
+          Match functions to use for the enrichment phase.
       'makeMatches':
         type: 'String'
         required: false
+        description: |-
+          Match function to use for the make matches phase.
       'statCodes':
         type: 'List<String>'
         required: false
+        description: |-
+          Stat codes to fetch for enrichment during matchmaking.
       'validation':
         type: 'List<String>'
         required: false
+        description: |-
+          Match functions to use for the validation phase.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -328,16 +446,24 @@ symbols:
     id: 'ApiMatchFunctionRequest@jv.match2.mod'
     name: 'ApiMatchFunctionRequest'
     type: 'model'
+    description: |-
+      Request body for creating or updating a match function registration.
     fields:
       'matchFunction':
         type: 'String'
         required: true
+        description: |-
+          Name of the match function to register.
       'url':
         type: 'String'
         required: true
+        description: |-
+          URL of the gRPC service implementing this match function.
       'serviceAppName':
         type: 'String'
         required: false
+        description: |-
+          Name of the service application hosting this match function.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -348,43 +474,67 @@ symbols:
     id: 'ApiMatchPool@jv.match2.mod'
     name: 'ApiMatchPool'
     type: 'model'
+    description: |-
+      Matchmaking pool configuration, defining rules, match functions, and ticket timeout settings.
     fields:
       'autoAcceptBackfillProposal':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to automatically accept backfill proposals without requiring explicit player acceptance.
       'backfillProposalExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a backfill proposal expires if not accepted or rejected.
       'backfillTicketExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a backfill ticket expires. Defaults to 300.
       'matchFunction':
         type: 'String'
         required: true
+        description: |-
+          Name of the match function used for matchmaking in this pool.
       'matchFunctionOverride':
         type: 'ApiMatchFunctionOverride'
         required: true
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the match pool.
       'ruleSet':
         type: 'String'
         required: true
+        description: |-
+          Name of the rule set applied to this match pool.
       'sessionTemplate':
         type: 'String'
         required: true
+        description: |-
+          Name of the session template used to create game sessions for matches in this pool.
       'ticketExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a matchmaking ticket expires. Defaults to 300.
       'bestLatencyCalculationMethod':
         type: 'String'
         required: false
+        description: |-
+          Method used to calculate the best latency when selecting a region for the match.
       'crossplayDisabled':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this pool disables cross-platform play. Defaults to false.
       'platformGroupEnabled':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this pool enables platform grouping, restricting matches to players on the same platform group.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -395,40 +545,62 @@ symbols:
     id: 'ApiMatchPoolConfig@jv.match2.mod'
     name: 'ApiMatchPoolConfig'
     type: 'model'
+    description: |-
+      Configuration fields for creating or updating a match pool.
     fields:
       'autoAcceptBackfillProposal':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to automatically accept backfill proposals without requiring explicit player acceptance.
       'backfillProposalExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a backfill proposal expires if not accepted or rejected.
       'backfillTicketExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a backfill ticket expires. Defaults to 300.
       'matchFunction':
         type: 'String'
         required: true
+        description: |-
+          Name of the match function used for matchmaking in this pool.
       'matchFunctionOverride':
         type: 'ApiMatchFunctionOverride'
         required: true
       'ruleSet':
         type: 'String'
         required: true
+        description: |-
+          Name of the rule set applied to this match pool.
       'sessionTemplate':
         type: 'String'
         required: true
+        description: |-
+          Name of the session template used to create game sessions for matches in this pool.
       'ticketExpirationSeconds':
         type: 'Integer'
         required: true
+        description: |-
+          Number of seconds before a matchmaking ticket expires. Defaults to 300.
       'bestLatencyCalculationMethod':
         type: 'String'
         required: false
+        description: |-
+          Method used to calculate the best latency when selecting a region for the match.
       'crossplayDisabled':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this pool disables cross-platform play. Defaults to false.
       'platformGroupEnabled':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this pool enables platform grouping.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -439,10 +611,14 @@ symbols:
     id: 'ApiMatchRuleSetNameData@jv.match2.mod'
     name: 'ApiMatchRuleSetNameData'
     type: 'model'
+    description: |-
+      Name reference for a rule set.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the rule set.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -453,27 +629,39 @@ symbols:
     id: 'ApiMatchTicketRequest@jv.match2.mod'
     name: 'ApiMatchTicketRequest'
     type: 'model'
+    description: |-
+      Request body for creating a matchmaking ticket.
     fields:
       'attributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom attributes for the matchmaking ticket, passed to the match function.
       'latencies':
         type: 'Map<String, Integer>'
         required: true
+        description: |-
+          Map of region name to player latency in milliseconds, used for region selection.
       'matchPool':
         type: 'String'
         required: true
+        description: |-
+          Name of the match pool to submit this ticket to.
       'excludedSessions':
         type: 'List<String>'
         required: false
+        description: |-
+          List of game session IDs to exclude from match results, such as sessions the player recently left.
       'sessionID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this ticket.
       'storage':
         type: 'Map<String, ?>'
         required: false
         description: |-
-          leader session storage
+          Leader session storage
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -484,13 +672,19 @@ symbols:
     id: 'ApiMatchTicketResponse@jv.match2.mod'
     name: 'ApiMatchTicketResponse'
     type: 'model'
+    description: |-
+      Response returned after successfully creating a matchmaking ticket.
     fields:
       'matchTicketID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the created matchmaking ticket.
       'queueTime':
         type: 'Integer'
         required: true
+        description: |-
+          Estimated time in seconds the ticket may spend in the queue.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -501,25 +695,39 @@ symbols:
     id: 'ApiMatchTicketStatus@jv.match2.mod'
     name: 'ApiMatchTicketStatus'
     type: 'model'
+    description: |-
+      Current status of a match ticket, including match pool assignment, match result, and session details.
     fields:
       'matchFound':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the matchmaker has found a match for this ticket.
       'sessionID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session associated with the matched proposal.
       'isActive':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the match ticket is currently active in the matchmaking queue.
       'matchPool':
         type: 'String'
         required: false
+        description: |-
+          Name of the match pool where this ticket queues.
       'matchTicketID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the match ticket.
       'proposedProposal':
         type: 'ApiProposedProposal'
         required: false
+        description: |-
+          The proposed match returned once the matchmaker finds a match.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -530,10 +738,14 @@ symbols:
     id: 'ApiMatchTicketStatuses@jv.match2.mod'
     name: 'ApiMatchTicketStatuses'
     type: 'model'
+    description: |-
+      Paginated list of match ticket status records.
     fields:
       'data':
         type: 'List<ApiMatchTicketStatus>'
         required: true
+        description: |-
+          List of match ticket status records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -547,10 +759,14 @@ symbols:
     id: 'ApiNamespaceConfigList@jv.match2.mod'
     name: 'ApiNamespaceConfigList'
     type: 'model'
+    description: |-
+      List of namespace-level matchmaking configuration records.
     fields:
       'configs':
         type: 'List<ConfigmodelsNamespaceConfig>'
         required: true
+        description: |-
+          Namespace configuration entries.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -561,13 +777,19 @@ symbols:
     id: 'ApiParty@jv.match2.mod'
     name: 'ApiParty'
     type: 'model'
+    description: |-
+      A group of players queuing together as a single matchmaking unit.
     fields:
       'partyID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the party.
       'userIDs':
         type: 'List<String>'
         required: false
+        description: |-
+          List of user IDs belonging to the party.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -578,24 +800,34 @@ symbols:
     id: 'ApiPatchNamespaceConfigRequest@jv.match2.mod'
     name: 'ApiPatchNamespaceConfigRequest'
     type: 'model'
+    description: |-
+      Partial update request for namespace-level matchmaking configuration.
     fields:
       'crossPlatformNoCurrentPlatform':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to exclude the player's current platform from cross-platform matching.
       'extraPlatforms':
         type: 'List<String>'
         required: false
         description: |-
-          additional platforms that will be included in the cross_platform attribute alongside the login method
+          Extra platforms included alongside the login method in the cross-platform attribute.
       'matchAnyCommon':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to match players that share any common platform, rather than requiring an exact platform match.
       'platformGroup':
         type: 'Map<String, List<String>>'
         required: false
+        description: |-
+          Mapping of platform group names to the list of platform identifiers in each group.
       'xrayMaxWhitelistedUserCount':
         type: 'Integer'
         required: false
+        description: |-
+          Number of users whitelisted for X-Ray analytics in this namespace.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -606,16 +838,24 @@ symbols:
     id: 'ApiPlayerData@jv.match2.mod'
     name: 'ApiPlayerData'
     type: 'model'
+    description: |-
+      Player-specific data attached to a match ticket, including identity and matchmaking attributes.
     fields:
       'attributes':
         type: 'Map<String, ?>'
         required: false
+        description: |-
+          Arbitrary key-value matchmaking attributes for the player.
       'partyID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the party this player belongs to.
       'playerID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the player.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -626,10 +866,14 @@ symbols:
     id: 'ApiPlayerMetricRecord@jv.match2.mod'
     name: 'ApiPlayerMetricRecord'
     type: 'model'
+    description: |-
+      Metric record containing the count of players currently in the matchmaking queue.
     fields:
       'playerInQueue':
         type: 'Integer'
         required: true
+        description: |-
+          Number of players currently waiting in the matchmaking queue.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -640,16 +884,24 @@ symbols:
     id: 'ApiProposedProposal@jv.match2.mod'
     name: 'ApiProposedProposal'
     type: 'model'
+    description: |-
+      A proposed match returned to a player's ticket when the matchmaker finds a suitable match.
     fields:
       'backfillID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the backfill proposal, if this is a backfill match.
       'proposalID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the match proposal.
       'status':
         type: 'String'
         required: false
+        description: |-
+          Current status of the match proposal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -660,16 +912,24 @@ symbols:
     id: 'ApiRuleSetPayload@jv.match2.mod'
     name: 'ApiRuleSetPayload'
     type: 'model'
+    description: |-
+      Data for creating or updating a rule set used to configure matchmaking logic.
     fields:
       'data':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Rule set configuration data defining the matchmaking rules and criteria.
       'enableCustomMatchFunction':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to enable a custom match function for this rule set instead of the default matchmaking logic.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the rule set.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -680,16 +940,24 @@ symbols:
     id: 'ApiTeam@jv.match2.mod'
     name: 'ApiTeam'
     type: 'model'
+    description: |-
+      A team formed by the matchmaker, consisting of parties and their member players.
     fields:
       'parties':
         type: 'List<ApiParty>'
         required: false
+        description: |-
+          Parties assigned to this team.
       'teamID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the team.
       'userIDs':
         type: 'List<String>'
         required: false
+        description: |-
+          User IDs of all players on this team.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -700,31 +968,49 @@ symbols:
     id: 'ApiTicket@jv.match2.mod'
     name: 'ApiTicket'
     type: 'model'
+    description: |-
+      A matchmaking ticket representing a player or party's request to join a game session through matchmaking.
     fields:
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'latencies':
         type: 'Map<String, Integer>'
         required: false
+        description: |-
+          Map of region names to the player's measured latency in milliseconds for each region.
       'matchPool':
         type: 'String'
         required: false
+        description: |-
+          Name of the match pool where this ticket queues.
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace the ticket belongs to.
       'partySessionID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'players':
         type: 'List<ApiPlayerData>'
         required: false
+        description: |-
+          Players included in this ticket, each with their individual matchmaking attributes.
       'ticketAttributes':
         type: 'Map<String, ?>'
         required: false
+        description: |-
+          Arbitrary key-value attributes attached to the ticket for matchmaking rule evaluation.
       'ticketID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the match ticket.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -735,10 +1021,14 @@ symbols:
     id: 'ApiTicketMetricResultRecord@jv.match2.mod'
     name: 'ApiTicketMetricResultRecord'
     type: 'model'
+    description: |-
+      Metric record for a match ticket, containing queue time statistics.
     fields:
       'queueTime':
         type: 'Integer'
         required: true
+        description: |-
+          Total time the ticket spent in the matchmaking queue, in seconds.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -749,19 +1039,29 @@ symbols:
     id: 'ConfigEnvironmentVariable@jv.match2.mod'
     name: 'ConfigEnvironmentVariable'
     type: 'model'
+    description: |-
+      An environment variable used to configure the service, including its name, default value, and current effective value.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the environment variable.
       'actualValue':
         type: 'String'
         required: false
+        description: |-
+          The effective value of the environment variable as resolved at runtime.
       'defaultValue':
         type: 'String'
         required: false
+        description: |-
+          The default value of the environment variable when not explicitly set.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of what this environment variable controls.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -772,25 +1072,39 @@ symbols:
     id: 'ConfigmodelsNamespaceConfig@jv.match2.mod'
     name: 'ConfigmodelsNamespaceConfig'
     type: 'model'
+    description: |-
+      Namespace-level configuration for cross-platform matchmaking behavior.
     fields:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
       'xrayMaxWhitelistedUserCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of users whitelisted for X-Ray analytics in this namespace.
       'crossPlatformNoCurrentPlatform':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to exclude the player's current platform from cross-platform matching.
       'extraPlatforms':
         type: 'List<String>'
         required: false
+        description: |-
+          Extra platforms included alongside the login method in the cross-platform attribute.
       'matchAnyCommon':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to match players that share any common platform, rather than requiring an exact platform match.
       'platformGroup':
         type: 'Map<String, List<String>>'
         required: false
+        description: |-
+          Mapping of platform group names to the list of platform identifiers in each group.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -801,10 +1115,14 @@ symbols:
     id: 'LogconfigConfiguration@jv.match2.mod'
     name: 'LogconfigConfiguration'
     type: 'model'
+    description: |-
+      Logging configuration for the service.
     fields:
       'logLevel':
         type: 'String'
         required: false
+        description: |-
+          Severity level threshold for log messages. Valid values: trace, debug, info, warning, error, fatal, panic.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -815,34 +1133,50 @@ symbols:
     id: 'MatchmakerMatchTicketRecord@jv.match2.mod'
     name: 'MatchmakerMatchTicketRecord'
     type: 'model'
+    description: |-
+      Persistent record of a match ticket stored by the matchmaker, including its current state and associated session.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'expiredAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the ticket expires. Format: ISO 8601 (RFC 3339).
       'isActive':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the ticket is currently active in the matchmaking queue.
       'partySessionID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'proposedProposal':
         type: 'MatchmakerProposedProposal'
         required: true
       'sessionID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the game session assigned once the matchmaker finds a match.
       'ticket':
         type: 'MatchmakerTicket'
         required: true
       'ticketID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the match ticket.
       'uniqueTicketID':
         type: 'String'
         required: true
+        description: |-
+          System-generated globally unique identifier for the ticket, distinct from the user-facing ticket ID.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -853,13 +1187,19 @@ symbols:
     id: 'MatchmakerParty@jv.match2.mod'
     name: 'MatchmakerParty'
     type: 'model'
+    description: |-
+      A group of players queuing together as a single matchmaking unit, as tracked by the matchmaker.
     fields:
       'partyID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the party.
       'userIDs':
         type: 'List<String>'
         required: false
+        description: |-
+          List of user IDs belonging to the party.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -870,16 +1210,24 @@ symbols:
     id: 'MatchmakerProposedProposal@jv.match2.mod'
     name: 'MatchmakerProposedProposal'
     type: 'model'
+    description: |-
+      A proposed match as tracked internally by the matchmaker, including backfill and proposal identifiers.
     fields:
       'backfillID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the backfill proposal, if this is a backfill match.
       'proposalID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the match proposal.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the match proposal.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -890,16 +1238,24 @@ symbols:
     id: 'MatchmakerTeam@jv.match2.mod'
     name: 'MatchmakerTeam'
     type: 'model'
+    description: |-
+      A team formed by the matchmaker, as tracked in the matchmaker's internal record.
     fields:
       'parties':
         type: 'List<MatchmakerParty>'
         required: false
+        description: |-
+          Parties assigned to this team.
       'teamID':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the team.
       'userIDs':
         type: 'List<String>'
         required: false
+        description: |-
+          User IDs of all players on this team.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -910,52 +1266,82 @@ symbols:
     id: 'MatchmakerTicket@jv.match2.mod'
     name: 'MatchmakerTicket'
     type: 'model'
+    description: |-
+      Internal matchmaker representation of a match ticket, containing full state used during the matching process.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'excludedSessions':
         type: 'List<String>'
         required: true
+        description: |-
+          Session IDs the matchmaker must not place this ticket into.
       'isActive':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the ticket is currently active in the matchmaking queue.
       'isPivot':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this ticket is the pivot ticket driving the current match attempt.
       'isSinglePlay':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this ticket is for a single-play session that does not allow rejoining.
       'latencies':
         type: 'Map<String, Integer>'
         required: true
+        description: |-
+          Map of region names to the player's measured latency in milliseconds for each region.
       'matchPool':
         type: 'String'
         required: true
+        description: |-
+          Name of the match pool where this ticket queues.
       'matchedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp of match completion. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the ticket belongs to.
       'partySessionID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'players':
         type: 'List<PlayerPlayerData>'
         required: true
+        description: |-
+          Players included in this ticket, each with their individual matchmaking attributes.
       'proposedProposal':
         type: 'MatchmakerProposedProposal'
         required: true
       'ticketAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Arbitrary key-value attributes attached to the ticket for matchmaking rule evaluation.
       'ticketID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the match ticket.
       'ticketInformation':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Supplemental metadata about the ticket used internally by the matchmaker.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -966,37 +1352,59 @@ symbols:
     id: 'ModelsConfiguration@jv.match2.mod'
     name: 'ModelsConfiguration'
     type: 'model'
+    description: |-
+      Game session configuration defining player limits, timeouts, joinability, and server deployment settings.
     fields:
       'clientVersion':
         type: 'String'
         required: true
+        description: |-
+          Lowest client version that can join the session.
       'deployment':
         type: 'String'
         required: true
+        description: |-
+          Deployment configuration name used to provision the dedicated server.
       'inactiveTimeout':
         type: 'Integer'
         required: true
+        description: |-
+          Duration in seconds before an inactive session is automatically terminated.
       'inviteTimeout':
         type: 'Integer'
         required: true
+        description: |-
+          Duration in seconds before an unanswered session invite expires.
       'joinability':
         type: 'String'
         required: true
+        description: |-
+          Joinability setting controlling who can join the session.
       'maxPlayers':
         type: 'Integer'
         required: true
+        description: |-
+          Player cap for the session.
       'minPlayers':
         type: 'Integer'
         required: true
+        description: |-
+          Number of players required to start the session.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the session configuration template.
       'requestedRegions':
         type: 'List<String>'
         required: true
+        description: |-
+          Preferred regions for dedicated server allocation, in priority order.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Session type determining the server provisioning model.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1007,22 +1415,32 @@ symbols:
     id: 'ModelsDSInformation@jv.match2.mod'
     name: 'ModelsDSInformation'
     type: 'model'
+    description: |-
+      Dedicated server allocation information for a game session, including server details and provisioning status.
     fields:
       'minPlayers':
         type: 'Integer'
         required: true
+        description: |-
+          Number of players required before the system provisions the dedicated server.
       'requestedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp of the dedicated server request. Format: ISO 8601 (RFC 3339).
       'requestedRegions':
         type: 'List<String>'
         required: true
+        description: |-
+          Preferred regions for dedicated server allocation, in priority order.
       'server':
         type: 'ModelsServer'
         required: true
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current provisioning status of the dedicated server.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1033,55 +1451,85 @@ symbols:
     id: 'ModelsGameSession@jv.match2.mod'
     name: 'ModelsGameSession'
     type: 'model'
+    description: |-
+      A game session created after a successful match, containing team assignments, server details, and session state.
     fields:
       'attributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Arbitrary key-value attributes for the session, used to store custom game data.
       'backfillTicketID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the active backfill ticket, if backfill is in progress for this session.
       'configuration':
         type: 'ModelsConfiguration'
         required: true
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp of game session creation. Format: ISO 8601 (RFC 3339).
       'dsInformation':
         type: 'ModelsDSInformation'
         required: true
       'gameMode':
         type: 'String'
         required: true
+        description: |-
+          Game mode for this session.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the game session.
       'isFull':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the session has reached its player capacity.
       'joinType':
         type: 'String'
         required: true
+        description: |-
+          Join type determining how players can enter the session.
       'leaderID':
         type: 'String'
         required: true
+        description: |-
+          User ID of the session leader.
       'matchPool':
         type: 'String'
         required: true
+        description: |-
+          Name of the match pool that created this session.
       'members':
         type: 'List<ModelsUser>'
         required: true
+        description: |-
+          Current members in the game session.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the game session belongs to.
       'teams':
         type: 'List<MatchmakerTeam>'
         required: true
+        description: |-
+          Teams formed by the matchmaker for this session.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the game session was last updated. Format: ISO 8601 (RFC 3339).
       'version':
         type: 'Integer'
         required: true
+        description: |-
+          Optimistic-lock version number, incremented on each update.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1092,19 +1540,29 @@ symbols:
     id: 'ModelsPagination@jv.match2.mod'
     name: 'ModelsPagination'
     type: 'model'
+    description: |-
+      Cursor-based pagination metadata for navigating large result sets.
     fields:
       'first':
         type: 'String'
         required: true
+        description: |-
+          Cursor pointing to the first page of results.
       'last':
         type: 'String'
         required: true
+        description: |-
+          Cursor pointing to the last page of results.
       'next':
         type: 'String'
         required: true
+        description: |-
+          Cursor for the next page of results. Empty when on the last page.
       'previous':
         type: 'String'
         required: true
+        description: |-
+          Cursor for the previous page of results. Empty when on the first page.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1115,13 +1573,19 @@ symbols:
     id: 'ModelsPlayFeatureFlag@jv.match2.mod'
     name: 'ModelsPlayFeatureFlag'
     type: 'model'
+    description: |-
+      Feature flags controlling automatic match cancellation behavior for a namespace.
     fields:
       'enableAUTOCANCELMATCHUSERDISCONNECT':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to automatically cancel a match when a player disconnects.
       'enableAUTOCANCELMATCHUSERLEAVE':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to automatically cancel a match when a player leaves the session.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1132,58 +1596,94 @@ symbols:
     id: 'ModelsServer@jv.match2.mod'
     name: 'ModelsServer'
     type: 'model'
+    description: |-
+      Dedicated server instance details, including network address, deployment configuration, and current status.
     fields:
       'alternateIps':
         type: 'List<String>'
         required: true
+        description: |-
+          Alternate IP addresses for the server.
       'customAttribute':
         type: 'String'
         required: true
+        description: |-
+          Custom attribute string set on the server at provisioning time.
       'deployment':
         type: 'String'
         required: true
+        description: |-
+          Deployment configuration name used to provision this server.
       'gameVersion':
         type: 'String'
         required: true
+        description: |-
+          Game version running on the server.
       'imageVersion':
         type: 'String'
         required: true
+        description: |-
+          Container image version used to run the server.
       'ip':
         type: 'String'
         required: true
+        description: |-
+          Primary IP address of the server.
       'isOverrideGameVersion':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the game version on this server overrides the default deployment version.
       'lastUpdate':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the server record was last updated. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the server belongs to.
       'podName':
         type: 'String'
         required: true
+        description: |-
+          Kubernetes pod name for the dedicated server instance.
       'port':
         type: 'Integer'
         required: true
+        description: |-
+          Primary network port the server listens on.
       'ports':
         type: 'Map<String, Integer>'
         required: true
+        description: |-
+          Map of named port labels to port numbers exposed by the server.
       'protocol':
         type: 'String'
         required: true
+        description: |-
+          Network protocol used by the server.
       'provider':
         type: 'String'
         required: true
+        description: |-
+          Cloud or infrastructure provider hosting the server.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Deployment region hosting the server.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session this server is hosting.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current operational status of the dedicated server.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1194,28 +1694,44 @@ symbols:
     id: 'ModelsUser@jv.match2.mod'
     name: 'ModelsUser'
     type: 'model'
+    description: |-
+      A user member within a game session, including their platform identity and session status.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user.
       'platformID':
         type: 'String'
         required: true
+        description: |-
+          Third-party platform identifier.
       'platformUserID':
         type: 'String'
         required: true
+        description: |-
+          User identifier on the third-party platform.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current session status of the user.
       'statusV2':
         type: 'String'
         required: true
+        description: |-
+          Current session status of the user, using the v2 status schema.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the user's session record was last updated. Format: ISO 8601 (RFC 3339).
       'previousStatus':
         type: 'String'
         required: false
+        description: |-
+          The user's session status before the most recent status change.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1226,10 +1742,14 @@ symbols:
     id: 'ModelsXRayConfigHttpResponse@jv.match2.mod'
     name: 'ModelsXRayConfigHttpResponse'
     type: 'model'
+    description: |-
+      X-Ray analytics configuration response, including the list of whitelisted users.
     fields:
       'whitelistedUsers':
         type: 'List<String>'
         required: true
+        description: |-
+          User IDs whitelisted to receive X-Ray analytics data.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1240,10 +1760,14 @@ symbols:
     id: 'ModelsXRayConfigHttpUpdateRequest@jv.match2.mod'
     name: 'ModelsXRayConfigHttpUpdateRequest'
     type: 'model'
+    description: |-
+      Request body for updating X-Ray analytics configuration.
     fields:
       'whitelistedUsers':
         type: 'List<String>'
         required: true
+        description: |-
+          User IDs to whitelist for X-Ray analytics data.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1254,19 +1778,29 @@ symbols:
     id: 'PlayerPlayerData@jv.match2.mod'
     name: 'PlayerPlayerData'
     type: 'model'
+    description: |-
+      Player-specific data used by the matchmaker, including identity, party assignment, and matchmaking attributes.
     fields:
       'attributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Arbitrary key-value matchmaking attributes for the player.
       'partyID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the party this player belongs to.
       'platformID':
         type: 'String'
         required: true
+        description: |-
+          Third-party platform identifier.
       'playerID':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the player.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1277,13 +1811,19 @@ symbols:
     id: 'ResponseError@jv.match2.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error returned when a request fails.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
+        description: |-
+          Numeric error code identifying the specific failure condition.
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.match2.models.*;'
@@ -1299,15 +1839,13 @@ symbols:
     name: 'AcceptBackfill'
     type: 'function'
     description: |-
-      Accept backfill proposal.
-      Field **acceptedTicketIds** can be used to accept specific tickets within a backfill proposal. If the ticketIDs are not mentioned in this field, those tickets will be rejected and reactivated for future proposals.
-      If **acceptedTicketIds** is nil or not specified, then all tickets in the proposal will be accepted.
+      Accepts a backfill proposal for the specified backfill ticket. Use **acceptedTicketIds** to selectively accept specific tickets; the matchmaker rejects and reactivates any unlisted tickets for future proposals. Omit **acceptedTicketIds** or leave it nil to accept all tickets in the proposal.
     arguments:
       'backfillID':
         type: 'String'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket whose proposal to accept.
       'body':
         type: 'ApiBackFillAcceptRequest'
         required: true
@@ -1315,7 +1853,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGameSession'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1358,7 +1896,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1394,7 +1932,7 @@ symbols:
     name: 'AdminGetAllConfigV1'
     type: 'function'
     description: |-
-      Get matchmaking config of all namespaces. Will only return namespace configs than have been updated.
+      Lists matchmaking configurations across all namespaces. Only includes namespaces with a custom configuration applied.
     return_type: 'ApiNamespaceConfigList'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1428,13 +1966,13 @@ symbols:
     name: 'AdminGetConfigV1'
     type: 'function'
     description: |-
-      Get matchmaking config of a namespaces.
+      Returns the matchmaking configuration for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ConfigmodelsNamespaceConfig'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1469,7 +2007,7 @@ symbols:
     name: 'AdminGetLogConfig'
     type: 'function'
     description: |-
-      Get Log Configuration.
+      Returns the log configuration for the service.
     return_type: 'LogconfigConfiguration'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1502,25 +2040,23 @@ symbols:
     name: 'AdminGetMatchPoolTickets'
     type: 'function'
     description: |-
-      Get tickets in queue for a specific match pool
-
-      Result: number of tickets and list of ticket detail in a match pool.
+      Retrieves the current tickets in the matchmaking queue for a match pool. Returns the count and details for each queued ticket. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
       'pool':
         type: 'String'
         required: true
@@ -1565,13 +2101,13 @@ symbols:
     name: 'AdminGetPlayFeatureFlag'
     type: 'function'
     description: |-
-      Get matchmaking Play Feature Flag.
+      Returns the matchmaking play feature flag for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsPlayFeatureFlag'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1607,13 +2143,13 @@ symbols:
     name: 'AdminGetXRayConfig'
     type: 'function'
     description: |-
-      Get XRay config
+      Retrieves the X-Ray analytics configuration for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsXRayConfigHttpResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1649,7 +2185,7 @@ symbols:
     name: 'AdminPatchConfigV1'
     type: 'function'
     description: |-
-      Patch update matchmaking config of a namespaces. Partially update matchmaking config, will only update value that defined on the request.
+      Partially updates the matchmaking configuration for the namespace. Only fields included in the update take effect; omitted fields are left unchanged.
     arguments:
       'body':
         type: 'ApiPatchNamespaceConfigRequest'
@@ -1658,7 +2194,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ConfigmodelsNamespaceConfig'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1694,7 +2230,7 @@ symbols:
     name: 'AdminPatchUpdateLogConfig'
     type: 'function'
     description: |-
-      Update Log Configuration.
+      Updates the log configuration for the service.
     arguments:
       'body':
         type: 'LogconfigConfiguration'
@@ -1734,61 +2270,58 @@ symbols:
     name: 'AdminQueryBackfill'
     type: 'function'
     description: |-
-      Admin Query backfill ticket.
-
-      Supports filtering by session ID, match pool, time range, active status, player ID, and region.
-      Use pagination parameters offset and limit to control result size.
+      Queries backfill tickets in the namespace. Supports filtering by active status, match pool, time range, session ID, player ID, and region. Pagination is offset-based using the limit and offset parameters.
     arguments:
       'fromTime':
         type: 'String'
         required: false
         description: |-
-          beginning of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
+          Beginning of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
       'isActive':
         type: 'Boolean'
         required: false
         description: |-
-          backfill isActive flag
+          Whether to filter to only active backfill tickets. Omit to return both active and inactive.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit of the returned data
+          Number of results to return
       'matchPool':
         type: 'String'
         required: false
         description: |-
-          ticket match pool
+          Name of the match pool to filter backfill tickets by.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset of the data
+          Number of results to skip for pagination
       'playerID':
         type: 'String'
         required: false
         description: |-
-          player ID of the backfilled session (WARNING: slow)
+          Player ID of the backfilled session (WARNING: slow)
       'region':
         type: 'String'
         required: false
         description: |-
-          preferred region of the backfilled session (WARNING: slow)
+          Preferred region of the backfilled session (WARNING: slow)
       'sessionID':
         type: 'String'
         required: false
         description: |-
-          backfill Session ID
+          Unique identifier of the backfill session to filter by.
       'toTime':
         type: 'String'
         required: false
         description: |-
-          end of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
+          End of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
     return_type: 'ApiListBackfillQueryResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1831,7 +2364,7 @@ symbols:
     name: 'AdminUpdateXRayConfig'
     type: 'function'
     description: |-
-      Admin update XRay config
+      Updates the X-Ray analytics configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsXRayConfigHttpUpdateRequest'
@@ -1840,7 +2373,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1877,7 +2410,7 @@ symbols:
     name: 'AdminUpsertPlayFeatureFlag'
     type: 'function'
     description: |-
-      Upsert matchmaking Play Feature Flag.
+      Creates or updates the play feature flag configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsPlayFeatureFlag'
@@ -1886,7 +2419,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsPlayFeatureFlag'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1923,7 +2456,7 @@ symbols:
     name: 'CreateBackfill'
     type: 'function'
     description: |-
-      Create backfill ticket.
+      Creates a backfill ticket for the specified namespace.
     arguments:
       'body':
         type: 'ApiBackFillCreateRequest'
@@ -1932,7 +2465,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiBackfillCreateResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1976,7 +2509,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2015,21 +2548,18 @@ symbols:
     description: |-
       Creates a new matchmaking pool.
 
-      A pool is isolated from other pools (i.e. tickets may be matched with other tickets in the same pool, but not with tickets in other pools).
-      Each pool has its own matchmaking rules and/or logic.
+      A pool operates independently of other pools â tickets only match with other tickets in the same pool. Each pool has its own matchmaking rules and logic.
 
-      ticket_expiration_seconds and backfill_ticket_expiration_seconds will be set to 300 seconds (5 minutes) by default if not filled.
+      `ticket_expiration_seconds` and `backfill_ticket_expiration_seconds` default to 300 seconds (5 minutes) if not provided.
 
-      Match Function holds information about the name of the match logic server that matchmaking can refers to. By default we provide ("default" and "basic").
-      Match Function will be used as reference value for Match Function Overrides if not set.
-      In case Customer would like to use matchmaking service default match logic, then specify it in "match_function_overrides".
-      This sample configuration will let matchmaking service will use "default" match logic for make matches, while validation will hit both "default" and "custom" match logics.
-      e.g.
+      Match Function specifies the name of the match logic server that matchmaking refers to. By default, "default" and "basic" are available. Match Function serves as the reference value for Match Function Overrides when not explicitly set.
+
+      To use the matchmaking service default match logic, specify it in match_function_overrides. Example:
       {
       "match_function": "custom",
       "match_function_overrides": {
-      "validation": []{"default","custom"},
-      "make_matches": "default",
+      "validation": ["default","custom"],
+      "make_matches": "default"
       }
       }
     arguments:
@@ -2040,7 +2570,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2080,8 +2610,8 @@ symbols:
       Creates a new request for matchmaking.
 
       Cross Platform: Allow player to play game with "all" registered platforms.
-      1. Cross Platform can be enabled through session service or create match ticket.
-      a. via ticket: specify several cross_platform on create match ticket attributes. **[DEPRECATED]** client should not send from attribute `cross_platform` will be populated from backend
+      1. You can enable Cross Platform through session service or create match ticket.
+      a. via ticket: specify several cross_platform on create match ticket attributes. **[DEPRECATED]** client should not send from attribute; the backend populates `cross_platform` automatically.
       This value will override player attributes in session service. e.g. cross_platform:[xbox,psn,steam]
       b. via session service: set player/party cross_platform attributes.
       c. Enable match options ruleset with name cross_platform and type "all".
@@ -2107,8 +2637,8 @@ symbols:
       3. When matchpool `crossplay_disabled=false`
       * request attribute cross_platform is empty **[Recommended]**:
       * Matchmaking will consider Party leader `crossplayEnabled` preference or Session attribute `crossplayEnabled` preference.
-      * When `crossplayEnabled=true` `cross_platforms` attributes will be populated from [active login methods](/iam/apidocs/#/Third%20Party%20Credential/RetrieveAllActiveThirdPartyLoginPlatformCredentialPublicV3) otherwise it will set to leader current platform
-      * When `crossplayEnabled=false` `cross_platforms` attributes will be set to user's currentPlatform
+      * When `crossplayEnabled=true` matchmaking populates `cross_platforms` attributes from [active login methods](/iam/apidocs/#/Third%20Party%20Credential/RetrieveAllActiveThirdPartyLoginPlatformCredentialPublicV3), otherwise it sets them to the leader's current platform.
+      * When `crossplayEnabled=false` matchmaking sets `cross_platforms` attributes to the user's currentPlatform.
       * request attribute cross_platform is not empty **[Not Recommended]**:
       * Cross Platform can be disabled with specify only ONE cross_platform. Current matchmaking use this behavior. e.g. cross_platform:[xbox]
       * Multiple cross_platform values is considered to be crossplay enabled
@@ -2123,7 +2653,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiMatchTicketResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2160,14 +2690,13 @@ symbols:
     name: 'CreateRuleSet'
     type: 'function'
     description: |-
-      Creates a new rules set.
+      Creates a new rule set.
 
-      A rule set has a name and contains arbitrary data which is meaningful to some particular match function(s)
-      The name is used for a match pool to select the ruleset data that should be sent to the match function when matchmaking in that pool.
+      A rule set has a name and contains arbitrary data meaningful to one or more match functions. A match pool uses the name to select the rule set data to send to the match function when matchmaking in that pool.
 
-      To use custom rules set please set enable_custom_match_function=true. Default (false).
+      To use a custom rule set, set enable_custom_match_function=true. Default: false.
 
-      When custom enable_custom_match_function=true, the ruleset will only validate if the rule is valid json.
+      When enable_custom_match_function=true, the rule set only checks whether the rule is valid JSON.
     arguments:
       'body':
         type: 'ApiRuleSetPayload'
@@ -2176,7 +2705,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2213,18 +2742,18 @@ symbols:
     name: 'DeleteBackfill'
     type: 'function'
     description: |-
-      Delete backfill ticket.
+      Deletes an existing backfill ticket.
     arguments:
       'backfillID':
         type: 'String'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2265,12 +2794,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          name of the match function
+          Name of the match function
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2313,7 +2842,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -2361,7 +2890,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ticketid':
         type: 'String'
         required: true
@@ -2409,7 +2938,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'String'
         required: true
@@ -2451,7 +2980,7 @@ symbols:
     name: 'EnvironmentVariableList'
     type: 'function'
     description: |-
-      List environment variables.
+      Lists all environment variables available to the service.
     return_type: 'ApiListEnvironmentVariablesResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2485,18 +3014,18 @@ symbols:
     name: 'GetBackfill'
     type: 'function'
     description: |-
-      Get backfill ticket by ID
+      Returns a backfill ticket by its ID.
     arguments:
       'backfillID':
         type: 'String'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiBackfillGetResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2531,21 +3060,18 @@ symbols:
     name: 'GetBackfillProposal'
     type: 'function'
     description: |-
-      Get backfill proposal for the given session.
-
-      Returns the current pending backfill proposal associated with the session ID.
-      Returns 404 if no proposal exists for the session.
+      Returns the current backfill proposal for the specified namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'sessionID':
         type: 'String'
         required: true
         description: |-
-          Session ID information
+          Unique identifier of the game session to retrieve a backfill proposal for.
     return_type: 'ApiBackfillProposalResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2580,6 +3106,8 @@ symbols:
     id: 'GetHealthcheckInfo@jv.match2.fun'
     name: 'GetHealthcheckInfo'
     type: 'function'
+    description: |-
+      Checks whether the Match2 service is running and reachable. Returns a 200 response with no body when healthy.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2608,6 +3136,8 @@ symbols:
     id: 'GetHealthcheckInfoV1@jv.match2.fun'
     name: 'GetHealthcheckInfoV1'
     type: 'function'
+    description: |-
+      Checks whether the Match2 service is running and reachable. Returns a 200 response with no body when healthy.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2638,28 +3168,28 @@ symbols:
     name: 'GetMyMatchTickets'
     type: 'function'
     description: |-
-      Get my match tickets.
+      Retrieves matchmaking tickets belonging to the current user. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit of the returned data
+          Number of results to return
       'matchPool':
         type: 'String'
         required: false
         description: |-
-          ticket match pool
+          Name of the match pool to filter tickets by.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset of the data
+          Number of results to skip for pagination
     return_type: 'ApiMatchTicketStatuses'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2698,13 +3228,13 @@ symbols:
     name: 'GetPlayerMetric'
     type: 'function'
     description: |-
-      Get player metric for a specific match pool
+      Returns player metrics for the specified match pool.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -2747,18 +3277,18 @@ symbols:
     name: 'MatchFunctionGet'
     type: 'function'
     description: |-
-      Get custom match function by name.
+      Returns a custom match function by its name.
     arguments:
       'name':
         type: 'String'
         required: true
         description: |-
-          name of the custom match function
+          Name of the custom match function
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiMatchFunctionConfig'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2795,23 +3325,23 @@ symbols:
     name: 'MatchFunctionList'
     type: 'function'
     description: |-
-      List existing match functions.
+      Lists match functions registered in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'ApiListMatchFunctionsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2849,14 +3379,13 @@ symbols:
     name: 'MatchPoolDetails'
     type: 'function'
     description: |-
-      Get details for a specific match pool, including its configuration such as match function,
-      ticket expiration, ruleset, and backfill settings.
+      Returns configuration and details for the specified match pool.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -2898,13 +3427,13 @@ symbols:
     name: 'MatchPoolList'
     type: 'function'
     description: |-
-      List matchmaking pools.
+      Lists matchmaking pools in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'name':
         type: 'String'
         required: false
@@ -2914,12 +3443,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'ApiListMatchPoolsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2958,15 +3487,13 @@ symbols:
     name: 'MatchPoolMetric'
     type: 'function'
     description: |-
-      Get metric for a specific match pool
-
-      Result: queueTime in seconds
+      Returns metrics for the specified match pool. The result includes queueTime in seconds.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -3008,19 +3535,18 @@ symbols:
     name: 'MatchTicketDetails'
     type: 'function'
     description: |-
-      Get details for a specific match ticket, including its current matching status and
-      the session ID if a match has been found.
+      Returns the details of the specified matchmaking ticket.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ticketid':
         type: 'String'
         required: true
         description: |-
-          id of the ticket to get the status of
+          Id of the ticket to get the status of
     return_type: 'ApiMatchTicketStatus'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3057,10 +3583,7 @@ symbols:
     name: 'PostMatchErrorMetric'
     type: 'function'
     description: |-
-      Post metrics for external flow failure in a specific match pool.
-
-      Records an external match error metric for the given match pool. Used to track failures
-      from custom (gRPC) match functions during the matchmaking process.
+      Records metrics for an external flow failure in the specified match pool.
     arguments:
       'body':
         type: 'ApiExternalFailureMetricRecord'
@@ -3069,7 +3592,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -3113,13 +3636,13 @@ symbols:
     name: 'PublicGetPlayerMetric'
     type: 'function'
     description: |-
-      Public get player metric for a specific match pool
+      Returns player metrics for the specified match pool.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -3162,13 +3685,13 @@ symbols:
     name: 'RejectBackfill'
     type: 'function'
     description: |-
-      Reject backfill proposal
+      Rejects the current backfill proposal for the specified namespace.
     arguments:
       'backfillID':
         type: 'String'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket whose proposal to reject.
       'body':
         type: 'ApiBackFillRejectRequest'
         required: true
@@ -3176,7 +3699,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3212,14 +3735,13 @@ symbols:
     name: 'RuleSetDetails'
     type: 'function'
     description: |-
-      Get details for a specific rule set, including its name and the rule data used to
-      configure matchmaking logic.
+      Returns the configuration and details for the specified rule set.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'String'
         required: true
@@ -3261,13 +3783,13 @@ symbols:
     name: 'RuleSetList'
     type: 'function'
     description: |-
-      List rule sets.
+      Lists rule sets registered in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'name':
         type: 'String'
         required: false
@@ -3277,12 +3799,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'ApiListRuleSetsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3321,7 +3843,7 @@ symbols:
     name: 'UpdateMatchFunction'
     type: 'function'
     description: |-
-      Update existing matchmaking function.
+      Updates an existing matchmaking function.
     arguments:
       'body':
         type: 'ApiMatchFunctionRequest'
@@ -3330,12 +3852,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          name of the match function
+          Name of the match function
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiMatchFunctionConfig'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3375,18 +3897,16 @@ symbols:
     description: |-
       Updates an existing matchmaking pool.
 
-      ticket_expiration_seconds and backfill_ticket_expiration_seconds will be set to 300 seconds (5 minutes) by default if not filled.
+      ticket_expiration_seconds and backfill_ticket_expiration_seconds default to 300 seconds (5 minutes) if not provided.
 
-      Match Function holds information about the name of the match logic server that matchmaking can refers to. By default we provide ("default" and "basic").
-      Match Function will be used as reference value for Match Function Overrides if not set.
-      In case Customer would like to use matchmaking service default match logic, then specify it in "match_function_overrides".
-      This sample configuration will let matchmaking service will use "default" match logic for make matches, while validation will hit both "default" and "custom" match logics.
-      e.g.
+      Match Function specifies the name of the match logic server that matchmaking refers to. By default, "default" and "basic" are available. Match Function serves as the reference value for Match Function Overrides when not explicitly set.
+
+      To use the matchmaking service default match logic, specify it in match_function_overrides. Example:
       {
       "match_function": "custom",
       "match_function_overrides": {
-      "validation": []{"default","custom"},
-      "make_matches": "default",
+      "validation": ["default","custom"],
+      "make_matches": "default"
       }
       }
     arguments:
@@ -3397,7 +3917,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'String'
         required: true
@@ -3442,9 +3962,9 @@ symbols:
     description: |-
       Updates an existing matchmaking rule set.
 
-      To use custom rules set please set enable_custom_match_function=true. Default (false).
+      To use a custom rule set, set enable_custom_match_function=true. Default: false.
 
-      When custom enable_custom_match_function=true, the ruleset will only validate if the rule is valid json.
+      When enable_custom_match_function=true, the rule set only checks whether the rule is valid JSON.
     arguments:
       'body':
         type: 'ApiRuleSetPayload'
@@ -3453,7 +3973,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'String'
         required: true
@@ -3495,6 +4015,8 @@ symbols:
     id: 'VersionCheckHandler@jv.match2.fun'
     name: 'VersionCheckHandler'
     type: 'function'
+    description: |-
+      Returns the current version of the Match2 service.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'

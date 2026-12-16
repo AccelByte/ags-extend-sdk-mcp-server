@@ -5,10 +5,14 @@ symbols:
     id: 'ApiAccountCreateRequest@cs.ams.mod'
     name: 'ApiAccountCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating an AMS account.
     fields:
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name for the new AMS account.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -20,19 +24,27 @@ symbols:
     id: 'ApiAccountCreateResponse@cs.ams.mod'
     name: 'ApiAccountCreateResponse'
     type: 'model'
+    description: |-
+      AMS account details returned after account creation.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'Limits':
         type: 'ApiAccountLimits'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name for the AMS account.
       'Namespaces':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -44,22 +56,34 @@ symbols:
     id: 'ApiAccountLimits@cs.ams.mod'
     name: 'ApiAccountLimits'
     type: 'model'
+    description: |-
+      Limits and quotas configured for an AMS account.
     fields:
       'AllowedNodeClasses':
         type: 'List<string>'
         required: false
+        description: |-
+          Node classes the account can use for fleets.
       'AllowedRegions':
         type: 'List<string>'
         required: false
+        description: |-
+          Regions the account can use for fleets and services.
       'FleetCount':
         type: 'int'
         required: false
+        description: |-
+          Fleet limit for the account.
       'FleetVmCount':
         type: 'int'
         required: false
+        description: |-
+          Fleet virtual machine limit for the account.
       'ImageStorageQuotaBytes':
         type: 'long'
         required: false
+        description: |-
+          Image storage quota for the account, in bytes.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -71,10 +95,14 @@ symbols:
     id: 'ApiAccountLinkRequest@cs.ams.mod'
     name: 'ApiAccountLinkRequest'
     type: 'model'
+    description: |-
+      Request body for linking an AMS account to a namespace.
     fields:
       'Token':
         type: 'string'
         required: true
+        description: |-
+          Link token used to associate the account with the namespace.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -86,19 +114,27 @@ symbols:
     id: 'ApiAccountLinkResponse@cs.ams.mod'
     name: 'ApiAccountLinkResponse'
     type: 'model'
+    description: |-
+      AMS account details returned after linking an account to a namespace.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'Limits':
         type: 'ApiAccountLimits'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name for the AMS account.
       'Namespaces':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -110,10 +146,14 @@ symbols:
     id: 'ApiAccountLinkTokenResponse@cs.ams.mod'
     name: 'ApiAccountLinkTokenResponse'
     type: 'model'
+    description: |-
+      Link token returned for associating an AMS account with a namespace.
     fields:
       'Token':
         type: 'string'
         required: true
+        description: |-
+          Link token used to associate the account with the namespace.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -125,19 +165,27 @@ symbols:
     id: 'ApiAccountResponse@cs.ams.mod'
     name: 'ApiAccountResponse'
     type: 'model'
+    description: |-
+      AMS account details associated with the namespace.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'Limits':
         type: 'ApiAccountLimits'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name for the AMS account.
       'Namespaces':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -149,10 +197,14 @@ symbols:
     id: 'ApiAMSRegionsResponse@cs.ams.mod'
     name: 'ApiAMSRegionsResponse'
     type: 'model'
+    description: |-
+      Available AMS regions returned by the service.
     fields:
       'Regions':
         type: 'List<string>'
         required: false
+        description: |-
+          List of region identifiers available for AMS fleets and services.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -164,13 +216,19 @@ symbols:
     id: 'ApiArtifactListResponse@cs.ams.mod'
     name: 'ApiArtifactListResponse'
     type: 'model'
+    description: |-
+      List of artifacts returned by the artifact query.
     fields:
       'Data':
         type: 'List<ApiArtifactResponse>'
         required: true
+        description: |-
+          Artifacts that match the requested filters.
       'TotalData':
         type: 'int'
         required: true
+        description: |-
+          Total number of matching artifacts.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -182,46 +240,70 @@ symbols:
     id: 'ApiArtifactResponse@cs.ams.mod'
     name: 'ApiArtifactResponse'
     type: 'model'
+    description: |-
+      Artifact details returned by the artifact APIs.
     fields:
       'ArtifactType':
         type: 'string'
         required: true
+        description: |-
+          Artifact type collected for the dedicated server.
       'CreatedOn':
         type: 'DateTime'
         required: true
       'DsId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the dedicated server associated with the artifact.
       'ExpiresOn':
         type: 'DateTime'
         required: true
       'Filename':
         type: 'string'
         required: true
+        description: |-
+          Filename of the stored artifact.
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the artifact.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the artifact.
       'ImageId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image associated with the artifact.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace that owns the artifact.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the system collected the artifact.
       'SizeBytes':
         type: 'long'
         required: true
+        description: |-
+          Artifact size in bytes.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the artifact.
       'Reason':
         type: 'string'
         required: false
+        description: |-
+          Reason the system collected or generated the artifact.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -233,13 +315,19 @@ symbols:
     id: 'ApiArtifactSamplingRule@cs.ams.mod'
     name: 'ApiArtifactSamplingRule'
     type: 'model'
+    description: |-
+      Sampling rule that controls whether the system collects an artifact type and at what rate.
     fields:
       'Collect':
         type: 'bool'
         required: true
+        description: |-
+          Whether the system should collect artifacts of this type.
       'Percentage':
         type: 'long'
         required: true
+        description: |-
+          Percentage of matching artifacts to collect.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -251,6 +339,8 @@ symbols:
     id: 'ApiArtifactTypeSamplingRules@cs.ams.mod'
     name: 'ApiArtifactTypeSamplingRules'
     type: 'model'
+    description: |-
+      Sampling rules grouped by artifact outcome type.
     fields:
       'Crashed':
         type: 'ApiArtifactSamplingRule'
@@ -272,10 +362,14 @@ symbols:
     id: 'ApiArtifactURLResponse@cs.ams.mod'
     name: 'ApiArtifactURLResponse'
     type: 'model'
+    description: |-
+      Signed URL returned for downloading an artifact.
     fields:
       'Url':
         type: 'string'
         required: true
+        description: |-
+          Signed URL clients can use to access the artifact.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -287,16 +381,24 @@ symbols:
     id: 'ApiArtifactUsageResponse@cs.ams.mod'
     name: 'ApiArtifactUsageResponse'
     type: 'model'
+    description: |-
+      Artifact storage usage and quota information for a namespace.
     fields:
       'QuotaBytes':
         type: 'long'
         required: true
+        description: |-
+          Total artifact storage quota for the namespace, in bytes.
       'RemainingBytes':
         type: 'long'
         required: true
+        description: |-
+          Remaining artifact storage available for the namespace, in bytes.
       'UsedBytes':
         type: 'long'
         required: true
+        description: |-
+          Artifact storage currently used by the namespace, in bytes.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -308,13 +410,19 @@ symbols:
     id: 'ApiCapacity@cs.ams.mod'
     name: 'ApiCapacity'
     type: 'model'
+    description: |-
+      Available capacity information for an instance type in a region.
     fields:
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the instance type capacity is available.
       'VmCount':
         type: 'int'
         required: true
+        description: |-
+          Number of virtual machines available for the instance type in the region.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -326,6 +434,8 @@ symbols:
     id: 'ApiCoredumpSamplingRules@cs.ams.mod'
     name: 'ApiCoredumpSamplingRules'
     type: 'model'
+    description: |-
+      Sampling rules for coredump artifact collection.
     fields:
       'Crashed':
         type: 'ApiArtifactSamplingRule'
@@ -341,16 +451,24 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationCreateRequest@cs.ams.mod'
     name: 'ApiDevelopmentServerConfigurationCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating a development server configuration.
     fields:
       'CommandLineArguments':
         type: 'string'
         required: true
+        description: |-
+          Command-line arguments passed to the development server process.
       'ImageId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image used by the development server configuration.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the development server configuration.
       'ExpiresAt':
         type: 'DateTime'
         required: false
@@ -365,10 +483,14 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationCreateResponse@cs.ams.mod'
     name: 'ApiDevelopmentServerConfigurationCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after creating a development server configuration.
     fields:
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the created development server configuration.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -380,16 +502,24 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationGetResponse@cs.ams.mod'
     name: 'ApiDevelopmentServerConfigurationGetResponse'
     type: 'model'
+    description: |-
+      Development server configuration returned by the API.
     fields:
       'CommandLineArguments':
         type: 'string'
         required: true
+        description: |-
+          Command-line arguments passed to the development server process.
       'ImageId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image used by the development server configuration.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the development server configuration.
       'CreatedAt':
         type: 'DateTime'
         required: false
@@ -407,16 +537,22 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationListResponse@cs.ams.mod'
     name: 'ApiDevelopmentServerConfigurationListResponse'
     type: 'model'
+    description: |-
+      Paginated list of development server configurations.
     fields:
       'Data':
         type: 'List<ApiDevelopmentServerConfigurationGetResponse>'
         required: true
+        description: |-
+          Development server configurations returned for the current page.
       'Paging':
         type: 'PaginationPaginationInfo'
         required: true
       'TotalData':
         type: 'int'
         required: true
+        description: |-
+          Total number of development server configurations matching the request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -428,10 +564,14 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationUpdateRequest@cs.ams.mod'
     name: 'ApiDevelopmentServerConfigurationUpdateRequest'
     type: 'model'
+    description: |-
+      Request body for updating a development server configuration.
     fields:
       'CommandLineArguments':
         type: 'string'
         required: false
+        description: |-
+          Command-line arguments passed to the development server process.
       'ExpiresAt':
         type: 'DateTime'
         required: false
@@ -446,6 +586,8 @@ symbols:
     id: 'ApiDSHistoryEvent@cs.ams.mod'
     name: 'ApiDSHistoryEvent'
     type: 'model'
+    description: |-
+      History event recorded for a dedicated server.
     fields:
       'CreatedAt':
         type: 'DateTime'
@@ -453,24 +595,38 @@ symbols:
       'ExitCode':
         type: 'int'
         required: true
+        description: |-
+          Process exit code recorded for the server event.
       'IpAddress':
         type: 'string'
         required: true
+        description: |-
+          IP address assigned to the dedicated server during the event.
       'Reason':
         type: 'string'
         required: true
+        description: |-
+          Reason associated with the server history event.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the dedicated server was running for the event.
       'ServerId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the dedicated server.
       'SessionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the session associated with the server event.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Status of the dedicated server during the event.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -482,10 +638,14 @@ symbols:
     id: 'ApiDSHistoryList@cs.ams.mod'
     name: 'ApiDSHistoryList'
     type: 'model'
+    description: |-
+      Paged list of dedicated server history events.
     fields:
       'Events':
         type: 'List<ApiDSHistoryEvent>'
         required: true
+        description: |-
+          History events included in the current page of results.
       'Paging':
         type: 'ApiPagingInfo'
         required: true
@@ -500,19 +660,29 @@ symbols:
     id: 'ApiDSHostConfiguration@cs.ams.mod'
     name: 'ApiDSHostConfiguration'
     type: 'model'
+    description: |-
+      Dedicated server host configuration details.
     fields:
       'InstanceId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the host instance.
       'InstanceProvider':
         type: 'string'
         required: true
+        description: |-
+          Infrastructure provider that hosts the instance.
       'InstanceType':
         type: 'string'
         required: true
+        description: |-
+          Instance type used for the host machine.
       'ServersPerVm':
         type: 'int'
         required: true
+        description: |-
+          Number of dedicated servers that can run on each virtual machine.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -524,13 +694,19 @@ symbols:
     id: 'ApiDSHostConfigurationParameters@cs.ams.mod'
     name: 'ApiDSHostConfigurationParameters'
     type: 'model'
+    description: |-
+      Parameters that identify a host instance and its server density.
     fields:
       'InstanceId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the host instance.
       'ServersPerVm':
         type: 'int'
         required: true
+        description: |-
+          Number of dedicated servers that can run on the host instance.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -542,6 +718,8 @@ symbols:
     id: 'ApiFleetArtifactsSampleRules@cs.ams.mod'
     name: 'ApiFleetArtifactsSampleRules'
     type: 'model'
+    description: |-
+      Artifact sampling rules applied to a fleet.
     fields:
       'Coredumps':
         type: 'ApiCoredumpSamplingRules'
@@ -560,16 +738,24 @@ symbols:
     id: 'ApiFleetBulkActionErrorItemResponse@cs.ams.mod'
     name: 'ApiFleetBulkActionErrorItemResponse'
     type: 'model'
+    description: |-
+      Error details for a fleet item in a bulk action response.
     fields:
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the error.
       'ErrorMessage':
         type: 'string'
         required: false
+        description: |-
+          Human-readable error message for the bulk action failure.
       'ErrorType':
         type: 'string'
         required: false
+        description: |-
+          Category of error returned for the bulk action failure.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -581,10 +767,14 @@ symbols:
     id: 'ApiFleetBulkDeleteRequest@cs.ams.mod'
     name: 'ApiFleetBulkDeleteRequest'
     type: 'model'
+    description: |-
+      Fleet IDs to delete in one bulk request.
     fields:
       'FleetIds':
         type: 'List<string>'
         required: true
+        description: |-
+          Fleet identifiers to delete in the bulk request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -596,16 +786,24 @@ symbols:
     id: 'ApiFleetBulkDeleteResponse@cs.ams.mod'
     name: 'ApiFleetBulkDeleteResponse'
     type: 'model'
+    description: |-
+      Result summary for a bulk fleet delete request.
     fields:
       'Errors':
         type: 'List<ApiFleetBulkActionErrorItemResponse>'
         required: true
+        description: |-
+          Fleet delete failures encountered while processing the bulk request.
       'SuccessCount':
         type: 'int'
         required: true
+        description: |-
+          Number of fleets deleted successfully.
       'TotalCount':
         type: 'int'
         required: true
+        description: |-
+          Total number of fleets included in the bulk delete request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -617,16 +815,24 @@ symbols:
     id: 'ApiFleetClaimByKeysReq@cs.ams.mod'
     name: 'ApiFleetClaimByKeysReq'
     type: 'model'
+    description: |-
+      Request body for claiming a fleet by claim keys.
     fields:
       'ClaimKeys':
         type: 'List<string>'
         required: true
+        description: |-
+          Claim keys used to identify an available fleet.
       'Regions':
         type: 'List<string>'
         required: true
+        description: |-
+          Regions to search when claiming a fleet.
       'SessionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the session requesting the fleet claim.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -638,13 +844,19 @@ symbols:
     id: 'ApiFleetClaimReq@cs.ams.mod'
     name: 'ApiFleetClaimReq'
     type: 'model'
+    description: |-
+      Request body for claiming a fleet in a specific region.
     fields:
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the client should claim the fleet.
       'SessionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the session requesting the fleet claim.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -656,22 +868,34 @@ symbols:
     id: 'ApiFleetClaimResponse@cs.ams.mod'
     name: 'ApiFleetClaimResponse'
     type: 'model'
+    description: |-
+      Connection details for a successfully claimed fleet.
     fields:
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the claimed fleet.
       'Ip':
         type: 'string'
         required: true
+        description: |-
+          IP address used to connect to the claimed fleet.
       'Ports':
         type: 'Dictionary<string, long>'
         required: true
+        description: |-
+          Named ports exposed by the claimed fleet.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the client claimed the fleet.
       'ServerId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the server assigned to the claimed fleet.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -683,10 +907,14 @@ symbols:
     id: 'ApiFleetCreateResponse@cs.ams.mod'
     name: 'ApiFleetCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after creating a fleet.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the created fleet.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -698,40 +926,60 @@ symbols:
     id: 'ApiFleetGetResponse@cs.ams.mod'
     name: 'ApiFleetGetResponse'
     type: 'model'
+    description: |-
+      Detailed fleet configuration and status information.
     fields:
       'Active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet is active.
       'ClaimKeys':
         type: 'List<string>'
         required: true
+        description: |-
+          Claim keys clients can use to claim the fleet.
       'DsHostConfiguration':
         type: 'ApiDSHostConfiguration'
         required: true
       'FallbackFleet':
         type: 'string'
         required: true
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet.
       'ImageDeploymentProfile':
         type: 'ApiImageDeploymentProfile'
         required: true
       'IsLocal':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet is a local fleet.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the fleet.
       'OnDemand':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'PrimaryFleet':
         type: 'string'
         required: true
+        description: |-
+          Name of the primary fleet associated with this fleet.
       'Regions':
         type: 'List<ApiRegionConfig>'
         required: true
+        description: |-
+          Region-specific configuration for the fleet.
       'SamplingRules':
         type: 'ApiFleetArtifactsSampleRules'
         required: true
@@ -739,7 +987,7 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          Maximum amount of time before an unused on-demand fleet is hibernated, e.g. '1h'
+          Time before the system hibernates an unused on-demand fleet, for example `1h`.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -751,40 +999,64 @@ symbols:
     id: 'ApiFleetListItemResponse@cs.ams.mod'
     name: 'ApiFleetListItemResponse'
     type: 'model'
+    description: |-
+      Fleet summary returned in fleet list responses.
     fields:
       'Active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet is active.
       'Counts':
         type: 'List<ApiFleetRegionalServerCounts>'
         required: true
+        description: |-
+          Regional server counts for the fleet.
       'FallbackFleet':
         type: 'string'
         required: true
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet.
       'Image':
         type: 'string'
         required: true
+        description: |-
+          Image name associated with the fleet.
       'InstanceProvider':
         type: 'string'
         required: true
+        description: |-
+          Infrastructure provider used by the fleet.
       'IsLocal':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet is a local fleet.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the fleet.
       'OnDemand':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'PrimaryFleet':
         type: 'string'
         required: true
+        description: |-
+          Name of the primary fleet associated with this fleet.
       'Regions':
         type: 'List<string>'
         required: true
+        description: |-
+          Regions where the fleet is available.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -796,10 +1068,14 @@ symbols:
     id: 'ApiFleetListResponse@cs.ams.mod'
     name: 'ApiFleetListResponse'
     type: 'model'
+    description: |-
+      Paginated list of fleets.
     fields:
       'Fleets':
         type: 'List<ApiFleetListItemResponse>'
         required: true
+        description: |-
+          Fleet summaries returned for the current page.
       'Paging':
         type: 'PaginationPaginationInfo'
         required: true
@@ -814,10 +1090,14 @@ symbols:
     id: 'ApiFleetParameters@cs.ams.mod'
     name: 'ApiFleetParameters'
     type: 'model'
+    description: |-
+      Parameters used to create or update a fleet.
     fields:
       'Active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet is active.
       'DsHostConfiguration':
         type: 'ApiDSHostConfigurationParameters'
         required: true
@@ -827,23 +1107,33 @@ symbols:
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the fleet.
       'OnDemand':
         type: 'bool'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'Regions':
         type: 'List<ApiRegionConfig>'
         required: true
+        description: |-
+          Region-specific configuration for the fleet.
       'ClaimKeys':
         type: 'List<string>'
         required: false
+        description: |-
+          Claim keys clients can use to claim the fleet.
       'FallbackFleet':
         type: 'string'
         required: false
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'HibernateAfterPeriod':
         type: 'string'
         required: false
         description: |-
-          Amount of time before an unused on-demand fleet is hibernated, e.g. '1h'
+          Time before an unused on-demand fleet hibernates, for example '1h'.
       'SamplingRules':
         type: 'ApiFleetArtifactsSampleRules'
         required: false
@@ -858,25 +1148,39 @@ symbols:
     id: 'ApiFleetRegionalServerCounts@cs.ams.mod'
     name: 'ApiFleetRegionalServerCounts'
     type: 'model'
+    description: |-
+      Server and VM counts for a fleet in a specific region.
     fields:
       'ClaimedServerCount':
         type: 'int'
         required: true
+        description: |-
+          Number of claimed servers in the region.
       'ReadyServerCount':
         type: 'int'
         required: true
+        description: |-
+          Number of ready servers in the region.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region these counts apply to.
       'RunningVmCount':
         type: 'int'
         required: true
+        description: |-
+          Number of virtual machines currently running in the region.
       'TargetDsCount':
         type: 'int'
         required: true
+        description: |-
+          Target number of dedicated servers in the region.
       'TargetVmCount':
         type: 'int'
         required: true
+        description: |-
+          Target number of virtual machines in the region.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -888,6 +1192,8 @@ symbols:
     id: 'ApiFleetServerConnectionInfoResponse@cs.ams.mod'
     name: 'ApiFleetServerConnectionInfoResponse'
     type: 'model'
+    description: |-
+      Connection details clients need to connect to a fleet server.
     fields:
       'ExpiresAt':
         type: 'DateTime'
@@ -895,12 +1201,18 @@ symbols:
       'Host':
         type: 'string'
         required: true
+        description: |-
+          Host name or address for connecting to the fleet server.
       'LogstreamPort':
         type: 'int'
         required: true
+        description: |-
+          Port used to connect to the fleet server log stream.
       'Secret':
         type: 'string'
         required: true
+        description: |-
+          Secret token required to authenticate the connection.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -912,6 +1224,8 @@ symbols:
     id: 'ApiFleetServerHistoryEventResponse@cs.ams.mod'
     name: 'ApiFleetServerHistoryEventResponse'
     type: 'model'
+    description: |-
+      State transition event for a fleet server.
     fields:
       'CreatedAt':
         type: 'DateTime'
@@ -919,21 +1233,33 @@ symbols:
       'ExitCode':
         type: 'int'
         required: true
+        description: |-
+          Exit code reported for the server event.
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the event.
       'NewState':
         type: 'string'
         required: true
+        description: |-
+          Server state after the event occurred.
       'OldState':
         type: 'string'
         required: true
+        description: |-
+          Server state before the event occurred.
       'Reason':
         type: 'string'
         required: true
+        description: |-
+          Reason associated with the server state change.
       'ServerId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the server associated with the event.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -945,10 +1271,14 @@ symbols:
     id: 'ApiFleetServerHistoryResponse@cs.ams.mod'
     name: 'ApiFleetServerHistoryResponse'
     type: 'model'
+    description: |-
+      History of state changes for a fleet server.
     fields:
       'Events':
         type: 'List<ApiFleetServerHistoryEventResponse>'
         required: true
+        description: |-
+          Server history events returned for the request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -960,6 +1290,8 @@ symbols:
     id: 'ApiFleetServerInfoResponse@cs.ams.mod'
     name: 'ApiFleetServerInfoResponse'
     type: 'model'
+    description: |-
+      Detailed information about a fleet server.
     fields:
       'CreatedAt':
         type: 'DateTime'
@@ -967,42 +1299,68 @@ symbols:
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the server.
       'FleetName':
         type: 'string'
         required: true
+        description: |-
+          Name of the fleet associated with the server.
       'ImageCmd':
         type: 'string'
         required: true
+        description: |-
+          Command used to launch the server image.
       'ImageId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image running on the server.
       'InstanceType':
         type: 'string'
         required: true
+        description: |-
+          Instance type used to host the server.
       'IpAddress':
         type: 'string'
         required: true
+        description: |-
+          IP address assigned to the server.
       'PortConfiguration':
         type: 'List<ApiPortConfiguration>'
         required: true
+        description: |-
+          Configured port mappings for the server.
       'Ports':
         type: 'Dictionary<string, long>'
         required: true
+        description: |-
+          Named ports exposed by the server.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the server is running.
       'ServerConfiguration':
         type: 'string'
         required: true
+        description: |-
+          Server configuration name associated with the server.
       'ServerId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the server.
       'SessionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the session using the server.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the server.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1014,6 +1372,8 @@ symbols:
     id: 'ApiFleetServersResponse@cs.ams.mod'
     name: 'ApiFleetServersResponse'
     type: 'model'
+    description: |-
+      Paginated fleet server listing with regional counts.
     fields:
       'Paging':
         type: 'ApiPagingInfo'
@@ -1021,9 +1381,13 @@ symbols:
       'Regions':
         type: 'List<ApiFleetRegionalServerCounts>'
         required: true
+        description: |-
+          Regional server counts included with the response.
       'Servers':
         type: 'List<ApiFleetServerInfoResponse>'
         required: true
+        description: |-
+          Fleet servers returned for the current page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1035,16 +1399,24 @@ symbols:
     id: 'ApiImageDeploymentProfile@cs.ams.mod'
     name: 'ApiImageDeploymentProfile'
     type: 'model'
+    description: |-
+      Deployment settings used to run an image.
     fields:
       'CommandLine':
         type: 'string'
         required: true
+        description: |-
+          Command line used when launching the image.
       'ImageId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image to deploy.
       'PortConfigurations':
         type: 'List<ApiPortConfiguration>'
         required: true
+        description: |-
+          Port configurations exposed by the deployed image.
       'Timeout':
         type: 'ApiTimeout'
         required: false
@@ -1059,6 +1431,8 @@ symbols:
     id: 'ApiImageDetails@cs.ams.mod'
     name: 'ApiImageDetails'
     type: 'model'
+    description: |-
+      Detailed metadata for an image.
     fields:
       'CreatedAt':
         type: 'DateTime'
@@ -1066,39 +1440,61 @@ symbols:
       'Executable':
         type: 'string'
         required: true
+        description: |-
+          Executable file or entrypoint used by the image.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image.
       'IsProtected':
         type: 'bool'
         required: true
+        description: |-
+          Whether the system protects the image from deletion.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the image.
       'ReferencingFleets':
         type: 'List<ApiReferencingFleet>'
         required: true
+        description: |-
+          Fleets that currently reference the image.
       'SizeInByte':
         type: 'long'
         required: true
+        description: |-
+          Size of the image in bytes.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current lifecycle status of the image.
       'Tags':
         type: 'List<string>'
         required: true
+        description: |-
+          Tags associated with the image.
       'TargetArchitecture':
         type: 'string'
         required: true
+        description: |-
+          Target architecture supported by the image.
       'UploadedAt':
         type: 'DateTime'
         required: true
       'UploadedBy':
         type: 'string'
         required: true
+        description: |-
+          Identity of the user or system that uploaded the image.
       'DeleteAt':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Time when the system will delete the image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1110,10 +1506,14 @@ symbols:
     id: 'ApiImageList@cs.ams.mod'
     name: 'ApiImageList'
     type: 'model'
+    description: |-
+      Paginated list of images.
     fields:
       'Images':
         type: 'List<ApiImageListItem>'
         required: true
+        description: |-
+          Images returned for the current page.
       'Paging':
         type: 'ApiPagingInfo'
         required: true
@@ -1128,6 +1528,8 @@ symbols:
     id: 'ApiImageListItem@cs.ams.mod'
     name: 'ApiImageListItem'
     type: 'model'
+    description: |-
+      Summary metadata for an image in list responses.
     fields:
       'CreatedAt':
         type: 'DateTime'
@@ -1135,42 +1537,66 @@ symbols:
       'Executable':
         type: 'string'
         required: true
+        description: |-
+          Executable file or entrypoint used by the image.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the image.
       'IsProtected':
         type: 'bool'
         required: true
+        description: |-
+          Whether the system protects the image from deletion.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the image.
       'ReferencingConfigs':
         type: 'int'
         required: true
+        description: |-
+          Number of development server configurations that reference the image.
       'ReferencingFleets':
         type: 'int'
         required: true
+        description: |-
+          Number of fleets that reference the image.
       'SizeInByte':
         type: 'long'
         required: true
+        description: |-
+          Size of the image in bytes.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current lifecycle status of the image.
       'Tags':
         type: 'List<string>'
         required: true
+        description: |-
+          Tags associated with the image.
       'TargetArchitecture':
         type: 'string'
         required: true
+        description: |-
+          Target architecture supported by the image.
       'UploadedAt':
         type: 'DateTime'
         required: true
       'UploadedBy':
         type: 'string'
         required: true
+        description: |-
+          Identity of the user or system that uploaded the image.
       'DeleteAt':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Time when the system will delete the image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1182,16 +1608,24 @@ symbols:
     id: 'ApiImageStorage@cs.ams.mod'
     name: 'ApiImageStorage'
     type: 'model'
+    description: |-
+      Image storage usage and quota information.
     fields:
       'CurrentMarkedForDeletionBytes':
         type: 'long'
         required: true
+        description: |-
+          Bytes currently used by images marked for deletion.
       'CurrentUsageBytes':
         type: 'long'
         required: true
+        description: |-
+          Bytes currently used by stored images.
       'QuotaBytes':
         type: 'long'
         required: true
+        description: |-
+          Image storage quota in bytes.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1203,19 +1637,29 @@ symbols:
     id: 'ApiImageUpdate@cs.ams.mod'
     name: 'ApiImageUpdate'
     type: 'model'
+    description: |-
+      Request body for updating image metadata.
     fields:
       'AddedTags':
         type: 'List<string>'
         required: true
+        description: |-
+          Tags to add to the image.
       'RemovedTags':
         type: 'List<string>'
         required: true
+        description: |-
+          Tags to remove from the image.
       'IsProtected':
         type: 'bool'
         required: false
+        description: |-
+          Whether the system should protect the image from deletion.
       'Name':
         type: 'string'
         required: false
+        description: |-
+          Updated name for the image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1227,40 +1671,64 @@ symbols:
     id: 'ApiInstanceType@cs.ams.mod'
     name: 'ApiInstanceType'
     type: 'model'
+    description: |-
+      Available compute instance type details.
     fields:
       'Capacity':
         type: 'List<ApiCapacity>'
         required: true
+        description: |-
+          Capacity information for the instance type across regions.
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the instance type.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the instance type.
       'IsBaremetal':
         type: 'bool'
         required: true
+        description: |-
+          Whether the instance type is bare metal.
       'MemoryGiB':
         type: 'double'
         required: true
+        description: |-
+          Memory available on the instance type in GiB.
       'MinSpeed':
         type: 'string'
         required: true
+        description: |-
+          Lowest network or disk speed associated with the instance type.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the instance type.
       'OwnerAccountId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the account that owns the instance type.
       'ProcessorArchitecture':
         type: 'string'
         required: true
+        description: |-
+          Processor architecture supported by the instance type.
       'Provider':
         type: 'string'
         required: true
+        description: |-
+          Infrastructure provider that offers the instance type.
       'VirtualCpu':
         type: 'int'
         required: true
+        description: |-
+          Number of virtual CPUs available on the instance type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1272,10 +1740,14 @@ symbols:
     id: 'ApiInstanceTypesResponse@cs.ams.mod'
     name: 'ApiInstanceTypesResponse'
     type: 'model'
+    description: |-
+      List of available instance types.
     fields:
       'AvailableInstanceTypes':
         type: 'List<ApiInstanceType>'
         required: true
+        description: |-
+          Available instance types returned by the request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1287,31 +1759,49 @@ symbols:
     id: 'ApiPagingInfo@cs.ams.mod'
     name: 'ApiPagingInfo'
     type: 'model'
+    description: |-
+      Pagination metadata for list responses.
     fields:
       'CurrentPage':
         type: 'int'
         required: true
+        description: |-
+          Current page number in the result set.
       'HasNext':
         type: 'bool'
         required: true
+        description: |-
+          Whether another page exists after the current page.
       'HasPages':
         type: 'bool'
         required: true
+        description: |-
+          Whether the result set spans more than one page.
       'HasPrev':
         type: 'bool'
         required: true
+        description: |-
+          Whether a page exists before the current page.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the next page.
       'PageNums':
         type: 'List<int>'
         required: true
+        description: |-
+          Page numbers available for navigation.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the previous page.
       'Total':
         type: 'int'
         required: true
+        description: |-
+          Total number of items available across all pages.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1323,13 +1813,19 @@ symbols:
     id: 'ApiPortConfiguration@cs.ams.mod'
     name: 'ApiPortConfiguration'
     type: 'model'
+    description: |-
+      Named port configuration exposed by a server or image.
     fields:
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the configured port.
       'Protocol':
         type: 'string'
         required: true
+        description: |-
+          Network protocol used by the port.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1341,10 +1837,14 @@ symbols:
     id: 'ApiQoSEndpointResponse@cs.ams.mod'
     name: 'ApiQoSEndpointResponse'
     type: 'model'
+    description: |-
+      Quality-of-service connection details for a region.
     fields:
       'Servers':
         type: 'List<ApiQoSServer>'
         required: true
+        description: |-
+          QoS servers returned for the region.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1356,25 +1856,37 @@ symbols:
     id: 'ApiQoSServer@cs.ams.mod'
     name: 'ApiQoSServer'
     type: 'model'
+    description: |-
+      Quality-of-service server details.
     fields:
       'Alias':
         type: 'string'
         required: true
+        description: |-
+          Alias used to identify the QoS server.
       'Ip':
         type: 'string'
         required: true
+        description: |-
+          IP address of the QoS server.
       'LastUpdate':
         type: 'DateTime'
         required: true
       'Port':
         type: 'int'
         required: true
+        description: |-
+          Port used to access the QoS server.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region where the QoS server runs.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the QoS server.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1386,16 +1898,24 @@ symbols:
     id: 'ApiReferencingFleet@cs.ams.mod'
     name: 'ApiReferencingFleet'
     type: 'model'
+    description: |-
+      Fleet reference associated with an image.
     fields:
       'Environment':
         type: 'string'
         required: true
+        description: |-
+          Environment where the fleet reference exists.
       'FleetId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the referencing fleet.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace that owns the referencing fleet.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1407,22 +1927,34 @@ symbols:
     id: 'ApiRegionConfig@cs.ams.mod'
     name: 'ApiRegionConfig'
     type: 'model'
+    description: |-
+      Per-region fleet scaling configuration.
     fields:
       'BufferSize':
         type: 'int'
         required: true
+        description: |-
+          Servers kept ready in the region buffer.
       'DynamicBuffer':
         type: 'bool'
         required: true
+        description: |-
+          Whether the region buffer size adjusts dynamically.
       'MaxServerCount':
         type: 'int'
         required: true
+        description: |-
+          Server limit for the region.
       'MinServerCount':
         type: 'int'
         required: true
+        description: |-
+          Server floor for the region.
       'Region':
         type: 'string'
         required: true
+        description: |-
+          Region these scaling settings apply to.
       'State':
         type: 'string'
         required: false
@@ -1444,27 +1976,27 @@ symbols:
         type: 'long'
         required: false
         description: |-
-          Maximum time allowed for the DS to be claimed after it is created. (e.g. '4h')
+          Time clients have to claim the dedicated server after creation, for example `4h`.
       'Creation':
         type: 'long'
         required: false
         description: |-
-          Maximum time allowed for the DS to become ready. (e.g. '30s')
+          Time allowed for the DS to become ready, for example '30s'.
       'Drain':
         type: 'long'
         required: false
         description: |-
-          Maximum time allowed for the DS to drain gracefully after a drain signal before being terminated. (e.g. '30s')
+          Time allowed for the DS to drain gracefully after a drain signal before termination, for example '30s'.
       'Session':
         type: 'long'
         required: false
         description: |-
-          Maximum time the game session will be allowed to run, (e.g. '1h30m')
+          Time the game session can run, for example `1h30m`.
       'Unresponsive':
         type: 'long'
         required: false
         description: |-
-          Maximum time allowed for the DS to be unresponsive before being terminated. (e.g. '1m')
+          Time allowed for the DS to remain unresponsive before termination, for example '1m'.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1476,10 +2008,14 @@ symbols:
     id: 'ApiUpdateServerRequest@cs.ams.mod'
     name: 'ApiUpdateServerRequest'
     type: 'model'
+    description: |-
+      Request body for updating a server.
     fields:
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Updated status to apply to the server.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1491,22 +2027,34 @@ symbols:
     id: 'PaginationPaginationInfo@cs.ams.mod'
     name: 'PaginationPaginationInfo'
     type: 'model'
+    description: |-
+      Cursor-based pagination metadata for list responses.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the first page.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the last page.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the next page.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor or link used to fetch the previous page.
       'Total':
         type: 'int'
         required: true
+        description: |-
+          Total number of items available across all pages.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1518,16 +2066,24 @@ symbols:
     id: 'ResponseErrorResponse@cs.ams.mod'
     name: 'ResponseErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned by the API.
     fields:
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable error message.
       'ErrorType':
         type: 'string'
         required: true
+        description: |-
+          Category of error returned by the API.
       'TraceId':
         type: 'string'
         required: true
+        description: |-
+          Trace identifier clients can use to correlate logs for the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1544,13 +2100,13 @@ symbols:
     name: 'AccountGet'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:AMS:ACCOUNT [READ]
+      Retrieves the AMS account associated with the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1573,13 +2129,15 @@ symbols:
     tags:
       - 'account'
       - 'get'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:ACCOUNT [READ]'
 
   'AdminAccountCreate@cs.ams.fun':
     id: 'AdminAccountCreate@cs.ams.fun'
     name: 'AdminAccountCreate'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]
+      Creates an AMS account for the namespace.
     arguments:
       'Body':
         type: 'ApiAccountCreateRequest'
@@ -1588,7 +2146,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountCreateResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1612,19 +2170,21 @@ symbols:
       - 'account'
       - 'admin'
       - 'create'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]'
 
   'AdminAccountGet@cs.ams.fun':
     id: 'AdminAccountGet@cs.ams.fun'
     name: 'AdminAccountGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]
+      Retrieves the AMS account associated with the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1648,15 +2208,15 @@ symbols:
       - 'account'
       - 'admin'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]'
 
   'AdminAccountLink@cs.ams.fun':
     id: 'AdminAccountLink@cs.ams.fun'
     name: 'AdminAccountLink'
     type: 'function'
     description: |-
-      This route will attempt to register the account to namespace linkage in AMS and requires a valid account link token. This route fails if an account is already linked
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]
+      Links an existing AMS account to the namespace by using a valid account link token. The request fails if the namespace is already linked to an account.
     arguments:
       'Body':
         type: 'ApiAccountLinkRequest'
@@ -1665,7 +2225,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountLinkResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1689,21 +2249,21 @@ symbols:
       - 'account'
       - 'admin'
       - 'link'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]'
 
   'AdminAccountLinkTokenGet@cs.ams.fun':
     id: 'AdminAccountLinkTokenGet@cs.ams.fun'
     name: 'AdminAccountLinkTokenGet'
     type: 'function'
     description: |-
-      The link token returned can be used to connect another namespace to the account in which the provided namespace is linked. This route fails if there is no account linked to the specified namespace.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]
+      Returns a link token that lets you connect another namespace to the account associated with the provided namespace. This operation fails if the specified namespace is not linked to an account.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountLinkTokenResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1729,34 +2289,36 @@ symbols:
       - 'get'
       - 'link'
       - 'token'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]'
 
   'ArtifactBulkDelete@cs.ams.fun':
     id: 'ArtifactBulkDelete@cs.ams.fun'
     name: 'ArtifactBulkDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [DELETE]
+      Deletes artifacts in bulk that match the provided filters.
     arguments:
       'ArtifactType':
         type: 'string'
         required: false
         description: |-
-          artifact type (can be repeated)
+          Artifact type filter. Repeat this parameter to target more than one artifact type.
       'FleetId':
         type: 'string'
         required: false
         description: |-
-          fleet ID (can be repeated)
+          Fleet ID filter. Repeat this parameter to target artifacts from more than one fleet.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UploadedBefore':
         type: 'DateTime'
         required: false
         description: |-
-          uploaded before date
+          Uploaded before date
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1786,24 +2348,26 @@ symbols:
       - 'artifacts'
       - 'bulk'
       - 'delete'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [DELETE]'
 
   'ArtifactDelete@cs.ams.fun':
     id: 'ArtifactDelete@cs.ams.fun'
     name: 'ArtifactDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [DELETE]
+      Deletes the specified artifact.
     arguments:
       'ArtifactID':
         type: 'string'
         required: true
         description: |-
-          the id of the artifact
+          Unique identifier for the artifact to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1827,91 +2391,91 @@ symbols:
       - 'artifact'
       - 'artifacts'
       - 'delete'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [DELETE]'
 
   'ArtifactGet@cs.ams.fun':
     id: 'ArtifactGet@cs.ams.fun'
     name: 'ArtifactGet'
     type: 'function'
     description: |-
-      Get all artifacts matching the provided search criteria. When criteria is not specified the data returned won't have been filtered on those parameters
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Returns artifacts that match the provided search criteria. When you omit a filter, the operation does not filter results by that field.
     arguments:
       'ArtifactType':
         type: 'string'
         required: false
         description: |-
-          one of: log, coredump
+          Artifact type to include. Valid values: log, coredump.
       'Count':
         type: 'long'
         required: false
         description: |-
-          defines the maximum number of records returned in one page.
+          Defines the largest number of records returned in one page.
       'EndDate':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          omit artifacts with collection dates newer than
+          Omit artifacts with collection dates newer than
       'FleetID':
         type: 'string'
         required: false
         description: |-
-          id of the fleet where the artifact was collected
+          Fleet ID filter for the artifact query.
       'ImageID':
         type: 'string'
         required: false
         description: |-
-          id of the image being used on the server when artifact was collected
+          Image ID filter for the artifact query.
       'MaxSize':
         type: 'long'
         required: false
         description: |-
-          maximum artifact size in bytes
+          Largest artifact size to include, in bytes.
       'MinSize':
         type: 'long'
         required: false
         description: |-
-          minimum artifact size in bytes
+          Smallest artifact size to include, in bytes.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          specifies the start index for the records returned. Useful for implementing pagination.
+          Number of results to skip for pagination
       'Region':
         type: 'string'
         required: false
         description: |-
-          region of the server where the artifact was collected
+          Region filter for the artifact query.
       'ServerId':
         type: 'string'
         required: false
         description: |-
-          id of the server (ds) where the artifact was collected
+          Server ID filter for the artifact query.
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          field name to sort the artifact
+          Field name to sort the artifact
       'SortDirection':
         type: 'string'
         required: false
         description: |-
-          the sort direction
+          Sort order for the returned artifacts.
       'StartDate':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          omit artifacts with collection dates older than
+          Omit artifacts with collection dates older than
       'Status':
         type: 'string'
         required: false
         description: |-
-          one of: success, skipped_sample, skipped_usage, failed
+          Artifact processing status. Valid values: success, skipped_sample, skipped_usage, failed.
     return_type: 'ApiArtifactListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1951,24 +2515,26 @@ symbols:
       - 'artifact'
       - 'artifacts'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'ArtifactGetURL@cs.ams.fun':
     id: 'ArtifactGetURL@cs.ams.fun'
     name: 'ArtifactGetURL'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves a signed URL for the specified artifact.
     arguments:
       'ArtifactID':
         type: 'string'
         required: true
         description: |-
-          the id of the artifact
+          Unique identifier for the artifact to download.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiArtifactURLResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1993,19 +2559,21 @@ symbols:
       - 'artifacts'
       - 'get'
       - 'url'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'ArtifactUsageGet@cs.ams.fun':
     id: 'ArtifactUsageGet@cs.ams.fun'
     name: 'ArtifactUsageGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves artifact storage usage for the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiArtifactUsageResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2030,13 +2598,15 @@ symbols:
       - 'artifacts'
       - 'get'
       - 'usage'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'AuthCheck@cs.ams.fun':
     id: 'AuthCheck@cs.ams.fun'
     name: 'AuthCheck'
     type: 'function'
     description: |-
-      Check if fleet commander is authorized to talk to AMS with this IAM
+      Checks whether Fleet Commander can communicate with AMS using the current IAM credentials.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2064,6 +2634,8 @@ symbols:
     id: 'BasicHealthCheck@cs.ams.fun'
     name: 'BasicHealthCheck'
     type: 'function'
+    description: |-
+      Returns the health status of the service.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2095,9 +2667,7 @@ symbols:
     name: 'BulkFleetDelete'
     type: 'function'
     description: |-
-      Maximum of 1000 fleets allowed
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes up to 1000 fleets in a single request using the fleet IDs sent with the request.
     arguments:
       'Body':
         type: 'ApiFleetBulkDeleteRequest'
@@ -2106,7 +2676,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetBulkDeleteResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2131,15 +2701,15 @@ symbols:
       - 'delete'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'DevelopmentServerConfigurationCreate@cs.ams.fun':
     id: 'DevelopmentServerConfigurationCreate@cs.ams.fun'
     name: 'DevelopmentServerConfigurationCreate'
     type: 'function'
     description: |-
-      Configuration name can be up to 128 characters and must conform to ^[.a-zA-Z0-9_-]+$
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]
+      Creates a development server configuration for the namespace. Configuration names can be up to 128 characters and must match `^[.a-zA-Z0-9_-]+$`.
     arguments:
       'Body':
         type: 'ApiDevelopmentServerConfigurationCreateRequest'
@@ -2148,7 +2718,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiDevelopmentServerConfigurationCreateResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2173,24 +2743,26 @@ symbols:
       - 'create'
       - 'development'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]'
 
   'DevelopmentServerConfigurationDelete@cs.ams.fun':
     id: 'DevelopmentServerConfigurationDelete@cs.ams.fun'
     name: 'DevelopmentServerConfigurationDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes the specified development server configuration.
     arguments:
       'DevelopmentServerConfigID':
         type: 'string'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2215,24 +2787,26 @@ symbols:
       - 'delete'
       - 'development'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'DevelopmentServerConfigurationGet@cs.ams.fun':
     id: 'DevelopmentServerConfigurationGet@cs.ams.fun'
     name: 'DevelopmentServerConfigurationGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves the specified development server configuration.
     arguments:
       'DevelopmentServerConfigID':
         type: 'string'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiDevelopmentServerConfigurationGetResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2257,49 +2831,51 @@ symbols:
       - 'development'
       - 'get'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'DevelopmentServerConfigurationList@cs.ams.fun':
     id: 'DevelopmentServerConfigurationList@cs.ams.fun'
     name: 'DevelopmentServerConfigurationList'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Lists development server configurations for the namespace.
     arguments:
       'Count':
         type: 'long'
         required: false
         description: |-
-          defines the maximum number of records returned in one page.
+          Defines the largest number of records returned in one page.
       'ImageId':
         type: 'string'
         required: false
         description: |-
-          filter by image ID
+          Filter by image ID
       'Name':
         type: 'string'
         required: false
         description: |-
-          filter by config name
+          Filter by config name
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          specifies the start index for the records returned.
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort records by the given field
+          Sort records by the given field
       'SortDirection':
         type: 'string'
         required: false
         description: |-
-          sort direction (ascending or descending)
+          Sort direction (ascending or descending)
     return_type: 'ApiDevelopmentServerConfigurationListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2332,13 +2908,15 @@ symbols:
       - 'development'
       - 'list'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'DevelopmentServerConfigurationPatch@cs.ams.fun':
     id: 'DevelopmentServerConfigurationPatch@cs.ams.fun'
     name: 'DevelopmentServerConfigurationPatch'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]
+      Updates the specified development server configuration.
     arguments:
       'Body':
         type: 'ApiDevelopmentServerConfigurationUpdateRequest'
@@ -2347,12 +2925,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2377,24 +2955,26 @@ symbols:
       - 'development'
       - 'patch'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]'
 
   'FleetArtifactSamplingRulesGet@cs.ams.fun':
     id: 'FleetArtifactSamplingRulesGet@cs.ams.fun'
     name: 'FleetArtifactSamplingRulesGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves artifact sampling rules for the specified fleet.
     arguments:
       'FleetID':
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetArtifactsSampleRules'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2421,13 +3001,15 @@ symbols:
       - 'get'
       - 'rules'
       - 'sampling'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'FleetArtifactSamplingRulesSet@cs.ams.fun':
     id: 'FleetArtifactSamplingRulesSet@cs.ams.fun'
     name: 'FleetArtifactSamplingRulesSet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [UPDATE]
+      Sets artifact sampling rules for the specified fleet.
     arguments:
       'Body':
         type: 'ApiFleetArtifactsSampleRules'
@@ -2436,12 +3018,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet whose artifact sampling rules to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetArtifactsSampleRules'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2468,13 +3050,15 @@ symbols:
       - 'rules'
       - 'sampling'
       - 'set'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [UPDATE]'
 
   'FleetClaimByID@cs.ams.fun':
     id: 'FleetClaimByID@cs.ams.fun'
     name: 'FleetClaimByID'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]
+      Claims a dedicated server from the specified fleet.
     arguments:
       'Body':
         type: 'ApiFleetClaimReq'
@@ -2483,12 +3067,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to claim a dedicated server from.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetClaimResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2514,17 +3098,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'id'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]'
 
   'FleetClaimByKeys@cs.ams.fun':
     id: 'FleetClaimByKeys@cs.ams.fun'
     name: 'FleetClaimByKeys'
     type: 'function'
     description: |-
-      Claim a dedicated server from fleets with matching claim keys.
-      If the claim key is for a regular fleet (non development), the request will instantly fail if there are no DS available (HTTP 404).
-      If the claim key is for a development fleet and there are no DS available, a new DS will be launched and the request might take up to 8 seconds to return (depending on the environment configuration). If it's not ready after that duration the request will still return HTTP 404. In either case, the call to this endpoint may be retried at any time to check if a DS has become available.
-
-      Required Permission: NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]
+      Claims a dedicated server from fleets with matching claim keys. Claims for regular fleets fail immediately when no server is available, while claims for development fleets can wait briefly for a new server to start before returning `404` if none is ready.
     arguments:
       'Body':
         type: 'ApiFleetClaimByKeysReq'
@@ -2533,7 +3115,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetClaimResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2559,15 +3141,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'keys'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]'
 
   'FleetCreate@cs.ams.fun':
     id: 'FleetCreate@cs.ams.fun'
     name: 'FleetCreate'
     type: 'function'
     description: |-
-      Optionally, sampling rules for the fleet can also be specified
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]
+      Creates a fleet for the namespace using the provided fleet configuration. You can also include sampling rules for fleet artifacts.
     arguments:
       'Body':
         type: 'ApiFleetParameters'
@@ -2576,7 +3158,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetCreateResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2600,24 +3182,26 @@ symbols:
       - 'create'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]'
 
   'FleetDelete@cs.ams.fun':
     id: 'FleetDelete@cs.ams.fun'
     name: 'FleetDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes the specified fleet.
     arguments:
       'FleetID':
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2641,19 +3225,21 @@ symbols:
       - 'delete'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'FleetGet@cs.ams.fun':
     id: 'FleetGet@cs.ams.fun'
     name: 'FleetGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves the specified fleet.
     arguments:
       'FleetID':
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to retrieve.
       'IncludeInactiveRegions':
         type: 'bool'
         required: false
@@ -2663,7 +3249,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetGetResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2691,24 +3277,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetList@cs.ams.fun':
     id: 'FleetList@cs.ams.fun'
     name: 'FleetList'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Lists fleets in the namespace.
     arguments:
       'Active':
         type: 'bool'
         required: false
         description: |-
-          filter fleets by active status
+          Filter fleets by active status
       'Count':
         type: 'long'
         required: false
         description: |-
-          the number of fleets to return
+          The number of fleets to return
       'IncludeInactiveRegions':
         type: 'bool'
         required: false
@@ -2718,32 +3306,32 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          filter fleets by name
+          Filter fleets by name
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          the pagination offset
+          Number of results to skip for pagination
       'Region':
         type: 'string'
         required: false
         description: |-
-          filter fleets by region
+          Filter fleets by region
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort fleets by column name
+          Sort fleets by column name
       'SortDirection':
         type: 'string'
         required: false
         description: |-
-          sort direction (ascending or descending)
+          Sort direction (ascending or descending)
     return_type: 'ApiFleetListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2777,24 +3365,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'list'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServerConnectionInfo@cs.ams.fun':
     id: 'FleetServerConnectionInfo@cs.ams.fun'
     name: 'FleetServerConnectionInfo'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:DS:LOGS [READ]
+      Retrieves connection information for the specified dedicated server.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ServerID':
         type: 'string'
         required: true
         description: |-
-          the ID of the dedicated server
+          The ID of the dedicated server
     return_type: 'ApiFleetServerConnectionInfoResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2820,34 +3410,36 @@ symbols:
       - 'info'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:DS:LOGS [READ]'
 
   'FleetServerHistory@cs.ams.fun':
     id: 'FleetServerHistory@cs.ams.fun'
     name: 'FleetServerHistory'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves server history records for the specified fleet.
     arguments:
       'Count':
         type: 'long'
         required: false
         description: |-
-          Defines the maximum number of records returned in one page. Default is 1000 when not provided.
+          Defines the largest number of records returned in one page. Defaults to 1000 when not provided.
       'FleetID':
         type: 'string'
         required: true
         description: |-
-          ID of the fleet
+          Unique identifier for the fleet whose server history to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          Specifies the start index for the records returned. Useful for implementing pagination. Default is 0 when not provided.
+          Number of results to skip for pagination
       'Reason':
         type: 'string'
         required: false
@@ -2857,7 +3449,7 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          Region
+          Region to filter the dedicated server history by.
       'ServerId':
         type: 'string'
         required: false
@@ -2867,7 +3459,7 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          The direction of the sort on the 'createdAt' column, 'asc' for ascending and 'desc' for descending. Defaults to 'asc' when not provided.
+          Sort direction for the `createdAt` column. Defaults to `asc` when not provided.
       'Status':
         type: 'string'
         required: false
@@ -2907,24 +3499,26 @@ symbols:
       - 'history'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServerInfo@cs.ams.fun':
     id: 'FleetServerInfo@cs.ams.fun'
     name: 'FleetServerInfo'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves details for the specified dedicated server.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ServerID':
         type: 'string'
         required: true
         description: |-
-          the id of the dedicated server
+          The id of the dedicated server
     return_type: 'ApiFleetServerInfoResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2949,59 +3543,61 @@ symbols:
       - 'info'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServers@cs.ams.fun':
     id: 'FleetServers@cs.ams.fun'
     name: 'FleetServers'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves server details and counts for the specified fleet.
     arguments:
       'Count':
         type: 'long'
         required: false
         description: |-
-          the data limit
+          The data limit
       'FleetID':
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet whose servers to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          the data offset
+          Number of results to skip for pagination
       'Region':
         type: 'string'
         required: false
         description: |-
-          the servers region
+          The servers region
       'ServerId':
         type: 'string'
         required: false
         description: |-
-          the id of the server
+          Unique identifier for the server to filter by.
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          the field by which to order the data
+          The field by which to order the data
       'SortDirection':
         type: 'string'
         required: false
         description: |-
-          the data ordering direction
+          The data ordering direction
       'Status':
         type: 'string'
         required: false
         description: |-
-          the servers status
+          The servers status
     return_type: 'ApiFleetServersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3035,15 +3631,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetUpdate@cs.ams.fun':
     id: 'FleetUpdate@cs.ams.fun'
     name: 'FleetUpdate'
     type: 'function'
     description: |-
-      Optionally, sampling rules for the fleet can also be updated
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]
+      Updates the fleet configuration and replaces the current fleet settings with the values in the request. You can also update the fleet artifact sampling rules.
     arguments:
       'Body':
         type: 'ApiFleetParameters'
@@ -3052,12 +3648,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3081,24 +3677,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'update'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]'
 
   'ImageGet@cs.ams.fun':
     id: 'ImageGet@cs.ams.fun'
     name: 'ImageGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Retrieves the specified image.
     arguments:
       'ImageID':
         type: 'string'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageDetails'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3122,71 +3720,71 @@ symbols:
       - 'get'
       - 'image'
       - 'images'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageList@cs.ams.fun':
     id: 'ImageList@cs.ams.fun'
     name: 'ImageList'
     type: 'function'
     description: |-
-      Returns images which exist (uploaded, uploading, or building) in the linked account. This route fails if no account is linked
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Returns images that currently exist in the linked account, including uploaded, uploading, and building images. This operation fails if the namespace is not linked to an account.
     arguments:
       'Count':
         type: 'long'
         required: false
         description: |-
-          the count of image list
+          The count of image list
       'InUse':
         type: 'string'
         required: false
         description: |-
-          the inUse filter
+          Whether to return only images that are currently in use.
       'IsProtected':
         type: 'bool'
         required: false
         description: |-
-          the image protected
+          The image protected
       'Name':
         type: 'string'
         required: false
         description: |-
-          the image name
+          The image name
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          the offset of image list
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          the sortBy parameter specifies the attribute by which to sort the results
+          Field to sort the returned images by.
       'SortDirection':
         type: 'string'
         required: false
         description: |-
-          the sort direction parameter
+          Sort direction for the returned images.
       'Status':
         type: 'string'
         required: false
         description: |-
-          the image status
+          The image status
       'Tag':
         type: 'string'
         required: false
         description: |-
-          the image tag
+          The image tag
       'TargetArchitecture':
         type: 'string'
         required: false
         description: |-
-          the target architecture (currently only 'linux-x86_64' and 'linux-arm_64' are supported)
+          Target architecture to filter by. Supported values: `linux-x86_64`, `linux-arm_64`.
     return_type: 'ApiImageList'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3222,26 +3820,26 @@ symbols:
       - 'image'
       - 'images'
       - 'list'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageMarkForDeletion@cs.ams.fun':
     id: 'ImageMarkForDeletion@cs.ams.fun'
     name: 'ImageMarkForDeletion'
     type: 'function'
     description: |-
-      Marks an image for deletion. The image will stop being available for fleets and will eventually be deleted.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]
+      Marks an image for deletion. The image stops being available to fleets, and the cleanup process deletes it later.
     arguments:
       'ImageID':
         type: 'string'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3267,15 +3865,15 @@ symbols:
       - 'image'
       - 'images'
       - 'mark'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]'
 
   'ImagePatch@cs.ams.fun':
     id: 'ImagePatch@cs.ams.fun'
     name: 'ImagePatch'
     type: 'function'
     description: |-
-      This allows editing of the image name, toggling `IsProtected`, or adding & removal of tags
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [UPDATE]
+      Updates the image name, protection setting, and tags for the specified image.
     arguments:
       'Body':
         type: 'ApiImageUpdate'
@@ -3284,12 +3882,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageDetails'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3313,21 +3911,21 @@ symbols:
       - 'image'
       - 'images'
       - 'patch'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [UPDATE]'
 
   'ImagesStorage@cs.ams.fun':
     id: 'ImagesStorage@cs.ams.fun'
     name: 'ImagesStorage'
     type: 'function'
     description: |-
-      Returns information regarding the account's usage for images storage including the free tier quota
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Returns the account's image storage usage, including the free tier quota.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageStorage'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3350,26 +3948,26 @@ symbols:
     tags:
       - 'images'
       - 'storage'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageUnmarkForDeletion@cs.ams.fun':
     id: 'ImageUnmarkForDeletion@cs.ams.fun'
     name: 'ImageUnmarkForDeletion'
     type: 'function'
     description: |-
-      Unmarks an image for deletion. The image will be available for fleets.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]
+      Restores an image marked for deletion so fleets can use it again.
     arguments:
       'ImageID':
         type: 'string'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to restore.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3395,19 +3993,21 @@ symbols:
       - 'image'
       - 'images'
       - 'unmark'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]'
 
   'InfoRegions@cs.ams.fun':
     id: 'InfoRegions@cs.ams.fun'
     name: 'InfoRegions'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [READ]
+      Retrieves the AMS regions available to the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAMSRegionsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3431,19 +4031,21 @@ symbols:
       - 'ams'
       - 'info'
       - 'regions'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [READ]'
 
   'InfoSupportedInstances@cs.ams.fun':
     id: 'InfoSupportedInstances@cs.ams.fun'
     name: 'InfoSupportedInstances'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [READ]
+      Retrieves the supported instance types for the current account in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiInstanceTypesResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3468,26 +4070,26 @@ symbols:
       - 'info'
       - 'instances'
       - 'supported'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [READ]'
 
   'LocalWatchdogConnect@cs.ams.fun':
     id: 'LocalWatchdogConnect@cs.ams.fun'
     name: 'LocalWatchdogConnect'
     type: 'function'
     description: |-
-      This is to support local ds development scenarios
-
-      Required Permission: NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]
+      Supports local dedicated server development scenarios.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'WatchdogID':
         type: 'string'
         required: true
         description: |-
-          the id of the watchdog
+          Identifier for the local watchdog to connect.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3512,11 +4114,15 @@ symbols:
       - 'local'
       - 'watchdog'
       - 'watchdogs'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]'
 
   'PortalHealthCheck@cs.ams.fun':
     id: 'PortalHealthCheck@cs.ams.fun'
     name: 'PortalHealthCheck'
     type: 'function'
+    description: |-
+      Checks whether the AMS portal service is reachable and responding. Use this operation for basic service health verification.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3548,30 +4154,13 @@ symbols:
     name: 'QoSRegionsGet'
     type: 'function'
     description: |-
-      ```
-      Required Permission: ADMIN:NAMESPACE:{namespace}:QOS:SERVER [READ]
-
-      This endpoint lists all QoS services available in all regions.
-
-      This endpoint is intended to be called by game client to find out all available regions.
-      After getting a list of QoS on each region, game client is expected to ping each one with UDP
-      connection as described below:
-
-      1. Make UDP connection to each QoS's IP:Port
-      2. Send string "PING" after connection established
-      3. Wait for string "PONG" response
-      4. Note the request-response latency for each QoS in each region
-
-      The game then can use ping latency information to either:
-      1. Inform the player on these latencies and let player choose preferred region
-      2. Send the latency list to Matchmaking Service so that player can be matched with other players
-      in nearby regions
+      Lists the available AMS QoS services for each region. Game clients can ping the returned IP and port pairs to measure latency, help players choose a region, or send latency results to matchmaking.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Status':
         type: 'string'
         required: false
@@ -3605,16 +4194,15 @@ symbols:
       - 'qo'
       - 'regions'
       - 's'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:QOS:SERVER [READ]'
 
   'QoSRegionsUpdate@cs.ams.fun':
     id: 'QoSRegionsUpdate@cs.ams.fun'
     name: 'QoSRegionsUpdate'
     type: 'function'
     description: |-
-      ```
-      Required Permission: ADMIN:NAMESPACE:{namespace}:QOS:SERVER [UPDATE]
-
-      This endpoint updates the registered QoS service's configurable configuration.
+      Updates the configurable status for the QoS service registered in the specified region.
     arguments:
       'Body':
         type: 'ApiUpdateServerRequest'
@@ -3623,12 +4211,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Region':
         type: 'string'
         required: true
         description: |-
-          region of the QoS
+          Region of the QoS
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3654,24 +4242,26 @@ symbols:
       - 'regions'
       - 's'
       - 'update'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:QOS:SERVER [UPDATE]'
 
   'ServerHistory@cs.ams.fun':
     id: 'ServerHistory@cs.ams.fun'
     name: 'ServerHistory'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves history records for the specified dedicated server.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ServerID':
         type: 'string'
         required: true
         description: |-
-          the id of the dedicated server
+          The id of the dedicated server
     return_type: 'ApiFleetServerHistoryResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3695,11 +4285,15 @@ symbols:
       - 'history'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'UploadURLGet@cs.ams.fun':
     id: 'UploadURLGet@cs.ams.fun'
     name: 'UploadURLGet'
     type: 'function'
+    description: |-
+      Returns a temporary URL that clients can use to upload an image.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3730,6 +4324,8 @@ symbols:
     id: 'VersionInfo@cs.ams.fun'
     name: 'VersionInfo'
     type: 'function'
+    description: |-
+      Returns version information for the AMS service.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3760,18 +4356,18 @@ symbols:
     name: 'WatchdogConnect'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:ARMADA:WATCHDOG [CREATE]
+      Connects the specified watchdog.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'WatchdogID':
         type: 'string'
         required: true
         description: |-
-          the id of the watchdog
+          Identifier for the watchdog to connect.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3795,4 +4391,6 @@ symbols:
       - 'connect'
       - 'watchdog'
       - 'watchdogs'
+    permissions:
+      - 'NAMESPACE:{namespace}:ARMADA:WATCHDOG [CREATE]'
   # endregion functions

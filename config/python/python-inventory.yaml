@@ -5,25 +5,39 @@ symbols:
     id: 'ApimodelsAdminUpdateItemReq@py.inventory.mod'
     name: 'ApimodelsAdminUpdateItemReq'
     type: 'model'
+    description: |-
+      Request body for updating inventory item fields in bulk.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom attributes to store on the updated item.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes to store on the updated item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to assign to the updated inventory item.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: false
+        description: |-
+          Inventory item type to apply when updating the item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -32,23 +46,107 @@ symbols:
     example: |-
       apimodels_admin_update_item_req = inventory_models.ApimodelsAdminUpdateItemReq.create(...)
 
+  'ApimodelsBulkConsumeItemReq@py.inventory.mod':
+    id: 'ApimodelsBulkConsumeItemReq@py.inventory.mod'
+    name: 'ApimodelsBulkConsumeItemReq'
+    type: 'model'
+    fields:
+      'qty':
+        type: 'int'
+        required: true
+        description: |-
+          Quantity of the item to consume.
+      'slot_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
+      'source_item_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
+      'options':
+        type: 'List[str]'
+        required: false
+        description: |-
+          Selected item IDs used when consuming an OPTIONBOX item.
+      'transaction_id':
+        type: 'str'
+        required: false
+        description: |-
+          Optional client-supplied identifier. Retrying this exact item with the same transactionId will not consume it a second time.
+    imports:
+      - 'from typing import Any, Dict, List, Optional, Tuple, Union'
+      - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-python-sdk/blob/main/accelbyte_py_sdk/api/inventory/models/apimodels_bulk_consume_item_req.py'
+    example: |-
+      apimodels_bulk_consume_item_req = inventory_models.ApimodelsBulkConsumeItemReq.create(...)
+
+  'ApimodelsBulkConsumeItemResp@py.inventory.mod':
+    id: 'ApimodelsBulkConsumeItemResp@py.inventory.mod'
+    name: 'ApimodelsBulkConsumeItemResp'
+    type: 'model'
+    fields:
+      'slot_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier of the slot for the item that was updated.
+      'source_item_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier of the source item record for the item that was updated.
+      'success':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether the requested inventory item update completed successfully.
+      'error_details':
+        type: 'ApimodelsErrorResponse'
+        required: false
+      'item':
+        type: 'ApimodelsItemResp'
+        required: false
+        description: |-
+          Inventory item after consumption. Present only when success is true.
+    imports:
+      - 'from typing import Any, Dict, List, Optional, Tuple, Union'
+      - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-python-sdk/blob/main/accelbyte_py_sdk/api/inventory/models/apimodels_bulk_consume_item_resp.py'
+    example: |-
+      apimodels_bulk_consume_item_resp = inventory_models.ApimodelsBulkConsumeItemResp.create(...)
+
   'ApimodelsBulkSaveItemError@py.inventory.mod':
     id: 'ApimodelsBulkSaveItemError@py.inventory.mod'
     name: 'ApimodelsBulkSaveItemError'
     type: 'model'
+    description: |-
+      Error details for a single item in a bulk save response.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Application-specific error code returned for the failed bulk save item.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable explanation of why the bulk save item failed.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot referenced by the failed bulk save item.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item referenced by the failed bulk save item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -61,10 +159,14 @@ symbols:
     id: 'ApimodelsBulkSaveItemResp@py.inventory.mod'
     name: 'ApimodelsBulkSaveItemResp'
     type: 'model'
+    description: |-
+      Result entry for a single item in a bulk save response.
     fields:
       'success':
         type: 'bool'
         required: true
+        description: |-
+          Whether this bulk save item stores successfully.
       'error_details':
         type: 'ApimodelsBulkSaveItemError'
         required: false
@@ -83,16 +185,24 @@ symbols:
     id: 'ApimodelsChainingOperationReq@py.inventory.mod'
     name: 'ApimodelsChainingOperationReq'
     type: 'model'
+    description: |-
+      Request body for replaying or submitting chained inventory operations.
     fields:
       'message':
         type: 'str'
         required: true
+        description: |-
+          Client-supplied message that describes the chained operation request.
       'operations':
         type: 'List[ApimodelsOperation]'
         required: true
+        description: |-
+          Ordered list of inventory operations to execute as part of the chained request.
       'request_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the chained operation request.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -105,19 +215,27 @@ symbols:
     id: 'ApimodelsChainingOperationResp@py.inventory.mod'
     name: 'ApimodelsChainingOperationResp'
     type: 'model'
+    description: |-
+      Response body returned after processing a chained inventory operation request.
     fields:
       'message':
         type: 'str'
         required: true
+        description: |-
+          Status message that summarizes the chained operation result.
       'error_details':
         type: 'ApimodelsErrorResponse'
         required: false
       'replayed':
         type: 'bool'
         required: false
+        description: |-
+          Whether this response came from a replayed chained operation request.
       'request_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the chained operation request.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -130,25 +248,39 @@ symbols:
     id: 'ApimodelsConsumeItem@py.inventory.mod'
     name: 'ApimodelsConsumeItem'
     type: 'model'
+    description: |-
+      Consume-item request that includes inventory selection and item identifiers.
     fields:
       'inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory that contains the item to consume.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to consume.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
       'date_range_validation':
         type: 'bool'
         required: false
+        description: |-
+          Whether to check the item's date-range restrictions before consuming it.
       'options':
         type: 'List[str]'
         required: false
+        description: |-
+          Selected item IDs used when consuming an `OPTIONBOX` item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -161,21 +293,29 @@ symbols:
     id: 'ApimodelsConsumeItemReq@py.inventory.mod'
     name: 'ApimodelsConsumeItemReq'
     type: 'model'
+    description: |-
+      Request body for consuming an item from an inventory.
     fields:
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to consume.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
       'options':
         type: 'List[str]'
         required: false
         description: |-
-          options, it is only available when item type is OPTIONBOX and value should be item id.
+          Selected item IDs used when consuming an `OPTIONBOX` item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -188,16 +328,24 @@ symbols:
     id: 'ApimodelsCreateIntegrationConfigurationReq@py.inventory.mod'
     name: 'ApimodelsCreateIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory integration configuration.
     fields:
       'service_name':
         type: 'str'
         required: true
+        description: |-
+          Name of the external service used by this integration configuration.
       'target_inventory_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code that receives items from this integration.
       'map_item_type':
         type: 'List[str]'
         required: false
+        description: |-
+          List of item types that the integration configuration maps to the target inventory.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -210,25 +358,39 @@ symbols:
     id: 'ApimodelsCreateInventoryConfigurationReq@py.inventory.mod'
     name: 'ApimodelsCreateInventoryConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory configuration.
     fields:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'initial_max_slots':
         type: 'int'
         required: true
+        description: |-
+          Initial slot limit for inventories created from this configuration.
       'max_instances_per_user':
         type: 'int'
         required: true
+        description: |-
+          Inventory limit per user for this configuration.
       'max_upgrade_slots':
         type: 'int'
         required: true
+        description: |-
+          Upgrade slot limit for inventories created from this configuration.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the inventory configuration.
       'name':
         type: 'str'
         required: false
+        description: |-
+          Human-readable name of the inventory configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -241,13 +403,19 @@ symbols:
     id: 'ApimodelsCreateInventoryReq@py.inventory.mod'
     name: 'ApimodelsCreateInventoryReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory for a user.
     fields:
       'inventory_configuration_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code used to create the inventory.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the user who will own the new inventory.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -260,43 +428,69 @@ symbols:
     id: 'ApimodelsCreateItem@py.inventory.mod'
     name: 'ApimodelsCreateItem'
     type: 'model'
+    description: |-
+      Request body for creating an inventory item.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom attributes to store on the created item.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to create.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes to store on the created item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot that will contain the created item.
       'slot_used':
         type: 'int'
         required: true
+        description: |-
+          Number of slots consumed by the created item.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the created inventory item.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to assign to the created inventory item.
       'to_specific_inventory':
         type: 'bool'
         required: true
+        description: |-
+          Whether to create the item in a specific inventory instead of resolving one from configuration.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          Inventory item type to create.
       'inventory_configuration_code':
         type: 'str'
         required: false
+        description: |-
+          Inventory configuration code used to resolve the target inventory.
       'inventory_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the inventory that receives the created item.
       'source':
         type: 'Union[str, SourceEnum]'
         required: false
+        description: |-
+          Source system that produced the created item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -309,10 +503,14 @@ symbols:
     id: 'ApimodelsCreateItemTypeReq@py.inventory.mod'
     name: 'ApimodelsCreateItemTypeReq'
     type: 'model'
+    description: |-
+      Request body for creating an item type.
     fields:
       'name':
         type: 'str'
         required: true
+        description: |-
+          Unique name of the item type to create.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -325,16 +523,24 @@ symbols:
     id: 'ApimodelsCreateItemTypeResp@py.inventory.mod'
     name: 'ApimodelsCreateItemTypeResp'
     type: 'model'
+    description: |-
+      Response body returned after creating an item type.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when this item type was created.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the created item type.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the created item type.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -347,13 +553,19 @@ symbols:
     id: 'ApimodelsCreateTagReq@py.inventory.mod'
     name: 'ApimodelsCreateTagReq'
     type: 'model'
+    description: |-
+      Request body for creating a tag.
     fields:
       'name':
         type: 'str'
         required: true
+        description: |-
+          Unique name of the tag to create.
       'owner':
         type: 'Union[str, OwnerEnum]'
         required: true
+        description: |-
+          Owner scope of the tag. Valid values are `CLIENT` and `SERVER`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -366,19 +578,29 @@ symbols:
     id: 'ApimodelsCreateTagResp@py.inventory.mod'
     name: 'ApimodelsCreateTagResp'
     type: 'model'
+    description: |-
+      Response body returned after creating a tag.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when this tag was created.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the created tag.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the created tag.
       'owner':
         type: 'Union[str, OwnerEnum]'
         required: true
+        description: |-
+          Owner scope of the created tag. Valid values are `CLIENT` and `SERVER`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -391,10 +613,14 @@ symbols:
     id: 'ApimodelsDeleteInventoryReq@py.inventory.mod'
     name: 'ApimodelsDeleteInventoryReq'
     type: 'model'
+    description: |-
+      Request body for deleting an inventory.
     fields:
       'message':
         type: 'str'
         required: true
+        description: |-
+          Reason or audit message recorded for the inventory deletion request.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -407,13 +633,19 @@ symbols:
     id: 'ApimodelsErrorResponse@py.inventory.mod'
     name: 'ApimodelsErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned when an inventory request fails.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Application-specific numeric error code.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable error message describing the failure.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -448,31 +680,49 @@ symbols:
     id: 'ApimodelsIntegrationConfigurationResp@py.inventory.mod'
     name: 'ApimodelsIntegrationConfigurationResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory integration configuration.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when this integration configuration was created.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the integration configuration.
       'item_types':
         type: 'List[str]'
         required: true
+        description: |-
+          Item types mapped by this integration configuration.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the integration configuration.
       'service_name':
         type: 'str'
         required: true
+        description: |-
+          Name of the external service used by the integration configuration.
       'status':
-        type: 'str'
+        type: 'Union[str, StatusEnum]'
         required: true
+        description: |-
+          Current status of the integration configuration.
       'target_inventory_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code that receives items from this integration.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the integration configuration was last updated.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -485,10 +735,14 @@ symbols:
     id: 'ApimodelsInventoryConfig@py.inventory.mod'
     name: 'ApimodelsInventoryConfig'
     type: 'model'
+    description: |-
+      Inventory configuration details included in purchase validation requests.
     fields:
       'slot_used':
         type: 'int'
         required: false
+        description: |-
+          Number of inventory slots used by the item in the referenced inventory configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -501,25 +755,39 @@ symbols:
     id: 'ApimodelsInventoryConfigurationReq@py.inventory.mod'
     name: 'ApimodelsInventoryConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for updating an inventory configuration.
     fields:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'initial_max_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of slots available when an inventory of this configuration is first created.
       'max_instances_per_user':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of inventories of this configuration that a single user can own.
       'max_upgrade_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of additional slots that inventories of this configuration can gain through upgrades.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the inventory configuration.
       'name':
         type: 'str'
         required: false
+        description: |-
+          Human-readable name of the inventory configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -532,40 +800,64 @@ symbols:
     id: 'ApimodelsInventoryConfigurationResp@py.inventory.mod'
     name: 'ApimodelsInventoryConfigurationResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory configuration.
     fields:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory configuration was created.
       'description':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the inventory configuration.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory configuration.
       'initial_max_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of slots available when an inventory of this configuration is first created.
       'max_instances_per_user':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of inventories of this configuration that a single user can own.
       'max_upgrade_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of additional slots that inventories of this configuration can gain through upgrades.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable name of the inventory configuration.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the inventory configuration.
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
+        description: |-
+          Current status of the inventory configuration.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory configuration was last updated.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -578,37 +870,59 @@ symbols:
     id: 'ApimodelsInventoryResp@py.inventory.mod'
     name: 'ApimodelsInventoryResp'
     type: 'model'
+    description: |-
+      Response body that describes a user's inventory.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory was created.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory.
       'inventory_configuration_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code used to create the inventory.
       'inventory_configuration_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory configuration associated with the inventory.
       'max_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of slots currently available in the inventory.
       'max_upgrade_slots':
         type: 'int'
         required: true
+        description: |-
+          Maximum number of additional slots that the inventory can gain through upgrades.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the inventory.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory was last updated.
       'used_count_slots':
         type: 'int'
         required: true
+        description: |-
+          Number of inventory slots currently occupied.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the user who owns the inventory.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -621,58 +935,99 @@ symbols:
     id: 'ApimodelsItemResp@py.inventory.mod'
     name: 'ApimodelsItemResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory item.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory item was created.
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom attributes stored on the inventory item.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory item.
       'inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the inventory that contains the item.
       'item_info':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Resolved item metadata associated with the inventory item.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the inventory item.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Current quantity stored for the inventory item.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes stored on the inventory item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item.
       'slot_used':
         type: 'int'
         required: true
+        description: |-
+          Number of slots consumed by the inventory item.
       'source':
         type: 'str'
         required: true
+        description: |-
+          Source system that produced the inventory item.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags assigned to the inventory item.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          Inventory item type.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the inventory item was last updated.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the user who owns the inventory item.
+      'entitlement_id':
+        type: 'str'
+        required: false
+        description: |-
+          Unique identifier of the platform entitlement backing this inventory item. Omitted when the item is not linked to an entitlement.
       'platform_available':
         type: 'bool'
         required: false
+        description: |-
+          Whether the inventory item is available on the current platform.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -685,10 +1040,14 @@ symbols:
     id: 'ApimodelsListIntegrationConfigurationsResp@py.inventory.mod'
     name: 'ApimodelsListIntegrationConfigurationsResp'
     type: 'model'
+    description: |-
+      Paginated response containing integration configurations.
     fields:
       'data':
         type: 'List[ApimodelsIntegrationConfigurationResp]'
         required: true
+        description: |-
+          List of integration configurations in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -704,10 +1063,14 @@ symbols:
     id: 'ApimodelsListInventoryConfigurationsResp@py.inventory.mod'
     name: 'ApimodelsListInventoryConfigurationsResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventory configurations.
     fields:
       'data':
         type: 'List[ApimodelsInventoryConfigurationResp]'
         required: true
+        description: |-
+          List of inventory configurations in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -723,10 +1086,14 @@ symbols:
     id: 'ApimodelsListInventoryResp@py.inventory.mod'
     name: 'ApimodelsListInventoryResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventories.
     fields:
       'data':
         type: 'List[ApimodelsInventoryResp]'
         required: true
+        description: |-
+          List of inventories in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -742,10 +1109,14 @@ symbols:
     id: 'ApimodelsListItemResp@py.inventory.mod'
     name: 'ApimodelsListItemResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventory items.
     fields:
       'data':
         type: 'List[ApimodelsItemResp]'
         required: true
+        description: |-
+          List of inventory items in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -761,10 +1132,14 @@ symbols:
     id: 'ApimodelsListItemTypesResp@py.inventory.mod'
     name: 'ApimodelsListItemTypesResp'
     type: 'model'
+    description: |-
+      Paginated response containing item types.
     fields:
       'data':
         type: 'List[ApimodelsCreateItemTypeResp]'
         required: true
+        description: |-
+          List of item types in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -780,10 +1155,14 @@ symbols:
     id: 'ApimodelsListTagsResp@py.inventory.mod'
     name: 'ApimodelsListTagsResp'
     type: 'model'
+    description: |-
+      Paginated response containing tags.
     fields:
       'data':
         type: 'List[ApimodelsCreateTagResp]'
         required: true
+        description: |-
+          List of tags in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -799,13 +1178,19 @@ symbols:
     id: 'ApimodelsMoveItemsReq@py.inventory.mod'
     name: 'ApimodelsMoveItemsReq'
     type: 'model'
+    description: |-
+      Request body for moving items from one inventory to another.
     fields:
       'items':
         type: 'List[ApimodelsTradeItem]'
         required: true
+        description: |-
+          Items to move from the source inventory to the destination inventory.
       'src_inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source inventory that currently contains the items.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -818,22 +1203,34 @@ symbols:
     id: 'ApimodelsMoveItemsResp@py.inventory.mod'
     name: 'ApimodelsMoveItemsResp'
     type: 'model'
+    description: |-
+      Result of moving items between two inventories.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the item move was processed.
       'dst_inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the destination inventory that received the moved items.
       'items':
         type: 'List[ApimodelsTradeItemResp]'
         required: true
+        description: |-
+          List of item records created or updated in the destination inventory as part of the move.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace that owns the inventories involved in the move.
       'src_inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the source inventory.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -846,22 +1243,34 @@ symbols:
     id: 'ApimodelsOperation@py.inventory.mod'
     name: 'ApimodelsOperation'
     type: 'model'
+    description: |-
+      Composite operation that defines item changes for a target user.
     fields:
       'consume_items':
         type: 'List[ApimodelsConsumeItem]'
         required: true
+        description: |-
+          List of item consume actions to apply as part of the operation.
       'create_items':
         type: 'List[ApimodelsCreateItem]'
         required: true
+        description: |-
+          List of item creation actions to perform for the target user.
       'remove_items':
         type: 'List[ApimodelsRemoveItem]'
         required: true
+        description: |-
+          List of item removal actions to execute for the target user.
       'target_user_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the user that the operation applies to.
       'update_items':
         type: 'List[ApimodelsUpdateItem]'
         required: true
+        description: |-
+          List of item update actions to apply to existing user inventory items.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -874,19 +1283,29 @@ symbols:
     id: 'ApimodelsPaging@py.inventory.mod'
     name: 'ApimodelsPaging'
     type: 'model'
+    description: |-
+      Pagination links describing how to navigate between result pages.
     fields:
       'first':
         type: 'str'
         required: true
+        description: |-
+          Link or cursor reference for the first page of results.
       'last':
         type: 'str'
         required: true
+        description: |-
+          Link or cursor reference for the last page of results.
       'next_':
         type: 'str'
         required: true
+        description: |-
+          Link or cursor reference for the next page of results, if available.
       'previous':
         type: 'str'
         required: true
+        description: |-
+          Link or cursor reference for the previous page of results, if available.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -899,31 +1318,47 @@ symbols:
     id: 'ApimodelsPurchaseValidationItemReq@py.inventory.mod'
     name: 'ApimodelsPurchaseValidationItemReq'
     type: 'model'
+    description: |-
+      Individual inventory item to validate during purchase processing.
     fields:
       'bundled_qty':
         type: 'int'
         required: true
+        description: |-
+          Number of units bundled with this purchased item.
       'entitlement_type':
-        type: 'str'
+        type: 'Union[str, EntitlementTypeEnum]'
         required: true
+        description: |-
+          Entitlement category that determines how the purchased item is granted.
       'inventory_config':
         type: 'ApimodelsInventoryConfig'
         required: true
       'item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the catalog item being validated.
       'item_type':
-        type: 'str'
+        type: 'Union[str, ItemTypeEnum]'
         required: true
+        description: |-
+          Inventory item type expected for the purchased item.
       'sku':
         type: 'str'
         required: true
+        description: |-
+          Store SKU associated with the purchased item entitlement.
       'stackable':
         type: 'bool'
         required: true
+        description: |-
+          Whether the granted item can stack with existing inventory entries.
       'use_count':
         type: 'int'
         required: false
+        description: |-
+          Number of uses available when the granted item is consumable.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -936,34 +1371,52 @@ symbols:
     id: 'ApimodelsPurchaseValidationReq@py.inventory.mod'
     name: 'ApimodelsPurchaseValidationReq'
     type: 'model'
+    description: |-
+      Request payload for validating whether a purchase can be granted into inventory.
     fields:
       'item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the catalog item being purchased.
       'item_type':
-        type: 'str'
+        type: 'Union[str, ItemTypeEnum]'
         required: true
+        description: |-
+          Inventory item type expected for the purchased entitlement.
       'quantity':
         type: 'int'
         required: true
+        description: |-
+          Quantity requested for the purchase transaction.
       'sku':
         type: 'str'
         required: true
+        description: |-
+          Store SKU associated with the purchase being validated.
       'entitlement_type':
-        type: 'str'
+        type: 'Union[str, EntitlementTypeEnum]'
         required: false
+        description: |-
+          Entitlement category used to evaluate how the purchase should be granted.
       'inventory_config':
         type: 'ApimodelsInventoryConfig'
         required: false
       'items':
         type: 'List[ApimodelsPurchaseValidationItemReq]'
         required: false
+        description: |-
+          List of individual item grant entries to validate for this purchase.
       'stackable':
         type: 'bool'
         required: false
+        description: |-
+          Whether the purchased item should stack with an existing inventory entry.
       'use_count':
         type: 'int'
         required: false
+        description: |-
+          Number of uses to assign when the purchased item is consumable.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -976,13 +1429,19 @@ symbols:
     id: 'ApimodelsRemoveInventoryItemReq@py.inventory.mod'
     name: 'ApimodelsRemoveInventoryItemReq'
     type: 'model'
+    description: |-
+      Request payload identifying a specific inventory item to remove from an inventory.
     fields:
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot holding the item to remove.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record to remove.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -995,16 +1454,24 @@ symbols:
     id: 'ApimodelsRemoveItem@py.inventory.mod'
     name: 'ApimodelsRemoveItem'
     type: 'model'
+    description: |-
+      Request payload describing an item to remove from a specific inventory.
     fields:
       'inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the inventory that contains the item to remove.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the inventory slot holding the item to remove.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record to remove.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1017,37 +1484,59 @@ symbols:
     id: 'ApimodelsSaveItemReq@py.inventory.mod'
     name: 'ApimodelsSaveItemReq'
     type: 'model'
+    description: |-
+      Request payload for saving an item into a user's inventory using an inventory configuration code.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to store on the saved item.
       'inventory_configuration_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code identifying which inventory type should receive the saved item.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to save.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes to persist alongside the saved item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot where the item should be stored.
       'slot_used':
         type: 'int'
         required: true
+        description: |-
+          Number of inventory slots consumed by the saved item.
       'source':
         type: 'Union[str, SourceEnum]'
         required: true
+        description: |-
+          Origin of the item being saved into inventory.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with this save request.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to associate with the saved inventory item.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          Inventory item type to assign to the saved item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1060,34 +1549,54 @@ symbols:
     id: 'ApimodelsSaveItemToInventoryReq@py.inventory.mod'
     name: 'ApimodelsSaveItemToInventoryReq'
     type: 'model'
+    description: |-
+      Request payload for saving an item into a specific inventory.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to store on the saved item.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to save into the target inventory.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes to persist alongside the saved item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot where the item should be stored.
       'slot_used':
         type: 'int'
         required: true
+        description: |-
+          Number of inventory slots consumed by the saved item.
       'source':
         type: 'Union[str, SourceEnum]'
         required: true
+        description: |-
+          Origin of the item being saved into inventory.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with this save request.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to associate with the saved inventory item.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          Inventory item type to assign to the saved item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1100,16 +1609,24 @@ symbols:
     id: 'ApimodelsTradeItem@py.inventory.mod'
     name: 'ApimodelsTradeItem'
     type: 'model'
+    description: |-
+      Request payload identifying an item and quantity to trade between inventories.
     fields:
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item to include in the trade.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the inventory slot holding the item being traded.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record included in the trade.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1122,19 +1639,29 @@ symbols:
     id: 'ApimodelsTradeItemResp@py.inventory.mod'
     name: 'ApimodelsTradeItemResp'
     type: 'model'
+    description: |-
+      Response payload describing an item entry produced by an inventory trade.
     fields:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the traded inventory item record.
       'qty':
         type: 'int'
         required: true
+        description: |-
+          Quantity of the item represented by this trade response entry.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the inventory slot associated with the traded item.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with the traded item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1147,16 +1674,24 @@ symbols:
     id: 'ApimodelsUpdateIntegrationConfigurationReq@py.inventory.mod'
     name: 'ApimodelsUpdateIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request payload for updating an integration configuration.
     fields:
       'service_name':
         type: 'str'
         required: true
+        description: |-
+          External service name associated with the integration configuration.
       'target_inventory_code':
         type: 'str'
         required: true
+        description: |-
+          Inventory configuration code that items from this integration should be routed into.
       'map_item_type':
         type: 'List[str]'
         required: false
+        description: |-
+          List of item types that should be mapped to this integration configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1169,10 +1704,14 @@ symbols:
     id: 'ApimodelsUpdateInventoryReq@py.inventory.mod'
     name: 'ApimodelsUpdateInventoryReq'
     type: 'model'
+    description: |-
+      Request payload for updating inventory capacity settings.
     fields:
       'inc_max_slots':
         type: 'int'
         required: true
+        description: |-
+          Number of additional item slots to add to the inventory capacity.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1185,28 +1724,44 @@ symbols:
     id: 'ApimodelsUpdateItem@py.inventory.mod'
     name: 'ApimodelsUpdateItem'
     type: 'model'
+    description: |-
+      Request payload describing updates to apply to an existing inventory item.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to update on the inventory item.
       'inventory_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the inventory containing the item to update.
       'server_custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Server-managed custom attributes to update on the inventory item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot containing the item to update.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record to update.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to apply to the updated inventory item.
       'type_':
-        type: 'str'
+        type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          Inventory item type to assign after the update.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1219,19 +1774,29 @@ symbols:
     id: 'ApimodelsUpdateItemReq@py.inventory.mod'
     name: 'ApimodelsUpdateItemReq'
     type: 'model'
+    description: |-
+      Request payload for updating a specific inventory item entry.
     fields:
       'custom_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to update on the inventory item.
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot containing the item to update.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record to update.
       'tags':
         type: 'List[str]'
         required: true
+        description: |-
+          Tags to apply to the updated inventory item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1244,16 +1809,24 @@ symbols:
     id: 'ApimodelsUpdateItemResp@py.inventory.mod'
     name: 'ApimodelsUpdateItemResp'
     type: 'model'
+    description: |-
+      Response payload describing the result of an inventory item update attempt.
     fields:
       'slot_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the slot for the item that was updated.
       'source_item_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the source item record for the item that was updated.
       'success':
         type: 'bool'
         required: true
+        description: |-
+          Whether the requested inventory item update completed successfully.
       'error_details':
         type: 'ApimodelsErrorResponse'
         required: false
@@ -1269,10 +1842,14 @@ symbols:
     id: 'ApimodelsUpdateStatusIntegrationConfigurationReq@py.inventory.mod'
     name: 'ApimodelsUpdateStatusIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request payload for updating the status of an integration configuration.
     fields:
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
+        description: |-
+          Target status to assign to the integration configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
@@ -1285,14 +1862,57 @@ symbols:
 
   # region functions
 
+  'admin_bulk_consume_items@py.inventory.fun':
+    id: 'admin_bulk_consume_items@py.inventory.fun'
+    name: 'admin_bulk_consume_items'
+    type: 'function'
+    description: |-
+      Consumes one or more items from the user's inventory in a single request. If an item's type is `OPTIONBOX`, include the selected item ID in that item's `options`. This operation is not atomic: each item is consumed independently, so partial success is expected, and items already consumed are not rolled back if another item in the same request fails. Do not retry the entire batch after a timeout or network error without first confirming item state, since already-consumed items would be consumed again. Request parsing and validation failures return HTTP 400 with a single error body before any item is processed; item-level failures (not found, forbidden, insufficient quantity, etc.) are instead reported per item inside the HTTP 200 response body's `errorDetails` field, so the documented HTTP 404 and 500 responses are not expected in practice for this operation. Each successful entry also includes `item`, the inventory item after consumption, with the same fields the single consume endpoint returns; its `qty` is the quantity left, which is 0 when the item was fully consumed and removed from the inventory. `item` is omitted for failed entries, and also when a retry with the same `transactionId` finds that the item was already fully consumed.
+    arguments:
+      'body':
+        type: 'List[ApimodelsBulkConsumeItemReq]'
+        required: true
+      'inventory_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier for the inventory that contains the items to consume.
+      'namespace':
+        type: 'str'
+        required: true
+        description: |-
+          Game namespace
+      'user_id':
+        type: 'str'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'Tuple[Union[None, List[ApimodelsBulkConsumeItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
+    imports:
+      - 'from typing import Any, Dict, List, Optional, Tuple, Union'
+      - 'from accelbyte_py_sdk.core import HttpResponse'
+      - 'import accelbyte_py_sdk.api.inventory as inventory'
+      - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-python-sdk/blob/main/accelbyte_py_sdk/api/inventory/operations/admin_items/admin_bulk_consume_items.py'
+    example: |-
+      result, error = inventory.admin_bulk_consume_items(...)
+      if error:
+          # handle_error(error)
+    tags:
+      - 'admin'
+      - 'bulk'
+      - 'consume'
+      - 'items'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]'
+
   'admin_bulk_remove_items@py.inventory.fun':
     id: 'admin_bulk_remove_items@py.inventory.fun'
     name: 'admin_bulk_remove_items'
     type: 'function'
     description: |-
-      Bulk remove user's own items'.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [DELETE]
+      Removes items from the user's inventory in a single request.
     arguments:
       'body':
         type: 'List[ApimodelsRemoveInventoryItemReq]'
@@ -1301,17 +1921,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to remove.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ApimodelsUpdateItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1337,25 +1957,7 @@ symbols:
     name: 'admin_bulk_save_item'
     type: 'function'
     description: |-
-      **This endpoint is used used for bulk saving purchased items to the playerâs inventory based on the inventoryConfigurationCode with the following conditions:**
-      - If the player doesn't have the inventory for the specified inventoryConfigurationCode, a new inventory will be created for the player.
-      - If the player already has one, it will be added to the existing inventory.
-      >- If the same item exists within the inventory, the quantity (qty) will be increased.
-      >- If the inventory is full, the item cannot be added and the request will return the âFailedâ response.
-      >- If a player has more than one inventory and the initial inventory is full, the service will check the available slot in the other inventory following the order of their creation date and time (createdAt).
-
-      - For E-commerce items:
-      >- Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      >- Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      >- The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      - A maximum of 10 items can be saved in a single bulk call.
-
-      You must have this permission to access this endpoint:
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves items to the user's inventory in a bulk request using the provided `inventoryConfigurationCode` values. If the user does not already have an inventory for a configuration, the service creates one. If an item already exists, the quantity increases. When an inventory is full, the service checks the user's other inventories in creation order for an available slot. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. A single bulk request can save up to 10 items.
     arguments:
       'body':
         type: 'List[ApimodelsSaveItemReq]'
@@ -1364,12 +1966,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ApimodelsBulkSaveItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1396,18 +1998,7 @@ symbols:
     name: 'admin_bulk_save_item_to_inventory'
     type: 'function'
     description: |-
-      **This endpoint is used for bulk saving purchased items to a specific inventory of the player, with the following conditions for E-commerce items:**
-      - Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      - Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      - The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      - A maximum of 10 items can be saved in a single bulk call.
-
-      You must have this permission to access this endpoint:
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM[CREATE]**
+      Saves items to a specific inventory for the user in one bulk request. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. For `OTHER` items, you can define the item type directly in each request item. A single bulk request can save up to 10 items.
     arguments:
       'body':
         type: 'List[ApimodelsSaveItemToInventoryReq]'
@@ -1416,17 +2007,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          inventoryID
+          Unique identifier for the inventory that will receive the saved items.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ApimodelsBulkSaveItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1455,10 +2046,7 @@ symbols:
     name: 'admin_bulk_update_my_items'
     type: 'function'
     description: |-
-      Bulk Updating user's own items.
-      Tags will be auto-created.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Updates items in the user's inventory in a single request. The operation creates referenced tags automatically when needed.
     arguments:
       'body':
         type: 'List[ApimodelsAdminUpdateItemReq]'
@@ -1467,17 +2055,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ApimodelsUpdateItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1504,33 +2092,31 @@ symbols:
     name: 'admin_consume_user_item'
     type: 'function'
     description: |-
-      Consume user's own item
-      Client should pass item ID in options if item type is OPTIONBOX
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Consumes an item from the user's inventory. If the item type is `OPTIONBOX`, include the selected item ID in `options`.
     arguments:
       'body':
         type: 'ApimodelsConsumeItemReq'
         required: true
       'date_range_validation':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, AdminConsumeUserItemDateRangeValidationEnum]]'
         required: false
         description: |-
-          default is false
+          Whether to check the item's date-range restrictions. Defaults to `false`.
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item to consume.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1557,22 +2143,7 @@ symbols:
     name: 'admin_create_chaining_operations'
     type: 'function'
     description: |-
-      ## The endpoint is going to be deprecated
-      Create chaining Operations.
-      This process will run sequentially
-      1. remove item process
-      2. consume item process
-      3. update item process
-      4. create item process
-      if toSpecificInventory set as true, then inventoryId field will be mandatory, vice versa
-
-      The behavior of each process is same with current admin level endpoint
-
-      requestId: Request id(Optional), client should provide a unique request id to perform at most once execution, When a request id is resubmitted,
-      it will return original successful response
-      replayed : replayed, if true,the response is original successful response. This will not be included in response if client have not pass request id.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]
+      Creates a chained inventory operation that runs item removal, item consumption, item updates, and item creation in sequence. If `toSpecificInventory` is true, include `inventoryId` in the relevant operation payloads. Provide a unique `requestId` to make the request idempotent; resubmitting the same request ID returns the original successful response and sets `replayed` to true.
     arguments:
       'body':
         type: 'ApimodelsChainingOperationReq'
@@ -1581,7 +2152,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsChainingOperationResp], Union[None, ApimodelsChainingOperationResp, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1607,10 +2178,7 @@ symbols:
     name: 'admin_create_integration_configuration'
     type: 'function'
     description: |-
-      Creating integration configuration.
-      There cannot be one duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [CREATE]
+      Creates an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsCreateIntegrationConfigurationReq'
@@ -1619,7 +2187,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsIntegrationConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1646,12 +2214,7 @@ symbols:
     name: 'admin_create_inventory'
     type: 'function'
     description: |-
-      Creating an inventory.
-      The inventory configuration must exists otherwise it will fail.
-      The max slots and max upgrade slots of an inventory will be initialized according to the inventory configuration it used,
-      but it can be changed later when using AdminUpdateInventory endpoint.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [CREATE]
+      Creates an inventory for a user in the namespace. The referenced inventory configuration must already exist and sets the initial slot and upgrade-slot limits for the new inventory. You can update those limits later with the inventory update operation.
     arguments:
       'body':
         type: 'ApimodelsCreateInventoryReq'
@@ -1660,7 +2223,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1686,10 +2249,7 @@ symbols:
     name: 'admin_create_inventory_configuration'
     type: 'function'
     description: |-
-      Creating inventory configuration.
-      There cannot be one inventory configuration duplicate code per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [CREATE]
+      Creates an inventory configuration in the namespace. Each namespace can have only one configuration with a given code.
     arguments:
       'body':
         type: 'ApimodelsCreateInventoryConfigurationReq'
@@ -1698,7 +2258,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1725,11 +2285,7 @@ symbols:
     name: 'admin_create_item_type'
     type: 'function'
     description: |-
-      This endpoint will create a new itemtype.
-      The itemtype name must be unique per namespace.
-      It is safe to call this endpoint even if the itemtype already exists.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [CREATE]
+      Creates a new item type in the namespace. The item type name must be unique within the namespace, and you can call this operation safely even if the item type already exists.
     arguments:
       'body':
         type: 'ApimodelsCreateItemTypeReq'
@@ -1738,7 +2294,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsCreateItemTypeResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1765,11 +2321,7 @@ symbols:
     name: 'admin_create_tag'
     type: 'function'
     description: |-
-      This endpoint will create a new tag.
-      The tag name must be unique per namespace.
-      It is safe to call this endpoint even if the tag already exists.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [CREATE]
+      Creates a new tag in the namespace. The tag name must be unique within the namespace, and you can call this operation safely even if the tag already exists.
     arguments:
       'body':
         type: 'ApimodelsCreateTagReq'
@@ -1778,7 +2330,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsCreateTagResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1804,21 +2356,18 @@ symbols:
     name: 'admin_delete_inventory_configuration'
     type: 'function'
     description: |-
-      Deleting an inventory configuration.
-      If an inventory already reference this type (i.e. STATUS is "TIED"), then the type cannot be deleted anymore.
-
-      ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [DELETE]
+      Deletes an inventory configuration from the namespace. You cannot delete a configuration while any inventory still references it, such as when its status is `TIED`.
     arguments:
       'inventory_configuration_id':
         type: 'str'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1845,21 +2394,18 @@ symbols:
     name: 'admin_delete_item_type'
     type: 'function'
     description: |-
-      This endpoint will delete a item type by itemtypeName in a specified namespace.
-      If the itemtypeName doesn't exist in a namespace, it'll return not found.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [DELETE]
+      Deletes the specified item type from the namespace. If the item type does not exist in the namespace, the operation returns `404 Not Found`.
     arguments:
       'item_type_name':
         type: 'str'
         required: true
         description: |-
-          ItemTypeName
+          Name of the item type to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1886,21 +2432,18 @@ symbols:
     name: 'admin_delete_tag'
     type: 'function'
     description: |-
-      This endpoint will delete a tag by tagName in a specified namespace.
-      If the tagName doesn't exist in a namespace, it'll return not found.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [DELETE]
+      Deletes the specified tag from the namespace. If the tag does not exist in the namespace, the operation returns `404 Not Found`.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'tag_name':
         type: 'str'
         required: true
         description: |-
-          TagName
+          Name of the tag to delete.
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1926,20 +2469,18 @@ symbols:
     name: 'admin_get_inventory'
     type: 'function'
     description: |-
-      Getting an inventory info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [READ]
+      Retrieves inventory details for the specified inventory in the namespace.
     arguments:
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1965,20 +2506,18 @@ symbols:
     name: 'admin_get_inventory_configuration'
     type: 'function'
     description: |-
-      Getting an inventory configuration info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]
+      Retrieves the specified inventory configuration in the namespace.
     arguments:
       'inventory_configuration_id':
         type: 'str'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2005,30 +2544,28 @@ symbols:
     name: 'admin_get_inventory_item'
     type: 'function'
     description: |-
-      Getting an item info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [READ]
+      Retrieves the inventory item that matches the specified inventory, slot, and source item identifiers.
     arguments:
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'slot_id':
         type: 'str'
         required: true
         description: |-
-          slotID
+          Unique identifier for the slot that contains the item.
       'source_item_id':
         type: 'str'
         required: true
         description: |-
-          sourceItemID
+          Unique identifier for the source item associated with the inventory item.
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2055,29 +2592,28 @@ symbols:
     name: 'admin_list_integration_configurations'
     type: 'function'
     description: |-
-      Listing all integration configurations in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [READ]
+      Lists integration configurations in the namespace. Results use standard offset-based pagination. You can filter them with `limit`, `offset`, and `sortBy`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, AdminListIntegrationConfigurationsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, and `createdAt:desc`. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListIntegrationConfigurationsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2103,39 +2639,38 @@ symbols:
     name: 'admin_list_inventories'
     type: 'function'
     description: |-
-      Listing all inventories in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [READ]
+      Lists inventories in the namespace. Results use standard offset-based pagination. You can filter them by inventory configuration, user, and sort order.
     arguments:
       'inventory_configuration_code':
         type: 'Optional[str]'
         required: false
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code used to filter the returned inventories.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, AdminListInventoriesSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `inventoryConfigurationCode`, `inventoryConfigurationCode:asc`, `inventoryConfigurationCode:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
       'user_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ApimodelsListInventoryResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2160,34 +2695,33 @@ symbols:
     name: 'admin_list_inventory_configurations'
     type: 'function'
     description: |-
-      Listing all inventory configurations in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]
+      Lists inventory configurations in the namespace. Results use standard offset-based pagination. You can filter them by configuration code.
     arguments:
       'code':
         type: 'Optional[str]'
         required: false
         description: |-
-          will partially match inventoryConfigurationCode
+          Configuration code filter. Matches inventory configurations whose code contains the provided value.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, AdminListInventoryConfigurationsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `code`, `code:asc`, `code:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListInventoryConfigurationsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2213,44 +2747,43 @@ symbols:
     name: 'admin_list_items'
     type: 'function'
     description: |-
-      Listing all items in an inventory.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [READ]
+      Lists items in the specified inventory. Results use standard offset-based pagination. You can filter them by source item and tags.
     arguments:
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory whose items to list.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, AdminListItemsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
       'source_item_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          SourceItemID
+          Source item identifier used to filter the returned inventory items.
       'tags':
         type: 'Optional[str]'
         required: false
         description: |-
-          Tags
+          Tag filter applied when listing inventory items.
     return_type: 'Tuple[Union[None, ApimodelsListItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2275,29 +2808,28 @@ symbols:
     name: 'admin_list_item_types'
     type: 'function'
     description: |-
-      This endpoint will list all item types in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [READ]
+      Lists item types in the namespace. Results use standard offset-based pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, AdminListItemTypesSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `name`, `name:asc`, and `name:desc`. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListItemTypesResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2323,34 +2855,33 @@ symbols:
     name: 'admin_list_tags'
     type: 'function'
     description: |-
-      This endpoint will list all tags in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [READ]
+      Lists tags in the namespace. Results use standard offset-based pagination. You can filter them by owner.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'owner':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, AdminListTagsOwnerEnum]]'
         required: false
         description: |-
-          supported parameter SERVER or CLIENT
+          Owner filter for the returned tags. Valid values are `SERVER` and `CLIENT`.
       'sort_by':
         type: 'Optional[Union[str, AdminListTagsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `name`, `name:asc`, and `name:desc`. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListTagsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2375,9 +2906,7 @@ symbols:
     name: 'admin_purchasable'
     type: 'function'
     description: |-
-      Validate purchase ecommerce item.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Checks whether the user's inventory has enough capacity for the requested e-commerce item order.
     arguments:
       'body':
         type: 'ApimodelsPurchaseValidationReq'
@@ -2386,12 +2915,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2416,19 +2945,7 @@ symbols:
     name: 'admin_save_item'
     type: 'function'
     description: |-
-      **This endpoint is used to save items to the playerâs inventory based on the inventoryConfigurationCode with the following conditions:**
-      - If the player doesn't have the inventory for the specified inventoryConfigurationCode, a new inventory will be created.
-      - If the user already has one, it will be added to the existing inventory.
-      - If the same item exists within the inventory, the quantity (qty) will be increased.
-      - If the inventory is full, the item cannot be added and the request will return the âFailedâ response.
-      - If a player has more than one inventory and the initial inventory is full, the service will check the available slot in the other inventory following the order of their creation date and time (createdAt).
-      - For Ecommerce items:
-      >- Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      >- Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      >- The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      You must have this permission to access this endpoint:
-      **Permission:ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves an item to the user's inventory using the provided `inventoryConfigurationCode`. If the user does not already have an inventory for that configuration, the service creates one. If the item already exists, the quantity increases. When an inventory is full, the service checks the user's other inventories in creation order for an available slot. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity.
     arguments:
       'body':
         type: 'ApimodelsSaveItemReq'
@@ -2437,12 +2954,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2468,17 +2985,7 @@ symbols:
     name: 'admin_save_item_to_inventory'
     type: 'function'
     description: |-
-      **This endpoint is used to save purchased items to a specific inventory of the player, with the following conditions for E-commerce items:**
-      - Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      - Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      - The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      You must have this permission to access this endpoint:
-
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves items to a specific inventory for the user. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. For `OTHER` items, you can define the item type directly in the request.
     arguments:
       'body':
         type: 'ApimodelsSaveItemToInventoryReq'
@@ -2487,17 +2994,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          inventoryID
+          Unique identifier for the inventory that will receive the saved items.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2525,20 +3032,18 @@ symbols:
     name: 'admin_sync_user_entitlements'
     type: 'function'
     description: |-
-      Sync user's entitlement from e-commerce service to inventory for non exist item at user inventory.
-      will skip the item if already exist at user inventory.
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Synchronizes entitlements from the e-commerce service into the user's inventory for items that do not already exist there. The operation skips existing inventory items.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2565,10 +3070,7 @@ symbols:
     name: 'admin_update_integration_configuration'
     type: 'function'
     description: |-
-      to update integration configuration
-      There cannot be duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [UPDATE]
+      Updates an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsUpdateIntegrationConfigurationReq'
@@ -2577,12 +3079,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          integrationConfigurationID
+          Unique identifier for the integration configuration to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsIntegrationConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2609,12 +3111,7 @@ symbols:
     name: 'admin_update_inventory'
     type: 'function'
     description: |-
-      Updating an inventory.
-      Positive value will increase MaxSlots from existing value
-      Negative value will decrease MaxSlots from existing value
-      Limited slots can not be changed to unlimited, vice versa
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Updates the slot capacity for an inventory. Positive `incMaxSlots` values increase the current slot limit, and negative values reduce it. You cannot switch between limited and unlimited slots through this operation.
     arguments:
       'body':
         type: 'ApimodelsUpdateInventoryReq'
@@ -2623,12 +3120,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2654,10 +3151,7 @@ symbols:
     name: 'admin_update_inventory_configuration'
     type: 'function'
     description: |-
-      Updating inventory configuration.
-      There cannot be duplicate code per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [UPDATE]
+      Updates an inventory configuration in the namespace. Each namespace can have only one configuration with a given code.
     arguments:
       'body':
         type: 'ApimodelsInventoryConfigurationReq'
@@ -2666,12 +3160,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsInventoryConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2698,10 +3192,7 @@ symbols:
     name: 'admin_update_status_integration_configuration'
     type: 'function'
     description: |-
-      to update status integration configuration to be Active / Not Active.
-      There cannot be duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [UPDATE]
+      Updates the status of an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsUpdateStatusIntegrationConfigurationReq'
@@ -2710,12 +3201,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          integrationConfigurationID
+          Unique identifier for the integration configuration to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsIntegrationConfigurationResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2743,12 +3234,7 @@ symbols:
     name: 'admin_update_user_inventories_by_inventory_code'
     type: 'function'
     description: |-
-      Updating user inventories.
-      Positive value will increase MaxSlots from existing value
-      Negative value will decrease MaxSlots from existing value
-      Limited slots can not be changed to unlimited, vice versa
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Updates the user's inventories that use the specified inventory configuration code. Positive values increase `maxSlots`, negative values decrease it, and you cannot switch between limited and unlimited slot modes with this update.
     arguments:
       'body':
         type: 'ApimodelsUpdateInventoryReq'
@@ -2757,17 +3243,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code shared by the user's inventories to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ApimodelsInventoryResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2796,10 +3282,7 @@ symbols:
     name: 'delete_inventory'
     type: 'function'
     description: |-
-      Deleting an inventory.
-      If an inventory still has items, it cannot be deleted.
-
-      ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [DELETE]
+      Deletes an inventory from the namespace. Remove all items from the inventory before calling this operation.
     arguments:
       'body':
         type: 'ApimodelsDeleteInventoryReq'
@@ -2808,12 +3291,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2834,12 +3317,51 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [DELETE]'
 
+  'public_bulk_consume_my_items@py.inventory.fun':
+    id: 'public_bulk_consume_my_items@py.inventory.fun'
+    name: 'public_bulk_consume_my_items'
+    type: 'function'
+    description: |-
+      Consumes one or more items from the current user's inventory in a single request. If an item's type is `OPTIONBOX`, include the selected item ID in that item's `options`. This operation is not atomic: each item is consumed independently, so partial success is expected, and items already consumed are not rolled back if another item in the same request fails. Do not retry the entire batch after a timeout or network error without first confirming item state, since already-consumed items would be consumed again. Request parsing and validation failures return HTTP 400 with a single error body before any item is processed; item-level failures (not found, forbidden, insufficient quantity, etc.) are instead reported per item inside the HTTP 200 response body's `errorDetails` field, so the documented HTTP 404 and 500 responses are not expected in practice for this operation. Each successful entry also includes `item`, the inventory item after consumption, with the same fields the single consume endpoint returns; its `qty` is the quantity left, which is 0 when the item was fully consumed and removed from the inventory. `item` is omitted for failed entries, and also when a retry with the same `transactionId` finds that the item was already fully consumed.
+    arguments:
+      'body':
+        type: 'List[ApimodelsBulkConsumeItemReq]'
+        required: true
+      'inventory_id':
+        type: 'str'
+        required: true
+        description: |-
+          Unique identifier for the inventory that contains the items to consume.
+      'namespace':
+        type: 'str'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'Tuple[Union[None, List[ApimodelsBulkConsumeItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
+    imports:
+      - 'from typing import Any, Dict, List, Optional, Tuple, Union'
+      - 'from accelbyte_py_sdk.core import HttpResponse'
+      - 'import accelbyte_py_sdk.api.inventory as inventory'
+      - 'import accelbyte_py_sdk.api.inventory.models as inventory_models'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-python-sdk/blob/main/accelbyte_py_sdk/api/inventory/operations/public_items/public_bulk_consume_my_items.py'
+    example: |-
+      result, error = inventory.public_bulk_consume_my_items(...)
+      if error:
+          # handle_error(error)
+    tags:
+      - 'bulk'
+      - 'consume'
+      - 'items'
+      - 'my'
+      - 'public'
+
   'public_bulk_remove_my_items@py.inventory.fun':
     id: 'public_bulk_remove_my_items@py.inventory.fun'
     name: 'public_bulk_remove_my_items'
     type: 'function'
     description: |-
-      Bulk remove user's own items.
+      Removes one or more items from the current user's inventory in a single request.
     arguments:
       'body':
         type: 'List[ApimodelsRemoveInventoryItemReq]'
@@ -2848,12 +3370,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to remove.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ApimodelsUpdateItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2872,13 +3394,17 @@ symbols:
       - 'my'
       - 'public'
       - 'remove'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [DELETE]'
+    scopes:
+      - 'social'
 
   'public_bulk_update_my_items@py.inventory.fun':
     id: 'public_bulk_update_my_items@py.inventory.fun'
     name: 'public_bulk_update_my_items'
     type: 'function'
     description: |-
-      Bulk Updating user's own items.
+      Updates one or more items in the current user's inventory in a single request.
     arguments:
       'body':
         type: 'List[ApimodelsUpdateItemReq]'
@@ -2887,12 +3413,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ApimodelsUpdateItemResp]], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2911,14 +3437,17 @@ symbols:
       - 'my'
       - 'public'
       - 'update'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'public_consume_my_item@py.inventory.fun':
     id: 'public_consume_my_item@py.inventory.fun'
     name: 'public_consume_my_item'
     type: 'function'
     description: |-
-      Consume user's own item.
-      Client should pass item ID in options if item type is OPTIONBOX
+      Consumes an item from the current user's inventory. If the item type is `OPTIONBOX`, include the selected item ID in `options`.
     arguments:
       'body':
         type: 'ApimodelsConsumeItemReq'
@@ -2927,12 +3456,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item to consume.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2951,34 +3480,38 @@ symbols:
       - 'items'
       - 'my'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'public_get_item@py.inventory.fun':
     id: 'public_get_item@py.inventory.fun'
     name: 'public_get_item'
     type: 'function'
     description: |-
-      Getting an user's owned item info.
+      Retrieves details of a specific item in the current user's inventory.
     arguments:
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'slot_id':
         type: 'str'
         required: true
         description: |-
-          slotID
+          Unique identifier for the slot that contains the item.
       'source_item_id':
         type: 'str'
         required: true
         description: |-
-          sourceItemID
+          Unique identifier for the source item associated with the inventory item.
     return_type: 'Tuple[Union[None, ApimodelsItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2996,38 +3529,43 @@ symbols:
       - 'item'
       - 'items'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'public_list_inventories@py.inventory.fun':
     id: 'public_list_inventories@py.inventory.fun'
     name: 'public_list_inventories'
     type: 'function'
     description: |-
-      Listing all my inventories in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists the current user's inventories in the namespace. The response uses the standard paginated format.
     arguments:
       'inventory_configuration_code':
         type: 'Optional[str]'
         required: false
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code filter for the returned inventories.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, PublicListInventoriesSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventories. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListInventoryResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3044,38 +3582,43 @@ symbols:
       - 'inventories'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY [READ]'
+    scopes:
+      - 'social'
 
   'public_list_inventory_configurations@py.inventory.fun':
     id: 'public_list_inventory_configurations@py.inventory.fun'
     name: 'public_list_inventory_configurations'
     type: 'function'
     description: |-
-      Listing all inventory configurations in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists inventory configurations in the namespace. The response uses the standard paginated format.
     arguments:
       'code':
         type: 'Optional[str]'
         required: false
         description: |-
-          will partially match inventoryConfigurationCode
+          Will partially match inventoryConfigurationCode
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, PublicListInventoryConfigurationsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventory configurations. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListInventoryConfigurationsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3093,48 +3636,53 @@ symbols:
       - 'inventory'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]'
+    scopes:
+      - 'social'
 
   'public_list_items@py.inventory.fun':
     id: 'public_list_items@py.inventory.fun'
     name: 'public_list_items'
     type: 'function'
     description: |-
-      Listing all user's owned items in an inventory.
-      The response body will be in the form of standard pagination.
+      Lists items owned by the current user in the specified inventory. The response uses the standard paginated format.
     arguments:
       'inventory_id':
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory whose items to list.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, PublicListItemsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventory items. Defaults to `createdAt`.
       'source_item_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          SourceItemID
+          Source item identifier filter for the returned inventory items.
       'tags':
         type: 'Optional[str]'
         required: false
         description: |-
-          Tags
+          Comma-separated tag filter for the returned inventory items.
     return_type: 'Tuple[Union[None, ApimodelsListItemResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3151,33 +3699,38 @@ symbols:
       - 'items'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [READ]'
+    scopes:
+      - 'social'
 
   'public_list_item_types@py.inventory.fun':
     id: 'public_list_item_types@py.inventory.fun'
     name: 'public_list_item_types'
     type: 'function'
     description: |-
-      This endpoint will list all item types in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists item types in the namespace. The response uses the standard paginated format.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, PublicListItemTypesSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned item types. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListItemTypesResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3195,33 +3748,38 @@ symbols:
       - 'list'
       - 'public'
       - 'types'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [READ]'
+    scopes:
+      - 'social'
 
   'public_list_tags@py.inventory.fun':
     id: 'public_list_tags@py.inventory.fun'
     name: 'public_list_tags'
     type: 'function'
     description: |-
-      This endpoint will list all tags in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists tags in the namespace. The response uses the standard paginated format.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[Union[str, PublicListTagsSortByEnum]]'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned tags. Defaults to `createdAt`.
     return_type: 'Tuple[Union[None, ApimodelsListTagsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3238,15 +3796,17 @@ symbols:
       - 'list'
       - 'public'
       - 'tags'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:TAG [READ]'
+    scopes:
+      - 'social'
 
   'public_move_my_items@py.inventory.fun':
     id: 'public_move_my_items@py.inventory.fun'
     name: 'public_move_my_items'
     type: 'function'
     description: |-
-      Move items between inventories that is owned by the same user.
-
-      For Ecommerce items, the *qty* is *useCount*. For example, moving 2 of an item's *qty* will move 2 of the entitlement's *useCount*.
+      Moves items between inventories owned by the same user. For `ECOMMERCE` items, `qty` represents the entitlement `useCount`. For example, moving a quantity of 2 moves 2 units of the entitlement use count.
     arguments:
       'body':
         type: 'ApimodelsMoveItemsReq'
@@ -3255,12 +3815,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the source inventory that contains the items to move.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ApimodelsMoveItemsResp], Union[None, ApimodelsErrorResponse, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3278,4 +3838,8 @@ symbols:
       - 'move'
       - 'my'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
   # endregion functions

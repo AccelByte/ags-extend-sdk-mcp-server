@@ -5,22 +5,34 @@ symbols:
     id: 'AcceptAgreementRequest@jv.legal.mod'
     name: 'AcceptAgreementRequest'
     type: 'model'
+    description: |-
+      Policy version acceptance request submitted when accepting or revoking agreement terms.
     fields:
       'isAccepted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user accepts the policy version.
       'localizedPolicyVersionId':
         type: 'String'
         required: true
+        description: |-
+          ID of the localized policy version the user is accepting.
       'policyId':
         type: 'String'
         required: true
+        description: |-
+          ID of the policy associated with the accepted version.
       'policyVersionId':
         type: 'String'
         required: true
+        description: |-
+          ID of the policy version the user is accepting.
       'isNeedToSendEventMarketing':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to send a marketing event on acceptance.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -31,6 +43,8 @@ symbols:
     id: 'AcceptAgreementResponse@jv.legal.mod'
     name: 'AcceptAgreementResponse'
     type: 'model'
+    description: |-
+      Result of an agreement acceptance, indicating whether the user is now compliant with all required policies.
     fields:
       'comply':
         type: 'Boolean'
@@ -52,46 +66,64 @@ symbols:
     id: 'CreateBasePolicyRequest@jv.legal.mod'
     name: 'CreateBasePolicyRequest'
     type: 'model'
+    description: |-
+      Request body for creating a new base policy.
     fields:
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'basePolicyName':
         type: 'String'
         required: false
+        description: |-
+          The name used to identify this base policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'countryType':
         type: 'String'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'isHidden':
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace this policy belongs to.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          List of tags used to filter or categorize the policy.
       'typeId':
         type: 'String'
         required: false
+        description: |-
+          ID of the policy type.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -102,43 +134,59 @@ symbols:
     id: 'CreateBasePolicyRequestV2@jv.legal.mod'
     name: 'CreateBasePolicyRequestV2'
     type: 'model'
+    description: |-
+      Request body for creating a new base policy (v2).
     fields:
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'basePolicyName':
         type: 'String'
         required: false
+        description: |-
+          The name used to identify this base policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'countryType':
         type: 'String'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'isHidden':
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          List of tags used to filter or categorize the policy.
       'typeId':
         type: 'String'
         required: false
+        description: |-
+          ID of the policy type.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -149,56 +197,84 @@ symbols:
     id: 'CreateBasePolicyResponse@jv.legal.mod'
     name: 'CreateBasePolicyResponse'
     type: 'model'
+    description: |-
+      Newly created base policy details.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'globalPolicyName':
         type: 'String'
         required: false
+        description: |-
+          Global name of the base policy.
       'isHidden':
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace the policy belongs to.
       'policyId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the policy.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          List of tags associated with the policy.
       'typeId':
         type: 'String'
         required: false
+        description: |-
+          ID of the policy type.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -209,16 +285,24 @@ symbols:
     id: 'CreateLocalizedPolicyVersionRequest@jv.legal.mod'
     name: 'CreateLocalizedPolicyVersionRequest'
     type: 'model'
+    description: |-
+      Request body for creating a localized version of a policy.
     fields:
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'localeCode':
         type: 'String'
         required: false
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -229,22 +313,34 @@ symbols:
     id: 'CreateLocalizedPolicyVersionResponse@jv.legal.mod'
     name: 'CreateLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Newly created localized policy version details.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the localized version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'localeCode':
         type: 'String'
         required: false
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -255,36 +351,54 @@ symbols:
     id: 'CreatePolicyRequest@jv.legal.mod'
     name: 'CreatePolicyRequest'
     type: 'model'
+    description: |-
+      Request body for creating a country-specific policy under a base policy.
     fields:
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'countryCode':
         type: 'String'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'countryType':
         type: 'String'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'isDefaultSelection':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'isMandatory':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'policyName':
         type: 'String'
         required: false
+        description: |-
+          The name used to identify this policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether users receive notifications on policy updates.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -295,49 +409,79 @@ symbols:
     id: 'CreatePolicyResponse@jv.legal.mod'
     name: 'CreatePolicyResponse'
     type: 'model'
+    description: |-
+      Newly created country-specific policy details.
     fields:
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'policyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -348,16 +492,24 @@ symbols:
     id: 'CreatePolicyVersionRequest@jv.legal.mod'
     name: 'CreatePolicyVersionRequest'
     type: 'model'
+    description: |-
+      Request body for creating a new version of a policy.
     fields:
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'displayVersion':
         type: 'String'
         required: false
+        description: |-
+          Display label for this version shown to users (e.g. 1.0, 2024-Q1).
       'isCommitted':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -368,28 +520,44 @@ symbols:
     id: 'CreatePolicyVersionResponse@jv.legal.mod'
     name: 'CreatePolicyVersionResponse'
     type: 'model'
+    description: |-
+      Newly created policy version details.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'basePolicyId':
         type: 'String'
         required: false
+        description: |-
+          ID of the base policy this version belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'displayVersion':
         type: 'String'
         required: false
+        description: |-
+          Display label for this version shown to users.
       'isCommitted':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -400,17 +568,19 @@ symbols:
     id: 'DownloadExportedAgreementsInCSVResponse@jv.legal.mod'
     name: 'DownloadExportedAgreementsInCSVResponse'
     type: 'model'
+    description: |-
+      Status and download URL for an exported agreements CSV file.
     fields:
       'done':
         type: 'Boolean'
         required: true
         description: |-
-          Flag indicating whether the export process has been completed.
+          Whether the export process has completed.
       'downloadUrl':
         type: 'String'
         required: false
         description: |-
-          Download url for CSV file, only available once the export process has been completed.
+          Download URL for the CSV file. Available only after the export process has completed.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -421,27 +591,29 @@ symbols:
     id: 'ErrorEntity@jv.legal.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Standard error response returned by the API.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'errorMessage':
         type: 'String'
         required: true
         description: |-
-          error message
+          Human-readable message describing the error.
       'devStackTrace':
         type: 'String'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'messageVariables':
         type: 'Map<String, String>'
         required: false
         description: |-
-          message variables
+          Map of template variable substitutions used in the error message.
       'requiredPermission':
         type: 'Permission'
         required: false
@@ -455,22 +627,34 @@ symbols:
     id: 'FieldValidationError@jv.legal.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation failure details for a named request field, including the field path and error code.
     fields:
       'errorCode':
         type: 'String'
         required: false
+        description: |-
+          Error code identifying the validation failure.
       'errorField':
         type: 'String'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'errorMessage':
         type: 'String'
         required: false
+        description: |-
+          Human-readable message describing the validation error.
       'errorValue':
         type: 'String'
         required: false
+        description: |-
+          Value submitted for the field that failed validation.
       'messageVariables':
         type: 'Map<String, String>'
         required: false
+        description: |-
+          Map of template variable substitutions used in the error message.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -481,6 +665,8 @@ symbols:
     id: 'InitiateExportAgreementsToCSVResponse@jv.legal.mod'
     name: 'InitiateExportAgreementsToCSVResponse'
     type: 'model'
+    description: |-
+      Response returned when initiating an export of user agreements to CSV.
     fields:
       'exportId':
         type: 'String'
@@ -502,10 +688,14 @@ symbols:
     id: 'LegalReadinessStatusResponse@jv.legal.mod'
     name: 'LegalReadinessStatusResponse'
     type: 'model'
+    description: |-
+      Indicates whether the legal service data is ready to serve requests.
     fields:
       'isReady':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the legal service data is fully loaded and ready.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -516,43 +706,69 @@ symbols:
     id: 'LocalizedPolicyVersionObject@jv.legal.mod'
     name: 'LocalizedPolicyVersionObject'
     type: 'model'
+    description: |-
+      Localized version of a policy containing locale-specific content and metadata.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this is the default localized version for its locale.
       'localeCode':
         type: 'String'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'attachmentVersionIdentifier':
         type: 'String'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this localized version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this localized version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -563,10 +779,14 @@ symbols:
     id: 'PagedRetrieveUserAcceptedAgreementResponse@jv.legal.mod'
     name: 'PagedRetrieveUserAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      Paginated list of user-accepted agreement records.
     fields:
       'data':
         type: 'List<RetrieveUserAcceptedAgreementResponse>'
         required: false
+        description: |-
+          List of accepted agreement records for the current page.
       'paging':
         type: 'Paging'
         required: false
@@ -580,13 +800,19 @@ symbols:
     id: 'Paging@jv.legal.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'next':
         type: 'String'
         required: false
+        description: |-
+          Cursor for forward pagination. Pass as the after parameter to retrieve the next page.
       'previous':
         type: 'String'
         required: false
+        description: |-
+          Cursor for backward pagination. Pass as the before parameter to retrieve the previous page.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -597,13 +823,19 @@ symbols:
     id: 'Permission@jv.legal.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      IAM permission required to perform an action on a resource.
     fields:
       'action':
         type: 'Integer'
         required: false
+        description: |-
+          Bitmask representing the allowed actions (e.g. CREATE, READ, UPDATE, DELETE).
       'resource':
         type: 'String'
         required: false
+        description: |-
+          Resource identifier the permission applies to (e.g. NAMESPACE:{namespace}:LEGAL).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -614,52 +846,84 @@ symbols:
     id: 'PolicyObject@jv.legal.mod'
     name: 'PolicyObject'
     type: 'model'
+    description: |-
+      Country-specific policy with acceptance settings and version information.
     fields:
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'isDefaultOpted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user has opted into this policy by default.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'countryGroupCode':
         type: 'String'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -670,34 +934,54 @@ symbols:
     id: 'PolicyVersionObject@jv.legal.mod'
     name: 'PolicyVersionObject'
     type: 'model'
+    description: |-
+      A specific version of a policy, tracking commit status and publication state.
     fields:
       'displayVersion':
         type: 'String'
         required: true
+        description: |-
+          Display label for this version shown to users.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'isCommitted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'isInEffect':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this version is currently in effect and presented to users.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -708,37 +992,59 @@ symbols:
     id: 'PolicyVersionWithLocalizedVersionObject@jv.legal.mod'
     name: 'PolicyVersionWithLocalizedVersionObject'
     type: 'model'
+    description: |-
+      Policy version with its associated localized versions.
     fields:
       'displayVersion':
         type: 'String'
         required: true
+        description: |-
+          Display label for this version shown to users.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'isCommitted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'isInEffect':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this version is currently in effect and presented to users.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'localizedPolicyVersions':
         type: 'List<LocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -749,58 +1055,92 @@ symbols:
     id: 'RetrieveAcceptedAgreementResponse@jv.legal.mod'
     name: 'RetrieveAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      Record of a user's accepted agreement, including the policy version and acceptance metadata.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for this acceptance record.
       'countryCode':
         type: 'String'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code associated with the accepted policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group associated with the accepted policy.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for this acceptance record. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the accepted policy.
       'displayVersion':
         type: 'String'
         required: false
+        description: |-
+          Display label of the accepted policy version.
       'isAccepted':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the user has accepted the policy version.
       'localizedPolicyVersion':
         type: 'LocalizedPolicyVersionObject'
         required: false
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace where the user accepted the policy.
       'policyId':
         type: 'String'
         required: false
+        description: |-
+          ID of the accepted policy.
       'policyName':
         type: 'String'
         required: false
+        description: |-
+          Name of the accepted policy.
       'policyType':
         type: 'String'
         required: false
+        description: |-
+          Category for the accepted policy.
       'signingDate':
         type: 'String'
         required: false
+        description: |-
+          Date when the user signed or accepted the policy. Format: ISO 8601 (RFC 3339).
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Tags associated with the accepted policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when this acceptance record was last updated. Format: ISO 8601 (RFC 3339).
       'userId':
         type: 'String'
         required: false
+        description: |-
+          AccelByte user ID of the user who accepted the policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -811,50 +1151,74 @@ symbols:
     id: 'RetrieveBasePolicyResponse@jv.legal.mod'
     name: 'RetrieveBasePolicyResponse'
     type: 'model'
+    description: |-
+      Base policy details including its country-specific policies and type information.
     fields:
       'basePolicyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this base policy.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the base policy belongs to.
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the base policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the base policy.
       'isHidden':
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'policies':
         type: 'List<PolicyObject>'
         required: false
+        description: |-
+          List of country-specific policies under this base policy.
       'policyTypeId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the policy type.
       'policyTypeName':
         type: 'String'
         required: false
+        description: |-
+          The name used to identify the policy type.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          List of tags associated with the base policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the base policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -865,16 +1229,24 @@ symbols:
     id: 'RetrieveLocalizedPolicyVersionPublicResponse@jv.legal.mod'
     name: 'RetrieveLocalizedPolicyVersionPublicResponse'
     type: 'model'
+    description: |-
+      Publicly accessible localized policy version with content and attachment details.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'localeCode':
         type: 'String'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the localized policy version belongs to.
       'policy':
         type: 'PolicyObject'
         required: true
@@ -884,36 +1256,58 @@ symbols:
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'attachmentVersionIdentifier':
         type: 'String'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'basePolicyId':
         type: 'String'
         required: false
+        description: |-
+          ID of the base policy this localized version belongs to.
       'baseUrls':
         type: 'List<String>'
         required: false
+        description: |-
+          List of base URLs for content delivery.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'isHidden':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to hide this localized version from public display.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Tags associated with this localized version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -924,43 +1318,65 @@ symbols:
     id: 'RetrieveLocalizedPolicyVersionResponse@jv.legal.mod'
     name: 'RetrieveLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Localized policy version details including content type and attachment information.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'localeCode':
         type: 'String'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'policyVersion':
         type: 'PolicyVersionObject'
         required: true
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'attachmentVersionIdentifier':
         type: 'String'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'baseUrls':
         type: 'List<String>'
         required: false
+        description: |-
+          List of base URLs for content delivery.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'policy':
         type: 'PolicyObject'
         required: false
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -971,46 +1387,74 @@ symbols:
     id: 'RetrievePoliciesFromBasePolicyResponse@jv.legal.mod'
     name: 'RetrievePoliciesFromBasePolicyResponse'
     type: 'model'
+    description: |-
+      Country-specific policy derived from a base policy, with version and publication status.
     fields:
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'activeVersion':
         type: 'String'
         required: false
+        description: |-
+          The currently active version of this policy.
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'isActive':
         type: 'List<String>'
         required: false
+        description: |-
+          Whether this policy is currently active.
       'lastPublished':
         type: 'String'
         required: false
+        description: |-
+          Timestamp of the most recent version publication. Format: ISO 8601 (RFC 3339).
       'policyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1021,61 +1465,99 @@ symbols:
     id: 'RetrievePolicyPublicResponse@jv.legal.mod'
     name: 'RetrievePolicyPublicResponse'
     type: 'model'
+    description: |-
+      Publicly accessible policy details including compliance settings and version information.
     fields:
       'basePolicyId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the base policy from which this policy derives.
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'isDefaultOpted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'policyType':
         type: 'String'
         required: true
+        description: |-
+          Type classification of the policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'baseUrls':
         type: 'List<String>'
         required: false
+        description: |-
+          List of base URLs used for content delivery for this policy.
       'countryGroupCode':
         type: 'String'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'policyVersions':
         type: 'List<PolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Tags associated with this policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1086,55 +1568,87 @@ symbols:
     id: 'RetrievePolicyResponse@jv.legal.mod'
     name: 'RetrievePolicyResponse'
     type: 'model'
+    description: |-
+      Policy details including country assignments, versions, and compliance settings.
     fields:
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'isDefaultOpted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'countryGroupCode':
         type: 'String'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'countryType':
         type: 'String'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'policyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1145,25 +1659,37 @@ symbols:
     id: 'RetrievePolicyTypeResponse@jv.legal.mod'
     name: 'RetrievePolicyTypeResponse'
     type: 'model'
+    description: |-
+      Policy type configuration defining whether a supporting document is mandatory.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy type.
       'isNeedDocument':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy type requires a supporting document.
       'policyTypeName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy type.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy type. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy type was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1174,43 +1700,67 @@ symbols:
     id: 'RetrievePolicyVersionResponse@jv.legal.mod'
     name: 'RetrievePolicyVersionResponse'
     type: 'model'
+    description: |-
+      A specific version of a policy, including its publication status, localized content, and effect dates.
     fields:
       'displayVersion':
         type: 'String'
         required: true
+        description: |-
+          Human-readable version label displayed to users.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'isCommitted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy version is in the committed state and no longer accepts edits.
       'isInEffect':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy version is currently in effect.
       'basePolicyId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the base policy this version belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'localizedPolicyVersions':
         type: 'List<LocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'policyId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the policy this version belongs to.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1221,49 +1771,77 @@ symbols:
     id: 'RetrieveSimplePolicyPublicResponseV2@jv.legal.mod'
     name: 'RetrieveSimplePolicyPublicResponseV2'
     type: 'model'
+    description: |-
+      Simplified publicly accessible policy details including compliance settings and version information.
     fields:
       'basePolicyId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the base policy from which this policy derives.
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'policyType':
         type: 'String'
         required: true
+        description: |-
+          Type classification of the policy.
       'countryGroupCode':
         type: 'String'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'policyVersions':
         type: 'List<SimplePolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Tags associated with this policy.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1274,49 +1852,77 @@ symbols:
     id: 'RetrieveUserAcceptedAgreementResponse@jv.legal.mod'
     name: 'RetrieveUserAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      A record of a user's acceptance of a specific policy, including user details and acceptance metadata.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the acceptance record.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the acceptance record. Format: ISO 8601 (RFC 3339).
       'displayName':
         type: 'String'
         required: false
+        description: |-
+          Display name of the user who accepted the policy.
       'email':
         type: 'String'
         required: false
+        description: |-
+          Email address of the user who accepted the policy.
       'isAccepted':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the user has accepted this policy.
       'localizedPolicyVersion':
         type: 'LocalizedPolicyVersionObject'
         required: false
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace the policy belongs to.
       'policyName':
         type: 'String'
         required: false
+        description: |-
+          Name of the accepted policy.
       'policyType':
         type: 'String'
         required: false
+        description: |-
+          Type classification of the accepted policy.
       'publisherUserId':
         type: 'String'
         required: false
+        description: |-
+          User ID of the user in the publisher namespace.
       'signingDate':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the user accepted the policy. Format: ISO 8601 (RFC 3339).
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the acceptance record was last updated. Format: ISO 8601 (RFC 3339).
       'userId':
         type: 'String'
         required: false
+        description: |-
+          AccelByte user ID.
       'username':
         type: 'String'
         required: false
+        description: |-
+          Username of the user who accepted the policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1327,10 +1933,14 @@ symbols:
     id: 'RetrieveUserEligibilitiesIndirectResponse@jv.legal.mod'
     name: 'RetrieveUserEligibilitiesIndirectResponse'
     type: 'model'
+    description: |-
+      Compliance status for a user checked indirectly via a third-party platform.
     fields:
       'isComply':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user has complied with all required policies.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1341,34 +1951,54 @@ symbols:
     id: 'RetrieveUserEligibilitiesResponse@jv.legal.mod'
     name: 'RetrieveUserEligibilitiesResponse'
     type: 'model'
+    description: |-
+      User eligibility status for a policy, including acceptance state and available policy versions.
     fields:
       'countryCode':
         type: 'String'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'isAccepted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user has accepted this policy.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'policyId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          The name used to identify this policy.
       'policyType':
         type: 'String'
         required: true
+        description: |-
+          Type classification of the policy.
       'baseUrls':
         type: 'List<String>'
         required: false
+        description: |-
+          List of base URLs used for content delivery for this policy.
       'countryGroupCode':
         type: 'String'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'description':
         type: 'String'
         required: false
@@ -1376,13 +2006,17 @@ symbols:
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'policyVersions':
         type: 'List<PolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1393,13 +2027,19 @@ symbols:
     id: 'RetrieveUserInfoCacheStatusResponse@jv.legal.mod'
     name: 'RetrieveUserInfoCacheStatusResponse'
     type: 'model'
+    description: |-
+      Status of the user info cache for a namespace, including the last update timestamp.
     fields:
       'lastUpdatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the user info cache was last updated. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace the user info cache belongs to.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1410,31 +2050,47 @@ symbols:
     id: 'SimpleLocalizedPolicyVersionObject@jv.legal.mod'
     name: 'SimpleLocalizedPolicyVersionObject'
     type: 'model'
+    description: |-
+      Simplified localized version of a policy, scoped to a specific locale.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'isDefaultSelection':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this localized version is the default selection for its locale.
       'localeCode':
         type: 'String'
         required: true
+        description: |-
+          IETF BCP 47 locale code for this version.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the localized policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this localized version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this localized policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the localized policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1445,28 +2101,42 @@ symbols:
     id: 'SimplePolicyVersionWithLocalizedVersionObject@jv.legal.mod'
     name: 'SimplePolicyVersionWithLocalizedVersionObject'
     type: 'model'
+    description: |-
+      Simplified policy version with its associated localized versions.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'localizedPolicyVersions':
         type: 'List<SimpleLocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1477,24 +2147,34 @@ symbols:
     id: 'UpdateBasePolicyRequest@jv.legal.mod'
     name: 'UpdateBasePolicyRequest'
     type: 'model'
+    description: |-
+      Fields to update on a base policy, including its name, affected countries, and visibility settings.
     fields:
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'basePolicyName':
         type: 'String'
         required: false
+        description: |-
+          Updated name for the base policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'countryType':
         type: 'String'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'description':
         type: 'String'
         required: false
@@ -1502,18 +2182,22 @@ symbols:
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace the base policy belongs to.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Updated tags for the base policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1524,24 +2208,34 @@ symbols:
     id: 'UpdateBasePolicyRequestV2@jv.legal.mod'
     name: 'UpdateBasePolicyRequestV2'
     type: 'model'
+    description: |-
+      Fields to update on a base policy, including its name, affected countries, and visibility settings.
     fields:
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'basePolicyName':
         type: 'String'
         required: false
+        description: |-
+          Updated name for the base policy.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'countryType':
         type: 'String'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'description':
         type: 'String'
         required: false
@@ -1549,15 +2243,17 @@ symbols:
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Updated tags for the base policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1568,50 +2264,72 @@ symbols:
     id: 'UpdateBasePolicyResponse@jv.legal.mod'
     name: 'UpdateBasePolicyResponse'
     type: 'model'
+    description: |-
+      Updated base policy details, including affected countries and policy type information.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'affectedClientIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'affectedCountries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the base policy. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'globalPolicyName':
         type: 'String'
         required: false
+        description: |-
+          Global name of the base policy.
       'isHidden':
         type: 'Boolean'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'isHiddenPublic':
         type: 'Boolean'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'namespace':
         type: 'String'
         required: false
+        description: |-
+          Namespace the base policy belongs to.
       'policyId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the associated country-specific policy.
       'tags':
         type: 'List<String>'
         required: false
+        description: |-
+          Tags associated with this base policy.
       'typeId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the policy type.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the base policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1622,19 +2340,29 @@ symbols:
     id: 'UpdateLocalizedPolicyVersionRequest@jv.legal.mod'
     name: 'UpdateLocalizedPolicyVersionRequest'
     type: 'model'
+    description: |-
+      Fields to update on a localized policy version, including its content and attachment details.
     fields:
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the policy attachment for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          Storage location URL of the policy attachment.
       'attachmentVersionIdentifier':
         type: 'String'
         required: false
+        description: |-
+          Version identifier for the attachment, used to track specific attachment revisions.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'description':
         type: 'String'
         required: false
@@ -1648,34 +2376,52 @@ symbols:
     id: 'UpdateLocalizedPolicyVersionResponse@jv.legal.mod'
     name: 'UpdateLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Updated localized policy version details, including content type, attachment information, and locale.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the policy attachment for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          Storage location URL of the policy attachment.
       'attachmentVersionIdentifier':
         type: 'String'
         required: false
+        description: |-
+          Version identifier for the attachment, used to track specific attachment revisions.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the policy.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the localized policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'localeCode':
         type: 'String'
         required: false
+        description: |-
+          IETF BCP 47 locale code for this version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the localized policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1686,31 +2432,47 @@ symbols:
     id: 'UpdatePolicyRequest@jv.legal.mod'
     name: 'UpdatePolicyRequest'
     type: 'model'
+    description: |-
+      Fields to update on a country-specific policy, including name, compliance settings, and country assignments.
     fields:
       'isDefaultOpted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'isMandatory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'policyName':
         type: 'String'
         required: true
+        description: |-
+          Updated name of the policy.
       'shouldNotifyOnUpdate':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'countries':
         type: 'List<String>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'countryGroupName':
         type: 'String'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'description':
         type: 'String'
         required: false
       'readableId':
         type: 'String'
         required: false
+        description: |-
+          Updated human-readable unique identifier for the policy.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1721,6 +2483,8 @@ symbols:
     id: 'UpdatePolicyVersionRequest@jv.legal.mod'
     name: 'UpdatePolicyVersionRequest'
     type: 'model'
+    description: |-
+      Fields to update on a policy version, including its description, display label, and commit status.
     fields:
       'description':
         type: 'String'
@@ -1728,9 +2492,13 @@ symbols:
       'displayVersion':
         type: 'String'
         required: true
+        description: |-
+          Updated human-readable version label displayed to users.
       'isCommitted':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to commit this policy version and prevent further edits.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1741,34 +2509,52 @@ symbols:
     id: 'UpdatePolicyVersionResponse@jv.legal.mod'
     name: 'UpdatePolicyVersionResponse'
     type: 'model'
+    description: |-
+      Updated policy version details including its commit and publication status.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'basePolicyId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the base policy this version belongs to.
       'createdAt':
         type: 'String'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
       'displayVersion':
         type: 'String'
         required: false
+        description: |-
+          Human-readable version label displayed to users.
       'isCommitted':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this policy version is in the committed state and no longer accepts edits.
       'publishedDate':
         type: 'String'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'String'
         required: false
+        description: |-
+          Publication status of this policy version.
       'updatedAt':
         type: 'String'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1779,16 +2565,24 @@ symbols:
     id: 'UploadLocalizedPolicyVersionAttachmentResponse@jv.legal.mod'
     name: 'UploadLocalizedPolicyVersionAttachmentResponse'
     type: 'model'
+    description: |-
+      Result of uploading a policy attachment, including the upload URL and storage location.
     fields:
       'attachmentChecksum':
         type: 'String'
         required: false
+        description: |-
+          Checksum of the uploaded attachment for integrity verification.
       'attachmentLocation':
         type: 'String'
         required: false
+        description: |-
+          Storage location URL of the uploaded attachment.
       'attachmentUploadUrl':
         type: 'String'
         required: false
+        description: |-
+          Pre-signed URL to upload the attachment directly to storage.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1799,13 +2593,19 @@ symbols:
     id: 'UploadPolicyVersionAttachmentRequest@jv.legal.mod'
     name: 'UploadPolicyVersionAttachmentRequest'
     type: 'model'
+    description: |-
+      Request to start a policy version attachment upload, specifying the content type and checksum.
     fields:
       'contentMD5':
         type: 'String'
         required: false
+        description: |-
+          Base64-encoded MD5 checksum of the attachment content for integrity verification.
       'contentType':
         type: 'String'
         required: false
+        description: |-
+          MIME content type for the attachment.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1823,12 +2623,12 @@ symbols:
         type: 'List<RetrieveAcceptedAgreementResponse>'
         required: false
         description: |-
-          agreement records
+          Agreement records
       'userId':
         type: 'String'
         required: false
         description: |-
-          user id
+          AccelByte user ID.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1846,12 +2646,12 @@ symbols:
         type: 'List<String>'
         required: true
         description: |-
-          user ids, min size: 1, max size: 100
+          User ids, min size: 1, max size: 100
       'currentPublishedOnly':
         type: 'Boolean'
         required: false
         description: |-
-          if true, the result will only include the status of current published policies, default: false
+          If true, the result will only include the status of current published policies, default: false
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1862,20 +2662,24 @@ symbols:
     id: 'ValidationErrorEntity@jv.legal.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response returned when request validation fails, including field-level validation errors.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'errorMessage':
         type: 'String'
         required: true
         description: |-
-          error message
+          Human-readable description of the validation error.
       'errors':
         type: 'List<FieldValidationError>'
         required: false
+        description: |-
+          List of field-level validation errors with details about which fields failed and why.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.legal.models.*;'
@@ -1897,7 +2701,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to accept.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1930,34 +2734,33 @@ symbols:
     name: 'AdminRetrieveEligibilities'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process only supports cross-namespace checking between game namespace and publisher namespace , that means if the active policy already accepted by the same user in publisher namespace, then it will also be considered as eligible in non-publisher namespace.
+      Retrieves active policies and their conformance status for a user. The service supports cross-namespace checking between the game namespace and publisher namespace: if an active policy also exists in the publisher namespace, the service checks conformance there.
     arguments:
       'clientId':
         type: 'String'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code to scope the eligibility check.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'publisherUserId':
         type: 'String'
         required: false
         description: |-
-          Publisher user Id
+          AccelByte user ID of the publisher account, used for publisher legal scenarios.
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'RetrieveUserEligibilitiesIndirectResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1996,13 +2799,13 @@ symbols:
     name: 'AnonymizeUserAgreement'
     type: 'function'
     description: |-
-      This API will anonymize agreement record for specified user.
+      Will anonymize agreement record for specified user.
     arguments:
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2074,7 +2877,7 @@ symbols:
     name: 'ChangePreferenceConsent'
     type: 'function'
     description: |-
-      This API will Update Preference Consent
+      Will Update Preference Consent
     arguments:
       'body':
         type: 'List<AcceptAgreementRequest>'
@@ -2083,12 +2886,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2125,7 +2928,7 @@ symbols:
     name: 'CheckReadiness'
     type: 'function'
     description: |-
-      Readiness status defined as at least one legal basePolicy is present and having active basePolicy.
+      Readiness status defined as at least one legal base policy is present and having an active base policy.
     return_type: 'LegalReadinessStatusResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2166,12 +2969,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to create a localized version under.
     return_type: 'CreateLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2211,15 +3014,7 @@ symbols:
     name: 'CreatePolicy'
     type: 'function'
     description: |-
-      Create a legal policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'body':
         type: 'CreateBasePolicyRequestV2'
@@ -2228,7 +3023,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'CreateBasePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2267,15 +3062,7 @@ symbols:
     name: 'CreatePolicyUnderBasePolicy'
     type: 'function'
     description: |-
-      Create policy under base policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP policy requires the countryGroupName and countries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a policy under a base legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP policy requires the caller to supply `countryGroupName` and `countries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'basePolicyId':
         type: 'String'
@@ -2289,7 +3076,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'CreatePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2339,12 +3126,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyId':
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to create a version under.
     return_type: 'CreatePolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2383,11 +3170,7 @@ symbols:
     name: 'DeleteBasePolicy'
     type: 'function'
     description: |-
-      Delete base legal policy.Can only be deleted if match these criteria:
-
-
-        * Base policy don't have published policy version
-        * Policy version under base policy has never been accepted by any user
+      Deletes a base legal policy. Deletion succeeds only if the policy has no published versions and no user has accepted any version.
     arguments:
       'basePolicyId':
         type: 'String'
@@ -2398,7 +3181,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2437,23 +3220,18 @@ symbols:
     name: 'DeleteLocalizedPolicy'
     type: 'function'
     description: |-
-      Delete localized version policy.
-      Can only be deleted if match these criteria:
-
-
-        * Policy Version that this localized policy version belongs to is not active
-        * Has never been accepted by any user
+      Deletes a localized policy version. Deletion succeeds only if the parent policy version is not active and no user has accepted the localized version.
     arguments:
       'localizedPolicyVersionId':
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2491,22 +3269,18 @@ symbols:
     name: 'DeletePolicy'
     type: 'function'
     description: |-
-      Delete policy.Can only be deleted if match these criteria:
-
-
-        * Policy is not default policy
-        * Policy version under policy has never been accepted by any user
+      Deletes a policy. Deletion succeeds only if the policy is not the default and no user has accepted any version under it.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyId':
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to delete.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2543,22 +3317,18 @@ symbols:
     name: 'DeletePolicyVersion'
     type: 'function'
     description: |-
-      Delete a policy version from policy.Can only be deleted if match these criteria:
-
-
-        * Policy version is not published
-        * Policy version has never been accepted by any user
+      Deletes a policy version. Deletion succeeds only if the version has no publication record and no user has accepted it.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to delete.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2596,19 +3366,18 @@ symbols:
     name: 'DownloadExportedAgreementsInCSV'
     type: 'function'
     description: |-
-      This API will check the status of export process.
-      If the export process has been completed, the response body will include the download url.
+      Checks the status of an export process. If the export is complete, returns a download URL for the CSV file.
     arguments:
       'exportId':
         type: 'String'
         required: true
         description: |-
-          Export Id
+          ID of the export job to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'DownloadExportedAgreementsInCSVResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2648,13 +3417,13 @@ symbols:
     name: 'GetUserInfoStatus'
     type: 'function'
     description: |-
-      Get user info cache last updated time per namespace.
-      The query parameter namespaces can be a list of namespace separated by comma.
-      If query parameter namespaces is empty, user info cache status for all available namespaces will be returned.
+      Returns the user info cache last-updated time per namespace. The namespaces query parameter accepts a comma-separated list of namespaces. If omitted, returns cache status for all available namespaces.
     arguments:
       'namespaces':
         type: 'String'
         required: false
+        description: |-
+          Comma-separated list of namespaces to filter. If omitted, returns status for all available namespaces.
     return_type: 'List<RetrieveUserInfoCacheStatusResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2688,7 +3457,7 @@ symbols:
     name: 'IndirectBulkAcceptVersionedPolicy'
     type: 'function'
     description: |-
-      Accepts many legal policy versions all at once. Supply with localized version policy id and userId to accept an agreement.
+      Accepts many legal policy versions all at once. Supply with localized version policy id and user ID to accept an agreement.
     arguments:
       'body':
         type: 'List<AcceptAgreementRequest>'
@@ -2697,27 +3466,27 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code to scope the policy acceptance.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'publisherUserId':
         type: 'String'
         required: false
         description: |-
-          Publisher user Id
+          AccelByte user ID of the publisher account, used for publisher legal scenarios.
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'AcceptAgreementResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2827,31 +3596,28 @@ symbols:
     name: 'InitiateExportAgreementsToCSV'
     type: 'function'
     description: |-
-      This API will initiate a worker to export list of users who has accepted a specific policy version into a CSV file.
-      To check the export state after initialize it, use `GET /admin/namespaces/{namespace}/agreements/policy-versions/users/export-csv/download` API.
-
-      This Initiate API is not allow multiple export worker running for the same namespace, it will return 409 http error if so.
+      Starts an export of users who have accepted a specific policy version into a CSV file. To check export status once started, use the download operation.
     arguments:
       'end':
         type: 'String'
         required: false
         description: |-
-          End time of signed_date to retrieve, will use current time if not specified. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
+          End time of signing date to retrieve, will use current time if not specified. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to export accepted agreements for.
       'start':
         type: 'String'
         required: true
         description: |-
-          Start time of signed_date to retrieve. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
+          Start time of signing date to retrieve. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
     return_type: 'InitiateExportAgreementsToCSVResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2942,7 +3708,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to create a localized version under.
     return_type: 'CreateLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2980,15 +3746,7 @@ symbols:
     name: 'OldCreatePolicy'
     type: 'function'
     description: |-
-      Create a legal policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'body':
         type: 'CreateBasePolicyRequest'
@@ -3037,7 +3795,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to create a version for.
     return_type: 'CreatePolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3074,15 +3832,7 @@ symbols:
     name: 'OldPartialUpdatePolicy'
     type: 'function'
     description: |-
-      Update an existing base policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Updates an existing base policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'basePolicyId':
         type: 'String'
@@ -3130,14 +3880,13 @@ symbols:
     name: 'OldPublicRetrieveSingleLocalizedPolicyVersion'
     type: 'function'
     description: |-
-      Retrieve specific localized policy version including the policy version and base policy version where the localized policy version located.
-      Other detail info:
+      Retrieves a specific localized policy version, including the parent policy version and base policy version.
     arguments:
       'localizedPolicyVersionId':
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
     return_type: 'RetrieveLocalizedPolicyVersionPublicResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3180,12 +3929,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to publish.
       'shouldNotify':
         type: 'Boolean'
         required: false
         description: |-
-          Should Notify
+          Whether to notify users when this version goes live.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3222,7 +3971,7 @@ symbols:
     name: 'OldRequestPresignedURL'
     type: 'function'
     description: |-
-      Request presigned URL for upload attachment for a particular localized version of base policy.
+      Requests a pre-signed URL for uploading an attachment for a particular localized version of a base policy.
     arguments:
       'body':
         type: 'UploadPolicyVersionAttachmentRequest'
@@ -3231,7 +3980,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to attach a document to.
     return_type: 'UploadLocalizedPolicyVersionAttachmentResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3270,13 +4019,13 @@ symbols:
     name: 'OldRetrieveAcceptedAgreements'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for specified user
+      Will return all accepted Legal Agreements for specified user
     arguments:
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'List<RetrieveAcceptedAgreementResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3312,18 +4061,18 @@ symbols:
     name: 'OldRetrieveAllPolicyTypes'
     type: 'function'
     description: |-
-      Retrieve all supported policy types.
+      Retrieves all supported policy types. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: true
         description: |-
-          Limit
+          Number of results to return
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
     return_type: 'List<RetrievePolicyTypeResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3363,26 +4112,28 @@ symbols:
     name: 'OldRetrieveAllUsersByPolicyVersion'
     type: 'function'
     description: |-
-      This API will return users who has accepted a specific policy version.
+      Returns users who have accepted a specific policy version. Supports offset/limit pagination.
     arguments:
       'keyword':
         type: 'String'
         required: false
         description: |-
-          display name or email or username
+          Display name or email or username
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'policyVersionId':
         type: 'String'
         required: true
+        description: |-
+          ID of the policy version to filter accepted agreements by.
     return_type: 'PagedRetrieveUserAcceptedAgreementResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3424,53 +4175,43 @@ symbols:
     name: 'OldRetrieveLatestPoliciesByNamespaceAndCountryPublic'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a namespace and country.
-      Other detail info:
-
-        * Leave the policyType empty if you want to be responded with all policy type
-        *  Fill the tags if you want to filter the responded policy by tags
-        *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
-        *  Fill the alwaysIncludeDefault with true if you want to be responded with always include default policy. If there are duplicate policies (default policies and country specific policies with same base policy) it'll include policy with same country code, for example:
-          * Document 1 (default): Region US (default), UA
-          * Document 2 (default): Region US (default)
-          * Document 3 (default): Region US (default)
-          * User: Region UA
-          * Query: alwaysIncludeDefault: true
-          * Response: Document 1 (UA), Document 2 (US), Document 3 (US)
+      Retrieves active latest policies for the specified namespace and country. Filter by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy. Set alwaysIncludeDefault to true to always include default policies alongside country-specific ones.
     arguments:
       'alwaysIncludeDefault':
         type: 'Boolean'
         required: false
         description: |-
-          Always include default
+          If true, always includes default policies alongside country-specific ones in the response.
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'defaultOnEmpty':
         type: 'Boolean'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the requested country.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyType':
         type: 'String'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'tags':
         type: 'String'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'visibleOnly':
         type: 'Boolean'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3520,7 +4261,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to retrieve localized versions for.
     return_type: 'List<RetrieveLocalizedPolicyVersionResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3567,7 +4308,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
     return_type: 'RetrievePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3612,7 +4353,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
     return_type: 'RetrieveLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3700,12 +4441,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to retrieve versions for.
       'versionId':
         type: 'String'
         required: false
         description: |-
-          Version Id
+          ID of a specific version to retrieve. Omit to retrieve all versions.
     return_type: 'List<RetrievePolicyVersionResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3749,7 +4490,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to set as default.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3792,7 +4533,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to set as default.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3837,7 +4578,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to update.
     return_type: 'UpdateLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3884,7 +4625,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to update.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3929,7 +4670,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to update.
     return_type: 'UpdatePolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3966,12 +4707,7 @@ symbols:
     name: 'PartialUpdatePolicy'
     type: 'function'
     description: |-
-      Update an existing base policy.
-      Note:
-
-          *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-          * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-        * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Updates an existing base policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'basePolicyId':
         type: 'String'
@@ -3985,7 +4721,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UpdateBasePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4109,19 +4845,18 @@ symbols:
     name: 'PublicRetrieveSingleLocalizedPolicyVersion'
     type: 'function'
     description: |-
-      Retrieve specific localized policy version including the policy version and base policy version where the localized policy version located.
-      Other detail info:
+      Retrieves a specific localized policy version within the namespace, including the parent policy version and base policy version.
     arguments:
       'localizedPolicyVersionId':
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveLocalizedPolicyVersionPublicResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4166,17 +4901,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to publish.
       'shouldNotify':
         type: 'Boolean'
         required: false
         description: |-
-          Should Notify
+          Whether to notify users when this version goes live.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4215,7 +4950,7 @@ symbols:
     name: 'RequestPresignedURL'
     type: 'function'
     description: |-
-      Request presigned URL for upload attachment for a particular localized version of base policy.
+      Requests a pre-signed URL for uploading an attachment for a particular localized version of a base policy.
     arguments:
       'body':
         type: 'UploadPolicyVersionAttachmentRequest'
@@ -4224,12 +4959,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to attach a document to.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UploadLocalizedPolicyVersionAttachmentResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4270,23 +5005,23 @@ symbols:
     name: 'RetrieveAcceptedAgreements'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for specified user.
+      Will return all accepted Legal Agreements for specified user.
     arguments:
       'excludeOtherNamespacesPolicies':
         type: 'Boolean'
         required: false
         description: |-
-          If it is true, API will only query the policy in this path namespace
+          Whether to restrict the query to policies in this namespace only. Defaults to false.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'List<RetrieveAcceptedAgreementResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4325,7 +5060,7 @@ symbols:
     name: 'RetrieveAcceptedAgreementsForMultiUsers'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for each user, including agreements of game users if publisher user has corresponding game account.
+      Returns all accepted legal agreements for each user, including agreements of game users when the publisher user has a corresponding game account.
     arguments:
       'body':
         type: 'UsersAgreementsRequest'
@@ -4334,7 +5069,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<UserAgreementsResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4411,6 +5146,8 @@ symbols:
       'visibleOnly':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to return only visible policies. Defaults to false.
     return_type: 'List<RetrieveBasePolicyResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4451,20 +5188,22 @@ symbols:
         type: 'Integer'
         required: false
         description: |-
-          Limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
       'visibleOnly':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to return only visible policies. Defaults to false.
     return_type: 'List<RetrieveBasePolicyResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4517,7 +5256,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrievePoliciesFromBasePolicyResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4558,23 +5297,23 @@ symbols:
     name: 'RetrieveAllPolicyTypes'
     type: 'function'
     description: |-
-      Retrieve all supported policy types.
+      Retrieves all supported policy types. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: true
         description: |-
-          Limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
     return_type: 'List<RetrievePolicyTypeResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4616,36 +5355,38 @@ symbols:
     name: 'RetrieveAllUsersByPolicyVersion'
     type: 'function'
     description: |-
-      This API will return all users who has accepted a specific policy version.
+      Returns all users who have accepted a specific policy version. Supports offset/limit pagination.
     arguments:
       'convertGameUserId':
         type: 'Boolean'
         required: false
         description: |-
-          [Only for publisher legal scenario] If it is true, when a game user accept this publisher legal, API will return publisher user id
+          In the publisher legal scenario, whether to return the publisher user ID instead of the game user ID in the response.
       'keyword':
         type: 'String'
         required: false
         description: |-
-          display name or email or username
+          Display name or email or username
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'policyVersionId':
         type: 'String'
         required: true
+        description: |-
+          ID of the policy version to filter accepted agreements by.
     return_type: 'PagedRetrieveUserAcceptedAgreementResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4722,14 +5463,13 @@ symbols:
     name: 'RetrieveEligibilitiesPublic'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process supports cross-namespace checking, that means if the active policy already accepted by the same user in other namespace, then it will be considered as eligible.
+      Retrieves active policies and their compliance status for the current user. Supports cross-namespace checking: if the user has already accepted a policy in another namespace, that acceptance counts as eligible.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrieveUserEligibilitiesResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4761,29 +5501,28 @@ symbols:
     name: 'RetrieveEligibilitiesPublicIndirect'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process only supports cross-namespace checking between game namespace and publisher namespace , that means if the active policy already accepted by the same user in publisher namespace, then it will also be considered as eligible in non-publisher namespace.
+      Retrieves active policies and their compliance status for a specific user. Supports cross-namespace checking between the game namespace and publisher namespace: if the user has accepted a policy in the publisher namespace, it also counts as eligible in non-publisher namespaces.
     arguments:
       'clientId':
         type: 'String'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'RetrieveUserEligibilitiesIndirectResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4819,35 +5558,33 @@ symbols:
     name: 'RetrieveLatestPolicies'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a country.
-      Other detail info:
-          * Leave the policyType empty if you want to be responded with all policy type
-          *  Fill the tags if you want to filter the responded policy by tags
-          *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
+      Retrieves the active latest policies for a country. Filter results by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy when the requested country has no active policies.
     arguments:
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'defaultOnEmpty':
         type: 'Boolean'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the requested country.
       'policyType':
         type: 'String'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'tags':
         type: 'String'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'visibleOnly':
         type: 'Boolean'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4883,43 +5620,23 @@ symbols:
     name: 'RetrieveLatestPoliciesByNamespaceAndCountryPublic'
     type: 'function'
     description: |-
-      This API is used to list all the related doc in register page, include optional & mandatory (when env config APP_LEGAL_AGREEMENT_ALWAYS_INCLUDE_DEFAULT=true).
-      Other detail info: Here are the result of different cases
-            * Document 1, Region US (default, mandatory), UA (optional); clientID: [client_A]
-            * Document 2, Region US (default, optional), UA (mandatory); clientID: [client_A]
-            * Document 3, Region UA (default, mandatory); clientID: [client_A]
-            * Document 4, Region US (default, optional); clientID: [client_A]
-            * Document 5, Region US (default, optional); clientID: [client_B]
-            * Document 6, Region CA (mandatory, optional), UA (optional); clientID: [client_B]
-            * Query by: Region UA + client_A
-            * Response: Document 1 (UA, optional), Document 2 (UA, mandatory), Document 3 (UA, mandatory), Document 4 (US, optional)
-            * Query by: Region CA + client_A
-            * Response: Document 1 (US, mandatory), Document 2 (US, mandatory), Document 3 (UA, mandatory), Document 4 (US, optional)
-            * Query by: Region UA + client_B
-            * Response: Document 5 (US, optional), Document 6 (UA, optional)
-            * Query by: Region CN + client_B
-            * Response: Document 5 (US, optional), Document 6 (CA, mandatory)
-      Note: If APP_LEGAL_AGREEMENT_ALWAYS_INCLUDE_DEFAULT=false the behavior will be same with `/agreement/public/policies/namespaces/{namespace}/countries/{country_code}?defaultOnEmpty=true&visibleOnly;=true`;Here are the result of different cases
-            * Query by: Region UA + client_A
-            * Response: Document 1 (UA, optional), Document 2 (UA, mandatory), Document 3 (UA, mandatory)
-            * Query by: Region UA + client_B
-            * Response: Document 5 (US, optional)
+      Lists all active policies for the registration page, including both optional and mandatory documents, filtered by namespace, country, and client. The service resolves results per-client and includes country-specific and default policies based on the configuration.
     arguments:
       'clientId':
         type: 'String'
         required: true
         description: |-
-          clientId, which used to login
+          OAuth client ID
       'countryCode':
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrieveSimplePolicyPublicResponseV2>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4960,47 +5677,38 @@ symbols:
     name: 'RetrieveLatestPoliciesPublic'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a namespace and country. The country will be read from user token.
-      Other detail info:
-            * Leave the policyType empty if you want to be responded with all policy type
-            *  Fill the tags if you want to filter the responded policy by tags
-            *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
-            *  Fill the alwaysIncludeDefault with true if you want to be responded with always include default policy. If there are duplicate policies (default policies and country specific policies with same base policy) it'll include policy with same country code, for example:
-              * Document 1 (default): Region US (default), UA
-              * Document 2 (default): Region US (default)
-              * Document 3 (default): Region US (default)
-              * User: Region UA
-              * Query: alwaysIncludeDefault: true
-              * Response: Document 1 (UA), Document 2 (US), Document 3 (US)
+      Retrieves active latest policies for the namespace, using the country from the user token. Filter by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy. Set alwaysIncludeDefault to true to always include default policies alongside country-specific ones.
     arguments:
       'alwaysIncludeDefault':
         type: 'Boolean'
         required: false
         description: |-
-          Always include default
+          If true, always includes default policies alongside country-specific ones in the response.
       'defaultOnEmpty':
         type: 'Boolean'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the user's country.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyType':
         type: 'String'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'tags':
         type: 'String'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'visibleOnly':
         type: 'Boolean'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5044,12 +5752,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to retrieve localized versions for.
     return_type: 'List<RetrieveLocalizedPolicyVersionResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5093,7 +5801,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
     return_type: 'List<RetrievePolicyResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5137,12 +5845,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrievePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5189,12 +5897,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5245,7 +5953,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveBasePolicyResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5291,17 +5999,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyId':
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to retrieve versions for.
       'versionId':
         type: 'String'
         required: false
         description: |-
-          Version Id
+          ID of a specific version to retrieve. Omit to retrieve all versions.
     return_type: 'List<RetrievePolicyVersionResponse>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5347,12 +6055,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to set as default.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5397,12 +6105,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyId':
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to set as default.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5478,20 +6186,18 @@ symbols:
     name: 'UnpublishPolicyVersion'
     type: 'function'
     description: |-
-      Un-publish a policy version from policy.Can only be un-publish if match these criteria:
-
-            * Policy version has never been accepted by any user
+      Removes the published status from a policy version. The revert succeeds only if no user has accepted it.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to revert to draft status.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5538,12 +6244,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UpdateLocalizedPolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5592,12 +6298,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyId':
         type: 'String'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to update.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -5644,12 +6350,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'policyVersionId':
         type: 'String'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to update.
     return_type: 'UpdatePolicyVersionResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'

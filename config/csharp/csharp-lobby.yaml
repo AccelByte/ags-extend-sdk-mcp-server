@@ -5,25 +5,39 @@ symbols:
     id: 'HandlersGetUsersPresenceResponse@cs.lobby.mod'
     name: 'HandlersGetUsersPresenceResponse'
     type: 'model'
+    description: |-
+      Aggregated presence counts by availability status and individual presence records for a set of queried users.
     fields:
       'Away':
         type: 'int'
         required: true
+        description: |-
+          Number of users with away availability status.
       'Busy':
         type: 'int'
         required: true
+        description: |-
+          Number of users with busy availability status.
       'Data':
         type: 'List<HandlersUserPresence>'
         required: true
+        description: |-
+          Individual presence records for each queried user.
       'Invisible':
         type: 'int'
         required: true
+        description: |-
+          Number of users with invisible availability status.
       'Offline':
         type: 'int'
         required: true
+        description: |-
+          Number of users with offline availability status.
       'Online':
         type: 'int'
         required: true
+        description: |-
+          Number of users with online availability status.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -35,25 +49,39 @@ symbols:
     id: 'HandlersUserPresence@cs.lobby.mod'
     name: 'HandlersUserPresence'
     type: 'model'
+    description: |-
+      Presence record for a single user, including current availability, activity, platform, and last seen time.
     fields:
       'Activity':
         type: 'string'
         required: true
+        description: |-
+          User-defined activity string, such as the current in-game activity or status text.
       'Availability':
         type: 'string'
         required: true
+        description: |-
+          Availability status of the user, such as online, offline, away, busy, or invisible.
       'LastSeenAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the user was last seen online. Format: ISO 8601.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the user belongs to.
       'Platform':
         type: 'string'
         required: true
+        description: |-
+          Platform the user is currently active on, such as steam, psn, or xbox.
       'UserID':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -65,25 +93,39 @@ symbols:
     id: 'LogAppMessageDeclaration@cs.lobby.mod'
     name: 'LogAppMessageDeclaration'
     type: 'model'
+    description: |-
+      Declares a loggable application message with its code, section, service, and attribute metadata.
     fields:
       'Attributes':
         type: 'List<string>'
         required: true
+        description: |-
+          List of attribute keys associated with this message.
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Code identifying this message type.
       'CodeName':
         type: 'string'
         required: true
+        description: |-
+          Human-readable name for the message code.
       'Section':
         type: 'string'
         required: true
+        description: |-
+          Application section that emits this message.
       'Service':
         type: 'string'
         required: true
+        description: |-
+          Service name that emits this message.
       'Text':
         type: 'string'
         required: true
+        description: |-
+          Message text template.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -95,19 +137,29 @@ symbols:
     id: 'LogconfigConfiguration@cs.lobby.mod'
     name: 'LogconfigConfiguration'
     type: 'model'
+    description: |-
+      Log configuration for the service, controlling log level, database log level, slow query threshold, and socket logging.
     fields:
       'LogLevel':
         type: 'string'
         required: false
+        description: |-
+          Log level for the application.
       'LogLevelDB':
         type: 'string'
         required: false
+        description: |-
+          Log level for database queries.
       'SlowQueryThreshold':
         type: 'long'
         required: false
+        description: |-
+          Threshold in milliseconds above which the system marks database queries as slow.
       'SocketLogEnabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether socket-level logging is active.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -119,10 +171,14 @@ symbols:
     id: 'ModelBulkFriendsRequest@cs.lobby.mod'
     name: 'ModelBulkFriendsRequest'
     type: 'model'
+    description: |-
+      List of friend user IDs for a bulk friend operation.
     fields:
       'FriendIds':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs of the friends to add or remove in bulk.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -134,10 +190,14 @@ symbols:
     id: 'ModelBulkFriendsResponse@cs.lobby.mod'
     name: 'ModelBulkFriendsResponse'
     type: 'model'
+    description: |-
+      Result of a bulk friend operation indicating how many records the operation affected.
     fields:
       'RowsAffected':
         type: 'int'
         required: true
+        description: |-
+          Number of friend records created or deleted.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -149,18 +209,24 @@ symbols:
     id: 'ModelBulkUsersFreeFormNotificationRequestV1@cs.lobby.mod'
     name: 'ModelBulkUsersFreeFormNotificationRequestV1'
     type: 'model'
+    description: |-
+      Request to send a freeform notification message to a list of users.
     fields:
       'Message':
         type: 'string'
         required: true
         description: |-
-          free form message
+          Free form message
       'TopicName':
         type: 'string'
         required: true
+        description: |-
+          Topic name used to target the notification.
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs of the notification recipients.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -172,22 +238,24 @@ symbols:
     id: 'ModelCreateTemplateRequest@cs.lobby.mod'
     name: 'ModelCreateTemplateRequest'
     type: 'model'
+    description: |-
+      Request to create a new notification template with content, language, and identifier.
     fields:
       'TemplateContent':
         type: 'string'
         required: true
         description: |-
-          template content, use handle bar {{key}} for replaceable context
+          Template content, use handle bar {{key}} for replaceable context
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template identifier, only alphabet characters and hyphens are permitted
+          Template identifier; accepts only alphabetic characters and hyphens.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -199,17 +267,19 @@ symbols:
     id: 'ModelCreateTopicRequest@cs.lobby.mod'
     name: 'ModelCreateTopicRequest'
     type: 'model'
+    description: |-
+      Request to create a new notification topic with a name and description.
     fields:
       'Description':
         type: 'string'
         required: true
         description: |-
-          topic description
+          Topic description
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -221,17 +291,19 @@ symbols:
     id: 'ModelCreateTopicRequestV1@cs.lobby.mod'
     name: 'ModelCreateTopicRequestV1'
     type: 'model'
+    description: |-
+      Request to create a new notification topic with a name and description.
     fields:
       'Description':
         type: 'string'
         required: true
         description: |-
-          topic description
+          Topic description
       'TopicName':
         type: 'string'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -243,15 +315,19 @@ symbols:
     id: 'ModelFreeFormNotificationRequest@cs.lobby.mod'
     name: 'ModelFreeFormNotificationRequest'
     type: 'model'
+    description: |-
+      Request to send a freeform notification to all connected users in a namespace.
     fields:
       'Message':
         type: 'string'
         required: true
         description: |-
-          free form message
+          Free form message
       'Topic':
         type: 'string'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -263,15 +339,19 @@ symbols:
     id: 'ModelFreeFormNotificationRequestV1@cs.lobby.mod'
     name: 'ModelFreeFormNotificationRequestV1'
     type: 'model'
+    description: |-
+      Request to send a freeform notification to all connected users in a namespace.
     fields:
       'Message':
         type: 'string'
         required: true
         description: |-
-          free form message
+          Free form message
       'TopicName':
         type: 'string'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -283,13 +363,19 @@ symbols:
     id: 'ModelFriendshipConnection@cs.lobby.mod'
     name: 'ModelFriendshipConnection'
     type: 'model'
+    description: |-
+      Friendship connection record linking a friend to the subject user.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the friend.
       'SubjectId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the subject (the user who has the friend).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -301,10 +387,14 @@ symbols:
     id: 'ModelFriendshipConnectionResponse@cs.lobby.mod'
     name: 'ModelFriendshipConnectionResponse'
     type: 'model'
+    description: |-
+      Paginated list of friendship connections for a user.
     fields:
       'Data':
         type: 'List<ModelFriendshipConnection>'
         required: true
+        description: |-
+          List of friendship connection records.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -319,13 +409,19 @@ symbols:
     id: 'ModelFriendWithPlatform@cs.lobby.mod'
     name: 'ModelFriendWithPlatform'
     type: 'model'
+    description: |-
+      Friend record linking a user to their platform identifier.
     fields:
       'PlatformId':
         type: 'string'
         required: true
+        description: |-
+          Third-party platform identifier.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the friend.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -337,10 +433,14 @@ symbols:
     id: 'ModelGetAllNotificationTemplateSlugResp@cs.lobby.mod'
     name: 'ModelGetAllNotificationTemplateSlugResp'
     type: 'model'
+    description: |-
+      Paginated list of notification template localizations for a given template slug.
     fields:
       'Data':
         type: 'List<ModelLocalization>'
         required: true
+        description: |-
+          List of template localization records.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -355,10 +455,14 @@ symbols:
     id: 'ModelGetAllNotificationTopicsResponse@cs.lobby.mod'
     name: 'ModelGetAllNotificationTopicsResponse'
     type: 'model'
+    description: |-
+      Paginated list of notification topics in a namespace.
     fields:
       'Data':
         type: 'List<ModelNotificationTopicResponseV1>'
         required: true
+        description: |-
+          List of notification topic records.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -373,19 +477,27 @@ symbols:
     id: 'ModelGetFriendsResponse@cs.lobby.mod'
     name: 'ModelGetFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's friends, including platform information and friendship timestamps.
     fields:
       'FriendIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of the friends.
       'FriendsSinceTimes':
         type: 'List<DateTime>'
         required: true
+        description: |-
+          Timestamps indicating when each friendship began. Format: ISO 8601.
       'Paging':
         type: 'ModelPagination'
         required: true
       'Friends':
         type: 'List<ModelFriendWithPlatform>'
         required: false
+        description: |-
+          Friend records including platform information.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -397,16 +509,22 @@ symbols:
     id: 'ModelGetUserFriendsResponse@cs.lobby.mod'
     name: 'ModelGetUserFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's friends, including platform information.
     fields:
       'FriendIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of the friends.
       'Paging':
         type: 'ModelPagination'
         required: true
       'Friends':
         type: 'List<ModelFriendWithPlatform>'
         required: false
+        description: |-
+          Friend records including platform information.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -418,10 +536,14 @@ symbols:
     id: 'ModelGetUserIncomingFriendsResponse@cs.lobby.mod'
     name: 'ModelGetUserIncomingFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of pending incoming friend requests for the current user.
     fields:
       'FriendIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of users who sent friend requests.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -436,10 +558,14 @@ symbols:
     id: 'ModelGetUserOutgoingFriendsResponse@cs.lobby.mod'
     name: 'ModelGetUserOutgoingFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's pending outgoing friend requests.
     fields:
       'FriendIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of users who received friend requests.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -454,25 +580,39 @@ symbols:
     id: 'ModelGlobalConfiguration@cs.lobby.mod'
     name: 'ModelGlobalConfiguration'
     type: 'model'
+    description: |-
+      Global configuration for matchmaking, including region URL mapping and retry settings.
     fields:
       'RegionRetryMapping':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Map of region to ordered list of fallback regions for retry logic.
       'RegionURLMapping':
         type: 'List<string>'
         required: true
+        description: |-
+          List of region URLs available for matchmaking.
       'TestGameMode':
         type: 'string'
         required: true
+        description: |-
+          Game mode used when testing with the test region URL mapping.
       'TestRegionURLMapping':
         type: 'List<string>'
         required: true
+        description: |-
+          List of region URLs used when testing the matchmaking configuration.
       'TestTargetUserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs targeted when testing the matchmaking configuration.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when this configuration was last updated. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -484,13 +624,19 @@ symbols:
     id: 'ModelIncomingFriendsWithTimeData@cs.lobby.mod'
     name: 'ModelIncomingFriendsWithTimeData'
     type: 'model'
+    description: |-
+      Incoming friend request record with the requester's user ID and request timestamp.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the user who sent the friend request.
       'RequestedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the sender submitted the friend request. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -502,10 +648,14 @@ symbols:
     id: 'ModelListBulkUserPlatformsResponse@cs.lobby.mod'
     name: 'ModelListBulkUserPlatformsResponse'
     type: 'model'
+    description: |-
+      List of friends with their associated platform information.
     fields:
       'Data':
         type: 'List<ModelUserWithPlatformInfo>'
         required: true
+        description: |-
+          Friend records including platform information.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -517,10 +667,14 @@ symbols:
     id: 'ModelLoadIncomingFriendsWithTimeResponse@cs.lobby.mod'
     name: 'ModelLoadIncomingFriendsWithTimeResponse'
     type: 'model'
+    description: |-
+      Paginated list of incoming friend requests with request timestamps.
     fields:
       'Data':
         type: 'List<ModelIncomingFriendsWithTimeData>'
         required: true
+        description: |-
+          List of incoming friend request records.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -535,10 +689,14 @@ symbols:
     id: 'ModelLoadOutgoingFriendsWithTimeResponse@cs.lobby.mod'
     name: 'ModelLoadOutgoingFriendsWithTimeResponse'
     type: 'model'
+    description: |-
+      Paginated list of outgoing friend requests with request timestamps.
     fields:
       'Data':
         type: 'List<ModelOutgoingFriendsWithTimeData>'
         required: true
+        description: |-
+          List of outgoing friend request records.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -553,19 +711,27 @@ symbols:
     id: 'ModelLocalization@cs.lobby.mod'
     name: 'ModelLocalization'
     type: 'model'
+    description: |-
+      Notification template localization record for a specific language, including draft and publish timestamps.
     fields:
       'LastDraftAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the template localization was last saved as a draft. Format: ISO 8601.
       'LastPublishedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the template localization was last published. Format: ISO 8601.
       'TemplateContent':
         type: 'ModelTemplateContent'
         required: true
       'TemplateLanguage':
         type: 'string'
         required: true
+        description: |-
+          Language code for this localization, following IETF BCP 47.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -577,22 +743,34 @@ symbols:
     id: 'ModelNativeFriendRequest@cs.lobby.mod'
     name: 'ModelNativeFriendRequest'
     type: 'model'
+    description: |-
+      Request to sync native platform friends with AccelByte friends.
     fields:
       'IsLogin':
         type: 'bool'
         required: true
+        description: |-
+          Whether the sync runs at login.
       'PlatformId':
         type: 'string'
         required: true
+        description: |-
+          Third-party platform identifier.
       'PlatformToken':
         type: 'string'
         required: false
+        description: |-
+          Access token from the native platform used to retrieve the friend list.
       'PsnEnv':
         type: 'string'
         required: false
+        description: |-
+          PlayStation Network environment. Required for PSN platforms; use prod for production or np for the test environment.
       'SyncDeletedFriend':
         type: 'bool'
         required: false
+        description: |-
+          Whether to remove AccelByte friends who are no longer friends on the native platform.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -604,16 +782,24 @@ symbols:
     id: 'ModelNativeFriendSyncResponse@cs.lobby.mod'
     name: 'ModelNativeFriendSyncResponse'
     type: 'model'
+    description: |-
+      Result of a native platform friend sync operation for a single platform.
     fields:
       'PlatformId':
         type: 'string'
         required: true
+        description: |-
+          Third-party platform identifier.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Status of the sync operation.
       'Detail':
         type: 'string'
         required: false
+        description: |-
+          Detail about the sync result, such as an error message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -625,13 +811,19 @@ symbols:
     id: 'ModelNativeUserBlockRequest@cs.lobby.mod'
     name: 'ModelNativeUserBlockRequest'
     type: 'model'
+    description: |-
+      Request to sync native platform blocked users with AccelByte.
     fields:
       'PlatformId':
         type: 'string'
         required: true
+        description: |-
+          Third-party platform identifier.
       'PsnEnv':
         type: 'string'
         required: false
+        description: |-
+          PlayStation Network environment. Required for PSN platforms; use prod for production or np for the test environment.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -643,16 +835,24 @@ symbols:
     id: 'ModelNativeUserBlockResponse@cs.lobby.mod'
     name: 'ModelNativeUserBlockResponse'
     type: 'model'
+    description: |-
+      Result of a native platform blocked user sync operation for a single platform.
     fields:
       'PlatformId':
         type: 'string'
         required: true
+        description: |-
+          Third-party platform identifier.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Status of the blocked user sync operation.
       'Detail':
         type: 'string'
         required: false
+        description: |-
+          Detail about the block result, such as an error message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -664,25 +864,39 @@ symbols:
     id: 'ModelNotification@cs.lobby.mod'
     name: 'ModelNotification'
     type: 'model'
+    description: |-
+      Notification message delivered to a user or party.
     fields:
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Notification type identifier.
       'From':
         type: 'string'
         required: false
+        description: |-
+          Sender's user ID or service identifier.
       'Payload':
         type: 'string'
         required: false
+        description: |-
+          Notification content as a JSON-encoded string.
       'SentAtMs':
         type: 'long'
         required: false
+        description: |-
+          Timestamp when the service sent the notification, in milliseconds since epoch.
       'To':
         type: 'string'
         required: false
+        description: |-
+          Recipient's user ID.
       'Topic':
         type: 'string'
         required: false
+        description: |-
+          Topic name associated with this notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -694,43 +908,69 @@ symbols:
     id: 'ModelNotificationResponse@cs.lobby.mod'
     name: 'ModelNotificationResponse'
     type: 'model'
+    description: |-
+      Notification record with metadata for tracking and display.
     fields:
       'SequenceID':
         type: 'int'
         required: true
+        description: |-
+          Unique sequence identifier for deduplication and ordering.
       'SequenceNumber':
         type: 'int'
         required: true
+        description: |-
+          Incremental sequence number within the current session.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Notification type identifier.
       'From':
         type: 'string'
         required: false
+        description: |-
+          Sender's user ID or service identifier.
       'Id':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the notification.
       'LobbySessionID':
         type: 'string'
         required: false
+        description: |-
+          Lobby session ID associated with this notification.
       'LoginType':
         type: 'string'
         required: false
+        description: |-
+          Login category of the session that received the notification.
       'Payload':
         type: 'string'
         required: false
+        description: |-
+          Notification content as a JSON-encoded string.
       'ReconnectFromCode':
         type: 'int'
         required: false
+        description: |-
+          Disconnect code that triggered a reconnect, if applicable.
       'SentAt':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the service sent the notification. Format: ISO 8601.
       'To':
         type: 'string'
         required: false
+        description: |-
+          Recipient's user ID.
       'Topic':
         type: 'string'
         required: false
+        description: |-
+          Topic name associated with this notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -742,10 +982,14 @@ symbols:
     id: 'ModelNotificationsResponse@cs.lobby.mod'
     name: 'ModelNotificationsResponse'
     type: 'model'
+    description: |-
+      List of notification messages.
     fields:
       'Data':
         type: 'List<ModelNotification>'
         required: true
+        description: |-
+          Notification records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -757,13 +1001,19 @@ symbols:
     id: 'ModelNotificationTemplateResponse@cs.lobby.mod'
     name: 'ModelNotificationTemplateResponse'
     type: 'model'
+    description: |-
+      Notification template with its localizations grouped by slug.
     fields:
       'TemplateLocalizations':
         type: 'List<ModelLocalization>'
         required: true
+        description: |-
+          List of localizations for this template, one per language.
       'TemplateSlug':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -775,21 +1025,27 @@ symbols:
     id: 'ModelNotificationTopicResponse@cs.lobby.mod'
     name: 'ModelNotificationTopicResponse'
     type: 'model'
+    description: |-
+      Notification topic record with its name, namespace, and description.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the system created the topic, in seconds since epoch.
       'Description':
         type: 'string'
         required: true
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -801,21 +1057,27 @@ symbols:
     id: 'ModelNotificationTopicResponseV1@cs.lobby.mod'
     name: 'ModelNotificationTopicResponseV1'
     type: 'model'
+    description: |-
+      Notification topic record with its name, namespace, and description.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the system created the topic, in seconds since epoch.
       'Description':
         type: 'string'
         required: true
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'TopicName':
         type: 'string'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -827,19 +1089,29 @@ symbols:
     id: 'ModelNotificationWithTemplateRequest@cs.lobby.mod'
     name: 'ModelNotificationWithTemplateRequest'
     type: 'model'
+    description: |-
+      Request to send a templated notification to a party or user.
     fields:
       'TemplateContext':
         type: 'Dictionary<string, string>'
         required: true
+        description: |-
+          Key-value map providing values for each template variable in the template.
       'TemplateLanguage':
         type: 'string'
         required: true
+        description: |-
+          Language code of the template localization to use, following IETF BCP 47.
       'TemplateSlug':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the template to use. Publish the template before use.
       'Topic':
         type: 'string'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -851,19 +1123,29 @@ symbols:
     id: 'ModelNotificationWithTemplateRequestV1@cs.lobby.mod'
     name: 'ModelNotificationWithTemplateRequestV1'
     type: 'model'
+    description: |-
+      Request to send a templated notification to a party or user.
     fields:
       'TemplateContext':
         type: 'Dictionary<string, string>'
         required: true
+        description: |-
+          Key-value map providing values for each template variable in the template.
       'TemplateLanguage':
         type: 'string'
         required: true
+        description: |-
+          Language code of the template localization to use, following IETF BCP 47.
       'TemplateSlug':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the template to use. Publish the template before use.
       'TopicName':
         type: 'string'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -875,13 +1157,19 @@ symbols:
     id: 'ModelOutgoingFriendsWithTimeData@cs.lobby.mod'
     name: 'ModelOutgoingFriendsWithTimeData'
     type: 'model'
+    description: |-
+      Outgoing friend request record with the recipient's user ID and request timestamp.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the user who received the friend request.
       'RequestedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the user sent the friend request. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -893,19 +1181,29 @@ symbols:
     id: 'ModelPagination@cs.lobby.mod'
     name: 'ModelPagination'
     type: 'model'
+    description: |-
+      Pagination cursor URLs for navigating result sets.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          URL for the first page of results.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          URL for the last page of results.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          URL for the next page of results.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          URL for the previous page of results.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -917,22 +1215,34 @@ symbols:
     id: 'ModelPutGlobalConfigurationRequest@cs.lobby.mod'
     name: 'ModelPutGlobalConfigurationRequest'
     type: 'model'
+    description: |-
+      Request to create or update the global matchmaking configuration.
     fields:
       'RegionRetryMapping':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Map of region to ordered list of fallback regions for retry logic.
       'RegionURLMapping':
         type: 'List<string>'
         required: true
+        description: |-
+          List of region URLs available for matchmaking.
       'TestGameMode':
         type: 'string'
         required: true
+        description: |-
+          Game mode used when testing with the test region URL mapping.
       'TestRegionURLMapping':
         type: 'List<string>'
         required: true
+        description: |-
+          List of region URLs used when testing the matchmaking configuration.
       'TestTargetUserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs targeted when testing the matchmaking configuration.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -944,10 +1254,14 @@ symbols:
     id: 'ModelRequestUserPresence@cs.lobby.mod'
     name: 'ModelRequestUserPresence'
     type: 'model'
+    description: |-
+      Request to query presence status for a list of users.
     fields:
       'UserIDs':
         type: 'List<string>'
         required: false
+        description: |-
+          AccelByte user IDs to query presence for.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -959,13 +1273,19 @@ symbols:
     id: 'ModelTemplateContent@cs.lobby.mod'
     name: 'ModelTemplateContent'
     type: 'model'
+    description: |-
+      Draft and published content versions of a notification template localization.
     fields:
       'Draft':
         type: 'string'
         required: true
+        description: |-
+          Draft content of the template, not yet published.
       'Published':
         type: 'string'
         required: true
+        description: |-
+          Published content of the template currently in use.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -977,22 +1297,32 @@ symbols:
     id: 'ModelTemplateLocalization@cs.lobby.mod'
     name: 'ModelTemplateLocalization'
     type: 'model'
+    description: |-
+      Template localization record for a specific language, including content, draft, and published timestamps.
     fields:
       'LastDraftAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the template was last saved as a draft. Format: ISO 8601.
       'LastPublishedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the template was last published. Format: ISO 8601.
       'TemplateContent':
         type: 'ModelTemplateContent'
         required: true
       'TemplateLanguage':
         type: 'string'
         required: true
+        description: |-
+          Language code for this localization, following IETF BCP 47.
       'TemplateSlug':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1004,30 +1334,34 @@ symbols:
     id: 'ModelTemplateLocalizationResponse@cs.lobby.mod'
     name: 'ModelTemplateLocalizationResponse'
     type: 'model'
+    description: |-
+      Paginated list of template localizations for a given template slug.
     fields:
       'First':
         type: 'string'
         required: true
         description: |-
-          url for first page
+          URL for the first page of results.
       'Last':
         type: 'string'
         required: true
         description: |-
-          url for last page
+          URL for the last page of results.
       'Next':
         type: 'string'
         required: true
         description: |-
-          url for next page
+          URL for the next page of results.
       'Previous':
         type: 'string'
         required: true
         description: |-
-          url for previous page
+          URL for the previous page of results.
       'TemplateLocalization':
         type: 'List<ModelTemplateLocalization>'
         required: true
+        description: |-
+          List of template localization records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1039,13 +1373,19 @@ symbols:
     id: 'ModelTemplateResponse@cs.lobby.mod'
     name: 'ModelTemplateResponse'
     type: 'model'
+    description: |-
+      Notification template with its localizations grouped by slug.
     fields:
       'Localizations':
         type: 'List<ModelLocalization>'
         required: true
+        description: |-
+          List of template localizations, one per language.
       'TemplateSlug':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1057,30 +1397,34 @@ symbols:
     id: 'ModelTopicByNamespacesResponse@cs.lobby.mod'
     name: 'ModelTopicByNamespacesResponse'
     type: 'model'
+    description: |-
+      Paginated list of notification topics in a namespace.
     fields:
       'First':
         type: 'string'
         required: true
         description: |-
-          url for first page
+          URL for the first page of results.
       'Last':
         type: 'string'
         required: true
         description: |-
-          url for last page
+          URL for the last page of results.
       'Next':
         type: 'string'
         required: true
         description: |-
-          url for next page
+          URL for the next page of results.
       'Previous':
         type: 'string'
         required: true
         description: |-
-          url for previous page
+          URL for the previous page of results.
       'Topics':
         type: 'List<ModelNotificationTopicResponse>'
         required: true
+        description: |-
+          List of notification topic records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1092,10 +1436,14 @@ symbols:
     id: 'ModelUpdateTemplateRequest@cs.lobby.mod'
     name: 'ModelUpdateTemplateRequest'
     type: 'model'
+    description: |-
+      Request to update the content of a notification template localization.
     fields:
       'TemplateContent':
         type: 'string'
         required: true
+        description: |-
+          New template content, using handlebar syntax for dynamic values.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1107,12 +1455,14 @@ symbols:
     id: 'ModelUpdateTopicRequest@cs.lobby.mod'
     name: 'ModelUpdateTopicRequest'
     type: 'model'
+    description: |-
+      Request to update the description of a notification topic.
     fields:
       'Description':
         type: 'string'
         required: true
         description: |-
-          topic description
+          Topic description
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1124,10 +1474,14 @@ symbols:
     id: 'ModelUserAcceptFriendRequest@cs.lobby.mod'
     name: 'ModelUserAcceptFriendRequest'
     type: 'model'
+    description: |-
+      Request to accept a pending incoming friend request.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to accept.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1139,10 +1493,14 @@ symbols:
     id: 'ModelUserCancelFriendRequest@cs.lobby.mod'
     name: 'ModelUserCancelFriendRequest'
     type: 'model'
+    description: |-
+      Request to cancel a pending outgoing friend request.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to cancel.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1154,13 +1512,19 @@ symbols:
     id: 'ModelUserGetFriendshipStatusResponse@cs.lobby.mod'
     name: 'ModelUserGetFriendshipStatusResponse'
     type: 'model'
+    description: |-
+      Friendship status between the current user and another user.
     fields:
       'Code':
         type: 'int'
         required: true
+        description: |-
+          Numeric code representing the friendship status.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Human-readable label for the friendship status, such as friend, outgoing, or incoming.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1172,16 +1536,24 @@ symbols:
     id: 'ModelUserPlatformInfo@cs.lobby.mod'
     name: 'ModelUserPlatformInfo'
     type: 'model'
+    description: |-
+      Platform information for a user on a third-party platform.
     fields:
       'PlatformDisplayName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the user on the platform.
       'PlatformName':
         type: 'string'
         required: true
+        description: |-
+          Name of the third-party platform.
       'PlatformUserId':
         type: 'string'
         required: true
+        description: |-
+          User identifier on the third-party platform.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1193,10 +1565,14 @@ symbols:
     id: 'ModelUserRejectFriendRequest@cs.lobby.mod'
     name: 'ModelUserRejectFriendRequest'
     type: 'model'
+    description: |-
+      Request to reject a pending incoming friend request.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to reject.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1208,16 +1584,24 @@ symbols:
     id: 'ModelUserRequestFriendRequest@cs.lobby.mod'
     name: 'ModelUserRequestFriendRequest'
     type: 'model'
+    description: |-
+      Request to send a friend request to another user.
     fields:
       'FriendId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID of the user to send a friend request to.
       'FriendPublicId':
         type: 'string'
         required: false
+        description: |-
+          Public ID of the user to send a friend request to. Used as an alternative to friendId.
       'Metadata':
         type: 'Dictionary<string, string>'
         required: false
+        description: |-
+          Optional key-value metadata attached to the friend request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1229,10 +1613,14 @@ symbols:
     id: 'ModelUserUnfriendRequest@cs.lobby.mod'
     name: 'ModelUserUnfriendRequest'
     type: 'model'
+    description: |-
+      Request to remove an existing friend.
     fields:
       'FriendId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the friend to remove.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1244,22 +1632,34 @@ symbols:
     id: 'ModelUserWithPlatformInfo@cs.lobby.mod'
     name: 'ModelUserWithPlatformInfo'
     type: 'model'
+    description: |-
+      User profile with display information and linked platform accounts.
     fields:
       'AvatarUrl':
         type: 'string'
         required: true
+        description: |-
+          URL of the user's avatar image.
       'DisplayName':
         type: 'string'
         required: true
+        description: |-
+          User-facing display name.
       'PlatformInfos':
         type: 'List<ModelUserPlatformInfo>'
         required: true
+        description: |-
+          List of linked third-party platform accounts.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'Username':
         type: 'string'
         required: false
+        description: |-
+          Unique username for the user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1271,13 +1671,19 @@ symbols:
     id: 'ModelsAdminAddProfanityFilterIntoListRequest@cs.lobby.mod'
     name: 'ModelsAdminAddProfanityFilterIntoListRequest'
     type: 'model'
+    description: |-
+      Request to add a single profanity filter word to a list.
     fields:
       'Filter':
         type: 'string'
         required: true
+        description: |-
+          The word or phrase to add as a profanity filter.
       'Note':
         type: 'string'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1289,13 +1695,19 @@ symbols:
     id: 'ModelsAdminAddProfanityFiltersFilterRequest@cs.lobby.mod'
     name: 'ModelsAdminAddProfanityFiltersFilterRequest'
     type: 'model'
+    description: |-
+      A single profanity filter entry with a word or phrase and an administrative note.
     fields:
       'Filter':
         type: 'string'
         required: true
+        description: |-
+          The word or phrase to add as a profanity filter.
       'Note':
         type: 'string'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1307,10 +1719,14 @@ symbols:
     id: 'ModelsAdminAddProfanityFiltersRequest@cs.lobby.mod'
     name: 'ModelsAdminAddProfanityFiltersRequest'
     type: 'model'
+    description: |-
+      Request to add profanity filter words to a list in bulk.
     fields:
       'Filters':
         type: 'List<ModelsAdminAddProfanityFiltersFilterRequest>'
         required: true
+        description: |-
+          List of filter entries to add, each with a word and an administrative note.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1322,16 +1738,24 @@ symbols:
     id: 'ModelsAdminCreateProfanityListRequest@cs.lobby.mod'
     name: 'ModelsAdminCreateProfanityListRequest'
     type: 'model'
+    description: |-
+      Request to create a new profanity filter list.
     fields:
       'IsEnabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the profanity filter list.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1343,10 +1767,14 @@ symbols:
     id: 'ModelsAdminDeleteProfanityFilterRequest@cs.lobby.mod'
     name: 'ModelsAdminDeleteProfanityFilterRequest'
     type: 'model'
+    description: |-
+      Request to delete a single profanity filter word from a list.
     fields:
       'Filter':
         type: 'string'
         required: true
+        description: |-
+          The word or phrase to remove from the profanity filter list.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1358,10 +1786,14 @@ symbols:
     id: 'ModelsAdminGetProfanityListFiltersV1Response@cs.lobby.mod'
     name: 'ModelsAdminGetProfanityListFiltersV1Response'
     type: 'model'
+    description: |-
+      List of profanity filters contained in a filter list.
     fields:
       'Filters':
         type: 'List<ModelsProfanityFilter>'
         required: true
+        description: |-
+          Profanity filter records in the list.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1373,16 +1805,24 @@ symbols:
     id: 'ModelsAdminGetProfanityListsListResponse@cs.lobby.mod'
     name: 'ModelsAdminGetProfanityListsListResponse'
     type: 'model'
+    description: |-
+      Summary of a profanity filter list, including its name, enabled state, and mandatory flag.
     fields:
       'IsEnabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the profanity filter list.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1394,10 +1834,14 @@ symbols:
     id: 'ModelsAdminSetProfanityRuleForNamespaceRequest@cs.lobby.mod'
     name: 'ModelsAdminSetProfanityRuleForNamespaceRequest'
     type: 'model'
+    description: |-
+      Request to set the active profanity filtering rule for a namespace.
     fields:
       'Rule':
         type: 'string'
         required: true
+        description: |-
+          Profanity filtering rule to apply to this namespace.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1409,16 +1853,24 @@ symbols:
     id: 'ModelsAdminUpdateProfanityList@cs.lobby.mod'
     name: 'ModelsAdminUpdateProfanityList'
     type: 'model'
+    description: |-
+      Request to update a profanity filter list's name, enabled state, or mandatory flag.
     fields:
       'IsEnabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'NewName':
         type: 'string'
         required: true
+        description: |-
+          New name for the profanity filter list.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1430,13 +1882,19 @@ symbols:
     id: 'ModelsAdminVerifyMessageProfanityRequest@cs.lobby.mod'
     name: 'ModelsAdminVerifyMessageProfanityRequest'
     type: 'model'
+    description: |-
+      Request to check a message against the profanity filter at a given strictness level.
     fields:
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Message text to verify for profanity.
       'ProfanityLevel':
         type: 'string'
         required: true
+        description: |-
+          Strictness level for profanity detection.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1448,13 +1906,19 @@ symbols:
     id: 'ModelsAdminVerifyMessageProfanityResponse@cs.lobby.mod'
     name: 'ModelsAdminVerifyMessageProfanityResponse'
     type: 'model'
+    description: |-
+      Result of a profanity check, including a filtered version of the message.
     fields:
       'FilteredMessage':
         type: 'string'
         required: true
+        description: |-
+          Version of the message with profane words replaced or removed.
       'HasProfanity':
         type: 'bool'
         required: true
+        description: |-
+          Whether the message contained profane words.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1466,13 +1930,19 @@ symbols:
     id: 'ModelsBlockedByPlayerData@cs.lobby.mod'
     name: 'ModelsBlockedByPlayerData'
     type: 'model'
+    description: |-
+      Record of a player who has blocked the current user.
     fields:
       'BlockedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the block took effect. Format: ISO 8601.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the player who blocked the current user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1484,13 +1954,19 @@ symbols:
     id: 'ModelsBlockedPlayerData@cs.lobby.mod'
     name: 'ModelsBlockedPlayerData'
     type: 'model'
+    description: |-
+      Record of a player that the current user has blocked.
     fields:
       'BlockedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the block took effect. Format: ISO 8601.
       'BlockedUserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the blocked player.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1502,10 +1978,14 @@ symbols:
     id: 'ModelsBlockPlayerRequest@cs.lobby.mod'
     name: 'ModelsBlockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to block a player by user ID.
     fields:
       'BlockedUserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the player to block.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1517,79 +1997,129 @@ symbols:
     id: 'ModelsConfig@cs.lobby.mod'
     name: 'ModelsConfig'
     type: 'model'
+    description: |-
+      Lobby service configuration for a namespace, controlling connection behavior, rate limits, party settings, and feature flags.
     fields:
       'MaxDSWaitTime':
         type: 'long'
         required: true
+        description: |-
+          Time in seconds to wait for a dedicated server to become available.
       'UnregisterDelay':
         type: 'long'
         required: true
+        description: |-
+          Delay in seconds before a disconnected user's session is fully unregistered.
       'AllowInviteNonConnectedUser':
         type: 'bool'
         required: false
+        description: |-
+          Whether users who are not connected to the lobby can receive party invitations.
       'AllowJoinPartyDuringMatchmaking':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can join a party while matchmaking is in progress.
       'AutoKickOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether users are automatically removed from their party when they disconnect.
       'AutoKickOnDisconnectDelay':
         type: 'long'
         required: false
+        description: |-
+          Delay in milliseconds before the server removes a disconnected user from their party.
       'CancelTicketOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server cancels matchmaking tickets when the user disconnects.
       'ChatRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Number of chat messages allowed in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the chat rate limit burst.
       'ConcurrentUsersLimit':
         type: 'int'
         required: false
+        description: |-
+          Number of concurrent connected users allowed for this namespace.
       'DisableInvitationOnJoinParty':
         type: 'bool'
         required: false
+        description: |-
+          Whether joining a party disables party invitations.
       'DisableRemoveSocketOldConnection':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server retains the old socket connection when a user reconnects instead of removing it.
       'EnableChat':
         type: 'bool'
         required: false
+        description: |-
+          Whether in-lobby chat is active for this namespace.
       'EntitlementCheck':
         type: 'bool'
         required: false
+        description: |-
+          Whether users must pass entitlement verification before connecting to the lobby.
       'EntitlementItemID':
         type: 'string'
         required: false
+        description: |-
+          Item ID of the entitlement users must hold when entitlement check is active.
       'GeneralRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Number of general lobby requests allowed in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the general rate limit burst.
       'KeepPresenceActivityOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user's presence activity persists after disconnecting.
       'MaxFriendsLimit':
         type: 'int'
         required: false
+        description: |-
+          Number of friends a user can have in this namespace.
       'MaxPartyMember':
         type: 'int'
         required: false
+        description: |-
+          Number of members allowed in a party.
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace this configuration applies to.
       'ProfanityFilter':
         type: 'bool'
         required: false
+        description: |-
+          Whether profanity filtering is active for chat messages.
       'ReadyConsentTimeout':
         type: 'long'
         required: false
+        description: |-
+          Timeout in seconds for players to confirm readiness before the server cancels the match.
       'RequestMetadataMaxSize':
         type: 'int'
         required: false
+        description: |-
+          Size in bytes of request metadata attached to matchmaking tickets.
       'WsReadTimeout':
         type: 'long'
         required: false
@@ -1604,10 +2134,14 @@ symbols:
     id: 'ModelsConfigList@cs.lobby.mod'
     name: 'ModelsConfigList'
     type: 'model'
+    description: |-
+      List of lobby service configurations across namespaces.
     fields:
       'Configs':
         type: 'List<ModelsConfig>'
         required: true
+        description: |-
+          Lobby configuration records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1619,73 +2153,119 @@ symbols:
     id: 'ModelsConfigReq@cs.lobby.mod'
     name: 'ModelsConfigReq'
     type: 'model'
+    description: |-
+      Request to create or update the lobby service configuration for a namespace.
     fields:
       'AllowInviteNonConnectedUser':
         type: 'bool'
         required: false
+        description: |-
+          Whether users who are not connected to the lobby can receive party invitations.
       'AllowJoinPartyDuringMatchmaking':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can join a party while matchmaking is in progress.
       'AutoKickOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether users are automatically removed from their party when they disconnect.
       'AutoKickOnDisconnectDelay':
         type: 'long'
         required: false
+        description: |-
+          Delay in milliseconds before the server removes a disconnected user from their party.
       'CancelTicketOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server cancels matchmaking tickets when the user disconnects.
       'ChatRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Number of chat messages allowed in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the chat rate limit burst.
       'ConcurrentUsersLimit':
         type: 'int'
         required: false
+        description: |-
+          Number of concurrent connected users allowed for this namespace.
       'DisableInvitationOnJoinParty':
         type: 'bool'
         required: false
+        description: |-
+          Whether joining a party disables party invitations.
       'EnableChat':
         type: 'bool'
         required: false
+        description: |-
+          Whether in-lobby chat is active for this namespace.
       'EntitlementCheck':
         type: 'bool'
         required: false
+        description: |-
+          Whether users must pass entitlement verification before connecting to the lobby.
       'EntitlementItemID':
         type: 'string'
         required: false
+        description: |-
+          Item ID of the entitlement users must hold when entitlement check is active.
       'GeneralRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Number of general lobby requests allowed in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the general rate limit burst.
       'KeepPresenceActivityOnDisconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user's presence activity persists after disconnecting.
       'MaxDSWaitTime':
         type: 'long'
         required: false
+        description: |-
+          Time in seconds to wait for a dedicated server to become available.
       'MaxFriendsLimit':
         type: 'int'
         required: false
+        description: |-
+          Number of friends a user can have in this namespace.
       'MaxPartyMember':
         type: 'int'
         required: false
+        description: |-
+          Number of members allowed in a party.
       'ProfanityFilter':
         type: 'bool'
         required: false
+        description: |-
+          Whether profanity filtering is active for chat messages.
       'ReadyConsentTimeout':
         type: 'long'
         required: false
+        description: |-
+          Timeout in seconds for players to confirm readiness before the server cancels the match.
       'RequestMetadataMaxSize':
         type: 'int'
         required: false
+        description: |-
+          Size in bytes of request metadata attached to matchmaking tickets.
       'UnregisterDelay':
         type: 'long'
         required: false
+        description: |-
+          Delay in seconds before a disconnected user's session is fully unregistered.
       'WsReadTimeout':
         type: 'long'
         required: false
@@ -1700,10 +2280,14 @@ symbols:
     id: 'ModelsCreateConfigRequest@cs.lobby.mod'
     name: 'ModelsCreateConfigRequest'
     type: 'model'
+    description: |-
+      Request to create a Steam third-party integration configuration.
     fields:
       'ApiKey':
         type: 'string'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1715,13 +2299,19 @@ symbols:
     id: 'ModelsCreateConfigResponse@cs.lobby.mod'
     name: 'ModelsCreateConfigResponse'
     type: 'model'
+    description: |-
+      Created Steam third-party integration configuration.
     fields:
       'ApiKey':
         type: 'string'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1733,10 +2323,14 @@ symbols:
     id: 'ModelsDebugProfanityFilterRequest@cs.lobby.mod'
     name: 'ModelsDebugProfanityFilterRequest'
     type: 'model'
+    description: |-
+      Request to identify which profanity filters would change a given phrase.
     fields:
       'Text':
         type: 'string'
         required: true
+        description: |-
+          Text to test against the profanity filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1748,10 +2342,14 @@ symbols:
     id: 'ModelsGetAllPlayerBlockedByUsersResponse@cs.lobby.mod'
     name: 'ModelsGetAllPlayerBlockedByUsersResponse'
     type: 'model'
+    description: |-
+      List of players who have blocked the specified user.
     fields:
       'Data':
         type: 'List<ModelsBlockedByPlayerData>'
         required: true
+        description: |-
+          Records of players who have blocked this user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1763,10 +2361,14 @@ symbols:
     id: 'ModelsGetAllPlayerBlockedUsersResponse@cs.lobby.mod'
     name: 'ModelsGetAllPlayerBlockedUsersResponse'
     type: 'model'
+    description: |-
+      List of players blocked by the specified user.
     fields:
       'Data':
         type: 'List<ModelsBlockedPlayerData>'
         required: true
+        description: |-
+          Records of players blocked by this user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1778,10 +2380,14 @@ symbols:
     id: 'ModelsGetAllPlayerSessionAttributeResponse@cs.lobby.mod'
     name: 'ModelsGetAllPlayerSessionAttributeResponse'
     type: 'model'
+    description: |-
+      All session attributes for a player, as a key-value map.
     fields:
       'Attributes':
         type: 'Dictionary<string, string>'
         required: true
+        description: |-
+          Map of session attribute key-value pairs for the player.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1793,10 +2399,14 @@ symbols:
     id: 'ModelsGetBulkAllPlayerBlockedUsersRequest@cs.lobby.mod'
     name: 'ModelsGetBulkAllPlayerBlockedUsersRequest'
     type: 'model'
+    description: |-
+      Request to retrieve blocked player lists for users in bulk.
     fields:
       'ListBlockedUserId':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs to retrieve blocked player lists for.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1808,10 +2418,14 @@ symbols:
     id: 'ModelsGetBulkAllPlayerBlockedUsersResponse@cs.lobby.mod'
     name: 'ModelsGetBulkAllPlayerBlockedUsersResponse'
     type: 'model'
+    description: |-
+      Map of user IDs to their respective blocked player lists.
     fields:
       'Data':
         type: 'Dictionary<string, List<ModelsBlockedPlayerData>>'
         required: true
+        description: |-
+          Map of user ID to list of blocked player records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1823,13 +2437,19 @@ symbols:
     id: 'ModelsGetConfigResponse@cs.lobby.mod'
     name: 'ModelsGetConfigResponse'
     type: 'model'
+    description: |-
+      Steam third-party integration configuration for a namespace.
     fields:
       'ApiKey':
         type: 'string'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1841,10 +2461,14 @@ symbols:
     id: 'ModelsGetLobbyCcuResponse@cs.lobby.mod'
     name: 'ModelsGetLobbyCcuResponse'
     type: 'model'
+    description: |-
+      Current number of players connected to the lobby.
     fields:
       'CountCurrentUsers':
         type: 'int'
         required: true
+        description: |-
+          Number of players currently connected to the lobby.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1856,13 +2480,19 @@ symbols:
     id: 'ModelsGetPlayerSessionAttributeResponse@cs.lobby.mod'
     name: 'ModelsGetPlayerSessionAttributeResponse'
     type: 'model'
+    description: |-
+      A single session attribute key-value pair for a player.
     fields:
       'Key':
         type: 'string'
         required: true
+        description: |-
+          Attribute key name.
       'Value':
         type: 'string'
         required: true
+        description: |-
+          Attribute value.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1874,19 +2504,29 @@ symbols:
     id: 'ModelsImportConfigResponse@cs.lobby.mod'
     name: 'ModelsImportConfigResponse'
     type: 'model'
+    description: |-
+      Result of a configuration import operation, categorizing each namespace config by outcome.
     fields:
       'FailedConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespace names whose configuration import failed due to errors.
       'IgnoredConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespace names the importer skipped because the configurations had no changes.
       'NewConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespace names for which the importer created new configurations.
       'ReplacedConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespace names whose existing configurations the importer replaced.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1898,10 +2538,14 @@ symbols:
     id: 'ModelsListBlockedPlayerRequest@cs.lobby.mod'
     name: 'ModelsListBlockedPlayerRequest'
     type: 'model'
+    description: |-
+      Request to block players in a single operation.
     fields:
       'ListBlockedUserId':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of the players to block.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1913,10 +2557,14 @@ symbols:
     id: 'ModelsListUnblockPlayerRequest@cs.lobby.mod'
     name: 'ModelsListUnblockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to unblock players in a single operation.
     fields:
       'ListUnblockUserId':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of the players to unblock.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1928,28 +2576,44 @@ symbols:
     id: 'ModelsPartyData@cs.lobby.mod'
     name: 'ModelsPartyData'
     type: 'model'
+    description: |-
+      Party record including members, leader, pending invitees, and custom attributes.
     fields:
       'CustomAttribute':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Custom key-value attributes attached to the party.
       'Invitees':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of users with pending party invitations.
       'Leader':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the party leader.
       'Members':
         type: 'List<string>'
         required: true
+        description: |-
+          AccelByte user IDs of the party members.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the party belongs to.
       'PartyId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the party.
       'UpdatedAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the party was last updated, in seconds since epoch.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1961,13 +2625,19 @@ symbols:
     id: 'ModelsPartyPUTCustomAttributesRequest@cs.lobby.mod'
     name: 'ModelsPartyPUTCustomAttributesRequest'
     type: 'model'
+    description: |-
+      Request to update a party's custom attributes.
     fields:
       'CustomAttribute':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Updated custom key-value attributes for the party.
       'UpdatedAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp of the last known update, used for optimistic concurrency control, in seconds since epoch.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1979,10 +2649,14 @@ symbols:
     id: 'ModelsPartyPUTLimitSizeRequest@cs.lobby.mod'
     name: 'ModelsPartyPUTLimitSizeRequest'
     type: 'model'
+    description: |-
+      Request to set the member limit for a party.
     fields:
       'Limit':
         type: 'int'
         required: true
+        description: |-
+          Number of members allowed in the party.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1994,19 +2668,29 @@ symbols:
     id: 'ModelsProfanityFilter@cs.lobby.mod'
     name: 'ModelsProfanityFilter'
     type: 'model'
+    description: |-
+      Profanity filter entry with the word, source list, namespace, and administrative note.
     fields:
       'Filter':
         type: 'string'
         required: true
+        description: |-
+          Word or phrase the profanity filter targets.
       'ListName':
         type: 'string'
         required: true
+        description: |-
+          Name of the profanity filter list that contains this entry.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace this profanity filter belongs to.
       'Note':
         type: 'string'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2018,13 +2702,19 @@ symbols:
     id: 'ModelsProfanityRule@cs.lobby.mod'
     name: 'ModelsProfanityRule'
     type: 'model'
+    description: |-
+      Profanity filtering rule configured for a namespace.
     fields:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the rule applies to.
       'Rule':
         type: 'string'
         required: true
+        description: |-
+          Profanity filtering rule identifier.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2036,10 +2726,14 @@ symbols:
     id: 'ModelsSetPlayerSessionAttributeRequest@cs.lobby.mod'
     name: 'ModelsSetPlayerSessionAttributeRequest'
     type: 'model'
+    description: |-
+      Request to set session attributes for a player.
     fields:
       'Attributes':
         type: 'Dictionary<string, string>'
         required: true
+        description: |-
+          Key-value map of session attributes to set for the player.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2051,10 +2745,14 @@ symbols:
     id: 'ModelsUnblockPlayerRequest@cs.lobby.mod'
     name: 'ModelsUnblockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to unblock a blocked player.
     fields:
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the player to unblock.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2066,10 +2764,14 @@ symbols:
     id: 'ModelsUpdateConfigRequest@cs.lobby.mod'
     name: 'ModelsUpdateConfigRequest'
     type: 'model'
+    description: |-
+      Request to update the Steam third-party integration configuration.
     fields:
       'ApiKey':
         type: 'string'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2081,13 +2783,19 @@ symbols:
     id: 'ModelsUpdateConfigResponse@cs.lobby.mod'
     name: 'ModelsUpdateConfigResponse'
     type: 'model'
+    description: |-
+      Updated Steam third-party integration configuration.
     fields:
       'ApiKey':
         type: 'string'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2099,13 +2807,19 @@ symbols:
     id: 'ResponseError@cs.lobby.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2117,13 +2831,19 @@ symbols:
     id: 'RestapiErrorResponseBody@cs.lobby.mod'
     name: 'RestapiErrorResponseBody'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2135,13 +2855,19 @@ symbols:
     id: 'RestapiErrorResponseV1@cs.lobby.mod'
     name: 'RestapiErrorResponseV1'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -2158,7 +2884,7 @@ symbols:
     name: 'AddFriendsWithoutConfirmation'
     type: 'function'
     description: |-
-      Friends request in a namespace.
+      Adds one or more users as friends in bulk without requiring confirmation from the target users.
     arguments:
       'Body':
         type: 'ModelBulkFriendsRequest'
@@ -2167,12 +2893,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2311,12 +3037,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2360,12 +3086,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2527,7 +3253,7 @@ symbols:
     name: 'AdminDeleteGlobalConfig'
     type: 'function'
     description: |-
-      Remove the global configuration record. This operation is permanent.
+      Delete of global configuration data.
     return_type: 'string'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2694,129 +3420,13 @@ symbols:
     name: 'AdminExportConfigV1'
     type: 'function'
     description: |-
-      Export lobby configuration to a json file. The file can then be imported from the /import endpoint.
-
-      JSON Schema of the exported file:
-      {
-      "required": [
-      "namespace",
-      "entitlementItemID",
-      "chatRateLimitDuration",
-      "unregisterDelay",
-      "generalRateLimitDuration",
-      "autoKickOnDisconnectDelay",
-      "chatRateLimitBurst",
-      "generalRateLimitBurst",
-      "maxPartyMember",
-      "autoKickOnDisconnect",
-      "profanityFilter",
-      "enableChat",
-      "entitlementCheck",
-      "cancelTicketOnDisconnect",
-      "concurrentUsersLimit",
-      "readyConsentTimeout",
-      "disableInvitationOnJoinParty",
-      "allowJoinPartyDuringMatchmaking",
-      "allowInviteNonConnectedUser",
-      "keepPresenceActivityOnDisconnect",
-      "maxDSWaitTime",
-      "maxFriendsLimit",
-      "requestMetadataMaxSize"
-      ],
-      "properties": {
-      "allowInviteNonConnectedUser": {
-      "type": "boolean"
-      },
-      "allowJoinPartyDuringMatchmaking": {
-      "type": "boolean"
-      },
-      "autoKickOnDisconnect": {
-      "type": "boolean"
-      },
-      "autoKickOnDisconnectDelay": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "cancelTicketOnDisconnect": {
-      "type": "boolean"
-      },
-      "chatRateLimitBurst": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "chatRateLimitDuration": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "concurrentUsersLimit": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "disableInvitationOnJoinParty": {
-      "type": "boolean"
-      },
-      "enableChat": {
-      "type": "boolean"
-      },
-      "entitlementCheck": {
-      "type": "boolean"
-      },
-      "entitlementItemID": {
-      "type": "string"
-      },
-      "generalRateLimitBurst": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "generalRateLimitDuration": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "keepPresenceActivityOnDisconnect": {
-      "type": "boolean"
-      },
-      "maxDSWaitTime": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "maxFriendsLimit": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "maxPartyMember": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "namespace": {
-      "type": "string"
-      },
-      "profanityFilter": {
-      "type": "boolean"
-      },
-      "readyConsentTimeout": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "requestMetadataMaxSize": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "unregisterDelay": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "wsReadTimeout": {
-      "type": "integer",
-      "format": "int64"
-      }
-      }
-      }
+      Exports the lobby configuration for the namespace to a JSON file. The exported file can be re-imported using the import operation.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Stream'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2849,8 +3459,7 @@ symbols:
     name: 'AdminGetAllConfigV1'
     type: 'function'
     description: |-
-      Get lobby config of all namespaces.
-      default MaxDSWaitTime is 120 (second)
+      Get lobby config of all namespaces. default MaxDSWaitTime is 120 (second)
     return_type: 'ModelsConfigList'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2939,7 +3548,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetBulkAllPlayerBlockedUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2975,14 +3584,13 @@ symbols:
     name: 'AdminGetConfigV1'
     type: 'function'
     description: |-
-      Get lobby config of a namespace.
-      default MaxDSWaitTime is 120 (second)
+      Get lobby config of a namespace. default MaxDSWaitTime is 120 (second)
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsConfigReq'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3055,7 +3663,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetLobbyCcuResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3177,12 +3785,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelsGetAllPlayerBlockedByUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3224,12 +3832,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelsGetAllPlayerBlockedUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3523,21 +4131,18 @@ symbols:
     name: 'AdminImportConfigV1'
     type: 'function'
     description: |-
-      Import config configuration from file. The existing configuration will be replaced.
-      The json file to import can be obtained from the /export endpoint.
-
-      MaxDSWaitTime value is cannot less than 1, if null it will use default value in 120 (second)
+      Imports lobby configuration from a JSON file, replacing the existing configuration. Use the export operation to generate the import file. The `MaxDSWaitTime` value must be at least 1; if omitted, it defaults to 120 seconds.
     arguments:
       'File':
         type: 'Stream'
         required: false
         description: |-
-          file to be imported
+          Configuration JSON file to import.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsImportConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3673,38 +4278,38 @@ symbols:
     name: 'AdminListFriendsOfFriends'
     type: 'function'
     description: |-
-      Load list friends and friends of friends in a namespace. Response subjectId will be different with requested userId if the user is not directly friend
+      Lists the friends and friends-of-friends for the specified user in the namespace. Supports offset/limit pagination. The `subjectId` in the response may differ from the requested `userId` when the user is not a direct friend.
     arguments:
       'FriendId':
         type: 'string'
         required: false
         description: |-
-          friend userId to check if the user is friend of friend
+          Friend userId to check if the user is friend of friend
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Nopaging':
         type: 'bool'
         required: false
         description: |-
-          no paging for faster performance, next will always empty regardless of the data
+          No paging for faster performance, next will always empty regardless of the data
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelFriendshipConnectionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3878,8 +4483,7 @@ symbols:
     name: 'AdminUpdateConfigV1'
     type: 'function'
     description: |-
-      Update lobby config of a namespace.
-      MaxDSWaitTime value is cannot less than 1, if null it will use default value in 120 (second)
+      Updates the lobby configuration for a namespace. MaxDSWaitTime must not be less than 1; if null, it defaults to 120 seconds.
     arguments:
       'Body':
         type: 'ModelsConfigReq'
@@ -3888,7 +4492,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsConfigReq'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3921,7 +4525,7 @@ symbols:
     name: 'AdminUpdateGlobalConfig'
     type: 'function'
     description: |-
-      Overwrite existing global configuration with the provided values. Creates the record if it does not exist.
+      Upsert global configuration data.
     arguments:
       'Body':
         type: 'ModelPutGlobalConfigurationRequest'
@@ -4142,7 +4746,7 @@ symbols:
     name: 'BulkDeleteFriends'
     type: 'function'
     description: |-
-      Friends request in a namespace.
+      Removes one or more users from the friend list and deletes any related pending friend requests in bulk.
     arguments:
       'Body':
         type: 'ModelBulkFriendsRequest'
@@ -4151,12 +4755,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelBulkFriendsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4189,10 +4793,7 @@ symbols:
     name: 'CreateNotificationTemplateV1Admin'
     type: 'function'
     description: |-
-      Create new notification template. Include handlebars {{key}} for replaceable contexts. The key inside
-      handlebars will be the key to be replaced when sending notification. Already existing template with the same
-      slug and language can not be created.
-      Check model description for detailed input restrictions.
+      Creates a new notification template. Use `{{key}}` placeholders in the template body for values to substitute when sending. A slug and language uniquely identify each template; creating a duplicate slug/language combination is not allowed.
     arguments:
       'Body':
         type: 'ModelCreateTemplateRequest'
@@ -4201,7 +4802,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4235,9 +4836,7 @@ symbols:
     name: 'CreateNotificationTopicV1Admin'
     type: 'function'
     description: |-
-      Create new notification topic.
-      Topic name must be uppercase alphabets and underscores only, no spaces or special characters (e.g. TOPIC_TEST).
-      Already existing topics cannot be created again.
+      Creates a new notification topic. Topic names must consist of uppercase letters and underscores only (e.g., `TOPIC_TEST`). Creating a duplicate topic name is not allowed.
     arguments:
       'Body':
         type: 'ModelCreateTopicRequestV1'
@@ -4246,7 +4845,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4280,11 +4879,7 @@ symbols:
     name: 'CreateTemplate'
     type: 'function'
     description: |-
-      Create new notification template. Include handlebars {{key}} for replaceable contexts. The the key inside
-      handlebars will be the key to be replaced when sending notification. Already existing template with the same
-      slug and language can not be created.
-
-      Check model description for detailed input restrictions.
+      Creates a new notification template. Use `{{key}}` placeholders in the template body for values to substitute when sending. A slug and language uniquely identify each template; creating a duplicate slug/language combination is not allowed.
     arguments:
       'Body':
         type: 'ModelCreateTemplateRequest'
@@ -4293,7 +4888,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4326,10 +4921,7 @@ symbols:
     name: 'CreateTopic'
     type: 'function'
     description: |-
-      Create new notification topic.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Creates a new notification topic. Topic names must consist of uppercase letters and underscores only (e.g., `TOPIC_TEST`). Creating a duplicate topic name is not allowed.
     arguments:
       'Body':
         type: 'ModelCreateTopicRequest'
@@ -4338,7 +4930,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4371,18 +4963,18 @@ symbols:
     name: 'DeleteNotificationTemplateSlugV1Admin'
     type: 'function'
     description: |-
-      Delete all localizations for the given notification template slug.
+      Deletes the specified notification template and all associated language localisations.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to delete.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4417,18 +5009,18 @@ symbols:
     name: 'DeleteNotificationTopicV1Admin'
     type: 'function'
     description: |-
-      Delete a notification topic by topic name.
+      Deletes the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TopicName':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Name of the notification topic to delete.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4462,23 +5054,23 @@ symbols:
     name: 'DeleteTemplateLocalization'
     type: 'function'
     description: |-
-      Delete all template in a slug
+      Deletes the localisation for the specified template slug and language.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language
+          Language of the localisation to delete.
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4512,23 +5104,23 @@ symbols:
     name: 'DeleteTemplateLocalizationV1Admin'
     type: 'function'
     description: |-
-      Delete a notification template localization by slug and language.
+      Deletes the specified language localisation from a notification template.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4569,12 +5161,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to delete.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4608,21 +5200,18 @@ symbols:
     name: 'DeleteTopicByTopicName'
     type: 'function'
     description: |-
-      delete topic information by topic name.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Deletes the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4666,7 +5255,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4708,12 +5297,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4749,33 +5338,33 @@ symbols:
     name: 'GetIncomingFriendRequests'
     type: 'function'
     description: |-
-      Get list of incoming friend requests.
+      Lists pending incoming friend requests for the specified user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'FriendId':
         type: 'string'
         required: false
         description: |-
-          friend userId
+          Friend userId
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelLoadIncomingFriendsWithTimeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4815,38 +5404,38 @@ symbols:
     name: 'GetListOfFriends'
     type: 'function'
     description: |-
-      Get list of friends in a namespace.
+      Lists friends for the specified user in the namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'FriendId':
         type: 'string'
         required: false
         description: |-
-          friend userId
+          Friend userId
       'FriendIds':
         type: 'List<string>'
         required: false
         description: |-
-          friend userIds
+          Friend userIds
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelGetFriendsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4886,28 +5475,28 @@ symbols:
     name: 'GetOutgoingFriendRequests'
     type: 'function'
     description: |-
-      Get list of outgoing friend requests in a namespace.
+      Lists pending outgoing friend requests for the specified user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'ModelLoadOutgoingFriendsWithTimeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4946,13 +5535,13 @@ symbols:
     name: 'GetAllNotificationTemplatesV1Admin'
     type: 'function'
     description: |-
-      Get all notification templates in a namespace.
+      Lists all notification templates in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ModelNotificationTemplateResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4987,28 +5576,28 @@ symbols:
     name: 'GetAllNotificationTopicsV1Admin'
     type: 'function'
     description: |-
-      Get all notification topics in a namespace.
+      Lists notification topics in the namespace.
     arguments:
       'After':
         type: 'string'
         required: false
         description: |-
-          last topic name of previous page
+          Cursor for forward pagination
       'Before':
         type: 'string'
         required: false
         description: |-
-          first topic name of next page
+          Cursor for backward pagination
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelGetAllNotificationTopicsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5054,7 +5643,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ModelTemplateResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5094,17 +5683,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language
+          Language of the localisation to retrieve.
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'ModelTemplateLocalization'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5138,35 +5727,33 @@ symbols:
     name: 'GetMyNotifications'
     type: 'function'
     description: |-
-      Get list of notifications in a namespace.
-      The query parameters **startTime** and **endTime** can be filled with the **sequenceID** value in the notification, where the value is an epoch timestamp.
-      Example **sequenceID** or epoch timestamp value: **1706595813**
+      Lists notifications in the current user's namespace. Use the `startTime` and `endTime` query parameters to filter by time range; both accept the `sequenceID` value (epoch timestamp) from a previous notification result. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'EndTime':
         type: 'long'
         required: false
         description: |-
-          filter data until a certain end time (sequenceID) value in the notification
+          Filter data until a certain end time (sequenceID) value in the notification
       'Limit':
         type: 'long'
         required: false
         description: |-
-          data size for pagination
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          data offset for pagination
+          Number of results to skip for pagination
       'StartTime':
         type: 'long'
         required: false
         description: |-
-          filter data starting from a certain start time (sequenceID) value in the notification
+          Filter data starting from a certain start time (sequenceID) value in the notification
     return_type: 'ModelNotificationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5212,7 +5799,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelNotificationsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5245,18 +5832,18 @@ symbols:
     name: 'GetNotificationTopicV1Admin'
     type: 'function'
     description: |-
-      Get notification topic information by topic name.
+      Retrieves information about the specified notification topic.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TopicName':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Name of the notification topic to retrieve.
     return_type: 'ModelNotificationTopicResponseV1'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5290,23 +5877,23 @@ symbols:
     name: 'GetSingleTemplateLocalizationV1Admin'
     type: 'function'
     description: |-
-      Get a single notification template localization by slug and language.
+      Retrieves the specified language localisation for a notification template.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'ModelLocalization'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5348,27 +5935,27 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          last language code of previous page
+          Cursor for forward pagination
       'Before':
         type: 'string'
         required: false
         description: |-
-          first language code of next page
+          Cursor for backward pagination
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to retrieve localisations for.
     return_type: 'ModelTemplateLocalizationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5408,33 +5995,33 @@ symbols:
     name: 'GetTemplateSlugLocalizationsTemplateV1Admin'
     type: 'function'
     description: |-
-      Get all localization variants for a given notification template slug.
+      Lists all language localisations for the specified notification template.
     arguments:
       'After':
         type: 'string'
         required: false
         description: |-
-          last language code of previous page
+          Cursor for forward pagination
       'Before':
         type: 'string'
         required: false
         description: |-
-          first language code of next page
+          Cursor for backward pagination
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to retrieve localisations for.
     return_type: 'ModelGetAllNotificationTemplateSlugResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5476,28 +6063,28 @@ symbols:
     name: 'GetTopicByNamespace'
     type: 'function'
     description: |-
-      get topic by namespace.
+      Get topic by namespace.
     arguments:
       'After':
         type: 'string'
         required: false
         description: |-
-          last topic name of previous page
+          Cursor for forward pagination
       'Before':
         type: 'string'
         required: false
         description: |-
-          first topic name of next page
+          Cursor for backward pagination
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelTopicByNamespacesResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5537,18 +6124,18 @@ symbols:
     name: 'GetTopicByTopicName'
     type: 'function'
     description: |-
-      get topic information by topic name.
+      Get topic information by topic name.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'ModelNotificationTopicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5583,24 +6170,24 @@ symbols:
     name: 'GetUserFriendsUpdated'
     type: 'function'
     description: |-
-      Get list of friends in a namespace.
+      Lists friends in the current user's namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'List<ModelGetUserFriendsResponse>'
+          Number of results to skip for pagination
+    return_type: 'ModelGetUserFriendsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Lobby.Model;'
@@ -5635,23 +6222,23 @@ symbols:
     name: 'GetUserFriendsWithPlatform'
     type: 'function'
     description: |-
-      Get list of friends with platform data in a namespace.
+      Lists the current user's friends along with their linked third-party platform accounts. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
     return_type: 'ModelListBulkUserPlatformsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5688,24 +6275,24 @@ symbols:
     name: 'GetUserIncomingFriends'
     type: 'function'
     description: |-
-      Get list of incoming friends in a namespace.
+      Lists pending incoming friend requests for the current user in the namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'List<ModelGetUserIncomingFriendsResponse>'
+          Number of results to skip for pagination
+    return_type: 'ModelGetUserIncomingFriendsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Lobby.Model;'
@@ -5740,24 +6327,24 @@ symbols:
     name: 'GetUserIncomingFriendsWithTime'
     type: 'function'
     description: |-
-      Get list of incoming friends with requested time info in a namespace.
+      Lists pending incoming friend requests for the current user, including the timestamp when the sender submitted each request. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'List<ModelLoadIncomingFriendsWithTimeResponse>'
+          Number of results to skip for pagination
+    return_type: 'ModelLoadIncomingFriendsWithTimeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Lobby.Model;'
@@ -5794,24 +6381,24 @@ symbols:
     name: 'GetUserOutgoingFriends'
     type: 'function'
     description: |-
-      Get list of outgoing friends in a namespace.
+      Lists pending outgoing friend requests sent by the current user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'List<ModelGetUserOutgoingFriendsResponse>'
+          Number of results to skip for pagination
+    return_type: 'ModelGetUserOutgoingFriendsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Lobby.Model;'
@@ -5846,24 +6433,24 @@ symbols:
     name: 'GetUserOutgoingFriendsWithTime'
     type: 'function'
     description: |-
-      Get list of outgoing friends with requested time info in a namespace.
+      Lists pending outgoing friend requests the current user sent, including the timestamp when each request was submitted. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'List<ModelLoadOutgoingFriendsWithTimeResponse>'
+          Number of results to skip for pagination
+    return_type: 'ModelLoadOutgoingFriendsWithTimeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Lobby.Model;'
@@ -5900,12 +6487,7 @@ symbols:
     name: 'NotificationWithTemplate'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace with predefined template.
-
-      In the request body, specify which template slug (template identifier) to use and the template language.
-
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be use to send notifications
+      Sends a notification to a user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'Body':
         type: 'ModelNotificationWithTemplateRequest'
@@ -5914,7 +6496,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5947,12 +6529,7 @@ symbols:
     name: 'NotificationWithTemplateByUserID'
     type: 'function'
     description: |-
-      Sends notification to a user with predefined template.
-
-      In the request body, specify which template slug (template identifier) to use and the template language.
-
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be use to send notifications
+      Sends a notification to a user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'Body':
         type: 'ModelNotificationWithTemplateRequest'
@@ -5961,12 +6538,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6002,7 +6579,7 @@ symbols:
     name: 'PublicGetMessages'
     type: 'function'
     description: |-
-      get the list of messages.
+      Get the list of messages.
     return_type: 'List<LogAppMessageDeclaration>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6034,7 +6611,12 @@ symbols:
     name: 'PublicGetPartyDataV1'
     type: 'function'
     description: |-
-      Load party data in a namespace by Party ID.
+      Required valid user authorization
+
+
+      load personal party data in a namespace based on Party ID
+
+      Action Code: 50101
     arguments:
       'Namespace':
         type: 'string'
@@ -6077,13 +6659,13 @@ symbols:
     name: 'PublicGetPlayerBlockedByPlayersV1'
     type: 'function'
     description: |-
-      Load players who have blocked the current user in a namespace.
+      Lists players who have blocked the current user in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetAllPlayerBlockedByUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6117,13 +6699,13 @@ symbols:
     name: 'PublicGetPlayerBlockedPlayersV1'
     type: 'function'
     description: |-
-      Load blocked players in a namespace for the current user.
+      Lists players blocked by the current user in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetAllPlayerBlockedUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6157,8 +6739,6 @@ symbols:
     type: 'function'
     description: |-
       Required valid user authorization
-
-
       add blocked players in a namespace based on user id
     arguments:
       'Body':
@@ -6168,7 +6748,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6250,7 +6830,6 @@ symbols:
     type: 'function'
     description: |-
       Required valid user authorization
-
       unblock player in a namespace based on user id
     arguments:
       'Body':
@@ -6260,7 +6839,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6340,23 +6919,23 @@ symbols:
     name: 'PublishTemplate'
     type: 'function'
     description: |-
-      Publish notification template draft. Empty draft can not be published.
+      Publishes the notification template localisation draft. An empty draft will fail to publish.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language
+          Language of the draft to publish.
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6389,23 +6968,23 @@ symbols:
     name: 'PublishTemplateLocalizationV1Admin'
     type: 'function'
     description: |-
-      Publish a notification template draft. Empty drafts cannot be published.
+      Publishes the notification template localisation draft. An empty draft will fail to publish.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6440,7 +7019,7 @@ symbols:
     name: 'SendMultipleUsersFreeformNotificationV1Admin'
     type: 'function'
     description: |-
-      Sends freeform notification to multiple users by user ID list.
+      Sends a freeform notification to a list of users in the namespace.
     arguments:
       'Body':
         type: 'ModelBulkUsersFreeFormNotificationRequestV1'
@@ -6449,7 +7028,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6588,7 +7167,7 @@ symbols:
     name: 'SendSpecificUserFreeformNotificationV1Admin'
     type: 'function'
     description: |-
-      Sends notification to a user.
+      Sends a freeform notification to the specified user.
     arguments:
       'Body':
         type: 'ModelFreeFormNotificationRequestV1'
@@ -6597,12 +7176,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6638,10 +7217,7 @@ symbols:
     name: 'SendSpecificUserTemplatedNotificationV1Admin'
     type: 'function'
     description: |-
-      Sends templated notification to a user.
-      In the request body, specify which template slug (template identifier) to use and the template language.
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be used to send notifications.
+      Sends a notification to the specified user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'Body':
         type: 'ModelNotificationWithTemplateRequestV1'
@@ -6650,12 +7226,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6691,7 +7267,7 @@ symbols:
     name: 'SendUsersFreeformNotificationV1Admin'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace.
+      Sends a freeform notification to all currently connected users in the namespace.
     arguments:
       'Body':
         type: 'ModelFreeFormNotificationRequestV1'
@@ -6700,7 +7276,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6735,10 +7311,7 @@ symbols:
     name: 'SendUsersTemplatedNotificationV1Admin'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace with predefined template.
-      In the request body, specify which template slug (template identifier) to use and the template language.
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be used to send notifications.
+      Sends a notification to all connected users using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable defined in the template. Publish the template before use.
     arguments:
       'Body':
         type: 'ModelNotificationWithTemplateRequestV1'
@@ -6747,7 +7320,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6794,7 +7367,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ModelNativeUserBlockResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6826,14 +7399,7 @@ symbols:
     name: 'SyncNativeFriends'
     type: 'function'
     description: |-
-      Sync friends using server to server call to native first party server.
-      Supported platforms:
-      steam: The platform_tokenâs value is the binary ticket returned by Steam.
-      If this ticket was generated by Steam GetAuthTicketForWebApi with version >= 1.57, then platform token should use this style: {identity}:{ticket}
-      the {identity} was the parameter to call GetAuthTicketForWebApi when the ticket was created. Note: Do not contain : in this {identity}
-      ps4: The platform_tokenâs value is the authorization code returned by Sony OAuth.
-      ps5: The platform_tokenâs value is the authorization code returned by Sony OAuth.
-      pspc: The platform_tokenâs value is the authorization code returned by Sony OAuth.
+      Syncs the current user's friend list with their linked native first-party platform accounts. Supported platforms: steam (uses a binary platform ticket), ps4, ps5, and pspc (use an authorization code from Sony OAuth).
     arguments:
       'Body':
         type: 'List<ModelNativeFriendRequest>'
@@ -6842,7 +7408,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ModelNativeFriendSyncResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6873,7 +7439,7 @@ symbols:
     name: 'UpdateLocalizationTemplate'
     type: 'function'
     description: |-
-      Modify draft template
+      Modifies the draft for the specified notification template localisation.
     arguments:
       'Body':
         type: 'ModelUpdateTemplateRequest'
@@ -6882,17 +7448,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language
+          Language of the draft to update.
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6926,8 +7492,7 @@ symbols:
     name: 'UpdateNotificationTopicV1Admin'
     type: 'function'
     description: |-
-      Update notification topic information by topic name.
-      Topic name must be uppercase alphabets and underscores only, no spaces or special characters (e.g. TOPIC_TEST).
+      Updates information for the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'Body':
         type: 'ModelUpdateTopicRequest'
@@ -6936,12 +7501,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Name of the notification topic to update.
       'TopicName':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Name of the topic to update. Must consist of uppercase letters and underscores only.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -6975,7 +7540,7 @@ symbols:
     name: 'UpdateTemplateLocalizationV1Admin'
     type: 'function'
     description: |-
-      Update the content and subject of an existing notification template localization.
+      Updates the specified language localisation for a notification template.
     arguments:
       'Body':
         type: 'ModelUpdateTemplateRequest'
@@ -6984,17 +7549,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'TemplateLanguage':
         type: 'string'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'TemplateSlug':
         type: 'string'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7029,10 +7594,7 @@ symbols:
     name: 'UpdateTopicByTopicName'
     type: 'function'
     description: |-
-      update topic information by topic name.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Updates information for the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'Body':
         type: 'ModelUpdateTopicRequest'
@@ -7041,12 +7603,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7081,7 +7643,7 @@ symbols:
     name: 'UserAcceptFriendRequest'
     type: 'function'
     description: |-
-      User accept friend.
+      Accepts a pending incoming friend request from another user.
     arguments:
       'Body':
         type: 'ModelUserAcceptFriendRequest'
@@ -7090,7 +7652,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7123,7 +7685,7 @@ symbols:
     name: 'UserCancelFriendRequest'
     type: 'function'
     description: |-
-      User cancel a friend request.
+      Cancels a previously sent outgoing friend request.
     arguments:
       'Body':
         type: 'ModelUserCancelFriendRequest'
@@ -7132,7 +7694,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7165,22 +7727,24 @@ symbols:
     name: 'UserGetFriendshipStatus'
     type: 'function'
     description: |-
-      User get friendship status.
-      Code: 0 - Message: "not friend"
-      Code: 1 - Message: "outgoing"
-      Code: 2 - Message: "incoming"
-      Code: 3 - Message: "friend"
+      Returns the friendship status between the current user and the specified user.
+
+      Status codes:
+      - `0` â not friends
+      - `1` â outgoing request sent
+      - `2` â incoming request received
+      - `3` â friends
     arguments:
       'FriendId':
         type: 'string'
         required: true
         description: |-
-          Friend ID
+          AccelByte user ID of the friend whose relationship status to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelUserGetFriendshipStatusResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7213,7 +7777,7 @@ symbols:
     name: 'UserRejectFriendRequest'
     type: 'function'
     description: |-
-      User reject a friend request.
+      Rejects a pending incoming friend request from another user.
     arguments:
       'Body':
         type: 'ModelUserRejectFriendRequest'
@@ -7222,7 +7786,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7255,9 +7819,7 @@ symbols:
     name: 'UserRequestFriend'
     type: 'function'
     description: |-
-      Client should provide either friendID or friendPublicID. If both are provided, friendID will be chosen to be used.
-      This endpoint will only send a pending invite that can be either rejected/accepted.
-      Metadata is optional parameter which will be sent over via friend request notification.
+      Sends a friend request to the specified user. Provide either `friendID` or `friendPublicID`; if both are present, `friendID` takes precedence. The request remains pending until accepted or rejected. Optionally include metadata, which is delivered in the friend request notification.
     arguments:
       'Body':
         type: 'ModelUserRequestFriendRequest'
@@ -7266,7 +7828,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7304,12 +7866,12 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          return only number of players for each availability status
+          Return only number of players for each availability status
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserIds':
         type: 'string'
         required: true
@@ -7358,12 +7920,12 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          return only number of players for each availability status
+          Return only number of players for each availability status
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'HandlersGetUsersPresenceResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -7398,7 +7960,7 @@ symbols:
     name: 'UserUnfriendRequest'
     type: 'function'
     description: |-
-      User unfriend a friend.
+      Removes the specified user from the current user's friend list.
     arguments:
       'Body':
         type: 'ModelUserUnfriendRequest'
@@ -7407,7 +7969,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'

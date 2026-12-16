@@ -5,12 +5,14 @@ symbols:
     id: 'ModelsAdminConcurrentRecordRequest@py.cloudsave.mod'
     name: 'ModelsAdminConcurrentRecordRequest'
     type: 'model'
+    description: |-
+      Admin OCC write data. Includes the new record value, the `updatedAt` precondition for concurrency control, and optional record configuration.
     fields:
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: true
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'updated_at':
         type: 'str'
         required: true
@@ -43,6 +45,8 @@ symbols:
     id: 'ModelsAdminGameConcurrentRecordRequest@py.cloudsave.mod'
     name: 'ModelsAdminGameConcurrentRecordRequest'
     type: 'model'
+    description: |-
+      Admin OCC write data for game records. Includes the new record value, the `updatedAt` precondition for concurrency control, and optional tags and TTL configuration.
     fields:
       'updated_at':
         type: 'str'
@@ -76,6 +80,8 @@ symbols:
     id: 'ModelsAdminGameRecordRequest@py.cloudsave.mod'
     name: 'ModelsAdminGameRecordRequest'
     type: 'model'
+    description: |-
+      Admin game record write data. The value is a freeform JSON object.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -88,10 +94,14 @@ symbols:
     id: 'ModelsAdminGameRecordResponse@py.cloudsave.mod'
     name: 'ModelsAdminGameRecordResponse'
     type: 'model'
+    description: |-
+      Admin game record details including metadata and record value.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
@@ -105,6 +115,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'value':
         type: 'Dict[str, Any]'
         required: true
@@ -132,6 +144,8 @@ symbols:
     id: 'ModelsAdminPlayerConcurrentRecordRequest@py.cloudsave.mod'
     name: 'ModelsAdminPlayerConcurrentRecordRequest'
     type: 'model'
+    description: |-
+      Admin OCC write data for player records. Includes the new record value and the `updatedAt` precondition for concurrency control.
     fields:
       'updated_at':
         type: 'str'
@@ -160,12 +174,14 @@ symbols:
     id: 'ModelsAdminPlayerRecordKeyInfo@py.cloudsave.mod'
     name: 'ModelsAdminPlayerRecordKeyInfo'
     type: 'model'
+    description: |-
+      Player record key and owner user ID.
     fields:
       'key':
         type: 'str'
         required: true
         description: |-
-          Key of the record
+          Unique key identifying the player record.
       'user_id':
         type: 'str'
         required: true
@@ -183,6 +199,8 @@ symbols:
     id: 'ModelsAdminPlayerRecordRequest@py.cloudsave.mod'
     name: 'ModelsAdminPlayerRecordRequest'
     type: 'model'
+    description: |-
+      Admin player record write data. The value is a freeform JSON object.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -195,10 +213,14 @@ symbols:
     id: 'ModelsAdminPlayerRecordResponse@py.cloudsave.mod'
     name: 'ModelsAdminPlayerRecordResponse'
     type: 'model'
+    description: |-
+      Admin player record details including metadata and record value.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
@@ -212,6 +234,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'user_id':
         type: 'str'
         required: true
@@ -239,6 +263,8 @@ symbols:
     id: 'ModelsAppConfig@py.cloudsave.mod'
     name: 'ModelsAppConfig'
     type: 'model'
+    description: |-
+      Configuration for an APP-type extend plugin.
     fields:
       'app_name':
         type: 'str'
@@ -257,15 +283,19 @@ symbols:
     id: 'ModelsBinaryInfoResponse@py.cloudsave.mod'
     name: 'ModelsBinaryInfoResponse'
     type: 'model'
+    description: |-
+      Binary record metadata including the presigned download URL, file location, and version.
     fields:
       'content_type':
         type: 'str'
         required: true
         description: |-
-          Content type of the binary record
+          MIME content type for the binary file (e.g., `application/octet-stream`, `image/png`).
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'file_location':
         type: 'str'
         required: true
@@ -274,6 +304,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'version':
         type: 'int'
         required: true
@@ -296,12 +328,14 @@ symbols:
     id: 'ModelsBinaryRecordRequest@py.cloudsave.mod'
     name: 'ModelsBinaryRecordRequest'
     type: 'model'
+    description: |-
+      Request body for updating binary record metadata after upload.
     fields:
       'content_type':
         type: 'str'
         required: true
         description: |-
-          Content type of the binary record
+          MIME content type for the binary file (e.g., `application/octet-stream`, `image/png`).
       'file_location':
         type: 'str'
         required: true
@@ -319,12 +353,14 @@ symbols:
     id: 'ModelsBulkGetAdminGameRecordRequest@py.cloudsave.mod'
     name: 'ModelsBulkGetAdminGameRecordRequest'
     type: 'model'
+    description: |-
+      Bulk fetch request for admin game records.
     fields:
       'keys':
         type: 'List[str]'
         required: true
         description: |-
-          Keys of the record
+          Record keys to retrieve.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -337,10 +373,14 @@ symbols:
     id: 'ModelsBulkGetAdminGameRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetAdminGameRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing admin game records.
     fields:
       'data':
         type: 'List[ModelsAdminGameRecordResponse]'
         required: true
+        description: |-
+          List of admin game records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -353,12 +393,14 @@ symbols:
     id: 'ModelsBulkGetAdminPlayerRecordRequest@py.cloudsave.mod'
     name: 'ModelsBulkGetAdminPlayerRecordRequest'
     type: 'model'
+    description: |-
+      Bulk fetch request for admin player records.
     fields:
       'keys':
         type: 'List[str]'
         required: true
         description: |-
-          Keys of the record
+          Record keys to retrieve.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -371,10 +413,14 @@ symbols:
     id: 'ModelsBulkGetAdminPlayerRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetAdminPlayerRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing admin player records.
     fields:
       'data':
         type: 'List[ModelsAdminPlayerRecordResponse]'
         required: true
+        description: |-
+          List of admin player records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -387,10 +433,14 @@ symbols:
     id: 'ModelsBulkGetGameBinaryRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetGameBinaryRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing game binary records.
     fields:
       'data':
         type: 'List[ModelsGameBinaryRecordResponse]'
         required: true
+        description: |-
+          List of game binary records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -403,12 +453,14 @@ symbols:
     id: 'ModelsBulkGetGameRecordRequest@py.cloudsave.mod'
     name: 'ModelsBulkGetGameRecordRequest'
     type: 'model'
+    description: |-
+      Bulk fetch request for game records.
     fields:
       'keys':
         type: 'List[str]'
         required: true
         description: |-
-          Keys of the record
+          Record keys to retrieve.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -421,10 +473,14 @@ symbols:
     id: 'ModelsBulkGetGameRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetGameRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing game records.
     fields:
       'data':
         type: 'List[ModelsGameRecordResponse]'
         required: true
+        description: |-
+          List of game records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -437,10 +493,14 @@ symbols:
     id: 'ModelsBulkGetPlayerBinaryRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetPlayerBinaryRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing player binary records.
     fields:
       'data':
         type: 'List[ModelsPlayerBinaryRecordResponse]'
         required: true
+        description: |-
+          List of player binary records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -453,10 +513,14 @@ symbols:
     id: 'ModelsBulkGetPlayerRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetPlayerRecordResponse'
     type: 'model'
+    description: |-
+      Bulk response containing player records.
     fields:
       'data':
         type: 'List[ModelsPlayerRecordResponse]'
         required: true
+        description: |-
+          List of player records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -469,10 +533,14 @@ symbols:
     id: 'ModelsBulkGetPlayerRecordSizeResponse@py.cloudsave.mod'
     name: 'ModelsBulkGetPlayerRecordSizeResponse'
     type: 'model'
+    description: |-
+      Bulk response containing player record sizes.
     fields:
       'data':
         type: 'List[ModelsPlayerRecordSizeResponse]'
         required: true
+        description: |-
+          List of player record size entries.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -485,12 +553,14 @@ symbols:
     id: 'ModelsBulkGetPlayerRecordsRequest@py.cloudsave.mod'
     name: 'ModelsBulkGetPlayerRecordsRequest'
     type: 'model'
+    description: |-
+      Bulk fetch request for player records.
     fields:
       'keys':
         type: 'List[str]'
         required: true
         description: |-
-          Keys of the record
+          Record keys to retrieve.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -503,6 +573,8 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordByKeyRequestDetail@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordByKeyRequestDetail'
     type: 'model'
+    description: |-
+      Player record update detail for a bulk-by-key operation, containing the user ID and new record value.
     fields:
       'user_id':
         type: 'str'
@@ -526,6 +598,8 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordByKeyResponse@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordByKeyResponse'
     type: 'model'
+    description: |-
+      Result of a single player record update in a bulk-by-key operation.
     fields:
       'detail':
         type: 'Dict[str, Any]'
@@ -554,6 +628,8 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordRequestDetail@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordRequestDetail'
     type: 'model'
+    description: |-
+      Player record update detail for a bulk operation, containing the record key and new value.
     fields:
       'key':
         type: 'str'
@@ -577,6 +653,8 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordResponse@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordResponse'
     type: 'model'
+    description: |-
+      Result of a single player record update in a bulk operation.
     fields:
       'detail':
         type: 'Dict[str, Any]'
@@ -605,10 +683,14 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordsByKeyRequest@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordsByKeyRequest'
     type: 'model'
+    description: |-
+      Bulk player record update request keyed by record key, containing a list of user-value pairs.
     fields:
       'data':
         type: 'List[ModelsBulkUpdatePlayerRecordByKeyRequestDetail]'
         required: true
+        description: |-
+          List of player record update entries.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -621,10 +703,14 @@ symbols:
     id: 'ModelsBulkUpdatePlayerRecordsRequest@py.cloudsave.mod'
     name: 'ModelsBulkUpdatePlayerRecordsRequest'
     type: 'model'
+    description: |-
+      Bulk player record update request containing a list of key-value pairs to update.
     fields:
       'data':
         type: 'List[ModelsBulkUpdatePlayerRecordRequestDetail]'
         required: true
+        description: |-
+          List of player record update entries.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -637,6 +723,8 @@ symbols:
     id: 'ModelsBulkUserIDsRequest@py.cloudsave.mod'
     name: 'ModelsBulkUserIDsRequest'
     type: 'model'
+    description: |-
+      Bulk request containing a list of user IDs.
     fields:
       'user_ids':
         type: 'List[str]'
@@ -655,10 +743,14 @@ symbols:
     id: 'ModelsBulkUserKeyRequest@py.cloudsave.mod'
     name: 'ModelsBulkUserKeyRequest'
     type: 'model'
+    description: |-
+      Bulk request containing user IDs and their corresponding record keys.
     fields:
       'data':
         type: 'List[ModelsUserKeyRequest]'
         required: true
+        description: |-
+          List of user ID and record key pairs.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -671,6 +763,8 @@ symbols:
     id: 'ModelsConcurrentRecordRequest@py.cloudsave.mod'
     name: 'ModelsConcurrentRecordRequest'
     type: 'model'
+    description: |-
+      OCC write data containing the new record value and the `updatedAt` precondition.
     fields:
       'updated_at':
         type: 'str'
@@ -694,10 +788,14 @@ symbols:
     id: 'ModelsCustomConfig@py.cloudsave.mod'
     name: 'ModelsCustomConfig'
     type: 'model'
+    description: |-
+      Configuration for a CUSTOM-type extend plugin using a gRPC connection.
     fields:
       'grpc_address':
         type: 'str'
         required: true
+        description: |-
+          Address of the gRPC server to call (host:port).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -710,77 +808,79 @@ symbols:
     id: 'ModelsCustomFunction@py.cloudsave.mod'
     name: 'ModelsCustomFunction'
     type: 'model'
+    description: |-
+      Flags controlling which CloudSave record lifecycle hooks are active for custom validation via the extend plugin.
     fields:
       'after_bulk_read_game_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after bulk read game binary record custom validation
+          Enable/disable after bulk read game binary record custom validation
       'after_bulk_read_game_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after bulk read game record custom validation
+          Enable/disable after bulk read game record custom validation
       'after_bulk_read_player_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after bulk read player binary record custom validation
+          Enable/disable after bulk read player binary record custom validation
       'after_bulk_read_player_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after bulk read player record custom validation
+          Enable/disable after bulk read player record custom validation
       'after_read_game_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after read game binary record custom validation
+          Enable/disable after read game binary record custom validation
       'after_read_game_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after read game record custom validation
+          Enable/disable after read game record custom validation
       'after_read_player_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after read player binary record custom validation
+          Enable/disable after read player binary record custom validation
       'after_read_player_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable after read player record custom validation
+          Enable/disable after read player record custom validation
       'before_write_admin_game_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write admin game record custom validation
+          Enable/disable before write admin game record custom validation
       'before_write_admin_player_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write admin player record custom validation
+          Enable/disable before write admin player record custom validation
       'before_write_game_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write game binary record custom validation
+          Enable/disable before write game binary record custom validation
       'before_write_game_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write game record custom validation
+          Enable/disable before write game record custom validation
       'before_write_player_binary_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write player binary record custom validation
+          Enable/disable before write player binary record custom validation
       'before_write_player_record':
         type: 'bool'
         required: true
         description: |-
-          enable/disable before write player record custom validation
+          Enable/disable before write player record custom validation
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -793,13 +893,19 @@ symbols:
     id: 'ModelsGameBinaryRecordAdminResponse@py.cloudsave.mod'
     name: 'ModelsGameBinaryRecordAdminResponse'
     type: 'model'
+    description: |-
+      Admin view of a game binary record including metadata, binary info, and TTL configuration.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
+        description: |-
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
@@ -808,6 +914,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'binary_info':
         type: 'ModelsBinaryInfoResponse'
         required: false
@@ -815,7 +923,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -838,12 +946,14 @@ symbols:
     id: 'ModelsGameBinaryRecordCreate@py.cloudsave.mod'
     name: 'ModelsGameBinaryRecordCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new game binary record.
     fields:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          File type of the game binary record
+          File extension identifying the binary format (e.g., `png`, `json`, `bin`).
       'key':
         type: 'str'
         required: true
@@ -853,7 +963,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: true
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'ttl_config':
         type: 'ModelsTTLConfigDTO'
         required: false
@@ -871,12 +981,14 @@ symbols:
     id: 'ModelsGameBinaryRecordMetadataRequest@py.cloudsave.mod'
     name: 'ModelsGameBinaryRecordMetadataRequest'
     type: 'model'
+    description: |-
+      Request body for updating game binary record metadata.
     fields:
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: true
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -899,13 +1011,19 @@ symbols:
     id: 'ModelsGameBinaryRecordResponse@py.cloudsave.mod'
     name: 'ModelsGameBinaryRecordResponse'
     type: 'model'
+    description: |-
+      Game binary record details including binary info and metadata.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
+        description: |-
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
@@ -914,6 +1032,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'binary_info':
         type: 'ModelsBinaryInfoResponse'
         required: false
@@ -921,7 +1041,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -939,10 +1059,14 @@ symbols:
     id: 'ModelsGameRecordAdminResponse@py.cloudsave.mod'
     name: 'ModelsGameRecordAdminResponse'
     type: 'model'
+    description: |-
+      Admin view of a game record including metadata, value, and TTL configuration.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
@@ -956,6 +1080,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'value':
         type: 'Dict[str, Any]'
         required: true
@@ -965,7 +1091,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -988,6 +1114,8 @@ symbols:
     id: 'ModelsGameRecordRequest@py.cloudsave.mod'
     name: 'ModelsGameRecordRequest'
     type: 'model'
+    description: |-
+      Game record write data. The value is a freeform JSON object.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1000,10 +1128,14 @@ symbols:
     id: 'ModelsGameRecordResponse@py.cloudsave.mod'
     name: 'ModelsGameRecordResponse'
     type: 'model'
+    description: |-
+      Game record details including metadata and record value.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'key':
         type: 'str'
         required: true
@@ -1017,6 +1149,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'value':
         type: 'Dict[str, Any]'
         required: true
@@ -1026,7 +1160,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -1044,10 +1178,14 @@ symbols:
     id: 'ModelsListAdminGameRecordKeysResponse@py.cloudsave.mod'
     name: 'ModelsListAdminGameRecordKeysResponse'
     type: 'model'
+    description: |-
+      Paginated list of admin game record keys.
     fields:
       'data':
         type: 'List[str]'
         required: true
+        description: |-
+          List of record key entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1063,10 +1201,14 @@ symbols:
     id: 'ModelsListAdminPlayerRecordKeysResponse@py.cloudsave.mod'
     name: 'ModelsListAdminPlayerRecordKeysResponse'
     type: 'model'
+    description: |-
+      Paginated list of admin player record keys.
     fields:
       'data':
         type: 'List[ModelsAdminPlayerRecordKeyInfo]'
         required: true
+        description: |-
+          List of player record key entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1082,10 +1224,14 @@ symbols:
     id: 'ModelsListGameBinaryRecordsAdminResponse@py.cloudsave.mod'
     name: 'ModelsListGameBinaryRecordsAdminResponse'
     type: 'model'
+    description: |-
+      Paginated list of game binary records (admin view).
     fields:
       'data':
         type: 'List[ModelsGameBinaryRecordAdminResponse]'
         required: true
+        description: |-
+          List of game binary record entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1101,10 +1247,14 @@ symbols:
     id: 'ModelsListGameBinaryRecordsResponse@py.cloudsave.mod'
     name: 'ModelsListGameBinaryRecordsResponse'
     type: 'model'
+    description: |-
+      Paginated list of game binary records.
     fields:
       'data':
         type: 'List[ModelsGameBinaryRecordResponse]'
         required: true
+        description: |-
+          List of game binary record entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1120,10 +1270,14 @@ symbols:
     id: 'ModelsListGameRecordKeysResponse@py.cloudsave.mod'
     name: 'ModelsListGameRecordKeysResponse'
     type: 'model'
+    description: |-
+      Paginated list of game record keys.
     fields:
       'data':
         type: 'List[str]'
         required: true
+        description: |-
+          List of record key entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1139,10 +1293,14 @@ symbols:
     id: 'ModelsListPlayerBinaryRecordsResponse@py.cloudsave.mod'
     name: 'ModelsListPlayerBinaryRecordsResponse'
     type: 'model'
+    description: |-
+      Paginated list of player binary records.
     fields:
       'data':
         type: 'List[ModelsPlayerBinaryRecordResponse]'
         required: true
+        description: |-
+          List of player binary record entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1158,10 +1316,14 @@ symbols:
     id: 'ModelsListPlayerRecordKeysResponse@py.cloudsave.mod'
     name: 'ModelsListPlayerRecordKeysResponse'
     type: 'model'
+    description: |-
+      Paginated list of player record keys.
     fields:
       'data':
         type: 'List[ModelsPlayerRecordKeyInfo]'
         required: true
+        description: |-
+          List of player record key entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1177,10 +1339,14 @@ symbols:
     id: 'ModelsListTagsResponse@py.cloudsave.mod'
     name: 'ModelsListTagsResponse'
     type: 'model'
+    description: |-
+      Paginated list of record tags.
     fields:
       'data':
         type: 'List[ModelsTagInfo]'
         required: true
+        description: |-
+          List of tag entries.
       'paging':
         type: 'ModelsPagination'
         required: true
@@ -1196,19 +1362,29 @@ symbols:
     id: 'ModelsPagination@py.cloudsave.mod'
     name: 'ModelsPagination'
     type: 'model'
+    description: |-
+      Pagination cursor links for navigating a paginated result set.
     fields:
       'first':
         type: 'str'
         required: true
+        description: |-
+          URL of the first page.
       'last':
         type: 'str'
         required: true
+        description: |-
+          URL of the last page.
       'next_':
         type: 'str'
         required: true
+        description: |-
+          URL of the next page. Empty when on the last page.
       'previous':
         type: 'str'
         required: true
+        description: |-
+          URL of the previous page. Empty when on the first page.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1221,12 +1397,14 @@ symbols:
     id: 'ModelsPlayerBinaryRecordCreate@py.cloudsave.mod'
     name: 'ModelsPlayerBinaryRecordCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new player binary record.
     fields:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          File type of the binary record
+          File extension identifying the binary format (e.g., `png`, `json`, `bin`).
       'key':
         type: 'str'
         required: true
@@ -1236,12 +1414,12 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: true
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'is_public':
         type: 'bool'
         required: false
         description: |-
-          Indicate whether the player record is a public record or not
+          Whether the record is publicly readable by other users. Defaults to `false`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1254,12 +1432,14 @@ symbols:
     id: 'ModelsPlayerBinaryRecordMetadataPublicRequest@py.cloudsave.mod'
     name: 'ModelsPlayerBinaryRecordMetadataPublicRequest'
     type: 'model'
+    description: |-
+      Request body for updating the public visibility of a player binary record.
     fields:
       'is_public':
         type: 'bool'
         required: false
         description: |-
-          Indicate whether the player record is public or not
+          Whether the record is publicly readable by other users.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1272,17 +1452,19 @@ symbols:
     id: 'ModelsPlayerBinaryRecordMetadataRequest@py.cloudsave.mod'
     name: 'ModelsPlayerBinaryRecordMetadataRequest'
     type: 'model'
+    description: |-
+      Request body for updating player binary record metadata.
     fields:
       'is_public':
         type: 'bool'
         required: false
         description: |-
-          Indicate whether the player record is public or not
+          Whether the record is publicly readable by other users.
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -1300,15 +1482,19 @@ symbols:
     id: 'ModelsPlayerBinaryRecordResponse@py.cloudsave.mod'
     name: 'ModelsPlayerBinaryRecordResponse'
     type: 'model'
+    description: |-
+      Player binary record details including binary info and metadata.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'is_public':
         type: 'bool'
         required: true
         description: |-
-          Indicate whether the player record is public or not
+          Whether the record is publicly readable by other users.
       'key':
         type: 'str'
         required: true
@@ -1322,6 +1508,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'user_id':
         type: 'str'
         required: true
@@ -1334,7 +1522,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -1352,6 +1540,8 @@ symbols:
     id: 'ModelsPlayerRecordConcurrentUpdateResponse@py.cloudsave.mod'
     name: 'ModelsPlayerRecordConcurrentUpdateResponse'
     type: 'model'
+    description: |-
+      Response returned after a successful OCC player record update, containing the new `updatedAt` timestamp.
     fields:
       'updated_at':
         type: 'str'
@@ -1370,6 +1560,8 @@ symbols:
     id: 'ModelsPlayerRecordKeyInfo@py.cloudsave.mod'
     name: 'ModelsPlayerRecordKeyInfo'
     type: 'model'
+    description: |-
+      Player record key and owner user ID.
     fields:
       'key':
         type: 'str'
@@ -1393,6 +1585,8 @@ symbols:
     id: 'ModelsPlayerRecordRequest@py.cloudsave.mod'
     name: 'ModelsPlayerRecordRequest'
     type: 'model'
+    description: |-
+      Player record write data. The value is a freeform JSON object.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1405,15 +1599,19 @@ symbols:
     id: 'ModelsPlayerRecordResponse@py.cloudsave.mod'
     name: 'ModelsPlayerRecordResponse'
     type: 'model'
+    description: |-
+      Player record details including metadata and record value.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of record creation. Format: ISO 8601.
       'is_public':
         type: 'bool'
         required: true
         description: |-
-          Indicate whether the player record is a public record or not
+          Whether the record is publicly readable by other users.
       'key':
         type: 'str'
         required: true
@@ -1427,6 +1625,8 @@ symbols:
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the record was last updated. Format: ISO 8601.
       'user_id':
         type: 'str'
         required: true
@@ -1441,7 +1641,7 @@ symbols:
         type: 'Union[str, SetByEnum]'
         required: false
         description: |-
-          Indicate which party that could modify the record
+          Specifies which party can update the record. Valid values: CLIENT, SERVER.
       'tags':
         type: 'List[str]'
         required: false
@@ -1459,6 +1659,8 @@ symbols:
     id: 'ModelsPlayerRecordSizeResponse@py.cloudsave.mod'
     name: 'ModelsPlayerRecordSizeResponse'
     type: 'model'
+    description: |-
+      Player record size information including current usage and remaining capacity.
     fields:
       'current_size':
         type: 'int'
@@ -1497,12 +1699,14 @@ symbols:
     id: 'ModelsPluginRequest@py.cloudsave.mod'
     name: 'ModelsPluginRequest'
     type: 'model'
+    description: |-
+      Request body for configuring the CloudSave extend plugin.
     fields:
       'custom_function':
         type: 'ModelsCustomFunction'
         required: true
         description: |-
-          List of functions that can be extended
+          Custom validation hooks available for extension.
       'extend_type':
         type: 'Union[str, ExtendTypeEnum]'
         required: true
@@ -1530,12 +1734,14 @@ symbols:
     id: 'ModelsPluginResponse@py.cloudsave.mod'
     name: 'ModelsPluginResponse'
     type: 'model'
+    description: |-
+      Current configuration of the CloudSave extend plugin.
     fields:
       'custom_function':
         type: 'ModelsCustomFunction'
         required: true
         description: |-
-          List of functions that can be extended
+          Custom validation hooks available for extension.
       'extend_type':
         type: 'Union[str, ExtendTypeEnum]'
         required: true
@@ -1568,12 +1774,14 @@ symbols:
     id: 'ModelsPublicGameBinaryRecordCreate@py.cloudsave.mod'
     name: 'ModelsPublicGameBinaryRecordCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new public game binary record.
     fields:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          File type of game binary record
+          File extension identifying the binary format (e.g., `png`, `json`, `bin`).
       'key':
         type: 'str'
         required: true
@@ -1591,12 +1799,14 @@ symbols:
     id: 'ModelsPublicPlayerBinaryRecordCreate@py.cloudsave.mod'
     name: 'ModelsPublicPlayerBinaryRecordCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new public player binary record.
     fields:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          File type of the binary record
+          File extension identifying the binary format (e.g., `png`, `json`, `bin`).
       'key':
         type: 'str'
         required: true
@@ -1606,7 +1816,7 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          Indicate whether the player record is a public record or not
+          Whether the record is publicly readable by other users. Defaults to `false`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1619,13 +1829,19 @@ symbols:
     id: 'ModelsResponseError@py.cloudsave.mod'
     name: 'ModelsResponseError'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and human-readable message.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          AccelByte error code identifying the error type.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1638,13 +1854,19 @@ symbols:
     id: 'ModelsTagInfo@py.cloudsave.mod'
     name: 'ModelsTagInfo'
     type: 'model'
+    description: |-
+      Tag entry with its creation timestamp.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of tag creation. Format: ISO 8601.
       'tag':
         type: 'str'
         required: true
+        description: |-
+          The tag label string applied to categorise records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1657,10 +1879,14 @@ symbols:
     id: 'ModelsTagRequest@py.cloudsave.mod'
     name: 'ModelsTagRequest'
     type: 'model'
+    description: |-
+      Request body for creating a record tag.
     fields:
       'tag':
         type: 'str'
         required: true
+        description: |-
+          Tag value to create.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1673,17 +1899,19 @@ symbols:
     id: 'ModelsTTLConfigDTO@py.cloudsave.mod'
     name: 'ModelsTTLConfigDTO'
     type: 'model'
+    description: |-
+      Time-to-live configuration controlling record expiry behavior.
     fields:
       'action':
         type: 'Union[str, ActionEnum]'
         required: true
         description: |-
-          Indicate what action will be done after the record expires
+          Action taken when the record expires. Valid values: DELETE.
       'expires_at':
         type: 'str'
         required: true
         description: |-
-          Indicate when the record will be expired, should be in RFC3339 format
+          Timestamp when the record expires. Format: RFC 3339 (ISO 8601).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1696,12 +1924,14 @@ symbols:
     id: 'ModelsUploadBinaryRecordRequest@py.cloudsave.mod'
     name: 'ModelsUploadBinaryRecordRequest'
     type: 'model'
+    description: |-
+      Request body for initiating a binary record upload.
     fields:
       'file_type':
         type: 'str'
         required: true
         description: |-
-          File type of the binary record
+          File extension identifying the binary format (e.g., `png`, `json`, `bin`).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.cloudsave.models as cloudsave_models'
@@ -1714,12 +1944,14 @@ symbols:
     id: 'ModelsUploadBinaryRecordResponse@py.cloudsave.mod'
     name: 'ModelsUploadBinaryRecordResponse'
     type: 'model'
+    description: |-
+      Response after initiating a binary record upload, containing the presigned upload URL.
     fields:
       'content_type':
         type: 'str'
         required: true
         description: |-
-          File type of game binary record
+          MIME type for the upload request (e.g., `application/octet-stream`, `image/png`).
       'file_location':
         type: 'str'
         required: true
@@ -1747,12 +1979,14 @@ symbols:
     id: 'ModelsUserKeyRequest@py.cloudsave.mod'
     name: 'ModelsUserKeyRequest'
     type: 'model'
+    description: |-
+      User ID and their corresponding record keys for a bulk operation.
     fields:
       'keys':
         type: 'List[str]'
         required: true
         description: |-
-          Keys of the record
+          Record keys to retrieve for this user.
       'user_id':
         type: 'str'
         required: true
@@ -1775,7 +2009,7 @@ symbols:
     name: 'admin_bulk_get_admin_game_record_v1'
     type: 'function'
     description: |-
-      Bulk get admin game records. Maximum key per request 20.
+      Retrieves admin game records by keys in bulk. Accepts up to 20 keys per request.
     arguments:
       'body':
         type: 'ModelsBulkGetAdminGameRecordRequest'
@@ -1784,7 +2018,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetAdminGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1814,7 +2048,7 @@ symbols:
     name: 'admin_bulk_get_admin_player_record_v1'
     type: 'function'
     description: |-
-      Bulk get admin player records. Maximum key per request 20.
+      Retrieves admin player records by key for a user in bulk. Accepts up to 20 keys per request.
     arguments:
       'body':
         type: 'ModelsBulkGetAdminPlayerRecordRequest'
@@ -1823,12 +2057,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsBulkGetAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1858,8 +2092,7 @@ symbols:
     name: 'admin_bulk_get_player_records_by_user_i_ds_handler_v1'
     type: 'function'
     description: |-
-      Retrieve player record key and payload in bulk under given namespace.
-      Maximum number of user ids per request is 20.
+      Retrieves player record keys and values in bulk for the specified namespace. Accepts up to 20 user IDs per request.
     arguments:
       'body':
         type: 'ModelsBulkUserIDsRequest'
@@ -1868,12 +2101,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of the record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1909,18 +2142,7 @@ symbols:
     name: 'admin_bulk_put_player_records_by_key_handler_v1'
     type: 'function'
     description: |-
-      This endpoints will create new player record or replace the existing player record in bulk.
-      Maximum number of user ids per request is 10.
-      Maximum total size of the request payload is 5 MB.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body for this endpoint does not exceed 10 update request or 250 KB of whole request body.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates new player records or replaces existing ones in bulk for the specified namespace. Accepts up to 10 user IDs per request, with a total request size limit of 5 MB. For optimal performance, keep the request under 250 KB.
     arguments:
       'body':
         type: 'ModelsBulkUpdatePlayerRecordsByKeyRequest'
@@ -1929,12 +2151,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of the record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, List[ModelsBulkUpdatePlayerRecordByKeyResponse]], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1968,18 +2190,18 @@ symbols:
     name: 'admin_delete_admin_game_record_v1'
     type: 'function'
     description: |-
-      This endpoints delete game record in namespace-level
+      Permanently deletes the specified admin game record from the namespace. This action cannot be undone.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2014,17 +2236,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2059,12 +2281,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2094,18 +2316,18 @@ symbols:
     name: 'admin_delete_game_record_handler_v1'
     type: 'function'
     description: |-
-      This endpoints delete game record in namespace-level
+      Permanently deletes the specified game record from the namespace. This action cannot be undone.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2141,17 +2363,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2181,33 +2403,23 @@ symbols:
     name: 'admin_delete_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      Delete player public record.
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}**
+      Deletes a player public record. Deprecated. Use the POST or PUT player record operations with `__META` instead.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2244,17 +2456,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2284,20 +2496,18 @@ symbols:
     name: 'admin_delete_tag_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoint will delete tag by name
+      Deletes a tag by name from the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'tag':
         type: 'str'
         required: true
         description: |-
-          tag name
+          Tag name
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2333,12 +2543,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsAdminGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2373,17 +2583,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2418,12 +2628,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameBinaryRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2459,12 +2669,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2500,17 +2710,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2546,17 +2756,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2593,17 +2803,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2633,8 +2843,7 @@ symbols:
     name: 'admin_get_player_records_handler_v1'
     type: 'function'
     description: |-
-      Retrieve player record key and payload in bulk under given namespace.
-      Maximum bulk key limit per request 20.
+      Retrieves player record keys and values in bulk for the specified user. Accepts up to 20 keys per request.
     arguments:
       'body':
         type: 'ModelsBulkGetPlayerRecordsRequest'
@@ -2643,12 +2852,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsBulkGetAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2679,23 +2888,23 @@ symbols:
     name: 'admin_get_player_record_size_handler_v1'
     type: 'function'
     description: |-
-      Get a size of the player record
+      Returns the storage size in bytes of the specified player record. Useful for quota management and storage monitoring.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordSizeResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2726,33 +2935,33 @@ symbols:
     name: 'admin_list_admin_game_record_v1'
     type: 'function'
     description: |-
-      Retrieve list of records key by namespace
+      Lists admin game record keys for the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search game records by key
+          Query, search game records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListAdminGameRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2781,38 +2990,38 @@ symbols:
     name: 'admin_list_admin_user_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of admin player records key and userID under given namespace.
+      Lists admin player record keys for a user in the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search admin player records by key
+          Query, search admin player records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsListAdminPlayerRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2842,33 +3051,33 @@ symbols:
     name: 'admin_list_game_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of binary records by namespace.
+      Lists game binary records for the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search game records by key
+          Query, search game records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListGameBinaryRecordsAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2899,38 +3108,38 @@ symbols:
     name: 'admin_list_player_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of player binary records by namespace.
+      Lists player binary records for a user in the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search player records by key
+          Query, search player records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsListPlayerBinaryRecordsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2961,25 +3170,23 @@ symbols:
     name: 'admin_list_tags_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      Retrieve list of available tags by namespace
+      Lists available tags for the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ModelsListTagsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3008,76 +3215,13 @@ symbols:
     name: 'admin_post_admin_game_record_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin game record or appends to an existing one for the specified namespace. Append behavior merges JSON objects recursively: the merge preserves existing keys and adds new ones.
 
-      This endpoints will create new admin game record or append the existing admin game record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `tags`: Array of strings for categorising the record.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
 
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the admin record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "tags": ["tag1", "tag2"],
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminGameRecordRequest'
@@ -3086,12 +3230,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsAdminGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3133,12 +3277,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3169,16 +3313,9 @@ symbols:
     name: 'admin_post_game_binary_record_v1'
     type: 'function'
     description: |-
-      Create a game binary record.
+      Creates a game binary record for the specified namespace.
 
-      Other detail info:
-
-      `key` should follow these rules:
-      1. support uppercase and lowercase letters, numbers, and separators **"-"**, **"_"**, **"."** are allowed
-      2. begin and end with letters or numbers
-      3. spaces are not allowed
-      4. separators must not appears twice in a row
-
+      The record key must start and end with a letter or number, may contain letters, numbers, hyphens (`-`), underscores (`_`), and dots (`.`), and must not contain spaces or consecutive separators.
 
       Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
     arguments:
@@ -3189,7 +3326,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3219,81 +3356,14 @@ symbols:
     name: 'admin_post_game_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new game record or appends to an existing one for the specified namespace. Append behavior merges JSON objects recursively: the merge preserves existing keys and adds new ones.
 
-      This endpoints will create new game record or append the existing game record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `set_by`: Controls which party can update the record. `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
+      - `tags`: Array of strings for categorising the record.
 
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the game record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "set_by": "SERVER",
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      "tags": ["tag1", "tag2"]
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsGameRecordRequest'
@@ -3302,12 +3372,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3337,76 +3407,13 @@ symbols:
     name: 'admin_post_player_admin_record_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin player record or appends to an existing one for the specified user. Append behavior merges JSON objects recursively: the merge preserves existing keys and adds new ones.
 
-      This endpoints will create new admin player record or append the existing admin game record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `tags`: Array of strings for categorising the record.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
 
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the admin record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "tags": ["tag1", "tag2"],
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminPlayerRecordRequest'
@@ -3415,17 +3422,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3467,17 +3474,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3508,16 +3515,9 @@ symbols:
     name: 'admin_post_player_binary_record_v1'
     type: 'function'
     description: |-
-      Create a player binary record.
+      Creates a player binary record for the specified user.
 
-      Other detail info:
-
-      `key` should follow these rules:
-      1. support uppercase and lowercase letters, numbers, and separators **"-"**, **"_"**, **"."** are allowed
-      2. begin and end with letters or numbers
-      3. spaces are not allowed
-      4. separators must not appears twice in a row
-
+      The record key must start and end with a letter or number, may contain letters, numbers, hyphens (`-`), underscores (`_`), and dots (`.`), and must not contain spaces or consecutive separators.
 
       Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
     arguments:
@@ -3528,12 +3528,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3563,48 +3563,7 @@ symbols:
     name: 'admin_post_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player public record or append the existing player public record.
-
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}**
+      Creates a new player public record or appends to an existing one. Append behavior merges new JSON keys into the existing record without removing existing keys. Deprecated. Use the POST or PUT player record operations with `__META` instead.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -3613,17 +3572,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3654,76 +3613,14 @@ symbols:
     name: 'admin_post_player_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new player record or appends to an existing one for the specified user. Append behavior merges JSON objects recursively: the merge preserves existing keys and adds new ones.
 
-      This endpoints will create new player record or append the existing player record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `set_by`: Controls which party can update the record. `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
+      - `is_public`: Whether the record is publicly readable. Defaults to `false`.
+      - `tags`: Array of strings for categorising the record.
 
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. is_public (default: false, type: bool)
-      Indicate whether the player record is a public record or not.
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "set_by": "SERVER",
-      "is_public": true,
-      "tags": ["tag1", "tag2"]
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -3732,17 +3629,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3772,9 +3669,7 @@ symbols:
     name: 'admin_post_tag_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoint will create new tags
+      Creates a new tag for the specified namespace.
     arguments:
       'body':
         type: 'ModelsTagRequest'
@@ -3783,7 +3678,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3813,66 +3708,11 @@ symbols:
     name: 'admin_put_admin_game_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin game record or replaces an existing one for the specified namespace. Uses optimistic concurrency control: include the `updatedAt` timestamp from the latest fetch; if the record has changed since then, the server returns 412 and the client must re-fetch and retry.
 
-      This endpoints will create new game record or replace the existing game record.
+      `__META` is a reserved field name; do not use it in record values.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Parameters Notes
-      1. updatedAt (required: true)
-      Time format style: RFC3339
-      2. value
-      Json
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      **Request Body Example:**
-      ```
-      {
-      "value": {},
-      "updatedAt": "2022-03-17T10:42:15.444Z",
-      "tags": ["tag1", "tag2"]
-      }
-      ```
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminGameConcurrentRecordRequest'
@@ -3881,12 +3721,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3917,63 +3757,13 @@ symbols:
     name: 'admin_put_admin_game_record_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin game record or replaces an existing one for the specified namespace. Replace behavior overwrites the entire record with the new JSON.
 
-      This endpoints will create new admin game record or replace the existing admin game record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `tags`: Array of strings for categorising the record.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
 
-      **Append example:**
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the admin record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "tags": ["tag1", "tag2"],
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminGameRecordRequest'
@@ -3982,12 +3772,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsAdminGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4016,67 +3806,11 @@ symbols:
     name: 'admin_put_admin_player_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin player record or replaces an existing one for the specified user. Uses optimistic concurrency control: include the `updatedAt` timestamp from the latest fetch; if the record has changed since then, the server returns 412 and the client must re-fetch and retry.
 
-      This endpoints will create new admin player record or replace the existing admin player record.
+      `__META` is a reserved field name; do not use it in record values.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Parameters Notes
-      1. updatedAt (required: true)
-      Time format style: RFC3339
-      2. value
-      Json
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      **Request Body Example:**
-      ```
-      {
-      "value": {},
-      "updatedAt": "2022-03-17T10:42:15.444Z",
-      "tags": ["tag1", "tag2"]
-      }
-      ```
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminPlayerConcurrentRecordRequest'
@@ -4085,22 +3819,22 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'response_body':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to tell the service to return non empty response
+          Flag to tell the service to return non empty response
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordConcurrentUpdateResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4131,64 +3865,13 @@ symbols:
     name: 'admin_put_admin_player_record_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new admin player record or replaces an existing one for the specified user. Replace behavior overwrites the entire record with the new JSON.
 
-      This endpoints will create new admin player record or replace the existing admin player record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `tags`: Array of strings for categorising the record.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the admin record.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the admin record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "tags": ["tag1", "tag2"],
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminPlayerRecordRequest'
@@ -4197,17 +3880,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4236,7 +3919,7 @@ symbols:
     name: 'admin_put_game_binary_record_v1'
     type: 'function'
     description: |-
-      Update a game binary record file by its key
+      Updates a game binary record file by its key.
     arguments:
       'body':
         type: 'ModelsBinaryRecordRequest'
@@ -4245,12 +3928,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameBinaryRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4280,7 +3963,7 @@ symbols:
     name: 'admin_put_game_binary_recor_metadata_v1'
     type: 'function'
     description: |-
-      Update a game binary record metadata by its key
+      Updates a game binary record's metadata by its key.
     arguments:
       'body':
         type: 'ModelsGameBinaryRecordMetadataRequest'
@@ -4289,12 +3972,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameBinaryRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4326,71 +4009,13 @@ symbols:
     name: 'admin_put_game_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new game record or replaces an existing one for the specified namespace. Uses optimistic concurrency control: include the `updatedAt` timestamp from the latest fetch; if the record has changed since then, the server returns 412 and the client must re-fetch and retry.
 
-      This endpoints will create new game record or replace the existing game record.
+      The `set_by` field controls which party can update the record: `SERVER` allows only server-side writes; `CLIENT` allows both client and server writes. Defaults to `CLIENT`.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
+      `__META` is a reserved field name; do not use it in record values.
 
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Parameters Notes
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. updatedAt (required: true)
-      Time format style: RFC3339
-      3. value
-      Json
-      4. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-      **Request Body Example:**
-      ```
-      {
-      "set_by": "SERVER",
-      "value": {},
-      "updatedAt": "2022-03-17T10:42:15.444Z",
-      "tags": ["tag1", "tag2"]
-      }
-      ```
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminConcurrentRecordRequest'
@@ -4399,12 +4024,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4435,69 +4060,14 @@ symbols:
     name: 'admin_put_game_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new game record or replaces an existing one for the specified namespace. Replace behavior overwrites the entire record with the new JSON.
 
-      This endpoints will create new game record or replace the existing game record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `set_by`: Controls which party can update the record. `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
+      - `ttl_config`: TTL configuration; set `action` to `DELETE` to remove the record when it expires.
+      - `tags`: Array of strings for categorising the record.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. ttl_config (default: *empty*, type: object)
-      Indicate the TTL configuration for the game record.
-      action:
-      - DELETE: record will be deleted after TTL is reached
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "set_by": "SERVER",
-      "ttl_config": {
-      "expires_at": "2026-01-02T15:04:05Z", // should be in RFC3339 format
-      "action": "DELETE"
-      },
-      "tags": ["tag1", "tag2"]
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsGameRecordRequest'
@@ -4506,12 +4076,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordAdminResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4541,7 +4111,7 @@ symbols:
     name: 'admin_put_player_binary_record_v1'
     type: 'function'
     description: |-
-      Update a player binary record file by its key
+      Updates a player binary record file by its key.
     arguments:
       'body':
         type: 'ModelsBinaryRecordRequest'
@@ -4550,17 +4120,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4590,7 +4160,7 @@ symbols:
     name: 'admin_put_player_binary_recor_metadata_v1'
     type: 'function'
     description: |-
-      Update a player binary record metadata by its key
+      Updates a player binary record's metadata by its key.
     arguments:
       'body':
         type: 'ModelsPlayerBinaryRecordMetadataRequest'
@@ -4599,17 +4169,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4641,72 +4211,13 @@ symbols:
     name: 'admin_put_player_public_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new player public record or replaces an existing one for the specified user. Uses optimistic concurrency control: include the `updatedAt` timestamp from the latest fetch; if the record has changed since then, the server returns 412 and the client must re-fetch and retry.
 
-      This endpoints will create new player public record or replace the existing player public record.
+      The `set_by` field controls which party can update the record: `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
+      `__META` is a reserved field name; do not use it in record values.
 
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Parameters Notes
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. updatedAt (required: true)
-      Time format style: RFC3339
-      3. value
-      Json
-      4. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-      **Request Body Example:**
-      ```
-      {
-      "set_by": "SERVER",
-      "value": {},
-      "updatedAt": "2022-03-17T10:42:15.444Z",
-      "tags": ["tag1", "tag2"]
-      }
-      ```
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminConcurrentRecordRequest'
@@ -4715,22 +4226,22 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'response_body':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to tell the service to return non empty response
+          Flag to tell the service to return non empty response
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordConcurrentUpdateResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4762,36 +4273,7 @@ symbols:
     name: 'admin_put_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player public record or replace the existing player public record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/admin/namespaces/{namespace}/users/{userId}/records/{key}**
+      Creates a new player public record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. Deprecated. Use the POST or PUT player record operations with `__META` instead.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -4800,17 +4282,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4841,72 +4323,13 @@ symbols:
     name: 'admin_put_player_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new player private record or replaces an existing one for the specified user. Uses optimistic concurrency control: include the `updatedAt` timestamp from the latest fetch; if the record has changed since then, the server returns 412 and the client must re-fetch and retry.
 
-      This endpoints will create new player record or replace the existing player record.
+      The `set_by` field controls which party can update the record: `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
+      `__META` is a reserved field name; do not use it in record values.
 
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Parameters Notes
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. updatedAt (required: true)
-      Time format style: RFC3339
-      3. value
-      Json
-      4. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-      **Request Body Example:**
-      ```
-      {
-      "set_by": "SERVER",
-      "value": {},
-      "updatedAt": "2022-03-17T10:42:15.444Z",
-      "tags": ["tag1", "tag2"]
-      }
-      ```
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsAdminConcurrentRecordRequest'
@@ -4915,22 +4338,22 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'response_body':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to tell the service to return non empty response
+          Flag to tell the service to return non empty response
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordConcurrentUpdateResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4961,64 +4384,14 @@ symbols:
     name: 'admin_put_player_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
+      Creates a new player record or replaces an existing one for the specified user. Replace behavior overwrites the entire record with the new JSON.
 
-      This endpoints will create new player record or replace the existing player record.
+      Include record metadata using the `__META` field in the record object. Supported metadata:
+      - `set_by`: Controls which party can update the record. `SERVER` allows only server-side writes; `CLIENT` allows both. Defaults to `CLIENT`.
+      - `is_public`: Whether the record is publicly readable. Defaults to `false`.
+      - `tags`: Array of strings for categorising the record.
 
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. set_by (default: CLIENT, type: string)
-      Indicate which party that could modify the game record.
-      SERVER: record can be modified by server only.
-      CLIENT: record can be modified by client and server.
-      2. is_public (default: false, type: bool)
-      Indicate whether the player record is a public record or not.
-      3. tags (default: *empty array*, type: array of string)
-      Indicate the tagging for the game record.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "set_by": "SERVER",
-      "is_public": true,
-      "tags": ["tag1", "tag2"]
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -5027,17 +4400,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5067,18 +4440,7 @@ symbols:
     name: 'admin_put_player_records_handler_v1'
     type: 'function'
     description: |-
-      This endpoints will create new player record or replace the existing player record in bulk.
-      Maximum bulk key limit per request 10.
-      Maximum total size of the request payload is 5 MB.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body for this endpoint does not exceed 10 update request or 250 KB of whole request body.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates new player records or replaces existing ones in bulk for the specified user. Accepts up to 10 records per request, with a total request size limit of 5 MB. For optimal performance, keep the request under 250 KB.
     arguments:
       'body':
         type: 'ModelsBulkUpdatePlayerRecordsRequest'
@@ -5087,12 +4449,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ModelsBulkUpdatePlayerRecordResponse]], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5123,38 +4485,38 @@ symbols:
     name: 'admin_retrieve_player_records'
     type: 'function'
     description: |-
-      Retrieve list of player records key and userID under given namespace.
+      Lists player record keys for a user in the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search player records by key
+          Query, search player records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsListPlayerRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5192,12 +4554,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetAdminPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5230,7 +4592,7 @@ symbols:
     name: 'bulk_get_game_binary_record_v1'
     type: 'function'
     description: |-
-      Bulk get game binary records. Maximum key per request 20.
+      Retrieves up to 20 game binary records by key in a single request.
     arguments:
       'body':
         type: 'ModelsBulkGetGameRecordRequest'
@@ -5239,7 +4601,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetGameBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5268,8 +4630,7 @@ symbols:
     name: 'bulk_get_my_binary_record_v1'
     type: 'function'
     description: |-
-      Retrieve player record key and payload in bulk under given namespace.
-      Maximum bulk key limit per request 20
+      Retrieves up to 20 binary records for the current user by key in a single request.
     arguments:
       'body':
         type: 'ModelsBulkGetPlayerRecordsRequest'
@@ -5278,7 +4639,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5308,8 +4669,7 @@ symbols:
     name: 'bulk_get_other_player_public_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve other player public binary record in bulk under given namespace.
-      Maximum bulk key limit per request 20
+      Retrieves up to 20 public binary records for the specified player by key in a single request.
     arguments:
       'body':
         type: 'ModelsBulkGetPlayerRecordsRequest'
@@ -5318,12 +4678,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5356,8 +4716,7 @@ symbols:
     name: 'bulk_get_player_public_binary_records_v1'
     type: 'function'
     description: |-
-      Bulk get other player's public binary record by userIds, max allowed 20 at a time. Only record with `isPublic=true` can be
-      retrieved using this endpoint.
+      Retrieves a public binary record for up to 20 players by user ID. The response includes only records with `is_public=true`.
     arguments:
       'body':
         type: 'ModelsBulkUserIDsRequest'
@@ -5366,12 +4725,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5403,8 +4762,7 @@ symbols:
     name: 'bulk_get_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      Bulk get other player's record that is public by userIds, max allowed 20 at a time. Only record with `isPublic=true` that can be
-      retrieved using this endpoint.
+      Retrieves a public player record for up to 20 players by user ID. The response includes only records with `is_public=true`.
     arguments:
       'body':
         type: 'ModelsBulkUserIDsRequest'
@@ -5413,12 +4771,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5449,8 +4807,7 @@ symbols:
     name: 'bulk_get_player_record_size_handler_v1'
     type: 'function'
     description: |-
-      Bulk get player's record size, max allowed 20 at a time, that can be
-      retrieved using this endpoint.
+      Retrieves record sizes for players by user ID and key in bulk, up to 20 entries per request.
     arguments:
       'body':
         type: 'ModelsBulkUserKeyRequest'
@@ -5459,7 +4816,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerRecordSizeResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5491,9 +4848,7 @@ symbols:
     name: 'create_plugin_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new grpc plugins configuration per namespace
+      Creates a new gRPC plugin configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsPluginRequest'
@@ -5502,7 +4857,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsPluginResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5529,20 +4884,18 @@ symbols:
     name: 'delete_admin_game_record_ttl_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will delete the ttl config of the admin game record
+      Removes the TTL configuration for the specified admin game record. Once removed, the record will no longer expire automatically.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the admin game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5572,20 +4925,18 @@ symbols:
     name: 'delete_game_binary_record_ttl_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will delete the ttl config of the game binary record
+      Removes the TTL configuration for the specified game binary record. Once removed, the record will no longer expire automatically.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5621,12 +4972,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5656,18 +5007,18 @@ symbols:
     name: 'delete_game_record_handler_v1'
     type: 'function'
     description: |-
-      Delete records by its key
+      Deletes a game record by its key.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5697,20 +5048,18 @@ symbols:
     name: 'delete_game_record_ttl_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will delete the ttl config of the game record
+      Removes the TTL configuration for the specified game record. Once removed, the record will no longer expire automatically.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5739,23 +5088,23 @@ symbols:
     name: 'delete_player_binary_record_v1'
     type: 'function'
     description: |-
-      Delete a player binary record. Only player who own the record can delete it
+      Deletes a player binary record by its key. Only the player who owns the record can delete it.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5792,17 +5141,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5832,15 +5181,13 @@ symbols:
     name: 'delete_plugin_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will delete grpc plugins configuration
+      Removes the gRPC plugin configuration for the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5873,12 +5220,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5914,12 +5261,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5949,7 +5296,7 @@ symbols:
     name: 'get_game_records_bulk'
     type: 'function'
     description: |-
-      Bulk get game records. Maximum key per request 20.
+      Retrieves up to 20 game records by key in a single request.
     arguments:
       'body':
         type: 'ModelsBulkGetGameRecordRequest'
@@ -5958,7 +5305,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5988,9 +5335,7 @@ symbols:
     name: 'get_other_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      Retrieve other player public record key and payload in bulk under given namespace.
-
-      Maximum bulk key limit per request 20
+      Retrieves public record keys and payloads for the specified player in bulk. Each call supports up to 20 keys.
     arguments:
       'body':
         type: 'ModelsBulkGetPlayerRecordsRequest'
@@ -5999,12 +5344,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6035,33 +5380,33 @@ symbols:
     name: 'get_other_player_public_record_key_handler_v1'
     type: 'function'
     description: |-
-      Retrieve list of other public player records key under given namespace.
+      Lists public record keys for the specified player. Supports offset-based pagination using the `limit` and `offset` parameters. Use the `tags` parameter to filter results (up to 5 tags per request).
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsListPlayerRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6093,24 +5438,25 @@ symbols:
     name: 'get_player_binary_record_v1'
     type: 'function'
     description: |-
-      Get a player binary record by its key.
-      **Private Record**: Only user who own the record could retrieve it.
+      Returns a player binary record by its key.
+
+      **Private Record**: Only the user who owns the record can retrieve it.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6140,24 +5486,23 @@ symbols:
     name: 'get_player_public_binary_records_v1'
     type: 'function'
     description: |-
-      Get other player's public binary record. Only record with `isPublic=true` can be
-      retrieved using this endpoint.
+      Retrieves a single public binary record of the specified player. Only records with `is_public=true` are accessible.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6188,24 +5533,23 @@ symbols:
     name: 'get_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      Get other player's record that is public. Only record with `isPublic=true` that can be
-      retrieved using this endpoint.
+      Retrieves a publicly visible record for the specified player. Only records with `is_public` set to `true` are accessible through this operation.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6235,24 +5579,25 @@ symbols:
     name: 'get_player_record_handler_v1'
     type: 'function'
     description: |-
-      Get player record by its key.
-      **Private Record**: Only user that own the player record could retrieve it.
+      Returns a player record by its key.
+
+      **Private Record**: Only the user who owns the record can retrieve it.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6282,9 +5627,7 @@ symbols:
     name: 'get_player_records_bulk_handler_v1'
     type: 'function'
     description: |-
-      Retrieve player record key and payload in bulk under given namespace.
-
-      Maximum bulk key limit per request 20
+      Retrieves up to 20 records for the current user by key in a single request.
     arguments:
       'body':
         type: 'ModelsBulkGetPlayerRecordsRequest'
@@ -6293,7 +5636,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsBulkGetPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6323,15 +5666,13 @@ symbols:
     name: 'get_plugin_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will get grpc plugins configuration
+      Returns the gRPC plugin configuration for the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsPluginResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6358,33 +5699,33 @@ symbols:
     name: 'list_game_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of binary records by namespace.
+      Lists game binary records in the namespace. Supports pagination using `offset` and `limit`, and filtering by tag or key substring using `tags` and `query`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search game records by key
+          Query, search game records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListGameBinaryRecordsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6415,33 +5756,33 @@ symbols:
     name: 'list_game_records_handler_v1'
     type: 'function'
     description: |-
-      Retrieve list of records key by namespace
+      Lists game record keys for the specified namespace. Supports pagination using the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'int'
         required: true
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'int'
         required: true
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search game records by key
+          Query, search game records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListGameRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6472,33 +5813,33 @@ symbols:
     name: 'list_my_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of my binary records by namespace.
+      Lists the current user's binary records in the namespace. Supports pagination using `offset` and `limit`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'query':
         type: 'Optional[str]'
         required: false
         description: |-
-          query, search player records by key
+          Query, search player records by key
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListPlayerBinaryRecordsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6528,33 +5869,33 @@ symbols:
     name: 'list_other_player_public_binary_records_v1'
     type: 'function'
     description: |-
-      Retrieve list of other player public binary records under given namespace.
+      Lists the public binary records of the specified player. The response includes only records with `is_public=true`. Supports pagination using `offset` and `limit`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsListPlayerBinaryRecordsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6650,12 +5991,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6686,18 +6027,7 @@ symbols:
     name: 'post_game_binary_record_v1'
     type: 'function'
     description: |-
-      Create a game binary record.
-
-      Other detail info:
-
-      `key` should follow these rules:
-      1. support uppercase and lowercase letters, numbers, and separators **"-"**, **"_"**, **"."** are allowed
-      2. begin and end with letters or numbers
-      3. spaces are not allowed
-      4. separators must not appears twice in a row
-
-
-      Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
+      Creates a game binary record with an associated file. The `key` must start and end with a letter or number, may contain hyphens, underscores, and dots as separators (not consecutive), and must not contain spaces. Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
     arguments:
       'body':
         type: 'ModelsPublicGameBinaryRecordCreate'
@@ -6706,7 +6036,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6736,54 +6066,7 @@ symbols:
     name: 'post_game_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new game record or append the existing game record.
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates a new game record or appends to an existing one. Append behavior merges new JSON keys into the existing record without removing existing keys. `__META` is a reserved field; the server ignores it if included. For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsGameRecordRequest'
@@ -6792,12 +6075,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6840,17 +6123,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6881,18 +6164,7 @@ symbols:
     name: 'post_player_binary_record_v1'
     type: 'function'
     description: |-
-      Create a player binary record.
-
-      Other detail info:
-
-      `key` should follow these rules:
-      1. support uppercase and lowercase letters, numbers, and separators **"-"**, **"_"**, **"."** are allowed
-      2. begin and end with letters or numbers
-      3. spaces are not allowed
-      4. separators must not appears twice in a row
-
-
-      Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
+      Creates a player binary record with an associated file. The `key` must start and end with a letter or number, may contain hyphens, underscores, and dots as separators (not consecutive), and must not contain spaces. Supported file types: jpeg, jpg, png, bmp, gif, mp3, webp, and bin.
     arguments:
       'body':
         type: 'ModelsPublicPlayerBinaryRecordCreate'
@@ -6901,12 +6173,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsUploadBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6936,56 +6208,7 @@ symbols:
     name: 'post_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player public record or append the existing player public record.
-
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}**
+      Creates a new public player record or appends fields to an existing one. Append merges new JSON into the existing record recursively â the merge preserves existing fields. `__META` is a reserved field; the server ignores it if included. **Deprecated**: use POST or PUT to `/records/{key}` with `__META.is_public: true` instead.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -6994,17 +6217,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7034,69 +6257,7 @@ symbols:
     name: 'post_player_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player record or append the existing player record.
-      Only user that own the existing player record could modify.
-
-      **Append example:**
-
-      Example 1
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data1": "value", "data2": "new value" }`
-
-
-      Example 2
-      - Existing JSON:
-
-      `{ "data1": { "data2": "value" }`
-
-      - New JSON:
-
-      `{ "data1": { "data3": "new value" }`
-
-      - Result:
-
-      `{ "data1": { "data2": "value", "data3": "new value" }`
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. is_public (default: false, type: bool)
-      Indicate whether the player record is a public record or not.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "is_public": true
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates a new player record or appends fields to an existing one. Append merges new JSON into the existing record recursively â the merge preserves existing fields. Only the record owner can update an existing record. The `__META` field controls visibility: set `is_public` to `true` to make the record publicly readable (default: `false`). For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -7105,17 +6266,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7145,28 +6306,18 @@ symbols:
     name: 'public_delete_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      Delete player public record.
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}**
+      Deletes a player public record. Deprecated. Use the POST or PUT player record operations with `__META` instead.
     arguments:
       'key':
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7194,25 +6345,23 @@ symbols:
     name: 'public_list_tags_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      Retrieve list of available tags by namespace
+      Lists available record tags in the namespace. Supports pagination using `offset` and `limit`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ModelsListTagsResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7241,7 +6390,7 @@ symbols:
     name: 'put_game_binary_record_v1'
     type: 'function'
     description: |-
-      Update a game binary record file by its key
+      Updates a game binary record file by its key.
     arguments:
       'body':
         type: 'ModelsBinaryRecordRequest'
@@ -7250,12 +6399,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7285,51 +6434,7 @@ symbols:
     name: 'put_game_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new game record or replace the existing game record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      Creates a new game record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. Uses optimistic concurrency control: include `updatedAt` from the current record; the server returns 412 if the record has changed since the last fetch. `__META` is a reserved field; the server ignores it if included. For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsConcurrentRecordRequest'
@@ -7338,12 +6443,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7373,43 +6478,7 @@ symbols:
     name: 'put_game_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new game record or replace the existing game record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates a new game record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. `__META` is a reserved field; the server ignores it if included. For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsGameRecordRequest'
@@ -7418,12 +6487,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the game record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7453,7 +6522,7 @@ symbols:
     name: 'put_player_binary_record_v1'
     type: 'function'
     description: |-
-      Update a player binary record file by its key
+      Updates a player binary record file by its key.
     arguments:
       'body':
         type: 'ModelsBinaryRecordRequest'
@@ -7462,17 +6531,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7502,7 +6571,7 @@ symbols:
     name: 'put_player_binary_recor_metadata_v1'
     type: 'function'
     description: |-
-      Update a player binary record metadata by its key
+      Updates a player binary record's metadata by its key.
     arguments:
       'body':
         type: 'ModelsPlayerBinaryRecordMetadataPublicRequest'
@@ -7511,17 +6580,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the binary record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerBinaryRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7553,51 +6622,7 @@ symbols:
     name: 'put_player_public_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player public record or replace the existing player public record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      Creates a new public player record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. Uses optimistic concurrency control: include `updatedAt` from the current record; the server returns 412 if the record has changed since the last fetch. `__META` is a reserved field; the server ignores it if included. For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsConcurrentRecordRequest'
@@ -7606,22 +6631,22 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'response_body':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to tell the service to return non empty response
+          Flag to tell the service to return non empty response
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordConcurrentUpdateResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7652,44 +6677,7 @@ symbols:
     name: 'put_player_public_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player public record or replace the existing player public record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Warning: This endpoint is going to deprecate
-
-      This endpoint is going to deprecate in the future please don't use it.
-
-      For alternative, please use these endpoints:
-      - **POST /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **PUT /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}** and utilizing **__META** functionality
-      - **DELETE /cloudsave/v1/namespaces/{namespace}/users/{userId}/records/{key}**
+      Creates a new public player record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. `__META` is a reserved field; the server ignores it if included. **Deprecated**: use PUT `/records/{key}` with `__META.is_public: true` instead.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -7698,17 +6686,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7738,51 +6726,7 @@ symbols:
     name: 'put_player_record_concurrent_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player record or replace the existing player record.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Reserved Word
-
-      Reserved Word List: **__META**
-
-      The reserved word cannot be used as a field in record value,
-      If still defining the field when creating or updating the record, it will be ignored.
-
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
-
-
-      ## Optimistic Concurrency Control
-
-      This endpoint implement optimistic concurrency control to avoid race condition.
-      If the record has been updated since the client fetch it, the server will return HTTP status code 412 (precondition failed)
-      and client need to redo the operation (fetch data and do update).
-      Otherwise, the server will process the request.
+      Creates a new player record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. Uses optimistic concurrency control: include `updatedAt` from the current record; the server returns 412 if the record has changed since the last fetch. `__META` is a reserved field; the server ignores it if included. For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsConcurrentRecordRequest'
@@ -7791,22 +6735,22 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'response_body':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to tell the service to return non empty response
+          Flag to tell the service to return non empty response
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordConcurrentUpdateResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7836,57 +6780,7 @@ symbols:
     name: 'put_player_record_handler_v1'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will create new player record or replace the existing player record.
-      Only user that own the existing player record could modify it.
-
-      **Replace behaviour:**
-      The existing value will be replaced completely with the new value.
-
-      Example
-      - Existing JSON:
-
-      `{ "data1": "value" }`
-
-      - New JSON:
-
-      `{ "data2": "new value" }`
-
-      - Result:
-
-      `{ "data2": "new value" }`
-
-
-
-      ## Record Metadata
-
-      Metadata allows user to define the behaviour of the record.
-      Metadata can be defined in request body with field name **__META**.
-      When creating record, if **__META** field is not defined, the metadata value will use the default value.
-      When updating record, if **__META** field is not defined, the existing metadata value will stay as is.
-
-      **Metadata List:**
-      1. is_public (default: false, type: bool)
-      Indicate whether the player record is a public record or not.
-
-      **Request Body Example:**
-      ```
-      {
-      "__META": {
-      "is_public": true
-      }
-      ...
-      }
-      ```
-
-      ## Recommended Request Body Size
-
-      To ensure optimal performance and efficient resource utilization, it is recommended that the request body size for this endpoint does not exceed 250 KB.
-
-      ## Exceeding the recommended limit
-
-      While it's possible to handle larger request, exceeding this limit may lead to increased processing time, potential performance degradation, and potential timeout issues.
+      Creates a new player record or replaces an existing one. Replace behavior overwrites the entire record with the new JSON. Only the record owner can update an existing record. The `__META` field controls visibility: set `is_public` to `true` to make the record publicly readable (default: `false`). For optimal performance, keep the record under 250 KB.
     arguments:
       'body':
         type: 'ModelsPlayerRecordRequest'
@@ -7895,17 +6789,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          key of record
+          Unique key identifying the player record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID who own the record, should follow UUID version 4 without hyphen format
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsPlayerRecordResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7935,28 +6829,28 @@ symbols:
     name: 'retrieve_player_records'
     type: 'function'
     description: |-
-      Retrieve list of player records key under given namespace.
+      Lists record keys belonging to the current user in the namespace. Supports pagination using `offset` and `limit`.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of data retrieved in a page, default 25
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          the number of offset, default 0
+          Number of results to skip for pagination
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          filter list by tags, max 5 tags per request
+          Filter list by tags, max 5 tags per request
     return_type: 'Tuple[Union[None, ModelsListPlayerRecordKeysResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -7983,9 +6877,7 @@ symbols:
     name: 'update_plugin_config'
     type: 'function'
     description: |-
-      ## Description
-
-      This endpoints will update grpc plugins configuration
+      Updates the gRPC plugin configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsPluginRequest'
@@ -7994,7 +6886,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game, only accept alphabet and numeric
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsPluginResponse], Union[None, HttpResponse, ModelsResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

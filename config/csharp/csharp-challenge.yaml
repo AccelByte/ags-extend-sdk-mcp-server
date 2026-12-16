@@ -1,17 +1,70 @@
 symbols:
   # region models
 
+  'ApiPartialClaimErrorBody@cs.challenge.mod':
+    id: 'ApiPartialClaimErrorBody@cs.challenge.mod'
+    name: 'ApiPartialClaimErrorBody'
+    type: 'model'
+    fields:
+      'Attributes':
+        type: 'Dictionary<string, string>'
+        required: true
+        description: |-
+          Key-value attributes providing context about the error.
+      'ErrorCode':
+        type: 'int'
+        required: true
+        description: |-
+          Numeric error code identifying the error.
+      'ErrorMessage':
+        type: 'string'
+        required: true
+        description: |-
+          Human-readable message describing the error.
+      'Failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: true
+        description: |-
+          Rewards not granted, each with a stable reason code.
+      'Granted':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards granted by this call.
+      'Message':
+        type: 'string'
+        required: true
+        description: |-
+          Detailed error message providing further context.
+      'Name':
+        type: 'string'
+        required: true
+        description: |-
+          Short name or code for the error type.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ApiPartialClaimErrorBody.cs'
+
   'IamErrorResponse@cs.challenge.mod':
     id: 'IamErrorResponse@cs.challenge.mod'
     name: 'IamErrorResponse'
     type: 'model'
+    description: |-
+      Error response returned by IAM authentication and authorization operations.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the error.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable message describing the error.
       'RequiredPermission':
         type: 'IamPermission'
         required: false
@@ -26,13 +79,19 @@ symbols:
     id: 'IamPermission@cs.challenge.mod'
     name: 'IamPermission'
     type: 'model'
+    description: |-
+      IAM permission definition specifying a resource and the permitted action.
     fields:
       'Action':
         type: 'int'
         required: true
+        description: |-
+          Bitmask value representing the permitted action on the resource.
       'Resource':
         type: 'string'
         required: true
+        description: |-
+          Resource identifier the permission applies to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -44,13 +103,19 @@ symbols:
     id: 'ModelChallengeReference@cs.challenge.mod'
     name: 'ModelChallengeReference'
     type: 'model'
+    description: |-
+      Reference linking an ecommerce item to a specific challenge goal.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'GoalCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal within the challenge.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -62,58 +127,127 @@ symbols:
     id: 'ModelChallengeResponse@cs.challenge.mod'
     name: 'ModelChallengeResponse'
     type: 'model'
+    description: |-
+      Challenge configuration and metadata returned from challenge operations.
     fields:
       'ActiveGoalsPerRotation':
         type: 'int'
         required: true
+        description: |-
+          Number of goals active per rotation period. Used when the challenge uses the RANDOMIZED assignment rule.
       'AssignmentRule':
         type: 'string'
         required: true
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'AutoClaim':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether the rewards of a completed goal are granted without a claim call.
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge. Uses only lowercase letters, numbers, and hyphens, starting and ending with a letter.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Challenge creation timestamp. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Optional text description of the challenge.
       'GoalsVisibility':
         type: 'string'
         required: true
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
+      'Model':
+        type: 'string'
+        required: true
+        description: |-
+          How progress through the cycles is counted. Valid values: fixedCalendar, cumulative, streak.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the challenge.
+      'OnTrackEnd':
+        type: 'string'
+        required: true
+        description: |-
+          What happens after the last step of a track. Valid values: stop, restart.
       'RandomizedPerRotation':
         type: 'bool'
         required: true
+        description: |-
+          Whether goals randomize to a new period each rotation. When false, each goal stays in the same period.
       'ResetConfig':
         type: 'ModelResetConfig'
         required: true
       'Rotation':
         type: 'string'
         required: true
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'StartDate':
+        type: 'DateTime'
+        required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
+      'StartMode':
         type: 'string'
         required: true
+        description: |-
+          How a player's days are counted. Valid values: calendar, player.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the challenge. Valid values: INIT, TIED, RETIRED.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the challenge was last updated. Format: ISO 8601 (RFC 3339).
+      'AutoClaimEnabledAt':
+        type: 'string'
+        required: false
+        description: |-
+          When autoClaim was last turned on. Format: ISO 8601 (RFC 3339). Absent when never on.
       'EndAfter':
         type: 'int'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires. Omit to use endDate or create a challenge that never ends.
       'EndDate':
+        type: 'DateTime'
+        required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
+      'HoldWindow':
         type: 'string'
         required: false
+        description: |-
+          How long a recoverable streak break is held. Valid values: endOfDay, endOfCycle. Present only for the streak model.
+      'Recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config in force. Absent when the challenge has none.
       'RepeatAfter':
         type: 'int'
         required: false
+        description: |-
+          Number of periods after which the challenge goals repeat.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
       'TemplateSlots':
         type: 'List<ModelChallengeSlotResponse>'
         required: false
@@ -143,28 +277,44 @@ symbols:
     id: 'ModelClaimableUserReward@cs.challenge.mod'
     name: 'ModelClaimableUserReward'
     type: 'model'
+    description: |-
+      A reward that is available for a user to claim upon completing a goal.
     fields:
       'GoalProgressionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the goal progression record associated with this reward.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the claimable reward.
       'ItemId':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'ItemName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the reward item.
       'Qty':
         type: 'float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current claim status of the reward. Valid values: CLAIMED, UNCLAIMED.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -176,10 +326,14 @@ symbols:
     id: 'ModelClaimUserRewardsByGoalCodeRequest@cs.challenge.mod'
     name: 'ModelClaimUserRewardsByGoalCodeRequest'
     type: 'model'
+    description: |-
+      Request to claim a user's rewards for a specific goal code within a challenge.
     fields:
       'GoalCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal whose rewards to claim.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -191,12 +345,14 @@ symbols:
     id: 'ModelClaimUserRewardsReq@cs.challenge.mod'
     name: 'ModelClaimUserRewardsReq'
     type: 'model'
+    description: |-
+      Request to claim specific rewards by their IDs for the current user.
     fields:
       'RewardIDs':
         type: 'List<string>'
         required: true
         description: |-
-          max 100 items
+          Max 100 items
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -208,13 +364,19 @@ symbols:
     id: 'ModelClaimUsersRewardsRequest@cs.challenge.mod'
     name: 'ModelClaimUsersRewardsRequest'
     type: 'model'
+    description: |-
+      Request to claim rewards for a specific user.
     fields:
       'RewardIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of reward IDs to claim for the user.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user whose rewards to claim.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -226,19 +388,32 @@ symbols:
     id: 'ModelClaimUsersRewardsResponse@cs.challenge.mod'
     name: 'ModelClaimUsersRewardsResponse'
     type: 'model'
+    description: |-
+      Result of a reward claim operation for a specific user.
     fields:
       'IsSuccess':
         type: 'bool'
         required: true
+        description: |-
+          Whether the reward claim succeeded for this user.
       'Rewards':
         type: 'List<ModelUserReward>'
         required: true
+        description: |-
+          Rewards claimed by this operation.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user.
       'ErrorDetail':
         type: 'ResponseError'
         required: false
+      'Failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: false
+        description: |-
+          Rewards not granted, each with a stable reason code. Present only when some rewards were not granted.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -250,53 +425,107 @@ symbols:
     id: 'ModelCreateChallengeRequest@cs.challenge.mod'
     name: 'ModelCreateChallengeRequest'
     type: 'model'
+    description: |-
+      Configuration for creating a new challenge.
     fields:
       'AssignmentRule':
         type: 'string'
         required: true
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'AutoClaim':
+        type: 'bool'
+        required: true
+        description: |-
+          Grant the rewards of a completed goal without a claim call. Default false.
       'Code':
         type: 'string'
         required: true
         description: |-
-          only lowercase letters, numbers, and the separator - are allowed; must start and end with letter
+          Challenge code using only lowercase letters, numbers, and hyphens, starting and ending with a letter.
       'GoalsVisibility':
         type: 'string'
         required: true
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the challenge.
       'Rotation':
         type: 'string'
         required: true
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'StartDate':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
       'ActiveGoalsPerRotation':
         type: 'int'
         required: false
+        description: |-
+          Number of goals to activate per rotation. Used when the challenge uses the RANDOMIZED assignment rule.
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Optional text description of the challenge.
       'EndAfter':
         type: 'int'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires. Omit to use endDate or create a challenge that never ends.
       'EndDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
+      'HoldWindow':
+        type: 'string'
+        required: false
+        description: |-
+          How long a recoverable streak break is held before it becomes a new run (streak with recovery only): endOfDay (default, the end of the UTC day of the return activity) or endOfCycle (the end of the return cycle). Cannot change once the challenge is live.
+      'Model':
+        type: 'string'
+        required: false
+        description: |-
+          How progress through the cycles is counted. fixedCalendar (default); cumulative (the Nth reward for the Nth active cycle) or streak (one step per cycle in a row; a missed cycle starts a new run). cumulative and streak always start on the player's first cycle. Cannot change once the challenge is live.
+      'OnTrackEnd':
+        type: 'string'
+        required: false
+        description: |-
+          What happens after the last step of a cumulative or streak track. stop (default) or restart. Cannot change once the challenge is live.
       'RandomizedPerRotation':
         type: 'bool'
         required: false
+        description: |-
+          Whether goals randomize to a new period each rotation. When false, each goal stays in the same period.
+      'Recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config (startMode player only). A change of a live challenge applies from the next reset.
       'RepeatAfter':
         type: 'int'
         required: false
         description: |-
-          number of days to repeat the challenge; when set, goals cannot include the 'schedule' field in the request body — use PUT /challenges/{challengeCode}/goals/{code}/slots to assign goals to slots instead
+          Number of periods after which the challenge goals repeat.
       'ResetConfig':
         type: 'ModelResetConfig'
         required: false
+      'StartMode':
+        type: 'string'
+        required: false
+        description: |-
+          How a player's days are counted. calendar (default): every player follows the challenge calendar. player: each player's Day 1 is their own first day (DAILY, FIXED assignment with repeatAfter only; cannot change once the challenge is live).
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -308,31 +537,47 @@ symbols:
     id: 'ModelCreateGoalRequest@cs.challenge.mod'
     name: 'ModelCreateGoalRequest'
     type: 'model'
+    description: |-
+      Configuration for creating a new goal within a challenge.
     fields:
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal within the challenge.
       'IsActive':
         type: 'bool'
         required: true
+        description: |-
+          Whether the goal is active for player progression when assigned to a schedule period.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the goal.
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Optional text description of the goal.
       'RequirementGroups':
         type: 'List<ModelRequirement>'
         required: false
+        description: |-
+          Groups of requirements players must meet to complete this goal. Groups combine using OR logic.
       'Rewards':
         type: 'List<ModelReward>'
         required: false
+        description: |-
+          Rewards granted to players upon goal completion.
       'Schedule':
         type: 'ModelGoalScheduleRequest'
         required: false
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the goal for filtering and categorisation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -364,14 +609,72 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelCurrentRoundSlotResponse.cs'
 
+  'ModelCycleCost@cs.challenge.mod':
+    id: 'ModelCycleCost@cs.challenge.mod'
+    name: 'ModelCycleCost'
+    type: 'model'
+    fields:
+      'Cost':
+        type: 'long'
+        required: true
+        description: |-
+          Cost in minor units, 0 is free.
+      'Cycle':
+        type: 'int'
+        required: true
+        description: |-
+          Cycle number in the loop, starting at 1.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelCycleCost.cs'
+
+  'ModelCycleStateResponse@cs.challenge.mod':
+    id: 'ModelCycleStateResponse@cs.challenge.mod'
+    name: 'ModelCycleStateResponse'
+    type: 'model'
+    fields:
+      'Cycle':
+        type: 'int'
+        required: true
+        description: |-
+          Cycle number in the loop, starting at 1.
+      'CycleStart':
+        type: 'string'
+        required: true
+        description: |-
+          Start of the cycle. Format: ISO 8601 (RFC 3339). It is the cycleStart of a recovery request.
+      'State':
+        type: 'string'
+        required: true
+        description: |-
+          State of the cycle. Valid values: UPCOMING, IN_PROGRESS, READY_TO_CLAIM, CLAIMED, MISSED, RECOVERING, EXPIRED.
+      'Cost':
+        type: 'long'
+        required: false
+        description: |-
+          Cost of recovering a MISSED cycle, in minor units of the recovery currency (0 is free).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelCycleStateResponse.cs'
+
   'ModelEvaluatePlayerProgressionRequest@cs.challenge.mod':
     id: 'ModelEvaluatePlayerProgressionRequest@cs.challenge.mod'
     name: 'ModelEvaluatePlayerProgressionRequest'
     type: 'model'
+    description: |-
+      Request to trigger progression evaluation for a set of users.
     fields:
       'UserIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of user IDs whose progressions to assess, limited to 10 users per request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -379,14 +682,186 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelEvaluatePlayerProgressionRequest.cs'
 
+  'ModelFailedClaimReward@cs.challenge.mod':
+    id: 'ModelFailedClaimReward@cs.challenge.mod'
+    name: 'ModelFailedClaimReward'
+    type: 'model'
+    fields:
+      'Id':
+        type: 'string'
+        required: true
+        description: |-
+          Unique identifier for the reward that was not granted.
+      'Reason':
+        type: 'string'
+        required: true
+        description: |-
+          Stable reason code. Valid values: ITEM_NOT_FOUND, INVALID_ITEM, PLATFORM_ERROR, STATISTIC_ERROR, GRANT_IN_PROGRESS (another grant of this reward is running; retry later).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelFailedClaimReward.cs'
+
+  'ModelFailedGrant@cs.challenge.mod':
+    id: 'ModelFailedGrant@cs.challenge.mod'
+    name: 'ModelFailedGrant'
+    type: 'model'
+    fields:
+      'Ambiguous':
+        type: 'bool'
+        required: true
+        description: |-
+          True for a statistic grant that was sent and whose outcome is unknown: a regrant needs confirmAmbiguous.
+      'Attempts':
+        type: 'int'
+        required: true
+        description: |-
+          Number of grant attempts.
+      'ChallengeCode':
+        type: 'string'
+        required: true
+        description: |-
+          Challenge of the reward.
+      'GoalCode':
+        type: 'string'
+        required: true
+        description: |-
+          Goal of the reward.
+      'Id':
+        type: 'string'
+        required: true
+        description: |-
+          Unique identifier of the reward.
+      'ItemId':
+        type: 'string'
+        required: true
+        description: |-
+          Item SKU (entitlement) or stat code (statistic).
+      'NextRetryAt':
+        type: 'string'
+        required: true
+        description: |-
+          Next automatic retry (RFC 3339). Null for a permanent failure.
+      'Qty':
+        type: 'float'
+        required: true
+        description: |-
+          Quantity of the reward item.
+      'Status':
+        type: 'string'
+        required: true
+        description: |-
+          Always GRANT_FAILED in this list.
+      'Type':
+        type: 'string'
+        required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, ENTITLEMENT.
+      'UserId':
+        type: 'string'
+        required: true
+        description: |-
+          User the reward belongs to.
+      'FailureReason':
+        type: 'string'
+        required: false
+        description: |-
+          Stable reason code of the last failure: ITEM_NOT_FOUND, INVALID_ITEM, PLATFORM_ERROR, STATISTIC_ERROR.
+      'LastError':
+        type: 'string'
+        required: false
+        description: |-
+          Last error text with URLs and credentials removed, size capped. Admin view only.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelFailedGrant.cs'
+
+  'ModelFixStreakReq@cs.challenge.mod':
+    id: 'ModelFixStreakReq@cs.challenge.mod'
+    name: 'ModelFixStreakReq'
+    type: 'model'
+    fields:
+      'GrantRewards':
+        type: 'bool'
+        required: true
+        description: |-
+          Complete the goals of the steps above the current step up to the new step and grant their rewards. A step paid before is never paid again. Default false: only the counter changes.
+      'Reason':
+        type: 'string'
+        required: true
+        description: |-
+          Why the streak is fixed, for the audit log. Required, at most 500 characters, no control characters.
+      'Step':
+        type: 'int'
+        required: true
+        description: |-
+          Steps of the current run after the fix (the streak), 1 to the number of goals; it must differ from the current step.
+      'GrantFromStep':
+        type: 'int'
+        required: false
+        description: |-
+          First step to complete with grantRewards (default: the step above the current one). With step equal to the current step it re-runs the grant of an earlier fix (for example one that failed partway) without changing the streak.
+      'LastStepCycle':
+        type: 'string'
+        required: false
+        description: |-
+          Start of the cycle of the latest step after the fix. Format: ISO 8601 (RFC 3339), in UTC. Optional: defaults to the previous cycle (the current cycle when the player already has a step in it). It cannot be in the future, before the player's start, or before the current lastStepCycle.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelFixStreakReq.cs'
+
+  'ModelFixStreakResponse@cs.challenge.mod':
+    id: 'ModelFixStreakResponse@cs.challenge.mod'
+    name: 'ModelFixStreakResponse'
+    type: 'model'
+    fields:
+      'After':
+        type: 'ModelStreakState'
+        required: true
+        description: |-
+          The player's state after the fix.
+      'Before':
+        type: 'ModelStreakState'
+        required: true
+        description: |-
+          The player's state before the fix.
+      'GrantedRewardIds':
+        type: 'List<string>'
+        required: true
+        description: |-
+          Rewards granted by the fix (grantRewards).
+      'NotGrantedRewardIds':
+        type: 'List<string>'
+        required: true
+        description: |-
+          Rewards of the granted steps that are still owed (their grant failed, or another grant of them was still running; the grant worker, a claim or the admin regrant finishes them).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelFixStreakResponse.cs'
+
   'ModelGetGoalsResponse@cs.challenge.mod':
     id: 'ModelGetGoalsResponse@cs.challenge.mod'
     name: 'ModelGetGoalsResponse'
     type: 'model'
+    description: |-
+      Paginated list of goals for a challenge.
     fields:
       'Data':
         type: 'List<ModelGoalResponse>'
         required: true
+        description: |-
+          Goals on the current page.
       'Meta':
         type: 'ModelChallengeResponse'
         required: true
@@ -422,40 +897,64 @@ symbols:
     id: 'ModelGoalInSchedulesResponse@cs.challenge.mod'
     name: 'ModelGoalInSchedulesResponse'
     type: 'model'
+    description: |-
+      Goal details as included in a schedule response.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge this goal belongs to.
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Goal creation timestamp. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Optional text description of the goal.
       'IsActive':
         type: 'bool'
         required: true
+        description: |-
+          Whether the goal is currently active for player progression.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the goal.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the goal belongs to.
       'RequirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'Rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the goal was last updated. Format: ISO 8601 (RFC 3339).
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -467,25 +966,39 @@ symbols:
     id: 'ModelGoalMeta@cs.challenge.mod'
     name: 'ModelGoalMeta'
     type: 'model'
+    description: |-
+      Metadata summary of a goal, including its code, name, and requirements.
     fields:
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Optional text description of the goal.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the goal.
       'RequirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'Rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -497,6 +1010,8 @@ symbols:
     id: 'ModelGoalOrder@cs.challenge.mod'
     name: 'ModelGoalOrder'
     type: 'model'
+    description: |-
+      Pairing of a goal with its display order within a schedule.
     fields:
       'Goal':
         type: 'ModelGoalResponse'
@@ -504,6 +1019,8 @@ symbols:
       'Order':
         type: 'int'
         required: true
+        description: |-
+          Display order position of the goal within the schedule.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -515,31 +1032,47 @@ symbols:
     id: 'ModelGoalProgressionResponse@cs.challenge.mod'
     name: 'ModelGoalProgressionResponse'
     type: 'model'
+    description: |-
+      A user's progression record for a specific goal within a challenge.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge this progression belongs to.
       'Goal':
         type: 'ModelGoalMeta'
         required: true
       'GoalCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'GoalProgressionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the goal progression record.
       'RequirementProgressions':
         type: 'List<ModelRequirementProgressionResponse>'
         required: true
+        description: |-
+          Current progress values for each predicate in the goal.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Completion status of the goal for this user. Valid values: COMPLETED, IN_PROGRESS.
       'CompletedAt':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the user completed the goal. Format: ISO 8601 (RFC 3339).
       'ToClaimRewards':
         type: 'List<ModelClaimableUserReward>'
         required: false
+        description: |-
+          Rewards available for the user to claim after completing this goal.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -551,45 +1084,69 @@ symbols:
     id: 'ModelGoalResponse@cs.challenge.mod'
     name: 'ModelGoalResponse'
     type: 'model'
+    description: |-
+      Full goal configuration and metadata returned from goal operations.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge this goal belongs to.
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Goal creation timestamp. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Optional text description of the goal.
       'IsActive':
         type: 'bool'
         required: true
+        description: |-
+          Whether the goal is currently active for player progression.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the goal.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the goal belongs to.
       'RequirementGroups':
         type: 'List<ModelRequirement>'
         required: true
+        description: |-
+          Groups of requirements players must meet to complete this goal.
       'Rewards':
         type: 'List<ModelReward>'
         required: true
+        description: |-
+          Rewards granted upon goal completion.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the goal was last updated. Format: ISO 8601 (RFC 3339).
       'Schedule':
         type: 'ModelGoalSchedule'
         required: false
         description: |-
-          this field will be deprecated
+          Time range during which this goal is available to players. Used with the FIXED assignment rule.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the goal.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -601,22 +1158,24 @@ symbols:
     id: 'ModelGoalSchedule@cs.challenge.mod'
     name: 'ModelGoalSchedule'
     type: 'model'
+    description: |-
+      Time range defining when a goal is available within a challenge rotation.
     fields:
       'Order':
         type: 'int'
         required: true
         description: |-
-          this field will be deprecated
+          Display order position of the goal within the schedule.
       'StartTime':
         type: 'DateTime'
         required: true
         description: |-
-          this field will be deprecated
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'EndTime':
         type: 'DateTime'
         required: false
         description: |-
-          this field will be deprecated
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -628,16 +1187,24 @@ symbols:
     id: 'ModelGoalScheduleRequest@cs.challenge.mod'
     name: 'ModelGoalScheduleRequest'
     type: 'model'
+    description: |-
+      Schedule time range for a goal within a challenge rotation.
     fields:
       'Order':
         type: 'int'
         required: true
+        description: |-
+          Display order position of the goal within the schedule.
       'StartTime':
         type: 'DateTime'
         required: true
+        description: |-
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'EndTime':
         type: 'DateTime'
         required: false
+        description: |-
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -649,13 +1216,19 @@ symbols:
     id: 'ModelItemReference@cs.challenge.mod'
     name: 'ModelItemReference'
     type: 'model'
+    description: |-
+      Ecommerce item and its associated challenge goal references.
     fields:
       'Module':
         type: 'string'
         required: true
+        description: |-
+          The module or service that owns the item reference.
       'References':
         type: 'List<ModelChallengeReference>'
         required: true
+        description: |-
+          Challenge goal references that use this item as a reward.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -667,10 +1240,14 @@ symbols:
     id: 'ModelItemReferenceResponse@cs.challenge.mod'
     name: 'ModelItemReferenceResponse'
     type: 'model'
+    description: |-
+      Response containing the list of challenge goal references for an ecommerce item.
     fields:
       'References':
         type: 'List<ModelItemReference>'
         required: true
+        description: |-
+          Challenge goal references that use the queried item.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -682,10 +1259,14 @@ symbols:
     id: 'ModelListChallengeResponse@cs.challenge.mod'
     name: 'ModelListChallengeResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenges.
     fields:
       'Data':
         type: 'List<ModelChallengeResponse>'
         required: true
+        description: |-
+          Challenges on the current page.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -696,14 +1277,38 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelListChallengeResponse.cs'
 
+  'ModelListFailedGrantsResponse@cs.challenge.mod':
+    id: 'ModelListFailedGrantsResponse@cs.challenge.mod'
+    name: 'ModelListFailedGrantsResponse'
+    type: 'model'
+    fields:
+      'Data':
+        type: 'List<ModelFailedGrant>'
+        required: true
+        description: |-
+          Failed grants on the current page.
+      'Paging':
+        type: 'ModelPagination'
+        required: true
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelListFailedGrantsResponse.cs'
+
   'ModelListPeriodsResponse@cs.challenge.mod':
     id: 'ModelListPeriodsResponse@cs.challenge.mod'
     name: 'ModelListPeriodsResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenge rotation periods.
     fields:
       'Data':
         type: 'List<ModelsPeriod>'
         required: true
+        description: |-
+          Rotation periods on the current page.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -718,10 +1323,14 @@ symbols:
     id: 'ModelListScheduleByGoalResponse@cs.challenge.mod'
     name: 'ModelListScheduleByGoalResponse'
     type: 'model'
+    description: |-
+      Paginated list of schedules for a specific goal.
     fields:
       'Data':
         type: 'List<ModelScheduleByGoalResponse>'
         required: true
+        description: |-
+          Schedule entries on the current page.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -736,10 +1345,14 @@ symbols:
     id: 'ModelListSchedulesResponse@cs.challenge.mod'
     name: 'ModelListSchedulesResponse'
     type: 'model'
+    description: |-
+      Paginated list of challenge schedules.
     fields:
       'Data':
         type: 'List<ModelScheduleResponse>'
         required: true
+        description: |-
+          Schedule entries on the current page.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -754,10 +1367,14 @@ symbols:
     id: 'ModelListUserRewardsResponse@cs.challenge.mod'
     name: 'ModelListUserRewardsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's rewards.
     fields:
       'Data':
         type: 'List<ModelUserReward>'
         required: true
+        description: |-
+          Rewards on the current page.
       'Paging':
         type: 'ModelPagination'
         required: true
@@ -787,19 +1404,29 @@ symbols:
     id: 'ModelPagination@cs.challenge.mod'
     name: 'ModelPagination'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating through paged result sets.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          URL to the first page of results.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          URL to the last page of results.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          URL to the next page of results.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          URL to the previous page of results.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -807,14 +1434,40 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelPagination.cs'
 
+  'ModelPendingBreakResponse@cs.challenge.mod':
+    id: 'ModelPendingBreakResponse@cs.challenge.mod'
+    name: 'ModelPendingBreakResponse'
+    type: 'model'
+    fields:
+      'HoldUntil':
+        type: 'string'
+        required: true
+        description: |-
+          When the hold ends. Format: ISO 8601 (RFC 3339), in UTC.
+      'RecoverableCycles':
+        type: 'List<ModelRecoverableCycleResponse>'
+        required: true
+        description: |-
+          Missed cycles still to recover, oldest first.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelPendingBreakResponse.cs'
+
   'ModelPluginAsignmentAppConfig@cs.challenge.mod':
     id: 'ModelPluginAsignmentAppConfig@cs.challenge.mod'
     name: 'ModelPluginAsignmentAppConfig'
     type: 'model'
+    description: |-
+      Configuration for an AccelByte-hosted assignment plugin app.
     fields:
       'AppName':
         type: 'string'
         required: true
+        description: |-
+          Name of the hosted app implementing the assignment plugin.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -826,10 +1479,14 @@ symbols:
     id: 'ModelPluginAssignmentCustomConfig@cs.challenge.mod'
     name: 'ModelPluginAssignmentCustomConfig'
     type: 'model'
+    description: |-
+      Configuration for a custom gRPC-based assignment plugin.
     fields:
       'GrpcServerAddress':
         type: 'string'
         required: true
+        description: |-
+          gRPC server address for the custom assignment plugin.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -841,16 +1498,24 @@ symbols:
     id: 'ModelPluginAssignmentRequest@cs.challenge.mod'
     name: 'ModelPluginAssignmentRequest'
     type: 'model'
+    description: |-
+      Request to create or update the assignment plugin configuration for a namespace.
     fields:
       'ExtendType':
         type: 'string'
         required: true
+        description: |-
+          Plugin hosting type. Valid values: APP (AccelByte-hosted), CUSTOM (gRPC server).
       'AppName':
         type: 'string'
         required: false
+        description: |-
+          Name of the AccelByte-hosted app implementing the assignment plugin. Required when extendType is APP.
       'GrpcServerAddress':
         type: 'string'
         required: false
+        description: |-
+          gRPC server address for the custom assignment plugin. Required when extendType is CUSTOM.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -862,10 +1527,14 @@ symbols:
     id: 'ModelPluginAssignmentResponse@cs.challenge.mod'
     name: 'ModelPluginAssignmentResponse'
     type: 'model'
+    description: |-
+      Assignment plugin configuration for a namespace.
     fields:
       'ExtendType':
         type: 'string'
         required: true
+        description: |-
+          Plugin hosting type. Valid values: APP (AccelByte-hosted), CUSTOM (gRPC server).
       'AppConfig':
         type: 'ModelPluginAsignmentAppConfig'
         required: false
@@ -883,27 +1552,39 @@ symbols:
     id: 'ModelPredicate@cs.challenge.mod'
     name: 'ModelPredicate'
     type: 'model'
+    description: |-
+      A single measurable criterion within a goal group, tracking a specific player attribute.
     fields:
       'Matcher':
         type: 'string'
         required: true
+        description: |-
+          Comparison operator used to compare the predicate against the target value. Valid values: EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, GREATER_THAN_EQUAL.
       'ParameterName':
         type: 'string'
         required: true
+        description: |-
+          The specific parameter to track, such as a stat code, achievement code, platform ID, or item SKU depending on the parameterType.
       'ParameterType':
         type: 'string'
         required: true
+        description: |-
+          Player attribute to track. Valid values: STATISTIC, STATISTIC_CYCLE, ACHIEVEMENT, USERACCOUNT, ENTITLEMENT.
       'TargetValue':
         type: 'double'
         required: true
+        description: |-
+          Target value the tracked parameter must reach to pass this predicate.
       'Id':
         type: 'string'
         required: false
         description: |-
-          this is only required for updating existing predicates, it will be ignored when creating goals
+          Unique identifier for the predicate. Required when updating an existing predicate; ignored on creation.
       'StatCycleId':
         type: 'string'
         required: false
+        description: |-
+          Statistic cycle ID to track. Required when parameterType is STATISTIC_CYCLE.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -911,17 +1592,222 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelPredicate.cs'
 
+  'ModelPreviousRunResponse@cs.challenge.mod':
+    id: 'ModelPreviousRunResponse@cs.challenge.mod'
+    name: 'ModelPreviousRunResponse'
+    type: 'model'
+    fields:
+      'Run':
+        type: 'int'
+        required: true
+        description: |-
+          The previous run.
+      'States':
+        type: 'List<ModelTrackStateRange>'
+        required: true
+        description: |-
+          State of the steps of the run, as ranges.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelPreviousRunResponse.cs'
+
+  'ModelRecoverableCycleResponse@cs.challenge.mod':
+    id: 'ModelRecoverableCycleResponse@cs.challenge.mod'
+    name: 'ModelRecoverableCycleResponse'
+    type: 'model'
+    fields:
+      'Cost':
+        type: 'long'
+        required: true
+        description: |-
+          Cost of recovering it, in minor units of the recovery currency (0 is free).
+      'CycleStart':
+        type: 'string'
+        required: true
+        description: |-
+          Start of the missed cycle; the cycleStart of a recover request. Format: ISO 8601 (RFC 3339).
+      'State':
+        type: 'string'
+        required: true
+        description: |-
+          Valid values: MISSED, RECOVERING.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRecoverableCycleResponse.cs'
+
+  'ModelRecoverCycleResponse@cs.challenge.mod':
+    id: 'ModelRecoverCycleResponse@cs.challenge.mod'
+    name: 'ModelRecoverCycleResponse'
+    type: 'model'
+    fields:
+      'Rewards':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards of the recovered cycle that were granted at once.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRecoverCycleResponse.cs'
+
+  'ModelRecoveryConfig@cs.challenge.mod':
+    id: 'ModelRecoveryConfig@cs.challenge.mod'
+    name: 'ModelRecoveryConfig'
+    type: 'model'
+    fields:
+      'Enabled':
+        type: 'bool'
+        required: true
+        description: |-
+          Turn on recovery of missed cycles.
+      'CurrencyCode':
+        type: 'string'
+        required: false
+        description: |-
+          Currency of the costs. Required when a cost is above 0.
+      'CycleCosts':
+        type: 'List<ModelCycleCost>'
+        required: false
+        description: |-
+          Cost overrides of single cycles of the loop.
+      'DefaultCost':
+        type: 'long'
+        required: false
+        description: |-
+          Cost of every cycle without an override, in minor units (0 is free). Without it and without an override a cycle cannot be recovered.
+      'FreePerMonth':
+        type: 'int'
+        required: false
+        description: |-
+          Free recoveries a player can make per UTC month. Omit for unlimited.
+      'LookBack':
+        type: 'int'
+        required: false
+        description: |-
+          How many cycles back a player can recover: 1 is the last cycle only, N the last N cycles. Omit for the whole current loop.
+      'MaxPerDay':
+        type: 'int'
+        required: false
+        description: |-
+          Recoveries a player can make per UTC day. Omit for unlimited.
+      'PaidPerMonth':
+        type: 'int'
+        required: false
+        description: |-
+          Paid recoveries a player can make per UTC month. Omit for unlimited.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRecoveryConfig.cs'
+
+  'ModelRecoveryStatusResponse@cs.challenge.mod':
+    id: 'ModelRecoveryStatusResponse@cs.challenge.mod'
+    name: 'ModelRecoveryStatusResponse'
+    type: 'model'
+    fields:
+      'Enabled':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether recovery is on for the challenge.
+      'CurrencyCode':
+        type: 'string'
+        required: false
+        description: |-
+          Currency of the costs.
+      'FreeRemaining':
+        type: 'int'
+        required: false
+        description: |-
+          Free recoveries left this UTC month.
+      'PaidRemaining':
+        type: 'int'
+        required: false
+        description: |-
+          Paid recoveries left this UTC month.
+      'PerDayRemaining':
+        type: 'int'
+        required: false
+        description: |-
+          Recoveries left today (UTC).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRecoveryStatusResponse.cs'
+
+  'ModelRegrantRewardsReq@cs.challenge.mod':
+    id: 'ModelRegrantRewardsReq@cs.challenge.mod'
+    name: 'ModelRegrantRewardsReq'
+    type: 'model'
+    fields:
+      'ConfirmAmbiguous':
+        type: 'bool'
+        required: true
+        description: |-
+          Must be true to send a statistic grant of unknown outcome again; the update may then be applied twice.
+      'RewardIds':
+        type: 'List<string>'
+        required: true
+        description: |-
+          Rewards to grant again. Max 100 items.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRegrantRewardsReq.cs'
+
+  'ModelRegrantRewardsResponse@cs.challenge.mod':
+    id: 'ModelRegrantRewardsResponse@cs.challenge.mod'
+    name: 'ModelRegrantRewardsResponse'
+    type: 'model'
+    fields:
+      'Failed':
+        type: 'List<ModelFailedClaimReward>'
+        required: true
+        description: |-
+          Always empty on 200.
+      'Granted':
+        type: 'List<ModelUserReward>'
+        required: true
+        description: |-
+          Rewards granted by this call.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRegrantRewardsResponse.cs'
+
   'ModelRequirement@cs.challenge.mod':
     id: 'ModelRequirement@cs.challenge.mod'
     name: 'ModelRequirement'
     type: 'model'
+    description: |-
+      A group of predicates within a goal. The group's operator determines how predicates combine.
     fields:
       'Operator':
         type: 'string'
         required: true
+        description: |-
+          Logical operator applied to the predicates. Valid values: AND, OR.
       'Predicates':
         type: 'List<ModelPredicate>'
         required: true
+        description: |-
+          List of measurable requirements tracked for this group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -933,31 +1819,49 @@ symbols:
     id: 'ModelRequirementProgressionResponse@cs.challenge.mod'
     name: 'ModelRequirementProgressionResponse'
     type: 'model'
+    description: |-
+      A user's current progress toward passing a single predicate within a goal.
     fields:
       'CurrentValue':
         type: 'double'
         required: true
+        description: |-
+          Current value of the tracked parameter for this user.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for this progression record.
       'Matcher':
         type: 'string'
         required: true
+        description: |-
+          Comparison operator used to compare progress against the target value.
       'ParameterName':
         type: 'string'
         required: true
+        description: |-
+          The specific parameter this predicate tracks.
       'ParameterType':
         type: 'string'
         required: true
+        description: |-
+          Player attribute this predicate tracks.
       'TargetValue':
         type: 'double'
         required: true
+        description: |-
+          Target value the user must reach to pass this predicate.
       'CompletedAt':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Predicate completion timestamp. Format: ISO 8601 (RFC 3339).
       'StatCycleId':
         type: 'string'
         required: false
+        description: |-
+          Statistic cycle ID this predicate tracks. Applies when the parameter type is STATISTIC_CYCLE.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -969,22 +1873,24 @@ symbols:
     id: 'ModelResetConfig@cs.challenge.mod'
     name: 'ModelResetConfig'
     type: 'model'
+    description: |-
+      Configuration controlling when a challenge rotation resets.
     fields:
       'ResetDate':
         type: 'int'
         required: false
         description: |-
-          valid value are 1 to 31, default to 1 for MONTHLY rotation
+          Valid value are 1 to 31, default to 1 for MONTHLY rotation
       'ResetDay':
         type: 'int'
         required: false
         description: |-
-          valid value are 1 (Monday) to 7 (Sunday), default to 1 for WEEKLY rotation
+          Valid value are 1 (Monday) to 7 (Sunday), default to 1 for WEEKLY rotation
       'ResetTime':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          format hh:mm, must be in UTC timezone, default '00:00' for all rotation
+          Format hh:mm, must be in UTC timezone, default '00:00' for all rotation
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -992,23 +1898,151 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelResetConfig.cs'
 
+  'ModelResolveFailedGrantsReq@cs.challenge.mod':
+    id: 'ModelResolveFailedGrantsReq@cs.challenge.mod'
+    name: 'ModelResolveFailedGrantsReq'
+    type: 'model'
+    fields:
+      'Reason':
+        type: 'string'
+        required: true
+        description: |-
+          Why the rewards are not granted, for the audit log and the row. Required, at most 500 characters, no control characters.
+      'RewardIds':
+        type: 'List<string>'
+        required: true
+        description: |-
+          GRANT_FAILED rewards of the user to resolve without a grant. Max 100 items.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelResolveFailedGrantsReq.cs'
+
+  'ModelResolveFailedGrantsResponse@cs.challenge.mod':
+    id: 'ModelResolveFailedGrantsResponse@cs.challenge.mod'
+    name: 'ModelResolveFailedGrantsResponse'
+    type: 'model'
+    fields:
+      'NotResolved':
+        type: 'List<ModelResolveSkippedReward>'
+        required: true
+        description: |-
+          Rewards left as they are, each with a stable reason: NOT_FOUND, NOT_GRANT_FAILED, ALREADY_VOIDED, GRANT_IN_PROGRESS (a grant holds the row; try again later).
+      'Resolved':
+        type: 'List<string>'
+        required: true
+        description: |-
+          Rewards set to VOIDED by this call.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelResolveFailedGrantsResponse.cs'
+
+  'ModelResolveSkippedReward@cs.challenge.mod':
+    id: 'ModelResolveSkippedReward@cs.challenge.mod'
+    name: 'ModelResolveSkippedReward'
+    type: 'model'
+    fields:
+      'Id':
+        type: 'string'
+        required: true
+        description: |-
+          Unique identifier for the reward.
+      'Reason':
+        type: 'string'
+        required: true
+        description: |-
+          Stable reason code: NOT_FOUND, NOT_GRANT_FAILED, ALREADY_VOIDED, GRANT_IN_PROGRESS.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelResolveSkippedReward.cs'
+
+  'ModelRetentionSettingsResponse@cs.challenge.mod':
+    id: 'ModelRetentionSettingsResponse@cs.challenge.mod'
+    name: 'ModelRetentionSettingsResponse'
+    type: 'model'
+    fields:
+      'CleanupMode':
+        type: 'string'
+        required: true
+        description: |-
+          Effective cleanup mode. Valid values: off, report, delete.
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace.
+      'ReadFilter':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether rows past their retention date are hidden from reads.
+      'Source':
+        type: 'string'
+        required: true
+        description: |-
+          default when the namespace has no stored settings (the service default applies), stored when settings were saved.
+      'FirstDeleteAt':
+        type: 'DateTime'
+        required: false
+        description: |-
+          When the cleanup job first deleted rows in the namespace. Absent until then.
+      'UpdatedAt':
+        type: 'DateTime'
+        required: false
+        description: |-
+          When the stored settings were last changed. Absent for default settings.
+      'UpdatedBy':
+        type: 'string'
+        required: false
+        description: |-
+          User ID that last changed the stored settings. Absent for default settings.
+      'Warning':
+        type: 'string'
+        required: false
+        description: |-
+          Set when the request was applied with a caveat, for example readFilter kept on because rows were already deleted.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelRetentionSettingsResponse.cs'
+
   'ModelReward@cs.challenge.mod':
     id: 'ModelReward@cs.challenge.mod'
     name: 'ModelReward'
     type: 'model'
+    description: |-
+      A reward granted to a player upon goal completion.
     fields:
       'ItemId':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'ItemName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the reward item.
       'Qty':
         type: 'float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1020,28 +2054,44 @@ symbols:
     id: 'ModelSchedule@cs.challenge.mod'
     name: 'ModelSchedule'
     type: 'model'
+    description: |-
+      A rotation schedule period for a challenge, including the active goals and time window.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge this schedule belongs to.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Schedule creation timestamp. Format: ISO 8601 (RFC 3339).
       'EndTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          End of the schedule period. Format: ISO 8601 (RFC 3339).
       'Goals':
         type: 'List<ModelGoalOrder>'
         required: true
+        description: |-
+          Goals that are active during this schedule period.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the schedule belongs to.
       'StartTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Start of the schedule period. Format: ISO 8601 (RFC 3339).
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the schedule was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1053,13 +2103,19 @@ symbols:
     id: 'ModelScheduleByGoalResponse@cs.challenge.mod'
     name: 'ModelScheduleByGoalResponse'
     type: 'model'
+    description: |-
+      Time window for a goal's scheduled availability within a challenge rotation.
     fields:
       'EndTime':
         type: 'DateTime'
         required: true
+        description: |-
+          End of the goal's availability window. Format: ISO 8601 (RFC 3339).
       'StartTime':
         type: 'DateTime'
         required: true
+        description: |-
+          Start of the goal's availability window. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1071,22 +2127,84 @@ symbols:
     id: 'ModelScheduleResponse@cs.challenge.mod'
     name: 'ModelScheduleResponse'
     type: 'model'
+    description: |-
+      A challenge rotation period with its time window and active goals.
     fields:
       'EndTime':
         type: 'DateTime'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'Goals':
         type: 'List<ModelGoalInSchedulesResponse>'
         required: true
+        description: |-
+          Goals active during this rotation period.
       'StartTime':
         type: 'DateTime'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
       - 'using AccelByte.Sdk.Api.Challenge.Model;'
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelScheduleResponse.cs'
+
+  'ModelStreakRestartResponse@cs.challenge.mod':
+    id: 'ModelStreakRestartResponse@cs.challenge.mod'
+    name: 'ModelStreakRestartResponse'
+    type: 'model'
+    fields:
+      'LastStepCycle':
+        type: 'string'
+        required: true
+        description: |-
+          Start of the cycle of the latest step. Format: ISO 8601 (RFC 3339), in UTC.
+      'Run':
+        type: 'int'
+        required: true
+        description: |-
+          Run of the player after the restart.
+      'Step':
+        type: 'int'
+        required: true
+        description: |-
+          Steps done in the run (1: the held cycle is Day 1 of the new run).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelStreakRestartResponse.cs'
+
+  'ModelStreakState@cs.challenge.mod':
+    id: 'ModelStreakState@cs.challenge.mod'
+    name: 'ModelStreakState'
+    type: 'model'
+    fields:
+      'LastStepCycle':
+        type: 'string'
+        required: true
+        description: |-
+          Start of the cycle of the latest step, empty before the first. Format: RFC 3339, UTC.
+      'Run':
+        type: 'int'
+        required: true
+        description: |-
+          Run of the player.
+      'Step':
+        type: 'int'
+        required: true
+        description: |-
+          Steps done in the run (the streak).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelStreakState.cs'
 
   'ModelTemplateSlotResponse@cs.challenge.mod':
     id: 'ModelTemplateSlotResponse@cs.challenge.mod'
@@ -1106,50 +2224,205 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelTemplateSlotResponse.cs'
 
+  'ModelTrackResponse@cs.challenge.mod':
+    id: 'ModelTrackResponse@cs.challenge.mod'
+    name: 'ModelTrackResponse'
+    type: 'model'
+    fields:
+      'AdvancedThisCycle':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether the player already took a step in the current cycle.
+      'Model':
+        type: 'string'
+        required: true
+        description: |-
+          Challenge model. Valid values: cumulative, streak.
+      'NextStep':
+        type: 'int'
+        required: true
+        description: |-
+          The step the next active cycle gives, 0 when the run is complete.
+      'Run':
+        type: 'int'
+        required: true
+        description: |-
+          Run of the player, starting at 1. A new run starts after the last step when onTrackEnd is restart.
+      'RunComplete':
+        type: 'bool'
+        required: true
+        description: |-
+          Whether the run has no step left.
+      'States':
+        type: 'List<ModelTrackStateRange>'
+        required: true
+        description: |-
+          State of the steps of the run, as ranges.
+      'Step':
+        type: 'int'
+        required: true
+        description: |-
+          Steps done in the run.
+      'TotalSteps':
+        type: 'int'
+        required: true
+        description: |-
+          Steps of the track.
+      'PendingBreak':
+        type: 'ModelPendingBreakResponse'
+        required: false
+        description: |-
+          A streak break held until the missed cycles are recovered, the player restarts, or holdUntil passes.
+      'PreviousRun':
+        type: 'ModelPreviousRunResponse'
+        required: false
+        description: |-
+          The run before the current one, while one of its steps still has a reward to claim.
+      'Streak':
+        type: 'int'
+        required: false
+        description: |-
+          Consecutive cycles counted in the current streak; 0 once a cycle was missed (the next activity starts a new run).
+      'StreakAtRisk':
+        type: 'bool'
+        required: false
+        description: |-
+          Whether the streak resets if the current cycle ends without a step: the previous cycle counted and this one not yet.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelTrackResponse.cs'
+
+  'ModelTrackStateRange@cs.challenge.mod':
+    id: 'ModelTrackStateRange@cs.challenge.mod'
+    name: 'ModelTrackStateRange'
+    type: 'model'
+    fields:
+      'From':
+        type: 'int'
+        required: true
+        description: |-
+          First step of the range.
+      'State':
+        type: 'string'
+        required: true
+        description: |-
+          Valid values: CLAIMED, READY_TO_CLAIM, IN_PROGRESS, UPCOMING.
+      'To':
+        type: 'int'
+        required: true
+        description: |-
+          Last step of the range.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelTrackStateRange.cs'
+
   'ModelUpdateChallengeRequest@cs.challenge.mod':
     id: 'ModelUpdateChallengeRequest@cs.challenge.mod'
     name: 'ModelUpdateChallengeRequest'
     type: 'model'
+    description: |-
+      Configuration fields for updating an existing challenge.
     fields:
       'ActiveGoalsPerRotation':
         type: 'int'
         required: false
+        description: |-
+          Number of goals to activate per rotation. Used when the challenge uses the RANDOMIZED assignment rule.
       'AssignmentRule':
         type: 'string'
         required: false
+        description: |-
+          Rule controlling goal distribution among users. Valid values: FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM.
+      'AutoClaim':
+        type: 'bool'
+        required: false
+        description: |-
+          Grant the rewards of a completed goal without a claim call. Omitted keeps the current value. Turning it on records autoClaimEnabledAt; only goals completed from then on are auto-claimed.
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Optional text description of the challenge.
       'EndAfter':
         type: 'int'
         required: false
+        description: |-
+          Number of rotation periods after which the challenge retires.
       'EndDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
       'GoalsVisibility':
         type: 'string'
         required: false
+        description: |-
+          Controls which goals are visible to users. SHOWALL shows all goals; PERIODONLY shows only active goals in the current rotation.
+      'HoldWindow':
+        type: 'string'
+        required: false
+        description: |-
+          How long a recoverable streak break is held before it becomes a new run (streak with recovery only): endOfDay (default, the end of the UTC day of the return activity) or endOfCycle (the end of the return cycle). Cannot change once the challenge is live.
+      'Model':
+        type: 'string'
+        required: false
+        description: |-
+          How progress through the cycles is counted. fixedCalendar (default); cumulative (the Nth reward for the Nth active cycle) or streak (one step per cycle in a row; a missed cycle starts a new run). cumulative and streak always start on the player's first cycle. Cannot change once the challenge is live.
       'Name':
         type: 'string'
         required: false
+        description: |-
+          Display name of the challenge.
+      'OnTrackEnd':
+        type: 'string'
+        required: false
+        description: |-
+          What happens after the last step of a cumulative or streak track. stop (default) or restart. Cannot change once the challenge is live.
       'RandomizedPerRotation':
         type: 'bool'
         required: false
+        description: |-
+          Whether each goal is randomly assigned to a new period each rotation.
+      'Recovery':
+        type: 'ModelRecoveryConfig'
+        required: false
+        description: |-
+          Missed-cycle recovery config (startMode player only). A change of a live challenge applies from the next reset.
       'RepeatAfter':
         type: 'int'
         required: false
+        description: |-
+          Number of periods after which the challenge goals repeat.
       'ResetConfig':
         type: 'ModelResetConfig'
         required: false
       'Rotation':
         type: 'string'
         required: false
+        description: |-
+          Duration of each goal rotation period. Valid values: DAILY, WEEKLY, MONTHLY, NONE.
       'StartDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
+      'StartMode':
+        type: 'string'
+        required: false
+        description: |-
+          How a player's days are counted. calendar (default) or player. Cannot change once the challenge is live.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the challenge for filtering and categorisation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1161,13 +2434,19 @@ symbols:
     id: 'ModelUpdateChallengeScheduleRequest@cs.challenge.mod'
     name: 'ModelUpdateChallengeScheduleRequest'
     type: 'model'
+    description: |-
+      Request to update the schedule of a TIED challenge.
     fields:
       'Action':
         type: 'string'
         required: true
+        description: |-
+          Scheduled action to apply. Valid values: STOP (retires the challenge), `ACCELERATE` (advances the end time).
       'EndDate':
         type: 'DateTime'
         required: false
+        description: |-
+          New end timestamp for the challenge. Required when the action is `ACCELERATE`. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1179,28 +2458,42 @@ symbols:
     id: 'ModelUpdateGoalRequest@cs.challenge.mod'
     name: 'ModelUpdateGoalRequest'
     type: 'model'
+    description: |-
+      Configuration fields for updating an existing goal.
     fields:
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the goal.
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Optional text description of the goal.
       'IsActive':
         type: 'bool'
         required: false
+        description: |-
+          Whether the goal is active for player progression when assigned to a schedule period.
       'RequirementGroups':
         type: 'List<ModelRequirement>'
         required: false
+        description: |-
+          Updated groups of requirements players must meet to complete this goal.
       'Rewards':
         type: 'List<ModelReward>'
         required: false
+        description: |-
+          Updated rewards granted upon goal completion.
       'Schedule':
         type: 'ModelGoalScheduleRequest'
         required: false
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Labels attached to the goal for filtering and categorisation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1208,17 +2501,40 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelUpdateGoalRequest.cs'
 
+  'ModelUpdateRetentionSettingsRequest@cs.challenge.mod':
+    id: 'ModelUpdateRetentionSettingsRequest@cs.challenge.mod'
+    name: 'ModelUpdateRetentionSettingsRequest'
+    type: 'model'
+    fields:
+      'CleanupMode':
+        type: 'string'
+        required: true
+        description: |-
+          What the retention cleanup job does in the namespace. Valid values: off (skip), report (count only), delete (delete expired rows).
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Model/ModelUpdateRetentionSettingsRequest.cs'
+
   'ModelUserProgressionPeriodResponseMeta@cs.challenge.mod':
     id: 'ModelUserProgressionPeriodResponseMeta@cs.challenge.mod'
     name: 'ModelUserProgressionPeriodResponseMeta'
     type: 'model'
+    description: |-
+      Time window metadata for a user progression rotation period.
     fields:
       'EndTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'StartTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1230,16 +2546,35 @@ symbols:
     id: 'ModelUserProgressionResponse@cs.challenge.mod'
     name: 'ModelUserProgressionResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's goal progressions for a challenge.
     fields:
       'Data':
         type: 'List<ModelGoalProgressionResponse>'
         required: true
+        description: |-
+          Goal progressions on the current page.
       'Meta':
         type: 'ModelUserProgressionResponseMeta'
         required: true
       'Paging':
         type: 'ModelPagination'
         required: true
+      'Cycles':
+        type: 'List<ModelCycleStateResponse>'
+        required: false
+        description: |-
+          State of every cycle of the player's current loop (at most 366 entries).
+      'Recovery':
+        type: 'ModelRecoveryStatusResponse'
+        required: false
+        description: |-
+          What the player can recover now.
+      'Track':
+        type: 'ModelTrackResponse'
+        required: false
+        description: |-
+          The player's place on the track of a cumulative or streak challenge.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1251,30 +2586,42 @@ symbols:
     id: 'ModelUserProgressionResponseMeta@cs.challenge.mod'
     name: 'ModelUserProgressionResponseMeta'
     type: 'model'
+    description: |-
+      Challenge and user metadata included in a progression response.
     fields:
       'Code':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Challenge code
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Optional text description of the challenge.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the challenge.
       'Period':
         type: 'ModelUserProgressionPeriodResponseMeta'
         required: true
       'StartDate':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the challenge starts. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user.
       'EndDate':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the challenge ends. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1286,43 +2633,69 @@ symbols:
     id: 'ModelUserReward@cs.challenge.mod'
     name: 'ModelUserReward'
     type: 'model'
+    description: |-
+      A reward record for a user from completing a challenge goal.
     fields:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge the reward came from.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Reward record creation timestamp. Format: ISO 8601 (RFC 3339).
       'GoalCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the goal that granted this reward.
       'GoalProgressionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the goal progression record that generated this reward.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reward record.
       'ItemId':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the ecommerce item granted as the reward.
       'ItemName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the reward item.
       'Qty':
         type: 'float'
         required: true
+        description: |-
+          Quantity of the reward item granted.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current claim status of the reward. Valid values: CLAIMED, UNCLAIMED.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Reward item type. Valid values: STATISTIC, EXTENSION, ENTITLEMENT.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the reward record was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user who earned the reward.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1334,16 +2707,24 @@ symbols:
     id: 'ModelsPeriod@cs.challenge.mod'
     name: 'ModelsPeriod'
     type: 'model'
+    description: |-
+      A rotation period slot within a challenge schedule.
     fields:
       'EndTime':
         type: 'DateTime'
         required: true
+        description: |-
+          End of the rotation period. Format: ISO 8601 (RFC 3339).
       'Slot':
         type: 'int'
         required: true
+        description: |-
+          Slot index of this period within the challenge's rotation sequence.
       'StartTime':
         type: 'DateTime'
         required: true
+        description: |-
+          Start of the rotation period. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1355,22 +2736,34 @@ symbols:
     id: 'ResponseError@cs.challenge.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Generic error response returned by challenge service operations.
     fields:
       'Attributes':
         type: 'Dictionary<string, string>'
         required: true
+        description: |-
+          Key-value attributes providing context about the error.
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the error.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable message describing the error.
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Detailed error message providing further context.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Short name or code for the error type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1387,7 +2780,7 @@ symbols:
     name: 'AdminClaimUserRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims pending rewards for the specified user from completed challenge goals.
     arguments:
       'Body':
         type: 'ModelClaimUserRewardsReq'
@@ -1396,12 +2789,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'List<ModelUserReward>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1436,7 +2829,7 @@ symbols:
     name: 'AdminClaimUserRewardsByGoalCode'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims rewards for a single user from completed goals within a specific challenge.
     arguments:
       'Body':
         type: 'ModelClaimUserRewardsByGoalCodeRequest'
@@ -1444,14 +2837,18 @@ symbols:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'List<ModelUserReward>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1489,7 +2886,7 @@ symbols:
     name: 'AdminClaimUsersRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims rewards for a group of users from their completed challenge goals.
     arguments:
       'Body':
         type: 'List<ModelClaimUsersRewardsRequest>'
@@ -1498,7 +2895,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelClaimUsersRewardsResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1533,7 +2930,7 @@ symbols:
     name: 'AdminCreateAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [CREATE]
+      Creates an assignment plugin configuration for the namespace.
     arguments:
       'Body':
         type: 'ModelPluginAssignmentRequest'
@@ -1542,7 +2939,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1576,29 +2973,9 @@ symbols:
     name: 'AdminCreateChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [CREATE]
-      Challenge is a collection of goals that can be completed by players. Challenge can have rules that specify what and when goals will be available for players to be taken.
-      #### Request body:
-      - code: only lowercase letters, numbers, and the separator - are allowed; must start and end with letter
-      - name: name of the challenge
-      - description: text describing about the challenge (optional)
-      - startDate: timestamp of when the challenge is started
-      - endDate: timestamp of when the challenge is ended (optional)
-      - endAfter: describe number of period challenge will be retired after (optional). To configure challenge that never end, leave the endDate and endAfter field null/empty.
-      - repeatAfter: number of periods after which the challenge's goals repeat. Leave empty if you don't want to repeat the challenge.
-      - note: when repeatAfter is set, goals cannot include the 'schedule' field when created via POST .../goals. Use PUT .../goals/{code}/slots to assign each goal to a specific slot instead.
-      - rotation: describe how long goals in a challenge will be available for players to progress before rotated with another goals. (DAILY|WEEKLY|MONTHLY|NONE)
-      - activeGoalsPerRotation: number of goals per rotation (currently only applicable for RANDOMIZE assignment)
-      - assignmentRule: describe how the goals will be assigned and scheduled to users. (FIXED|RANDOMIZED|UNSCHEDULED|CUSTOM)
-      - goalsVisibility: describe whether users can see all goals under challenge, or only active goal in one rotation period only. (SHOWALL|PERIODONLY)
-      - resetConfig: describe when rotation reset will happen (optional).
-      - resetTime: Reset time must follow hours:minutes in 24 hours format (e.g. 01:30, 23:15) and in UTC timezone. Default to "00:00"
-      - resetDay: Reset Day follows the ISO-8601 standard, from 1 (Monday) to 7 (Sunday). Default to 1 in WEEKLY rotation.
-      - resetDate: Reset Date must be a number 1 - 31. Default to 1 in MONTHLY rotation.
-      - randomizedPerRotation:
-      - true: each goal will be randomly assigned to multiple periods
-      - false: a goal will only be assigned to one period
-      - tags: challenge's labels.
+      Creates a new challenge in the namespace. A challenge is a collection of goals that players can complete on a configurable schedule.
+
+      The code must use only lowercase letters, numbers, and hyphens, starting and ending with a letter. Rotation (DAILY, WEEKLY, MONTHLY, NONE) controls how often the active goal set changes. Assignment rule (FIXED, RANDOMIZED, UNSCHEDULED, CUSTOM) controls how the challenge distributes goals to users. To configure a challenge that never ends, omit both `endDate` and `endAfter`.
     arguments:
       'Body':
         type: 'ModelCreateChallengeRequest'
@@ -1607,7 +2984,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1640,42 +3017,7 @@ symbols:
     name: 'AdminCreateGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [CREATE]
-      Request body:
-      - code: unique within a challenge.
-      - name: name of the goal.
-      - description: text describing the goal (optional).
-      - schedule: a time range that indicated the availability of a goal within a timeframe. Used in FIXED assignment rule, this will be required in that case.
-      - requirementGroups: contains array of objects consisting of operator and predicates attribute. When requirements evaluation happened, each item's predicates will be evaluated first, by operating the predicates with given operator.
-      After all items evaluated, the results of the evaluation on each item then will be logically evaluated using OR operator.
-      - operator: logical operator used to validate the completion of a goal. a goal is considered complete once complete predicates operated with operator result in true.
-      - predicates: list of progression parameters to be tracked.
-      - parameterType: the type of parameter for challenge to be progressed with. the available options are:
-      - STATISTIC: progress by user statistic item value.
-      - STATISTIC_CYCLE: progress user statistic cycle item value. statCycleId must be included.
-      - ACHIEVEMENT: progress by user achievement.
-      - USERACCOUNT: progress by user account event.
-      - ENTITLEMENT: progress by user's item entitlement ownership. Supported item types are APP, CODE, INGAMEITEM, LOOTBOX, MEDIA, and OPTIONBOX.
-      - parameterName: the name of the parameter for challenge to be progressed with.
-      - STATISTIC: refers to stat code.
-      - STATISTIC_CYCLE: refers to stat code with statCycleId must be included.
-      - ACHIEVEMENT: refers to achievement code.
-      - USERACCOUNT: refers to a specific event related to user accounts. The current possible events include: userAccountCreated, gameUserAccountCreated, userAccountVerified, userAccountLinked, userAccountUpgraded, thirdPartyAccountCreated, userLoggedIn, userThirdPartyLoggedIn and fullAccount.
-      - For the **userAccountLinked** event, **parameterName** will utilize **platformId** rather than the event name. This will be validated against the list of active third-party accounts configuration within the namespace, such as *psn*, *steam*, or *device*.
-      - ENTITLEMENT: ecommerce store's item SKU.
-      - matcher: the comparison operator used to compare the current value of a parameter and targetValue to validate the completion of a predicate. Possible values are EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, and GREATER_THAN_EQUAL.
-      - targetValue: the target number to be reached by the parameter.
-      - statCycleId: specify the statCycleId used to track statistic value in a cycle with STATISTIC_CYCLE parameterType (optional).
-      - rewards: list of rewards that will be claimable once a goal is complete.
-      - tags: goal's labels.
-      - isActive: when goal is in a schedule, isActive determine whether goal is active to progress or not.
-      Goal describe set of requirements that need to be fulfilled by players in order to complete it and describe what is the rewards given to player when they complete the goal.
-      The requirement will have target value and a operator that will evaluate that against an observable playerâs attribute (e.g. statistic, entitlement). Goal belongs to a challenge.
-      Supported item type for ENTITLEMENT reward type: APP, BUNDLE, CODE, COINS, EXTENSION, INGAMEITEM, LOOTBOX, MEDIA, OPTIONBOX.
-      Number of goals per challenge is **limited to 100 goals**.
-
-      **Important**
-      Add a new goal in a TIED challenge may affect users' data, please do not do this unless it's necessary. Then new goal will take effect in the next evaluation
+      Creates a new goal within the specified challenge. Goals define a set of completion criteria players must meet to earn rewards. Each group contains predicates that track player progression by statistic, achievement, account event, or entitlement; groups within a goal use OR logic. A challenge supports up to 100 goals. Adding a goal to a TIED challenge may affect existing user progress.
     arguments:
       'Body':
         type: 'ModelCreateGoalRequest'
@@ -1684,12 +3026,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge to add the goal to.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1722,13 +3064,13 @@ symbols:
     name: 'AdminDeleteAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [DELETE]
+      Deletes the configured assignment plugin for the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1762,18 +3104,18 @@ symbols:
     name: 'AdminDeleteChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
+      Deletes the specified challenge and all its associated goals and schedules.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          the code of the challenge data to be deleted
+          Unique code identifying the challenge to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1806,26 +3148,23 @@ symbols:
     name: 'AdminDeleteGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
-
-      **Important**
-      Delete a goal in a TIED challenge may affect/delete users' data, please do not delete a TIED goal unless it's necessary. User data will be deleted in the next evaluation
+      Deletes the specified goal from the challenge. Deleting a goal from a TIED challenge may affect or delete existing user progress data, which takes effect at the next evaluation cycle.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Code':
         type: 'string'
         required: true
         description: |-
-          goal code
+          Goal code
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1858,21 +3197,20 @@ symbols:
     name: 'AdminDeleteTiedChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [DELETE]
-      - This endpoint will delete the combination of related data: CHALLENGES, GOALS, SCHEDULES, PLAYER PROGRESSIONS
+      Deletes a TIED challenge along with all related data, including goals, schedules, and player progressions.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          the code of the challenge data to be deleted
+          Unique code identifying the tied challenge to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'SafeDelete':
-        type: 'string'
+        type: 'bool'
         required: false
         description: |-
           Since the early goal progress data does not include the namespace, it may lead to accidental deletion. If you want to safely delete this data, please set it to true, and it will check whether have conflict data.
@@ -1913,8 +3251,7 @@ symbols:
     name: 'AdminEvaluateProgress'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
-      - Limited up to 10 users per request
+      Evaluates progressions for up to 10 users in the specified challenges. Recalculates goal completion status based on current user statistics and activity.
     arguments:
       'Body':
         type: 'ModelEvaluatePlayerProgressionRequest'
@@ -1923,9 +3260,9 @@ symbols:
         type: 'List<string>'
         required: false
         description: |-
-          challenge code to be evaluated, comma separated value
+          Challenge codes to assess, supplied as a comma-separated list.
       'IncludeOneTimeEvent':
-        type: 'string'
+        type: 'bool'
         required: false
         description: |-
           Include one-time events (e.g. user achievement unlocks, platform linking). Normally this flag should be disabled and is only used to recover from failed one-time event processing.
@@ -1933,7 +3270,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1967,34 +3304,87 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]'
 
+  'AdminFixStreak@cs.challenge.fun':
+    id: 'AdminFixStreak@cs.challenge.fun'
+    name: 'AdminFixStreak'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
+      Support tool for a streak challenge: sets the player's streak (step) in the current run and the cycle of its latest step, and clears a held break. With grantRewards the corrected steps complete and pay (a step paid before is never paid again). Refused with 409 while a recovery of the player is in flight. Every call is audit logged with the admin, the states and the reason.
+    arguments:
+      'Body':
+        type: 'ModelFixStreakReq'
+        required: true
+      'ChallengeCode':
+        type: 'string'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+      'UserId':
+        type: 'string'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelFixStreakResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/ChallengeProgression.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/ChallengeProgression/AdminFixStreak.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.ChallengeProgression.AdminFixStreakOp
+              .Build();
+
+          var response = sdk.Challenge.ChallengeProgression.AdminFixStreak(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'challenge'
+      - 'fix'
+      - 'progression'
+      - 'streak'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]'
+
   'AdminGetActiveChallenges@cs.challenge.fun':
     id: 'AdminGetActiveChallenges@cs.challenge.fun'
     name: 'AdminGetActiveChallenges'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-      The endpoint provides you an access to list of currently active challenges in which the player is participating
+      Lists the active challenges in which the specified user is currently participating. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2034,13 +3424,13 @@ symbols:
     name: 'AdminGetAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [READ]
+      Retrieves the assignment plugin configuration for the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2074,18 +3464,18 @@ symbols:
     name: 'AdminGetChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves the details of the specified challenge by its code.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          the code of the challenge data to get
+          The code of the challenge data to get
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2118,44 +3508,44 @@ symbols:
     name: 'AdminGetChallenges'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists available challenges in the namespace, optionally filtered by code keyword, status, or tags. Supports cursor-based pagination via the `paging` field.
     arguments:
       'Keyword':
         type: 'string'
         required: false
         description: |-
-          filter challenges by code with likes behavior
+          Filter challenges by code with likes behavior
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'Status':
         type: 'string'
         required: false
         description: |-
-          challenge status
+          Challenge status
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter challenges by tags, comma separated value
+          Filter challenges by tags, comma separated value
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2214,7 +3604,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGetSlotsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2249,23 +3639,23 @@ symbols:
     name: 'AdminGetGoal'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves the details of a specific goal within a challenge.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Code':
         type: 'string'
         required: true
         description: |-
-          goal code
+          Goal code
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2298,39 +3688,39 @@ symbols:
     name: 'AdminGetGoals'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the goals defined within the specified challenge. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter list by tags
+          Filter list by tags
     return_type: 'ModelGetGoalsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2371,18 +3761,18 @@ symbols:
     name: 'AdminGetItemReferences'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Retrieves challenges that reference a specific ecommerce item by its item ID.
     arguments:
       'ItemId':
         type: 'string'
         required: true
         description: |-
-          the id of the ecommerce item
+          The id of the ecommerce item
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelItemReferenceResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2416,28 +3806,28 @@ symbols:
     name: 'AdminGetPeriods'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the rotation periods for the specified challenge. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListPeriodsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2471,53 +3861,94 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]'
 
+  'AdminGetRetentionSettings@cs.challenge.fun':
+    id: 'AdminGetRetentionSettings@cs.challenge.fun'
+    name: 'AdminGetRetentionSettings'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [READ]
+      Returns the effective retention settings of the namespace. source is default when the namespace has no stored settings (the service default cleanup mode applies) and stored otherwise.
+    arguments:
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRetentionSettingsResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/Utilities.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/Utilities/AdminGetRetentionSettings.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.Utilities.AdminGetRetentionSettingsOp
+              .Build();
+
+          var response = sdk.Challenge.Utilities.AdminGetRetentionSettings(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'get'
+      - 'retention'
+      - 'settings'
+      - 'utilities'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [READ]'
+
   'AdminGetUserProgression@cs.challenge.fun':
     id: 'AdminGetUserProgression@cs.challenge.fun'
     name: 'AdminGetUserProgression'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists goal progressions for the specified user within a challenge. Supports filtering by goal code, date, and tags. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'DateTime':
         type: 'DateTime'
         required: false
         description: |-
-          specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
+          Specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
       'GoalCode':
         type: 'string'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2560,49 +3991,49 @@ symbols:
     name: 'AdminGetUserRewards'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists rewards earned by the specified user, optionally filtered by challenge, goal progression, or status. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: false
         description: |-
-          reward's challenge code
+          Reward's challenge code
       'GoalProgressionId':
         type: 'string'
         required: false
         description: |-
-          reward's goal progression id
+          Reward's goal progression id
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'Status':
         type: 'string'
         required: false
         description: |-
-          user reward status
+          User reward status
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'ModelListUserRewardsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2641,45 +4072,117 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]'
 
+  'AdminListFailedGrants@cs.challenge.fun':
+    id: 'AdminListFailedGrants@cs.challenge.fun'
+    name: 'AdminListFailedGrants'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists the GRANT_FAILED rows of the namespace, oldest update first. A statistic grant that was sent and whose outcome is unknown is flagged ambiguous.
+    arguments:
+      'Ambiguous':
+        type: 'bool'
+        required: false
+        description: |-
+          true: only ambiguous statistic grants, false: only the others
+      'ChallengeCode':
+        type: 'string'
+        required: false
+        description: |-
+          Only the rewards of this challenge
+      'Limit':
+        type: 'long'
+        required: false
+        description: |-
+          Number of results to return, 1 to 100 (a larger value returns 100); 0 is rejected
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+      'Offset':
+        type: 'long'
+        required: false
+        description: |-
+          Number of results to skip for pagination
+      'UserId':
+        type: 'string'
+        required: false
+        description: |-
+          Only the rewards of this user
+    return_type: 'ModelListFailedGrantsResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/PlayerReward.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/PlayerReward/AdminListFailedGrants.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.PlayerReward.AdminListFailedGrantsOp
+              .SetAmbiguous(...)
+              .SetChallengeCode(...)
+              .SetLimit(...)
+              .SetOffset(...)
+              .SetUserId(...)
+              .Build(
+                  namespace_,
+              );
+
+          var response = sdk.Challenge.PlayerReward.AdminListFailedGrants(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'failed'
+      - 'grants'
+      - 'list'
+      - 'player'
+      - 'reward'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]'
+
   'AdminListSchedules@cs.challenge.fun':
     id: 'AdminListSchedules@cs.challenge.fun'
     name: 'AdminListSchedules'
     type: 'function'
     description: |-
-      * Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given challenge for specific user. To query schedules prior to specific date time, use dateTime parameter.
+      Lists the schedules for a challenge, optionally filtered by user and by a date cutoff. Use the `dateTime` parameter to retrieve schedules before a given time. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'DateTime':
         type: 'DateTime'
         required: false
         description: |-
-          use RFC3339 format(2006-01-02T15:04:05Z).
+          Use RFC3339 format(2006-01-02T15:04:05Z).
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: false
         description: |-
-          userId, UUIDv4 format without hyphen, required when querying CUSTOM challenge schedule
+          AccelByte user ID
     return_type: 'ModelListSchedulesResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2716,40 +4219,38 @@ symbols:
     name: 'AdminListSchedulesByGoal'
     type: 'function'
     description: |-
-      * Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given goal in a challenge for specific user.
+      Lists the schedules for a specific goal within a challenge, optionally filtered by user. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Code':
         type: 'string'
         required: true
         description: |-
-          goal code
+          Goal code
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'UserId':
         type: 'string'
         required: false
         description: |-
-          userId, UUIDv4 format without hyphen, required when querying CUSTOM challenge schedule
+          AccelByte user ID
     return_type: 'ModelListScheduleByGoalResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2814,7 +4315,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2849,19 +4350,18 @@ symbols:
     name: 'AdminRandomizeChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      This is a utility endpoint to execute randomize goals schedule on challenge that the assignmentRule is RANDOMIZED and RandomizePerRotation assigned with true.
+      Executes a randomized goal schedule assignment for a challenge that uses the RANDOMIZED assignment rule with `randomizedPerRotation` set to true.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge to randomize.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelSchedule>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2889,12 +4389,112 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]'
 
+  'AdminRegrantUserRewards@cs.challenge.fun':
+    id: 'AdminRegrantUserRewards@cs.challenge.fun'
+    name: 'AdminRegrantUserRewards'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Takes the row lease of each reward and runs the claim path. A statistic grant of unknown outcome needs confirmAmbiguous=true. Audit logged.
+    arguments:
+      'Body':
+        type: 'ModelRegrantRewardsReq'
+        required: true
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+      'UserId':
+        type: 'string'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelRegrantRewardsResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/PlayerReward.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/PlayerReward/AdminRegrantUserRewards.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.PlayerReward.AdminRegrantUserRewardsOp
+              .Build();
+
+          var response = sdk.Challenge.PlayerReward.AdminRegrantUserRewards(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'player'
+      - 'regrant'
+      - 'reward'
+      - 'rewards'
+      - 'user'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
+  'AdminResolveFailedGrants@cs.challenge.fun':
+    id: 'AdminResolveFailedGrants@cs.challenge.fun'
+    name: 'AdminResolveFailedGrants'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Sets each GRANT_FAILED reward to VOIDED: it is no longer owed, claimed, retried by the grant worker or listed, and is kept by its retention date. Nothing is granted. A reward whose grant is in flight is left as it is (GRANT_IN_PROGRESS); while a claim of the user runs the call is 409 and changes nothing. A grant that was already in flight and succeeds afterwards turns the reward into CLAIMED. In the progress cycle states the cycle of a voided reward counts as claimed. VOIDED is a new value of the reward status. Audit logged with the reason.
+    arguments:
+      'Body':
+        type: 'ModelResolveFailedGrantsReq'
+        required: true
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+      'UserId':
+        type: 'string'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'ModelResolveFailedGrantsResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/PlayerReward.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/PlayerReward/AdminResolveFailedGrants.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.PlayerReward.AdminResolveFailedGrantsOp
+              .Build();
+
+          var response = sdk.Challenge.PlayerReward.AdminResolveFailedGrants(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'failed'
+      - 'grants'
+      - 'player'
+      - 'resolve'
+      - 'reward'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
   'AdminUpdateAssignmentPlugin@cs.challenge.fun':
     id: 'AdminUpdateAssignmentPlugin@cs.challenge.fun'
     name: 'AdminUpdateAssignmentPlugin'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:PLUGIN [UPDATE]
+      Updates the assignment plugin configuration for the namespace.
     arguments:
       'Body':
         type: 'ModelPluginAssignmentRequest'
@@ -2903,7 +4503,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelPluginAssignmentResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2937,26 +4537,7 @@ symbols:
     name: 'AdminUpdateChallenge'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      Request body:
-      - name: name of the challenge
-      - description: text describing about the challenge (optional)
-      - startDate: timestamp of when the challenge is started
-      - endDate: timestamp of when the challenge is ended (optional)
-      - endAfter: describe number of period challenge will be retired after (optional). To configure challenge that never end, leave the endDate and endAfter field null/empty.
-      - repeatAfter: describe number of period challenge's goals will be repeated after. Leave it empty if you don't want to repeat the challenge.
-      - rotation: describe how long goals in a challenge will be available for players to progress before rotated with another goals. (DAILY|WEEKLY|MONTHLY|NONE)
-      - activeGoalsPerRotation: number of goals per rotation (currently only applicable for RANDOMIZE assignment)
-      - assignmentRule: describe how the goals will be assigned and scheduled to users. (FIXED|RANDOMIZED|UNSCHEDULED|CUSTOM)
-      - goalsVisibility: describe whether users can see all goals under challenge, or only active goal in one rotation period only. (SHOWALL|PERIODONLY)
-      - resetConfig: describe when rotation reset will happen (optional).
-      - resetTime: Reset time must follow hours:minutes in 24 hours format (e.g. 01:30, 23:15) and in UTC timezone. Default to "00:00"
-      - resetDay: Reset Day follows the ISO-8601 standard, from 1 (Monday) to 7 (Sunday). Default to 1 in WEEKLY rotation.
-      - resetDate: Reset Date must be a number 1 - 31. Default to 1 in MONTHLY rotation.
-      - randomizedPerRotation:
-      - true: each goal will be randomly assigned to multiple periods
-      - false: a goal will only be assigned to one period
-      - tags: challenge's labels.
+      Updates the configuration of an existing challenge. Modifiable fields include name, description, schedule dates, rotation, assignment rule, goal visibility, reset configuration, and tags. The challenge code is immutable.
     arguments:
       'Body':
         type: 'ModelUpdateChallengeRequest'
@@ -2965,12 +4546,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the code of the challenge data to update
+          The code of the challenge data to update
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3003,39 +4584,7 @@ symbols:
     name: 'AdminUpdateGoals'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      ### Request body:
-      - name: name of the goal.
-      - description: text describing the goal (optional).
-      - schedule: a time range that indicated the availability of a goal within a timeframe. Used in FIXED assignment rule, this will be required in that case.
-      - requirementGroups: contains array of objects consisting of operator and predicates attribute. When requirements evaluation happened, each item's predicates will be evaluated first, by operating the predicates with given operator. After all items evaluated, the results of the evaluation on each item then will be logically evaluated using OR operator.
-      - operator: logical operator used to validate the completion of a goal. a goal is considered complete once complete predicates operated with operator result in true.
-      - predicates: list of progression parameters to be tracked.
-      - parameterType: the type of parameter for challenge to be progressed with. the available options are:
-      - STATISTIC: progress by user statistic item value.
-      - STATISTIC_CYCLE: progress user statistic cycle item value. statCycleId must be included.
-      - ACHIEVEMENT: progress by user achievement.
-      - USERACCOUNT: progress by user account event.
-      - ENTITLEMENT: progress by user's item entitlement ownership. Supported item types are APP, CODE, INGAMEITEM, LOOTBOX, MEDIA, and OPTIONBOX.
-      - parameterName: the name of the parameter for challenge to be progressed with.
-      - STATISTIC: refers to stat code.
-      - STATISTIC_CYCLE: refers to stat code with statCycleId must be included.
-      - ACHIEVEMENT: refers to achievement code.
-      - USERACCOUNT: one of the user account event. Current possible values are (userAccountCreated, gameUserAccountCreated, userAccountVerified, userAccountLinked, userAccountUpgraded,thirdPartyAccountCreated).
-      - ENTITLEMENT: ecommerce store's item SKU.
-      - matcher: the comparison operator used to compare the current value of a parameter and targetValue to validate the completion of a predicate. Possible values are EQUAL, LESS_THAN, GREATER_THAN, LESS_THAN_EQUAL, and GREATER_THAN_EQUAL.
-      - targetValue: the target number to be reached by the parameter.
-      - statCycleId: specify the statCycleId used to track statistic value in a cycle with STATISTIC_CYCLE parameterType (optional).
-      - rewards: list of rewards that will be claimable once a goal is complete.
-      - tags: goal's labels.
-      - isActive: when goal is in a schedule, isActive determine whether goal is active to progress or not (optional).
-      Goal describe set of requirements that need to be fulfilled by players in order to complete it and describe what is the rewards given to player when they complete the goal.
-      The requirement will have target value and a operator that will evaluate that against an observable playerâs attribute (e.g. statistic, entitlement). Goal belongs to a challenge.
-      Supported item type for ENTITLEMENT reward type: APP, BUNDLE, CODE, COINS, EXTENSION, INGAMEITEM, LOOTBOX, MEDIA, OPTIONBOX
-
-      **Important**
-      - Update a goal in a TIED challenge may affect users' data, please do not update a TIED goal unless it's necessary. The updated goal will take effect in the next evaluation.
-      - When updating an existing predicate, ensure to put the predicate id in the request, otherwise a new predicate will be created with a new id
+      Updates the configuration of an existing goal within a challenge. Modifiable fields include name, description, schedule, criteria groups, rewards, tags, and active status.
     arguments:
       'Body':
         type: 'ModelUpdateGoalRequest'
@@ -3044,17 +4593,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Code':
         type: 'string'
         required: true
         description: |-
-          goal code
+          Goal code
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelGoalResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3083,17 +4632,69 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]'
 
+  'AdminUpdateRetentionSettings@cs.challenge.fun':
+    id: 'AdminUpdateRetentionSettings@cs.challenge.fun'
+    name: 'AdminUpdateRetentionSettings'
+    type: 'function'
+    description: |-
+      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [UPDATE]
+      Sets cleanupMode (off, report or delete) of the namespace; readFilter follows the mode (off turns it off unless rows were already deleted, then it stays on and a warning is returned). Needs a user token and a valid RETENTION_RELEASE_DATE on the service.
+      The namespace must have at least one challenge unless allowNew=true. If the settings changed between the read and the write the call fails with 409: read them again and retry.
+      A change is effective on all pods within about 30 seconds; the cleanup job uses the setting from its next run.
+      #### Request body:
+      - cleanupMode: one of off, report, delete. No other field is accepted.
+    arguments:
+      'AllowNew':
+        type: 'bool'
+        required: false
+        description: |-
+          Allow creating settings for a namespace without any challenge
+      'Body':
+        type: 'ModelUpdateRetentionSettingsRequest'
+        required: true
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRetentionSettingsResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/Utilities.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/Utilities/AdminUpdateRetentionSettings.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.Utilities.AdminUpdateRetentionSettingsOp
+              .SetAllowNew(...)
+              .Build(
+                  body,
+                  namespace_,
+              );
+
+          var response = sdk.Challenge.Utilities.AdminUpdateRetentionSettings(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'retention'
+      - 'settings'
+      - 'update'
+      - 'utilities'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:CHALLENGE:RETENTION [UPDATE]'
+
   'AdminUpdateTiedChallengeSchedule@cs.challenge.fun':
     id: 'AdminUpdateTiedChallengeSchedule@cs.challenge.fun'
     name: 'AdminUpdateTiedChallengeSchedule'
     type: 'function'
     description: |-
-      - Required permission: ADMIN:NAMESPACE:{namespace}:CHALLENGE [UPDATE]
-      ### Request body:
-      - action: Update the challenge schedule. The available options are:
-      - STOP: Ends the challenge, changing its status to RETIRED. This option supports all types of challenges.
-      - ACCELERATE: Speeds up the challenge's end time. Note that this option does not apply to challenges with an 'endAfter' value.
-      - endDate: The timestamp specifying when the challenge should end (required if the action is ACCELERATE).
+      Updates the schedule for a TIED challenge. Supported actions are STOP (retires the challenge) and `ACCELERATE` (advances the end time; not applicable to challenges with `endAfter` set).
     arguments:
       'Body':
         type: 'ModelUpdateChallengeScheduleRequest'
@@ -3102,12 +4703,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the code of the challenge data to be updated
+          Unique code identifying the tied challenge to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3142,7 +4743,7 @@ symbols:
     name: 'PublicClaimUserRewards'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims pending rewards for the current user from completed challenge goals.
     arguments:
       'Body':
         type: 'ModelClaimUserRewardsReq'
@@ -3151,7 +4752,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelUserReward>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3186,7 +4787,7 @@ symbols:
     name: 'PublicClaimUserRewardsByGoalCode'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      Claims the current user's rewards from completed goals within a specific challenge.
     arguments:
       'Body':
         type: 'ModelClaimUserRewardsByGoalCodeRequest'
@@ -3194,11 +4795,13 @@ symbols:
       'ChallengeCode':
         type: 'string'
         required: true
+        description: |-
+          Unique code identifying the challenge.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'List<ModelUserReward>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3236,15 +4839,15 @@ symbols:
     name: 'PublicEvaluateMyProgress'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [UPDATE]
+      Evaluates the current user's progressions for the specified challenges.
     arguments:
       'ChallengeCode':
         type: 'List<string>'
         required: false
         description: |-
-          challenge code to be evaluated, comma separated value
+          Challenge codes to assess, supplied as a comma-separated list.
       'IncludeOneTimeEvent':
-        type: 'string'
+        type: 'bool'
         required: false
         description: |-
           Include one-time events (e.g. user achievement unlocks, platform linking). Normally this flag should be disabled and is only used to recover from failed one-time event processing.
@@ -3252,7 +4855,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3291,44 +4894,44 @@ symbols:
     name: 'PublicGetChallenges'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists challenges available in the namespace. Supports filtering by code keyword, status, and tags. Supports offset/limit pagination.
     arguments:
       'Keyword':
         type: 'string'
         required: false
         description: |-
-          filter challenges by code with likes behavior
+          Filter challenges by code with likes behavior
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'Status':
         type: 'string'
         required: false
         description: |-
-          challenge status
+          Challenge status
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter challenges by tags, comma separated value
+          Filter challenges by tags, comma separated value
     return_type: 'ModelListChallengeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3370,43 +4973,43 @@ symbols:
     name: 'PublicGetPastUserProgression'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists the current user's goal progressions from a previous rotation of the challenge. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'GoalCode':
         type: 'string'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'Index':
         type: 'long'
         required: true
         description: |-
-          rotation index. Treat rotation as an array sorted by the start time of a rotation in descending manner. positive integer. 0 indicates current or latest active rotation. increment the value to refer to specific past rotation.
+          Rotation index. Treat rotation as an array sorted by the start time of a rotation in descending manner. positive integer. 0 indicates current or latest active rotation. increment the value to refer to specific past rotation.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3449,39 +5052,39 @@ symbols:
     name: 'PublicGetScheduledGoals'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
+      Lists the goals defined within the specified challenge. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           				default value: updatedAt:desc.
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter list by tags
+          Filter list by tags
     return_type: 'ModelGetGoalsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3523,43 +5126,43 @@ symbols:
     name: 'PublicGetUserProgression'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:PROGRESSION [READ]
+      Lists the current user's goal progressions within a challenge. Supports filtering by goal code, date, and tags. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'DateTime':
         type: 'DateTime'
         required: false
         description: |-
-          specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
+          Specific schedule date time. use RFC3339 format(2006-01-02T15:04:05Z).
       'GoalCode':
         type: 'string'
         required: false
         description: |-
-          goal code
+          Unique code of the goal to filter progressions by.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Tags':
         type: 'List<string>'
         required: false
         description: |-
-          filter goals by tags, comma separated value
+          Filter goals by tags, comma separated value
     return_type: 'ModelUserProgressionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3601,44 +5204,44 @@ symbols:
     name: 'PublicGetUserRewards'
     type: 'function'
     description: |-
-      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [READ]
+      Lists rewards earned by the current user, optionally filtered by challenge, goal progression, or status. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: false
         description: |-
-          reward's challenge code
+          Reward's challenge code
       'GoalProgressionId':
         type: 'string'
         required: false
         description: |-
-          reward's goal progression id
+          Reward's goal progression id
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          sort list by attributes.
+          Sort list by attributes.
           			default value: updatedAt:desc.
       'Status':
         type: 'string'
         required: false
         description: |-
-          user reward status
+          User reward status
     return_type: 'ModelListUserRewardsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3681,35 +5284,33 @@ symbols:
     name: 'PublicListSchedules'
     type: 'function'
     description: |-
-      * Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given challenge for specific user. To query schedules prior to specific date time, use dateTime parameter.
+      Lists the schedules for a challenge for the current user. Use the `dateTime` parameter to retrieve schedules before a given time. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'DateTime':
         type: 'DateTime'
         required: false
         description: |-
-          use RFC3339 format(2006-01-02T15:04:05Z).
+          Use RFC3339 format(2006-01-02T15:04:05Z).
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListSchedulesResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3745,35 +5346,33 @@ symbols:
     name: 'PublicListSchedulesByGoal'
     type: 'function'
     description: |-
-      * Required permission: NAMESPACE:{namespace}:CHALLENGE [READ]
-
-      List schedules of given goal in a challenge for specific user.
+      Lists the schedules for a specific goal within a challenge for the current user. Supports offset/limit pagination.
     arguments:
       'ChallengeCode':
         type: 'string'
         required: true
         description: |-
-          challenge code
+          Unique code identifying the challenge.
       'Code':
         type: 'string'
         required: true
         description: |-
-          goal code
+          Goal code
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit the amount of data retrieved
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'ModelListScheduleByGoalResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3805,4 +5404,101 @@ symbols:
       - 'list'
       - 'public'
       - 'schedules'
+
+  'PublicRecoverCycle@cs.challenge.fun':
+    id: 'PublicRecoverCycle@cs.challenge.fun'
+    name: 'PublicRecoverCycle'
+    type: 'function'
+    description: |-
+      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      The cost is read from the challenge config; the request has no body. Every reason a cycle cannot be recovered returns the same 422.
+    arguments:
+      'ChallengeCode':
+        type: 'string'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'CycleStart':
+        type: 'string'
+        required: true
+        description: |-
+          Start of the missed cycle (RFC 3339, UTC), as listed in the cycles of the progress response.
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelRecoverCycleResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/PlayerReward.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/PlayerReward/PublicRecoverCycle.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.PlayerReward.PublicRecoverCycleOp
+              .Build();
+
+          var response = sdk.Challenge.PlayerReward.PublicRecoverCycle(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'cycle'
+      - 'player'
+      - 'public'
+      - 'recover'
+      - 'reward'
+    permissions:
+      - 'NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
+
+  'PublicRestartStreak@cs.challenge.fun':
+    id: 'PublicRestartStreak@cs.challenge.fun'
+    name: 'PublicRestartStreak'
+    type: 'function'
+    description: |-
+      - Required permission: NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]
+      The request has no body. A streak break that can still be recovered is held; this ends the hold as a new run whose Day 1 is the held cycle (recoveries already applied keep their rewards). Without a hold it returns 422.
+    arguments:
+      'ChallengeCode':
+        type: 'string'
+        required: true
+        description: |-
+          Unique code identifying the challenge.
+      'Namespace':
+        type: 'string'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'ModelStreakRestartResponse'
+    imports:
+      - 'using AccelByte.Sdk.Core;'
+      - 'using AccelByte.Sdk.Api.Challenge.Model;'
+      - 'using AccelByte.Sdk.Api.Challenge.Operation;'
+      - 'using AccelByte.Sdk.Api.Challenge.Wrapper;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Wrapper/PlayerReward.cs'
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Challenge/Operation/PlayerReward/PublicRestartStreak.cs'
+    example: |-
+      try
+      {
+          var operation = sdk.Challenge.PlayerReward.PublicRestartStreakOp
+              .Build();
+
+          var response = sdk.Challenge.PlayerReward.PublicRestartStreak(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'player'
+      - 'public'
+      - 'restart'
+      - 'reward'
+      - 'streak'
+    permissions:
+      - 'NAMESPACE:{namespace}:CHALLENGE:REWARD [UPDATE]'
   # endregion functions

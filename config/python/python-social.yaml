@@ -5,17 +5,19 @@ symbols:
     id: 'ADTOObjectForResettingUserStatItems@py.social.mod'
     name: 'ADTOObjectForResettingUserStatItems'
     type: 'model'
+    description: |-
+      Request body for resetting a stat item to its configured default value.
     fields:
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to reset.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          additional data to be published in event payload
+          Metadata to include with the stat item reset event.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -28,22 +30,24 @@ symbols:
     id: 'ADTOObjectForUserStatItemValue@py.social.mod'
     name: 'ADTOObjectForUserStatItemValue'
     type: 'model'
+    description: |-
+      Stat item value for a user, including the profile ID, stat code, and current value.
     fields:
       'profile_id':
         type: 'str'
         required: false
         description: |-
-          profile id
+          Unique identifier for the user profile.
       'stat_code':
         type: 'str'
         required: false
         description: |-
-          stat code
+          The stat code identifying the stat item.
       'value':
         type: 'float'
         required: false
         description: |-
-          current value
+          The current numeric value of the stat item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -56,13 +60,19 @@ symbols:
     id: 'Attribute@py.social.mod'
     name: 'Attribute'
     type: 'model'
+    description: |-
+      A name-value attribute used to annotate or extend an entity.
     fields:
       'name':
         type: 'str'
         required: false
+        description: |-
+          The attribute name.
       'value':
         type: 'str'
         required: false
+        description: |-
+          The attribute value.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -75,10 +85,14 @@ symbols:
     id: 'BulkCycleStatsAdd@py.social.mod'
     name: 'BulkCycleStatsAdd'
     type: 'model'
+    description: |-
+      Request body for adding stats to a stat cycle in bulk.
     fields:
       'stat_codes':
         type: 'List[str]'
         required: true
+        description: |-
+          List of stat codes to add to the cycle.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -91,19 +105,29 @@ symbols:
     id: 'BulkStatCycleOperationResult@py.social.mod'
     name: 'BulkStatCycleOperationResult'
     type: 'model'
+    description: |-
+      Result of a single stat cycle operation within a bulk request.
     fields:
       'cycle_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the stat cycle.
       'details':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Error or diagnostic details when the operation fails.
       'stat_code':
         type: 'str'
         required: false
+        description: |-
+          The stat code associated with this operation.
       'success':
         type: 'bool'
         required: false
+        description: |-
+          Whether the operation completed successfully.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -116,10 +140,14 @@ symbols:
     id: 'BulkStatCycleRequest@py.social.mod'
     name: 'BulkStatCycleRequest'
     type: 'model'
+    description: |-
+      Request body for retrieving stat cycles in bulk.
     fields:
       'cycle_ids':
         type: 'List[str]'
         required: true
+        description: |-
+          List of unique stat cycle IDs to retrieve.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -132,10 +160,14 @@ symbols:
     id: 'BulkStatCycleResult@py.social.mod'
     name: 'BulkStatCycleResult'
     type: 'model'
+    description: |-
+      Response containing the list of stat cycles returned by a bulk retrieval.
     fields:
       'data':
         type: 'List[StatCycleInfo]'
         required: true
+        description: |-
+          List of stat cycle details returned by the bulk operation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -148,10 +180,14 @@ symbols:
     id: 'BulkStatItemCreate@py.social.mod'
     name: 'BulkStatItemCreate'
     type: 'model'
+    description: |-
+      Request body for creating a stat item.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code for the stat item to create.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -164,13 +200,19 @@ symbols:
     id: 'BulkStatItemInc@py.social.mod'
     name: 'BulkStatItemInc'
     type: 'model'
+    description: |-
+      Request body for incrementing a stat item value.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code identifying the stat item to increment.
       'inc':
         type: 'float'
         required: false
+        description: |-
+          The amount to increment the stat item value by.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -183,10 +225,14 @@ symbols:
     id: 'BulkStatItemReset@py.social.mod'
     name: 'BulkStatItemReset'
     type: 'model'
+    description: |-
+      Request body for resetting a stat item to its default value.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code identifying the stat item to reset.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -199,24 +245,34 @@ symbols:
     id: 'BulkStatItemUpdate@py.social.mod'
     name: 'BulkStatItemUpdate'
     type: 'model'
+    description: |-
+      Request body for updating a stat item value using a specified update strategy.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code identifying the stat item to update.
       'update_strategy':
         type: 'Union[str, UpdateStrategyEnum]'
         required: true
+        description: |-
+          The update strategy to apply. Valid values: `INCREMENT`, `MAX`, `MIN`, `OVERRIDE`.
       'value':
         type: 'float'
         required: true
+        description: |-
+          The value to apply using the specified update strategy.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          Additional data to be published in event payload
+          Metadata to include with the stat item update event.
       'request_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for this update request, used for idempotency.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -229,22 +285,34 @@ symbols:
     id: 'BulkStatOperationResult@py.social.mod'
     name: 'BulkStatOperationResult'
     type: 'model'
+    description: |-
+      Result of a single stat item operation within a bulk request.
     fields:
       'details':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Error or diagnostic details when the operation fails.
       'request_id':
         type: 'str'
         required: false
+        description: |-
+          The request ID from the original update request.
       'stat_code':
         type: 'str'
         required: false
+        description: |-
+          The stat code associated with this operation.
       'success':
         type: 'bool'
         required: false
+        description: |-
+          Whether the operation completed successfully.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID associated with this operation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -257,10 +325,14 @@ symbols:
     id: 'BulkUserStatItemByStatCodes@py.social.mod'
     name: 'BulkUserStatItemByStatCodes'
     type: 'model'
+    description: |-
+      Request body for retrieving stat items for a user by stat code.
     fields:
       'stat_codes':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat codes to retrieve stat items for.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -273,16 +345,24 @@ symbols:
     id: 'BulkUserStatItemInc@py.social.mod'
     name: 'BulkUserStatItemInc'
     type: 'model'
+    description: |-
+      Request body for incrementing a stat item value for a specific user.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code associated with this operation.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID associated with this operation.
       'inc':
         type: 'float'
         required: false
+        description: |-
+          Amount to increment the stat item value by.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -295,13 +375,19 @@ symbols:
     id: 'BulkUserStatItemReset@py.social.mod'
     name: 'BulkUserStatItemReset'
     type: 'model'
+    description: |-
+      Request body for resetting a stat item value for a specific user.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code associated with this operation.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID associated with this operation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -314,32 +400,44 @@ symbols:
     id: 'BulkUserStatItemUpdate@py.social.mod'
     name: 'BulkUserStatItemUpdate'
     type: 'model'
+    description: |-
+      Request body for updating a stat item value for a specific user.
     fields:
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code associated with this operation.
       'update_strategy':
         type: 'Union[str, UpdateStrategyEnum]'
         required: true
+        description: |-
+          The update strategy to apply. Valid values: `INCREMENT`, `MAX`, `MIN`, `OVERRIDE`.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID associated with this operation.
       'value':
         type: 'float'
         required: true
+        description: |-
+          The new value to apply according to the chosen update strategy.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          Additional data to be published in event payload
+          Metadata to include with the update event.
       'additional_key':
         type: 'str'
         required: false
         description: |-
-          Additional key to identify multi level user's statitems, e.g. character's statitems
+          Secondary key to distinguish stat items sharing the same stat code, for example a character identifier.
       'request_id':
         type: 'str'
         required: false
+        description: |-
+          Client-supplied idempotency key for this update request.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -352,16 +450,24 @@ symbols:
     id: 'CycleOverride@py.social.mod'
     name: 'CycleOverride'
     type: 'model'
+    description: |-
+      Stat value override bounds for a specific stat cycle.
     fields:
       'cycle_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the stat cycle these bounds apply to.
       'maximum':
         type: 'float'
         required: false
+        description: |-
+          Upper bound for the stat value in this cycle.
       'minimum':
         type: 'float'
         required: false
+        description: |-
+          Lower bound for the stat value in this cycle.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -374,16 +480,24 @@ symbols:
     id: 'CycleOverrideRequest@py.social.mod'
     name: 'CycleOverrideRequest'
     type: 'model'
+    description: |-
+      Request body for overriding stat value bounds on a specific stat cycle.
     fields:
       'cycle_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the stat cycle to apply the override to.
       'maximum':
         type: 'float'
         required: false
+        description: |-
+          Upper bound for the stat value in this cycle.
       'minimum':
         type: 'float'
         required: false
+        description: |-
+          Lower bound for the stat value in this cycle.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -396,27 +510,29 @@ symbols:
     id: 'ErrorEntity@py.social.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Standard error returned when a request fails.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable description of what went wrong.
       'dev_stack_trace':
         type: 'str'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'message_variables':
         type: 'Dict[str, str]'
         required: false
         description: |-
-          message variables
+          Key-value pairs used to populate placeholders in the error message template.
       'required_permission':
         type: 'Permission'
         required: false
@@ -432,22 +548,34 @@ symbols:
     id: 'FieldValidationError@py.social.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation error details for a single request field.
     fields:
       'error_code':
         type: 'str'
         required: false
+        description: |-
+          Numeric code for the validation failure category.
       'error_field':
         type: 'str'
         required: false
+        description: |-
+          Name of the request field that failed validation.
       'error_message':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the validation failure.
       'error_value':
         type: 'str'
         required: false
+        description: |-
+          The value that failed validation.
       'message_variables':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Key-value pairs used to populate placeholders in the error message template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -460,28 +588,44 @@ symbols:
     id: 'GameProfileHeader@py.social.mod'
     name: 'GameProfileHeader'
     type: 'model'
+    description: |-
+      Summary header for a game profile, containing identity and display metadata.
     fields:
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the profile avatar image.
       'label':
         type: 'str'
         required: false
+        description: |-
+          Display label shown alongside the profile.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the profile belongs to.
       'profile_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the game profile.
       'profile_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the game profile.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this profile for filtering or categorization.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID associated with this operation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -494,40 +638,64 @@ symbols:
     id: 'GameProfileInfo@py.social.mod'
     name: 'GameProfileInfo'
     type: 'model'
+    description: |-
+      Full game profile including achievements, attributes, inventories, and statistics.
     fields:
       'achievements':
         type: 'List[str]'
         required: false
+        description: |-
+          List of achievements associated with this profile.
       'attributes':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Custom key-value attributes attached to this profile.
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the profile avatar image.
       'inventories':
         type: 'List[str]'
         required: false
+        description: |-
+          List of inventory items associated with this profile.
       'label':
         type: 'str'
         required: false
+        description: |-
+          Display label shown alongside the profile.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the profile belongs to.
       'profile_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the game profile.
       'profile_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the game profile.
       'statistics':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat items associated with this profile.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this profile for filtering or categorization.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID associated with this operation.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -540,19 +708,29 @@ symbols:
     id: 'GameProfilePublicInfo@py.social.mod'
     name: 'GameProfilePublicInfo'
     type: 'model'
+    description: |-
+      Publicly visible fields of a game profile.
     fields:
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the profile avatar image.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the profile belongs to.
       'profile_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the game profile.
       'profile_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the game profile.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -565,31 +743,49 @@ symbols:
     id: 'GameProfileRequest@py.social.mod'
     name: 'GameProfileRequest'
     type: 'model'
+    description: |-
+      Request body for creating or updating a game profile.
     fields:
       'achievements':
         type: 'List[str]'
         required: false
+        description: |-
+          List of achievements to associate with this profile.
       'attributes':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Custom key-value attributes to attach to this profile.
       'avatar_url':
         type: 'str'
         required: false
+        description: |-
+          URL of the profile avatar image.
       'inventories':
         type: 'List[str]'
         required: false
+        description: |-
+          List of inventory items to associate with this profile.
       'label':
         type: 'str'
         required: false
+        description: |-
+          Display label shown alongside the profile.
       'profile_name':
         type: 'str'
         required: false
+        description: |-
+          Display name of the game profile.
       'statistics':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat items to associate with this profile.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags to associate with this profile for filtering or categorization.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -602,31 +798,49 @@ symbols:
     id: 'GlobalStatItemInfo@py.social.mod'
     name: 'GlobalStatItemInfo'
     type: 'model'
+    description: |-
+      Aggregated stat item value across all users in a namespace.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the system created the global stat item. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the global stat item belongs to.
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code this global item aggregates.
       'stat_name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable name of the stat.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the global stat item was last updated. Format: ISO 8601 (RFC 3339).
       'value':
         type: 'float'
         required: true
+        description: |-
+          The aggregated stat value across all users.
       'global_aggregation_method':
         type: 'Union[str, GlobalAggregationMethodEnum]'
         required: false
+        description: |-
+          How individual user values combine into the global total.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -639,10 +853,14 @@ symbols:
     id: 'GlobalStatItemPagingSlicedResult@py.social.mod'
     name: 'GlobalStatItemPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of global stat items.
     fields:
       'data':
         type: 'List[GlobalStatItemInfo]'
         required: true
+        description: |-
+          List of global stat items on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -658,16 +876,24 @@ symbols:
     id: 'NamespaceSlotConfigInfo@py.social.mod'
     name: 'NamespaceSlotConfigInfo'
     type: 'model'
+    description: |-
+      Slot storage configuration for a namespace, including size and count limits.
     fields:
       'max_slot_size':
         type: 'int'
         required: false
+        description: |-
+          Upper size limit in bytes for a single slot.
       'max_slots':
         type: 'int'
         required: false
+        description: |-
+          Upper limit on the number of slots per user in this namespace.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace these slot configuration limits apply to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -680,13 +906,19 @@ symbols:
     id: 'Paging@py.social.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'next_':
         type: 'str'
         required: false
+        description: |-
+          Cursor for the next page of results.
       'previous':
         type: 'str'
         required: false
+        description: |-
+          Cursor for the previous page of results.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -699,13 +931,19 @@ symbols:
     id: 'Permission@py.social.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      IAM permission granting access to a resource with a specific action bitmask.
     fields:
       'action':
         type: 'int'
         required: false
+        description: |-
+          Bitmask encoding the allowed actions (1=Create, 2=Read, 4=Update, 8=Delete).
       'resource':
         type: 'str'
         required: false
+        description: |-
+          Resource string identifying the protected resource.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -718,13 +956,19 @@ symbols:
     id: 'SlotConfigUpdate@py.social.mod'
     name: 'SlotConfigUpdate'
     type: 'model'
+    description: |-
+      Request body for updating slot storage configuration limits.
     fields:
       'max_slot_size':
         type: 'int'
         required: false
+        description: |-
+          Upper size limit in bytes for a single slot.
       'max_slots':
         type: 'int'
         required: false
+        description: |-
+          Upper limit on the number of slots per user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -737,51 +981,79 @@ symbols:
     id: 'SlotInfo@py.social.mod'
     name: 'SlotInfo'
     type: 'model'
+    description: |-
+      Stored file slot belonging to a user, including file metadata and access timestamps.
     fields:
       'checksum':
         type: 'str'
         required: false
         description: |-
-          base64 encoded md5
+          Base64 encoded md5
       'custom_attribute':
         type: 'str'
         required: false
+        description: |-
+          Caller-supplied custom attribute string stored alongside the slot.
       'date_accessed':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the slot was last accessed. Format: ISO 8601 (RFC 3339).
       'date_created':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the system created the slot. Format: ISO 8601 (RFC 3339).
       'date_modified':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the slot content was last modified. Format: ISO 8601 (RFC 3339).
       'label':
         type: 'str'
         required: false
+        description: |-
+          User-defined label for the slot.
       'mime_type':
         type: 'str'
         required: false
+        description: |-
+          MIME format for the stored file content.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the slot belongs to.
       'original_name':
         type: 'str'
         required: false
+        description: |-
+          Original filename as supplied by the uploader.
       'size':
         type: 'int'
         required: false
+        description: |-
+          Size of the stored file in bytes.
       'slot_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for this slot.
       'stored_name':
         type: 'str'
         required: false
+        description: |-
+          Internal filename used to store the content.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this slot for filtering or categorization.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID who owns this slot.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -794,16 +1066,24 @@ symbols:
     id: 'SlotMetadataUpdate@py.social.mod'
     name: 'SlotMetadataUpdate'
     type: 'model'
+    description: |-
+      Request body for updating the metadata of an existing slot.
     fields:
       'custom_attribute':
         type: 'str'
         required: false
+        description: |-
+          Caller-supplied custom attribute string to store alongside the slot.
       'label':
         type: 'str'
         required: false
+        description: |-
+          User-defined label for the slot.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags to associate with this slot for filtering or categorization.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -816,35 +1096,49 @@ symbols:
     id: 'StatCreate@py.social.mod'
     name: 'StatCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new stat definition.
     fields:
       'default_value':
         type: 'float'
         required: true
+        description: |-
+          Initial value assigned to a user's stat item when first created.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable display name of the stat.
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: true
+        description: |-
+          Who can update this stat. Valid values: `CLIENT`, `SERVER`.
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          Unique code identifying this stat definition.
       'cap_cycle_override':
         type: 'bool'
         required: false
         description: |-
-          The field used to define cap behavior of stat cycle min/max override.
-          If set to false, all stat cycle and stat item will continue as is if one stat cycle is capped on its min/max.
-          If set to true, all stat cycle and stat item cannot continue if one of stat cycle is capped on its min/max
+          Whether reaching a stat cycle's min/max cap blocks further updates. When true, all updates halt if any cycle hits its cap. Defaults to false.
       'cycle_ids':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat cycle IDs this stat participates in.
       'cycle_overrides':
         type: 'List[CycleOverrideRequest]'
         required: false
+        description: |-
+          Per-cycle overrides for the stat's value bounds.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat.
       'global_aggregation_method':
         type: 'Union[str, GlobalAggregationMethodEnum]'
         required: false
@@ -853,28 +1147,38 @@ symbols:
       'ignore_additional_data_on_value_rejected':
         type: 'bool'
         required: false
+        description: |-
+          Whether to discard the extra data when the server rejects a stat update due to the value being out of bounds.
       'increment_only':
         type: 'bool'
         required: false
+        description: |-
+          Whether the stat value can only increase, never decrease.
       'is_public':
         type: 'bool'
         required: false
+        description: |-
+          Whether this stat is visible to other users.
       'maximum':
         type: 'float'
         required: false
         description: |-
-          default value is 1.7976931348623157e+308
+          Default value is 1.7976931348623157e+308
       'minimum':
         type: 'float'
         required: false
         description: |-
-          default value is 0.0
+          Default value is 0.0
       'set_as_global':
         type: 'bool'
         required: false
+        description: |-
+          Whether to maintain an aggregated global stat item across all users.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
       'visibility':
         type: 'Union[str, VisibilityEnum]'
         required: false
@@ -892,56 +1196,64 @@ symbols:
     id: 'StatCycleCreate@py.social.mod'
     name: 'StatCycleCreate'
     type: 'model'
+    description: |-
+      Request body for creating a new stat cycle with reset schedule configuration.
     fields:
       'cycle_type':
         type: 'Union[str, CycleTypeEnum]'
         required: true
         description: |-
-          Cycle Type
+          Frequency at which the cycle resets. Valid values: `DAILY`, `WEEKLY`, `MONTHLY`, `ANNUALLY`, `SEASONAL`.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Display name of the stat cycle.
       'reset_time':
         type: 'str'
         required: true
+        description: |-
+          Time of day at which the cycle resets. Format: ISO 8601 (RFC 3339).
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat cycle.
       'end':
         type: 'str'
         required: false
         description: |-
-          end date time
+          End date time
       'id_':
         type: 'str'
         required: false
         description: |-
-          cycle id
+          Cycle id
       'reset_date':
         type: 'int'
         required: false
         description: |-
-          reset date
+          Day of the month on which the cycle resets (1–31). Applicable for monthly and annual cycles.
       'reset_day':
         type: 'int'
         required: false
         description: |-
-          reset day of week
+          Reset day of week
       'reset_month':
         type: 'int'
         required: false
         description: |-
-          reset month
+          Month of the year on which the cycle resets (1–12). Applicable for annual cycles.
       'season_period':
         type: 'int'
         required: false
         description: |-
-          season period
+          Duration of the season in days. Applicable for seasonal cycles.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -954,58 +1266,94 @@ symbols:
     id: 'StatCycleInfo@py.social.mod'
     name: 'StatCycleInfo'
     type: 'model'
+    description: |-
+      Stat cycle definition including schedule configuration and current status.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the system created the stat cycle. Format: ISO 8601 (RFC 3339).
       'current_version':
         type: 'int'
         required: true
+        description: |-
+          Monotonically increasing version number incremented on each reset.
       'cycle_type':
         type: 'Union[str, CycleTypeEnum]'
         required: true
+        description: |-
+          Frequency at which the cycle resets. Valid values: `DAILY`, `WEEKLY`, `MONTHLY`, `ANNUALLY`, `SEASONAL`.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the stat cycle.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Display name of the stat cycle.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the stat cycle belongs to.
       'reset_time':
         type: 'str'
         required: true
+        description: |-
+          Time of day at which the cycle resets. Format: ISO 8601 (RFC 3339).
       'start':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the cycle starts. Format: ISO 8601 (RFC 3339).
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
+        description: |-
+          Current lifecycle state of the cycle. Valid values: `INIT`, `ACTIVE`, `STOPPED`.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the stat cycle was last updated. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat cycle.
       'end':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the cycle ends. Format: ISO 8601 (RFC 3339).
       'next_reset':
         type: 'str'
         required: false
+        description: |-
+          Timestamp of the next scheduled reset. Format: ISO 8601 (RFC 3339).
       'reset_date':
         type: 'int'
         required: false
+        description: |-
+          Day of the month on which the cycle resets (1–31). Applicable for monthly and annual cycles.
       'reset_day':
         type: 'int'
         required: false
+        description: |-
+          Day of the week on which the cycle resets (0=Sunday, 6=Saturday). Applicable for weekly cycles.
       'reset_month':
         type: 'int'
         required: false
+        description: |-
+          Month of the year on which the cycle resets (1–12). Applicable for annual cycles.
       'season_period':
         type: 'int'
         required: false
+        description: |-
+          Duration of the season in days. Applicable for seasonal cycles.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1018,10 +1366,14 @@ symbols:
     id: 'StatCyclePagingSlicedResult@py.social.mod'
     name: 'StatCyclePagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of stat cycles.
     fields:
       'data':
         type: 'List[StatCycleInfo]'
         required: true
+        description: |-
+          List of stat cycles on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -1037,51 +1389,59 @@ symbols:
     id: 'StatCycleUpdate@py.social.mod'
     name: 'StatCycleUpdate'
     type: 'model'
+    description: |-
+      Request body for updating an existing stat cycle's schedule configuration.
     fields:
       'cycle_type':
         type: 'Union[str, CycleTypeEnum]'
         required: true
         description: |-
-          Cycle Type
+          Frequency at which the cycle resets. Valid values: `DAILY`, `WEEKLY`, `MONTHLY`, `ANNUALLY`, `SEASONAL`.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Display name of the stat cycle.
       'reset_time':
         type: 'str'
         required: true
+        description: |-
+          Time of day at which the cycle resets. Format: ISO 8601 (RFC 3339).
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat cycle.
       'end':
         type: 'str'
         required: false
         description: |-
-          end date time
+          End date time
       'reset_date':
         type: 'int'
         required: false
         description: |-
-          reset date
+          Day of the month on which the cycle resets (1–31). Applicable for monthly and annual cycles.
       'reset_day':
         type: 'int'
         required: false
         description: |-
-          reset day of week
+          Reset day of week
       'reset_month':
         type: 'int'
         required: false
         description: |-
-          reset month
+          Month of the year on which the cycle resets (1–12). Applicable for annual cycles.
       'season_period':
         type: 'int'
         required: false
         description: |-
-          season period
+          Duration of the season in days. Applicable for seasonal cycles.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1094,19 +1454,29 @@ symbols:
     id: 'StatImportInfo@py.social.mod'
     name: 'StatImportInfo'
     type: 'model'
+    description: |-
+      Result of a stat configuration import, categorized by outcome.
     fields:
       'failed_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Stat configurations that failed to import.
       'ignored_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Stat configurations the import skipped because they already exist.
       'new_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Stat configurations created as new entries during the import.
       'replaced_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Stat configurations that replaced existing entries.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1119,70 +1489,114 @@ symbols:
     id: 'StatInfo@py.social.mod'
     name: 'StatInfo'
     type: 'model'
+    description: |-
+      Stat definition including value bounds, visibility, update rules, and cycle associations.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the system created the stat. Format: ISO 8601 (RFC 3339).
       'default_value':
         type: 'float'
         required: true
+        description: |-
+          Initial value assigned to a user's stat item when first created.
       'ignore_additional_data_on_value_rejected':
         type: 'bool'
         required: true
+        description: |-
+          Whether to discard the extra data when the server rejects a stat update due to the value being out of bounds.
       'increment_only':
         type: 'bool'
         required: true
+        description: |-
+          Whether the stat value can only increase, never decrease.
       'is_public':
         type: 'bool'
         required: true
+        description: |-
+          Whether this stat is visible to other users.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable display name of the stat.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the stat belongs to.
       'set_as_global':
         type: 'bool'
         required: true
+        description: |-
+          Whether to maintain an aggregated global stat item across all users.
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: true
+        description: |-
+          Who can update this stat. Valid values: `CLIENT`, `SERVER`.
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          Unique code identifying this stat definition.
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
+        description: |-
+          Current lifecycle state of the stat. Valid values: `INIT`, `TIED`.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the stat was last updated. Format: ISO 8601 (RFC 3339).
       'cap_cycle_override':
         type: 'bool'
         required: false
+        description: |-
+          Whether reaching a stat cycle's min/max cap blocks further updates. When true, all updates halt if any cycle hits its cap.
       'cycle_ids':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat cycle IDs this stat participates in.
       'cycle_overrides':
         type: 'List[CycleOverride]'
         required: false
+        description: |-
+          Per-cycle overrides for the stat's value bounds.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat.
       'global_aggregation_method':
         type: 'Union[str, GlobalAggregationMethodEnum]'
         required: false
+        description: |-
+          How individual user values combine into the global total. Valid values: `LAST`, `MAX`, `MIN`, `TOTAL`.
       'maximum':
         type: 'float'
         required: false
+        description: |-
+          Upper bound for the stat value.
       'minimum':
         type: 'float'
         required: false
+        description: |-
+          Lower bound for the stat value.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
       'visibility':
         type: 'Union[str, VisibilityEnum]'
         required: false
+        description: |-
+          Controls who can see this stat. Valid values: `SHOWALL`, `SERVERONLY`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1195,10 +1609,14 @@ symbols:
     id: 'StatItemInc@py.social.mod'
     name: 'StatItemInc'
     type: 'model'
+    description: |-
+      Request body for incrementing a single stat item value.
     fields:
       'inc':
         type: 'float'
         required: false
+        description: |-
+          Amount to increment the stat item value by.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1211,10 +1629,14 @@ symbols:
     id: 'StatItemIncResult@py.social.mod'
     name: 'StatItemIncResult'
     type: 'model'
+    description: |-
+      Result of a stat item increment operation.
     fields:
       'current_value':
         type: 'float'
         required: true
+        description: |-
+          The stat item's value after applying the increment.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1227,18 +1649,24 @@ symbols:
     id: 'StatItemUpdate@py.social.mod'
     name: 'StatItemUpdate'
     type: 'model'
+    description: |-
+      Request body for updating a stat item value using a specified strategy.
     fields:
       'update_strategy':
         type: 'Union[str, UpdateStrategyEnum]'
         required: true
+        description: |-
+          The update strategy to apply. Valid values: `INCREMENT`, `MAX`, `MIN`, `OVERRIDE`.
       'value':
         type: 'float'
         required: true
+        description: |-
+          The new value to apply according to the chosen update strategy.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          Additional data to be published in event payload
+          Metadata to include with the update event.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1251,27 +1679,29 @@ symbols:
     id: 'StatItemValue@py.social.mod'
     name: 'StatItemValue'
     type: 'model'
+    description: |-
+      Current snapshot of a user's stat item value.
     fields:
       'created_at':
         type: 'str'
         required: false
         description: |-
-          created at
+          Timestamp when the system created the stat item. Format: ISO 8601 (RFC 3339).
       'updated_at':
         type: 'str'
         required: false
         description: |-
-          updated at
+          Timestamp when the stat item was last updated. Format: ISO 8601 (RFC 3339).
       'user_id':
         type: 'str'
         required: false
         description: |-
-          user id
+          AccelByte user ID who owns this stat item.
       'value':
         type: 'float'
         required: false
         description: |-
-          current value
+          The user's current stat item value.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1284,10 +1714,14 @@ symbols:
     id: 'StatItemValuePagingSlicedResult@py.social.mod'
     name: 'StatItemValuePagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of stat item values.
     fields:
       'data':
         type: 'List[StatItemValue]'
         required: true
+        description: |-
+          List of stat item values on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -1303,10 +1737,14 @@ symbols:
     id: 'StatPagingSlicedResult@py.social.mod'
     name: 'StatPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of stat definitions.
     fields:
       'data':
         type: 'List[StatInfo]'
         required: true
+        description: |-
+          List of stat definitions on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -1322,12 +1760,14 @@ symbols:
     id: 'StatResetInfo@py.social.mod'
     name: 'StatResetInfo'
     type: 'model'
+    description: |-
+      Request body for resetting a stat item, with optional metadata to include in the reset event.
     fields:
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          Additional data to be published in event payload
+          Metadata to include with the reset event.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1340,59 +1780,89 @@ symbols:
     id: 'StatUpdate@py.social.mod'
     name: 'StatUpdate'
     type: 'model'
+    description: |-
+      Request body for updating an existing stat definition.
     fields:
       'cap_cycle_override':
         type: 'bool'
         required: false
         description: |-
-          The field used to define cap behavior of stat cycle min/max override.
-          If set to false, all stat cycle and stat item will continue as is if one stat cycle is capped on its min/max.
-          If set to true, all stat cycle and stat item cannot continue if one of stat cycle is capped on its min/max
+          Whether reaching a stat cycle's min/max cap blocks further updates. When true, all updates halt if any cycle hits its cap.
       'cycle_ids':
         type: 'List[str]'
         required: false
+        description: |-
+          List of stat cycle IDs this stat participates in.
       'cycle_overrides':
         type: 'List[CycleOverrideRequest]'
         required: false
+        description: |-
+          Per-cycle overrides for the stat's value bounds.
       'default_value':
         type: 'float'
         required: false
+        description: |-
+          Initial value assigned to a user's stat item when first created.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the stat.
       'global_aggregation_method':
         type: 'Union[str, GlobalAggregationMethodEnum]'
         required: false
+        description: |-
+          How individual user values combine into the global total. Valid values: `LAST`, `MAX`, `MIN`, `TOTAL`.
       'ignore_additional_data_on_value_rejected':
         type: 'bool'
         required: false
+        description: |-
+          Whether to discard the extra data when the server rejects a stat update due to the value being out of bounds.
       'increment_only':
         type: 'bool'
         required: false
+        description: |-
+          Whether the stat value can only increase, never decrease.
       'is_public':
         type: 'bool'
         required: false
+        description: |-
+          Whether this stat is visible to other users.
       'maximum':
         type: 'float'
         required: false
+        description: |-
+          Upper bound for the stat value.
       'minimum':
         type: 'float'
         required: false
+        description: |-
+          Lower bound for the stat value.
       'name':
         type: 'str'
         required: false
+        description: |-
+          Human-readable display name of the stat.
       'set_as_global':
         type: 'bool'
         required: false
+        description: |-
+          Whether to maintain an aggregated global stat item across all users.
       'set_by':
         type: 'Union[str, SetByEnum]'
         required: false
+        description: |-
+          Who can update this stat. Valid values: `CLIENT`, `SERVER`.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
       'visibility':
         type: 'Union[str, VisibilityEnum]'
         required: false
+        description: |-
+          Controls who can see this stat. Valid values: `SHOWALL`, `SERVERONLY`.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1405,13 +1875,19 @@ symbols:
     id: 'UserGameProfiles@py.social.mod'
     name: 'UserGameProfiles'
     type: 'model'
+    description: |-
+      Collection of game profiles belonging to a single user.
     fields:
       'game_profiles':
         type: 'List[GameProfilePublicInfo]'
         required: false
+        description: |-
+          List of game profile headers for this user.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID who owns these game profiles.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1424,19 +1900,29 @@ symbols:
     id: 'UserSlotConfigInfo@py.social.mod'
     name: 'UserSlotConfigInfo'
     type: 'model'
+    description: |-
+      Slot storage configuration limits for a specific user in a namespace.
     fields:
       'max_slot_size':
         type: 'int'
         required: false
+        description: |-
+          Upper size limit in bytes for a single slot.
       'max_slots':
         type: 'int'
         required: false
+        description: |-
+          Upper limit on the number of slots for this user.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace these slot configuration limits apply to.
       'user_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID these limits apply to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1449,43 +1935,69 @@ symbols:
     id: 'UserStatCycleItemInfo@py.social.mod'
     name: 'UserStatCycleItemInfo'
     type: 'model'
+    description: |-
+      A user's stat item value within a specific stat cycle, including cycle metadata.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the system created the stat cycle item. Format: ISO 8601 (RFC 3339).
       'cycle_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the stat cycle this item belongs to.
       'cycle_name':
         type: 'str'
         required: true
+        description: |-
+          Display name of the stat cycle.
       'cycle_version':
         type: 'int'
         required: true
+        description: |-
+          Stat cycle version in effect at item creation.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the stat cycle item belongs to.
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code this cycle item tracks.
       'stat_name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable name of the stat.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the stat cycle item was last updated. Format: ISO 8601 (RFC 3339).
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID who owns this stat cycle item.
       'value':
         type: 'float'
         required: true
+        description: |-
+          The user's accumulated stat value for this cycle.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom metadata attached to this stat item.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1498,10 +2010,14 @@ symbols:
     id: 'UserStatCycleItemPagingSlicedResult@py.social.mod'
     name: 'UserStatCycleItemPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of user stat cycle items.
     fields:
       'data':
         type: 'List[UserStatCycleItemInfo]'
         required: true
+        description: |-
+          List of user stat cycle items on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -1517,34 +2033,54 @@ symbols:
     id: 'UserStatItemInfo@py.social.mod'
     name: 'UserStatItemInfo'
     type: 'model'
+    description: |-
+      A user's stat item, including the current value and associated metadata.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the system created the stat item. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the stat item belongs to.
       'stat_code':
         type: 'str'
         required: true
+        description: |-
+          The stat code this item tracks.
       'stat_name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable name of the stat.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the stat item was last updated. Format: ISO 8601 (RFC 3339).
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID who owns this stat item.
       'value':
         type: 'float'
         required: true
+        description: |-
+          The user's current stat item value.
       'additional_data':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Custom metadata attached to this stat item.
       'tags':
         type: 'List[str]'
         required: false
+        description: |-
+          Tags associated with this stat for filtering or categorization.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1557,10 +2093,14 @@ symbols:
     id: 'UserStatItemPagingSlicedResult@py.social.mod'
     name: 'UserStatItemPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated list of user stat items.
     fields:
       'data':
         type: 'List[UserStatItemInfo]'
         required: true
+        description: |-
+          List of user stat items on this page.
       'paging':
         type: 'Paging'
         required: false
@@ -1576,20 +2116,24 @@ symbols:
     id: 'ValidationErrorEntity@py.social.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error returned when request validation fails, listing all field-level errors.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable summary of what validation failed.
       'errors':
         type: 'List[FieldValidationError]'
         required: false
+        description: |-
+          List of individual field validation errors.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.social.models as social_models'
@@ -1607,40 +2151,33 @@ symbols:
     name: 'admin_list_users_stat_items'
     type: 'function'
     description: |-
-      Admin list all statItems of user
-      NOTE: Legacy endpoint , please use POST /v2/admin/namespaces/{namespace}/users/{userId}/statitems/value/bulk/getOrDefault
-
-        * If stat code does not exist, will ignore this stat code.
-        * If stat item does not exist, will return default value
-
-      Other detail info:
-        *  Returns : stat items
+      Lists all stat item values for the specified user. Deprecated â use the POST getOrDefault operation instead. Unrecognised stat codes are silently ignored. Stat items not yet initialized return their default value.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item queries.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1669,7 +2206,7 @@ symbols:
     name: 'bulk_add_stats'
     type: 'function'
     description: |-
-      Bulk add stat cycle to stats.
+      Adds a stat cycle to stats in bulk.
     arguments:
       'body':
         type: 'BulkCycleStatsAdd'
@@ -1678,12 +2215,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatCycleOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1711,10 +2248,7 @@ symbols:
     name: 'bulk_create_user_stat_items'
     type: 'function'
     description: |-
-      Bulk create user's statItems.
-      Other detail info:
-
-        *  Returns : bulk created result
+      Creates stat items for a user in bulk.
     arguments:
       'body':
         type: 'List[BulkStatItemCreate]'
@@ -1723,12 +2257,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1756,25 +2290,23 @@ symbols:
     name: 'bulk_fetch_or_default_stat_items'
     type: 'function'
     description: |-
-      Bulk fetch multiple user's stat item values for a given namespace and statCode.
-      NOTE: If stat item does not exist, will return default value. Other detail info:
-      + *Returns*: list of user's stat item values
+      Retrieves stat item values for users by stat code. Returns the default value for any user who does not have a stat item for the specified stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code to retrieve values for.
       'user_ids':
         type: 'List[str]'
         required: true
         description: |-
-          user ids
+          The list of user IDs to retrieve stat item values for.
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1804,30 +2336,28 @@ symbols:
     name: 'bulk_fetch_or_default_stat_items_1'
     type: 'function'
     description: |-
-      Bulk fetch multiple user's stat item values for a given namespace and statCode.
-      NOTE: If stat item does not exist, will return default value. Other detail info:
-      + *Returns*: list of user's stat item values
+      Retrieves stat item values for users in a namespace, filtered by a stat code. Returns the default value for users who have not yet initialised the stat item.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item queries.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          Identifies the stat item to retrieve values for.
       'user_ids':
         type: 'List[str]'
         required: true
         description: |-
-          user ids
+          List of user IDs whose stat item values to retrieve.
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1858,25 +2388,23 @@ symbols:
     name: 'bulk_fetch_stat_items'
     type: 'function'
     description: |-
-      Bulk fetch multiple user's statitem value for a given namespace and statCode.
-      Other detail info:
-      + *Returns*: list of user's statItem
+      Retrieves stat item values for users by stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code to filter results by.
       'user_ids':
         type: 'str'
         required: true
         description: |-
-          comma separated user Ids
+          Comma separated user Ids
     return_type: 'Tuple[Union[None, List[UserStatItemInfo]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1904,25 +2432,23 @@ symbols:
     name: 'bulk_fetch_stat_items_1'
     type: 'function'
     description: |-
-      Public bulk fetch multiple user's statitem value for a given namespace and statCode.
-      Other detail info:
-      + *Returns*: list of user's statItem
+      Retrieves stat item values for users in a namespace, filtered by a stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          Stat code identifying the stat items to retrieve.
       'user_ids':
         type: 'str'
         required: true
         description: |-
-          comma separated user Ids
+          Comma separated user Ids
     return_type: 'Tuple[Union[None, List[UserStatItemInfo]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1951,18 +2477,13 @@ symbols:
     name: 'bulk_get_or_default_by_user_id'
     type: 'function'
     description: |-
-      Bulk get user's statitems value for given namespace and user by multiple stat codes.
-      Will return default value if player doesn't have the stat.
-      Other detail info:
-      + *Required permission*: resource="ADMIN:NAMESPACE:{namespace}:USER:{userId}:STATITEM", action=2 (READ)
-      + *Max stat codes*: 20
-      + *Returns*: list of user's stat item values
+      Retrieves stat item values for a user by stat code. Returns the default value for stats that the user has not yet initialised. Accepts up to 20 stat codes per request.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item queries.
       'body':
         type: 'BulkUserStatItemByStatCodes'
         required: true
@@ -1970,12 +2491,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2005,9 +2526,7 @@ symbols:
     name: 'bulk_get_stat_cycle'
     type: 'function'
     description: |-
-      Bulk get stat cycle.
-      Other detail info:
-          *  Returns : list of stat cycles
+      Retrieves stat cycles by their IDs.
     arguments:
       'body':
         type: 'BulkStatCycleRequest'
@@ -2016,7 +2535,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, BulkStatCycleResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2043,9 +2562,7 @@ symbols:
     name: 'bulk_get_stat_cycle_1'
     type: 'function'
     description: |-
-      Bulk get stat cycle.
-      Other detail info:
-          *  Returns : list of stat cycles
+      Retrieves stat cycles by their IDs.
     arguments:
       'body':
         type: 'BulkStatCycleRequest'
@@ -2054,7 +2571,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, BulkStatCycleResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2082,9 +2599,7 @@ symbols:
     name: 'bulk_inc_user_stat_item'
     type: 'function'
     description: |-
-      Bulk update multiple user's statitems value.
-      Other detail info:
-          *  Returns : bulk updated result
+      Replaces stat item values for users in bulk.
     arguments:
       'body':
         type: 'List[BulkUserStatItemInc]'
@@ -2093,7 +2608,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2121,9 +2636,7 @@ symbols:
     name: 'bulk_inc_user_stat_item_1'
     type: 'function'
     description: |-
-      Bulk update user's statitems value.
-      Other detail info:
-          *  Returns : bulk updated result
+      Replaces a user's stat item values in bulk.
     arguments:
       'body':
         type: 'List[BulkStatItemInc]'
@@ -2132,12 +2645,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2166,7 +2679,7 @@ symbols:
     name: 'bulk_inc_user_stat_item_value'
     type: 'function'
     description: |-
-      Bulk update multiple user's statitems value.
+      Updates stat item values for users in bulk.
     arguments:
       'body':
         type: 'List[BulkUserStatItemInc]'
@@ -2175,7 +2688,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2204,9 +2717,7 @@ symbols:
     name: 'bulk_inc_user_stat_item_value_1'
     type: 'function'
     description: |-
-      Bulk update user's statitems value.
-      Other detail info:
-          *  Returns : bulk updated result
+      Updates a user's stat item values in bulk.
     arguments:
       'body':
         type: 'List[BulkStatItemInc]'
@@ -2215,12 +2726,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2250,9 +2761,7 @@ symbols:
     name: 'bulk_inc_user_stat_item_value_2'
     type: 'function'
     description: |-
-      Public bulk update user's statitems value.
-      Other detail info:
-          *  Returns : bulk updated result
+      Public bulk update user's statitems value. Other detail info: Returns: bulk updated result
     arguments:
       'body':
         type: 'List[BulkStatItemInc]'
@@ -2261,12 +2770,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2296,11 +2805,7 @@ symbols:
     name: 'bulk_reset_user_stat_item'
     type: 'function'
     description: |-
-      Bulk reset multiple user's statitems value.
-      User's statitem value will be reset to the default value defined in the statistic configuration.
-
-      Other detail info:
-      + *Returns*: bulk updated result
+      Resets stat item values for users to the default value defined in the stat configuration.
     arguments:
       'body':
         type: 'List[BulkUserStatItemReset]'
@@ -2309,7 +2814,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2337,9 +2842,7 @@ symbols:
     name: 'bulk_reset_user_stat_item_1'
     type: 'function'
     description: |-
-      Bulk reset user's statitems value for given namespace and user.
-      Other detail info:
-      + *Returns*: bulk updated result
+      Resets a user's stat item values to their defaults in bulk.
     arguments:
       'body':
         type: 'List[BulkStatItemReset]'
@@ -2348,12 +2851,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2382,11 +2885,7 @@ symbols:
     name: 'bulk_reset_user_stat_item_2'
     type: 'function'
     description: |-
-      Bulk reset multiple user's statitems value.
-      User's statitem value will be reset to the default value defined in the statistic configuration.
-
-      Other detail info:
-      + *Returns*: bulk updated result
+      Resets stat item values for users in bulk. Each stat item is reset to its default value as defined in the statistic configuration.
     arguments:
       'body':
         type: 'List[BulkUserStatItemReset]'
@@ -2395,7 +2894,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2435,12 +2934,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2477,7 +2976,7 @@ symbols:
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item resets.
       'body':
         type: 'List[ADTOObjectForResettingUserStatItems]'
         required: true
@@ -2485,12 +2984,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2519,86 +3018,13 @@ symbols:
     name: 'bulk_update_user_stat_item'
     type: 'function'
     description: |-
-      Bulk update user's statitems value for given namespace and user with specific update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      The *additionalKey* parameter will be suffixed to *userId* and is used to support multi level user's statitems, such as character's statitems.
-      If provided, user's statitems will be saved with key: *userId_additionalKey*
-
-      Other detail info:
-      + *Returns*: bulk updated result
-
-
-
-
-
-
-      ### â ï¸ Important Note on Bulk Update Behavior
-
-
-
-
-
-      To ensure data integrity and avoid inconsistencies or race conditions, it is crucial to make each stat update unique per request.
-      We strongly advise against including multiple updates for the same `statCode` with the same `updateStrategy` in a single request,
-      as bulk operations are processed concurrently.
-
-
-
-
-
-
-      Avoid including multiple entries with the same`statCode` but different `updateStrategy` values.
-
-
-
-
-
-
-      To apply multiple operations on the same stat, please batch or sequence them in separate requests , according to your business logic.
-
-
-
-
-      â Incorrect Example:
-
-      [
-      {
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      },
-      {
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 50
-      }
-      ]
-
-      â Correct Example:
-
-      [
-      {
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      }.
-      {
-      "statCode": "headshot",
-      "updateStrategy": "INCREMENT",
-      "value": 10
-      }
-      ]
+      Updates a user's stat item values in bulk using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). When you specify `additionalKey`, stat items use the key `userId_additionalKey`, enabling character-level stat tracking. Avoid duplicate `statCode` entries with different strategies in the same request.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item updates. When specified, the system stores stat items under the key `userId_additionalKey`.
       'body':
         type: 'List[BulkStatItemUpdate]'
         required: true
@@ -2606,12 +3032,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2639,75 +3065,7 @@ symbols:
     name: 'bulk_update_user_stat_item_1'
     type: 'function'
     description: |-
-      Public bulk update multiple user's statitems value with specific update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      Other detail info:
-      + *Returns*: bulk updated result
-
-
-
-
-
-
-      ### â ï¸ Important Note on Bulk Update Behavior
-
-
-
-
-
-      To ensure data integrity and avoid inconsistencies or race conditions, it is crucial to make each user/update pair unique per request.
-      We strongly advise against including multiple updates for the same `userId` with the same `statCode` and/or `updateStrategy` in a single request,
-      as bulk operations are processed concurrently.
-
-
-
-
-
-
-      Avoid including multiple entries with the same`userId` and `statCode` but different `updateStrategy` values.
-
-
-
-
-
-
-      To apply multiple operations on the same stat, please batch or sequence them in separate requests , according to your business logic.
-
-
-
-
-      â Incorrect Example:
-
-      [
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      },
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 50
-      }
-      ]
-
-      â Correct Example:
-
-      [
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 60
-      }
-      ]
+      Updates stat item values for users in bulk using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). Each userId + statCode combination in the request must be unique to avoid race conditions; do not include duplicate entries for the same user and stat code with different strategies in the same request.
     arguments:
       'body':
         type: 'List[BulkUserStatItemUpdate]'
@@ -2716,7 +3074,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2745,86 +3103,13 @@ symbols:
     name: 'bulk_update_user_stat_item_2'
     type: 'function'
     description: |-
-      Public bulk update user's statitems value for given namespace and user with specific update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      The *additionalKey* parameter will be suffixed to *userId* and is used to support multi level user's statitems, such as character's statitems.
-      If provided, user's statitems will be saved with key: *userId_additionalKey*
-
-      Other detail info:
-      + *Returns*: bulk updated result
-
-
-
-
-
-
-      ### â ï¸ Important Note on Bulk Update Behavior
-
-
-
-
-
-      To ensure data integrity and avoid inconsistencies or race conditions, it is crucial to make each stat update unique per request.
-      We strongly advise against including multiple updates for the same `statCode` with the same `updateStrategy` in a single request,
-      as bulk operations are processed concurrently.
-
-
-
-
-
-
-      Avoid including multiple entries with the same`statCode` but different `updateStrategy` values.
-
-
-
-
-
-
-      To apply multiple operations on the same stat, please batch or sequence them in separate requests , according to your business logic.
-
-
-
-
-      â Incorrect Example:
-
-      [
-      {
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      },
-      {
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 50
-      }
-      ]
-
-      â Correct Example:
-
-      [
-      {
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      }.
-      {
-      "statCode": "headshot",
-      "updateStrategy": "INCREMENT",
-      "value": 10
-      }
-      ]
+      Updates a user's stat item values in bulk using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). When you specify `additionalKey`, stat items use the key `userId_additionalKey`, enabling character-level stat tracking.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item updates. When specified, the system stores stat items under the key `userId_additionalKey`.
       'body':
         type: 'List[BulkStatItemUpdate]'
         required: true
@@ -2832,12 +3117,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2866,75 +3151,7 @@ symbols:
     name: 'bulk_update_user_stat_item_v2'
     type: 'function'
     description: |-
-      Bulk update multiple user's statitems value with specific update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      Other detail info:
-      + *Returns*: bulk updated result
-
-
-
-
-
-
-      ### â ï¸ Important Note on Bulk Update Behavior
-
-
-
-
-
-      To ensure data integrity and avoid inconsistencies or race conditions, it is crucial to make each user/update pair unique per request.
-      We strongly advise against including multiple updates for the same `userId` with the same `statCode` and/or `updateStrategy` in a single request,
-      as bulk operations are processed concurrently.
-
-
-
-
-
-
-      Avoid including multiple entries with the same`userId` and `statCode` but different `updateStrategy` values.
-
-
-
-
-
-
-      To apply multiple operations on the same stat, please batch or sequence them in separate requests , according to your business logic.
-
-
-
-
-      â Incorrect Example:
-
-      [
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "OVERRIDE",
-      "value": 10
-      },
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 50
-      }
-      ]
-
-      â Correct Example:
-
-      [
-      {
-      "userId": "315a070e48a74dae903d559974e6513d",
-      "statCode": "exp",
-      "updateStrategy": "INCREMENT",
-      "value": 60
-      }
-      ]
+      Updates stat item values for users in bulk using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). Each userId + statCode combination in the request must be unique to avoid race conditions; do not include duplicate entries for the same user and stat code with different strategies in the same request.
     arguments:
       'body':
         type: 'List[BulkUserStatItemUpdate]'
@@ -2943,7 +3160,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2972,12 +3189,7 @@ symbols:
     name: 'create_stat'
     type: 'function'
     description: |-
-      Create stat.
-      Other detail info:
-            *  Returns : created stat template
-            * default minimum value is 0
-            * default maximum value is 1.7976931348623157e+308
-            * Field globalAggregationMethod will be ignored when setAsGlobal field is false
+      Creates a stat configuration. The lower bound defaults to 0 and the upper bound to the float64 ceiling. The `globalAggregationMethod` field has no effect when `setAsGlobal` is false.
     arguments:
       'body':
         type: 'StatCreate'
@@ -2986,7 +3198,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3011,12 +3223,7 @@ symbols:
     name: 'create_stat_1'
     type: 'function'
     description: |-
-      Create stat.
-      Other detail info:
-            *  Returns : created stat template
-            * default minimum value is 0
-            * default maximum value is 1.7976931348623157e+308
-            * Field globalAggregationMethod will be ignored when setAsGlobal field is false
+      Creates a stat template in the specified namespace. The lower bound defaults to 0 and the upper bound to the float ceiling. The `globalAggregationMethod` field has no effect when `setAsGlobal` is false.
     arguments:
       'body':
         type: 'StatCreate'
@@ -3025,7 +3232,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3051,19 +3258,7 @@ symbols:
     name: 'create_stat_cycle'
     type: 'function'
     description: |-
-      Create stat cycle.
-      Fields:
-            * id: Cycle id, consist of alphanumeric characters with a maximum of 32 characters. if not provided will be generated. (optional).
-            * name: Cycle name, maximum length is 128 characters. (required).
-            * resetTime: Reset time must follow hours:minutes in 24 hours format e.g. 01:30, 23:15. (required)
-            * resetDay: Reset Day follows the ISO-8601 standard, from 1 (Monday) to 7 (Sunday). Required when cycleType is WEEKLY.
-            * resetDate: Reset Date must be a number 1 - 31. Required when cycleType is MONTHLY or ANNUALLY.
-            * resetMonth: Reset Month must be a number 1 - 12. Required when cycleType is ANNUALLY.
-            * seasonPeriod: Season period must be a number greater than or equal to 1 (days). Required when cycleType is SEASONAL.
-            * start: Start time must follow RFC3339 standard. e.g. 2023-02-24T05:10:24.865Z. (required)
-            * end: End time must follow RFC3339 standard. e.g. 2023-02-24T05:10:24.865Z.
-      Other detail info:
-            *  Returns : created stat cycle
+      Creates a stat cycle. The `id` field accepts alphanumeric characters up to 32 characters; if omitted, the system generates one automatically. The `name` field must not exceed 128 characters. The `resetTime` field must be in HH:mm 24-hour format. The `resetDay` field follows ISO-8601 day numbering (1=Monday, 7=Sunday); `WEEKLY` cycles require it. The `resetDate` field (1â31) is mandatory for `MONTHLY` and `ANNUALLY` cycles. The `resetMonth` field (1â12) is mandatory for `ANNUALLY` cycles. The `seasonPeriod` field specifies the period in days (at least 1); `SEASONAL` cycles require it. The `start` and `end` fields must be RFC 3339 timestamps; `start` must be present.
     arguments:
       'body':
         type: 'StatCycleCreate'
@@ -3072,7 +3267,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatCycleInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3098,25 +3293,23 @@ symbols:
     name: 'create_user_stat_item'
     type: 'function'
     description: |-
-      Create statItem for a user.
-      Other detail info:
-            *  Returns : created user's statItem
+      Creates a stat item for a user with the specified stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat to create a stat item for.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3179,18 +3372,18 @@ symbols:
     name: 'delete_stat'
     type: 'function'
     description: |-
-      Deletes stat template.
+      Deletes the stat configuration.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat to delete.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3215,18 +3408,18 @@ symbols:
     name: 'delete_stat_cycle'
     type: 'function'
     description: |-
-      Deletes stat cycle.
+      Deletes the stat cycle.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3258,12 +3451,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the tied stat to delete.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3330,26 +3523,23 @@ symbols:
     name: 'delete_user_stat_items'
     type: 'function'
     description: |-
-      This endpoint is for testing purpose. Use this endpoint for cleaning up after testing.
-      Delete user's statItems given stat code.
-      Other detail info:
-              *  Returns : no content
+      Intended for testing. Use this operation for test cleanup only. Deletes a user's stat items for the specified stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat items to delete.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3376,25 +3566,23 @@ symbols:
     name: 'delete_user_stat_items_1'
     type: 'function'
     description: |-
-      Delete user's statItems given stat code.
-      Other detail info:
-                *  Returns : no content
+      Delete user's statItems given stat code. Other detail info: Returns: no content
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to delete.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3422,34 +3610,28 @@ symbols:
     name: 'delete_user_stat_items_2'
     type: 'function'
     description: |-
-      Delete user's stat items for given namespace, statCode, and user Id.
-      If query param *additionalKey* is provided, it will delete user stat items of specific key (i.e. characterName).
-      Otherwise, it will delete all stat items related to the user Id.
-
-      Delete user's statItems given stat code.
-      Other detail info:
-                  *  Returns : no content
+      Deletes stat items for a user with the given stat code. When you specify `additionalKey`, the system deletes only stat items matching that key; otherwise it deletes all stat items for the user.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Scopes deletion to stat items matching this key. If omitted, the operation deletes all stat items for the user under the given stat code.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat items to delete.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3477,13 +3659,13 @@ symbols:
     name: 'export_stat_cycle'
     type: 'function'
     description: |-
-      Export all stat cycle configurations for a given namespace into file At current, only JSON file is supported.
+      Exports all stat cycle configurations for the namespace to a file. The operation supports only JSON format.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Any], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3509,13 +3691,13 @@ symbols:
     name: 'export_stats'
     type: 'function'
     description: |-
-      Export all stat configurations for a given namespace into file At current, only JSON file is supported.
+      Exports all stat configurations for the namespace to a file. The operation supports only JSON format.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Any], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3541,20 +3723,18 @@ symbols:
     name: 'get_global_stat_item_by_stat_code'
     type: 'function'
     description: |-
-      Get global statItem by stat code.
-      Other detail info:
-                    *  Returns : global stat item
+      Retrieves a global stat item by its stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat Code
+          The unique code identifying the global stat item.
     return_type: 'Tuple[Union[None, GlobalStatItemInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3583,20 +3763,18 @@ symbols:
     name: 'get_global_stat_item_by_stat_code_1'
     type: 'function'
     description: |-
-      Get global statItem by stat code.
-      Other detail info:
-                    *  Returns : global stat item
+      Retrieves a global stat item by its stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat Code
+          The unique code identifying the global stat item.
     return_type: 'Tuple[Union[None, GlobalStatItemInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3626,24 +3804,28 @@ symbols:
     name: 'get_global_stat_items'
     type: 'function'
     description: |-
-      List global statItems by pagination.
+      Lists global stat items by pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          comma separated stat codes
+          Comma separated stat codes
     return_type: 'Tuple[Union[None, GlobalStatItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3670,26 +3852,28 @@ symbols:
     name: 'get_global_stat_items_1'
     type: 'function'
     description: |-
-      List global statItems by pagination.
-      Other detail info:
-                    *  Returns : stat items
+      Lists global stat items by pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          comma separated stat codes
+          Comma separated stat codes
     return_type: 'Tuple[Union[None, GlobalStatItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3722,7 +3906,7 @@ symbols:
 
       Get slot configuration for a given namespace. In case slot configuration is not set, the default will be returned.
       Other detail info:
-                    *  Returns : namespace slot config info
+          *  Returns : namespace slot config info
     arguments:
       'namespace':
         type: 'str'
@@ -3759,7 +3943,7 @@ symbols:
 
       Returns profile for a user.
       Other detail info:
-                    *  Returns : game profile info
+          *  Returns : game profile info
     arguments:
       'namespace':
         type: 'str'
@@ -3805,7 +3989,7 @@ symbols:
 
       Get slot data.
       Other detail info:
-                    *  Returns : slot data
+          *  Returns : slot data
     arguments:
       'namespace':
         type: 'str'
@@ -3846,20 +4030,18 @@ symbols:
     name: 'get_stat'
     type: 'function'
     description: |-
-      Get stat by statCode.
-      Other detail info:
-                    *  Returns : stat info
+      Retrieves a stat configuration by its stat code.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat Code
+          The unique code identifying the stat.
     return_type: 'Tuple[Union[None, StatInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3884,20 +4066,18 @@ symbols:
     name: 'get_stat_cycle'
     type: 'function'
     description: |-
-      Get stat cycle.
-      Other detail info:
-                    *  Returns : stat cycle info
+      Retrieves a stat cycle by its ID.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatCycleInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3923,20 +4103,18 @@ symbols:
     name: 'get_stat_cycle_1'
     type: 'function'
     description: |-
-      Get stat cycle.
-      Other detail info:
-                    *  Returns : stat cycle info
+      Retrieves a stat cycle by its ID.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatCycleInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3963,37 +4141,43 @@ symbols:
     name: 'get_stat_cycles'
     type: 'function'
     description: |-
-      List stat cycles by pagination.
-      Other detail info:
-                    *  Returns : stat cycles
+      Lists stat cycles by pagination.
     arguments:
       'cycle_type':
         type: 'Optional[Union[str, GetStatCyclesCycleTypeEnum]]'
         required: false
+        description: |-
+          Filters results by cycle type.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'name':
         type: 'Optional[str]'
         required: false
         description: |-
-          name
+          Filters results by the stat cycle name.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, GetStatCyclesSortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [start, start:asc, start:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=start:asc,createdAt:desc.
+          Sort order for results. Allowed values: `start`, `start:asc`, `start:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas, e.g. `start:asc,createdAt:desc`. Defaults to unsorted.
       'status':
         type: 'Optional[Union[str, GetStatCyclesStatusEnum]]'
         required: false
+        description: |-
+          Filters results by cycle status.
     return_type: 'Tuple[Union[None, StatCyclePagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4020,37 +4204,43 @@ symbols:
     name: 'get_stat_cycles_1'
     type: 'function'
     description: |-
-      List stat cycles by pagination.
-      Other detail info:
-                    *  Returns : stat cycles
+      Lists stat cycles by pagination.
     arguments:
       'cycle_type':
         type: 'Optional[Union[str, GetStatCycles1CycleTypeEnum]]'
         required: false
+        description: |-
+          Filters results by cycle type.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'name':
         type: 'Optional[str]'
         required: false
         description: |-
-          name
+          Filters results by the stat cycle name.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, GetStatCycles1SortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [start, start:asc, start:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=start:asc,createdAt:desc.
+          Sort order for results. Allowed values: `start`, `start:asc`, `start:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'status':
         type: 'Optional[Union[str, GetStatCycles1StatusEnum]]'
         required: false
+        description: |-
+          Filters results by cycle status.
     return_type: 'Tuple[Union[None, StatCyclePagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4078,31 +4268,33 @@ symbols:
     name: 'get_stat_items'
     type: 'function'
     description: |-
-      Get users' stat item values for a given namespace and statCode.
-      Other info:
-      + *Returns*: list of users' stat item values
+      Retrieves stat item values for all users by stat code, returning paginated results. Use `limit` and `offset` to navigate pages.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, GetStatItemsSortByEnum]]'
         required: false
         description: |-
-          default is value:desc, allowed values: [value, value:asc, value:desc]
+          Default is value:desc, allowed values: [value, value:asc, value:desc]
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat Code
+          The stat code to retrieve values for.
     return_type: 'Tuple[Union[None, StatItemValuePagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4129,36 +4321,38 @@ symbols:
     name: 'get_stats'
     type: 'function'
     description: |-
-      List stats by pagination.
-      Other detail info:
-                    *  Returns : stats
+      Lists stats by pagination.
     arguments:
       'cycle_ids':
         type: 'Optional[str]'
         required: false
         description: |-
-          comma separated cycleId
+          Comma separated cycleId
       'is_global':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter global statcode
+          Flag to filter global statcode
       'is_public':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter public/private statcode
+          Flag to filter public/private statcode
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, StatPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4189,7 +4383,7 @@ symbols:
 
       Get slots for a given user.
       Other detail info:
-                    *  Returns : list of slots
+          *  Returns : list of slots
     arguments:
       'namespace':
         type: 'str'
@@ -4232,7 +4426,7 @@ symbols:
 
       Returns all profiles' header for a user.
       Other detail info:
-                    *  Returns : list of profiles
+          *  Returns : list of profiles
     arguments:
       'namespace':
         type: 'str'
@@ -4275,7 +4469,7 @@ symbols:
 
       Get a user slot configuration in given namespace. In case the user slot configuration is not set, the namespace configuration will be returned.
       Other detail info:
-                    * Returns: slot config info
+          * Returns: slot config info
     arguments:
       'namespace':
         type: 'str'
@@ -4312,47 +4506,48 @@ symbols:
     name: 'get_user_stat_cycle_items'
     type: 'function'
     description: |-
-      List user's statCycleItems by statCycle.
-      Other detail info:
-                      *  Returns : stat cycle items
+      Lists a user's stat cycle items for the specified stat cycle, returning paginated results. Use `limit` and `offset` to navigate pages.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'is_public':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter which data to show.
-          <ul> <li>Unfiltered will return all data</li><li>If set to false will return private user stat items only</li><li>If set to true will return public stat items only</li></ul>
+          Filters results by visibility. When omitted, returns all stat items. Set to `false` to return only private stat items; set to `true` to return only public stat items.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, GetUserStatCycleItemsSortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Sort order for results. Allowed values: `statCode`, `statCode:asc`, `statCode:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          comma separated stat codes
+          Comma separated stat codes
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserStatCycleItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4380,41 +4575,43 @@ symbols:
     name: 'get_user_stat_cycle_items_1'
     type: 'function'
     description: |-
-      List user's statCycleItems by statCycle.
-      Other detail info:
-                      *  Returns : stat cycle items
+      Lists stat cycle items for the specified user in the specified cycle. Supports pagination, filtering by stat code, and sorting.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, GetUserStatCycleItems1SortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Sort order for results. Allowed values: `statCode`, `statCode:asc`, `statCode:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          comma separated stat codes
+          Comma separated stat codes
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserStatCycleItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4443,47 +4640,48 @@ symbols:
     name: 'get_user_stat_items'
     type: 'function'
     description: |-
-      List user's statItems.
-      Other detail info:
-                      *  Returns : stat items
+      Lists a user's stat items, returning paginated results. Use `limit` and `offset` to navigate pages.
     arguments:
       'is_public':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter which data to show.
-          <ul> <li>Unfiltered will return all data</li><li>If set to false will return private user stat items only</li><li>If set to true will return public stat items only</li></ul>
+          Filters results by visibility. When omitted, returns all stat items. Set to `false` to return only private stat items; set to `true` to return only public stat items.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
         type: 'Optional[str]'
         required: false
         description: |-
-          default is updatedAt:asc, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Default is updatedAt:asc, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          stat codes
+          Comma-separated stat codes to filter results by.
       'tags':
         type: 'Optional[str]'
         required: false
         description: |-
-          tags
+          Comma-separated tags to filter results by.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserStatItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4510,21 +4708,23 @@ symbols:
     name: 'import_stat_cycle'
     type: 'function'
     description: |-
-      Import stat cycle configurations for a given namespace from file. At current, only JSON file is supported.
+      Imports stat cycle configurations for the namespace from a file. The operation supports only JSON format.
     arguments:
       'file':
         type: 'Optional[Any]'
         required: false
+        description: |-
+          JSON file containing stat cycle configurations to import.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'replace_existing':
         type: 'Optional[bool]'
         required: false
         description: |-
-          replaceExisting
+          Whether to replace existing stat cycles with the same ID. Defaults to false.
     return_type: 'Tuple[Union[None, StatImportInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4550,21 +4750,23 @@ symbols:
     name: 'import_stats'
     type: 'function'
     description: |-
-      Import stat configurations for a given namespace from file. At current, only JSON file is supported.
+      Imports stat configurations for the namespace from a file. The operation supports only JSON format.
     arguments:
       'file':
         type: 'Optional[Any]'
         required: false
+        description: |-
+          JSON file containing stat configurations to import.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'replace_existing':
         type: 'Optional[bool]'
         required: false
         description: |-
-          replaceExisting
+          Whether to replace existing stats with the same code. Defaults to false.
     return_type: 'Tuple[Union[None, StatImportInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4590,9 +4792,7 @@ symbols:
     name: 'inc_user_stat_item_value'
     type: 'function'
     description: |-
-      Update user's statitem value.
-      Other detail info:
-                      *  Returns : updated user's statItem
+      Updates a user's stat item value for the specified stat code.
     arguments:
       'body':
         type: 'StatItemInc'
@@ -4601,17 +4801,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat item to update.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4639,9 +4839,7 @@ symbols:
     name: 'public_bulk_create_user_stat_items'
     type: 'function'
     description: |-
-      Bulk create statItems.
-      Other detail info:
-                      *  Returns : bulk created result
+      Bulk create statItems. Other detail info: Returns: bulk created result
     arguments:
       'body':
         type: 'List[BulkStatItemCreate]'
@@ -4650,12 +4848,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4684,9 +4882,7 @@ symbols:
     name: 'public_bulk_inc_user_stat_item'
     type: 'function'
     description: |-
-      Public bulk update multiple user's statitems value.
-      Other detail info:
-                      *  Returns : bulk updated result
+      Replaces stat item values for users in bulk. Each entry specifies the user and the exact stat code value to set.
     arguments:
       'body':
         type: 'List[BulkUserStatItemInc]'
@@ -4695,7 +4891,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4724,9 +4920,7 @@ symbols:
     name: 'public_bulk_inc_user_stat_item_1'
     type: 'function'
     description: |-
-      Public bulk update user's statitems value.
-      Other detail info:
-                      *  Returns : bulk updated result
+      Public bulk update user's statitems value. Other detail info: Returns: bulk updated result
     arguments:
       'body':
         type: 'List[BulkStatItemInc]'
@@ -4735,12 +4929,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4770,9 +4964,7 @@ symbols:
     name: 'public_bulk_inc_user_stat_item_value'
     type: 'function'
     description: |-
-      Public bulk update multiple user's statitems value.
-      Other detail info:
-                      *  Returns : bulk updated result
+      Updates stat item values for users in bulk. Each entry specifies the user and the stat code value to apply.
     arguments:
       'body':
         type: 'List[BulkUserStatItemInc]'
@@ -4781,7 +4973,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[BulkStatOperationResult]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4816,7 +5008,7 @@ symbols:
 
       Create new profile for user.
       Other detail info:
-                      *  Returns
+            *  Returns
       : created game profile
     arguments:
       'body':
@@ -4862,7 +5054,7 @@ symbols:
 
       Creates a slot.
       Other detail info:
-                      *  Returns : created slot info
+            *  Returns : created slot info
     arguments:
       'checksum':
         type: 'Optional[str]'
@@ -4923,25 +5115,23 @@ symbols:
     name: 'public_create_user_stat_item'
     type: 'function'
     description: |-
-      Create user's statItem.
-      Other detail info:
-                      *  Returns : created user's statItem
+      Create user's statItem. Other detail info: Returns: created user's statItem
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to create.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5066,7 +5256,7 @@ symbols:
 
       Returns profile for a user.
       Other detail info:
-                      *  Returns : game profile info
+            *  Returns : game profile info
     arguments:
       'namespace':
         type: 'str'
@@ -5113,7 +5303,7 @@ symbols:
 
       Returns game profile attribute.
       Other detail info:
-                      *  Returns : attribute info
+            *  Returns : attribute info
     arguments:
       'attribute_name':
         type: 'str'
@@ -5166,7 +5356,7 @@ symbols:
 
       Get slot data.
       Other detail info:
-                      *  Returns : slot data
+            *  Returns : slot data
     arguments:
       'namespace':
         type: 'str'
@@ -5213,7 +5403,7 @@ symbols:
 
       Returns all profiles for specified users.
       Other detail info:
-                      *  Returns : list of profiles
+            *  Returns : list of profiles
     arguments:
       'namespace':
         type: 'str'
@@ -5257,7 +5447,7 @@ symbols:
 
       Get list of slots for a given user in namespace.
       Other detail info:
-                      *  Returns : list of slots
+            *  Returns : list of slots
     arguments:
       'namespace':
         type: 'str'
@@ -5301,7 +5491,7 @@ symbols:
 
       Returns all profiles' header for a user.
       Other detail info:
-                      *  Returns : list of profiles
+            *  Returns : list of profiles
     arguments:
       'namespace':
         type: 'str'
@@ -5340,9 +5530,7 @@ symbols:
     name: 'public_inc_user_stat_item'
     type: 'function'
     description: |-
-      Public update user's statitem value.
-      Other detail info:
-                      *  Returns : updated user's statItem
+      Public update user's statitem value. Other detail info: Returns: updated user's statItem
     arguments:
       'body':
         type: 'StatItemInc'
@@ -5351,17 +5539,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          Stat code identifying which stat item to replace.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5389,9 +5577,7 @@ symbols:
     name: 'public_inc_user_stat_item_value'
     type: 'function'
     description: |-
-      Public update user's statitem value.
-      Other detail info:
-                      *  Returns : updated user's statItem
+      Public update user's statitem value. Other detail info: Returns: updated user's statItem
     arguments:
       'body':
         type: 'StatItemInc'
@@ -5400,17 +5586,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          Stat code identifying which stat item to update.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5439,33 +5625,28 @@ symbols:
     name: 'public_list_all_my_stat_items'
     type: 'function'
     description: |-
-      Public list all statItems of user.
-      NOTE:
-                    * If stat code does not exist, will ignore this stat code.
-                    * If stat item does not exist, will return default value
-      Other detail info:
-                    *  Returns : stat items
+      Lists all stat item values for the current user. Unrecognised stat codes are silently ignored. Stat items not yet initialized return their default value.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item lookups.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5495,36 +5676,38 @@ symbols:
     name: 'public_list_my_stat_cycle_items'
     type: 'function'
     description: |-
-      List user's statCycleItems by statCycle.
-      Other detail info:
-                    *  Returns : stat cycle items
+      Lists stat cycle items for the current user in the specified cycle. Supports pagination, filtering by stat code, and sorting.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, PublicListMyStatCycleItemsSortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Sort order for results. Allowed values: `statCode`, `statCode:asc`, `statCode:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
     return_type: 'Tuple[Union[None, UserStatCycleItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5554,36 +5737,38 @@ symbols:
     name: 'public_list_my_stat_items'
     type: 'function'
     description: |-
-      Public list all statItems by pagination.
-      Other detail info:
-                    *  Returns : stat items
+      Public list all statItems by pagination. Other detail info: Returns: stat items
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, PublicListMyStatItemsSortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Sort order for results. Allowed values: `statCode`, `statCode:asc`, `statCode:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
     return_type: 'Tuple[Union[None, UserStatItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5612,38 +5797,33 @@ symbols:
     name: 'public_query_user_stat_items'
     type: 'function'
     description: |-
-      Public list all statItems of user.
-      NOTE:
-                  * If stat code does not exist, will ignore this stat code.
-                  * If stat item does not exist, will return default value
-      Other detail info:
-                  *  Returns : stat items
+      Lists all stat item values for the specified user. Unrecognised stat codes are silently ignored. Stat items not yet initialized return their default value.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item lookups.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5671,41 +5851,43 @@ symbols:
     name: 'public_query_user_stat_items_1'
     type: 'function'
     description: |-
-      Public list all statItems by pagination.
-      Other detail info:
-                  *  Returns : stat items
+      Public list all statItems by pagination. Other detail info: Returns: stat items
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sort_by':
-        type: 'Optional[str]'
+        type: 'Optional[Union[str, PublicQueryUserStatItems1SortByEnum]]'
         required: false
         description: |-
-          default is unsorted, allow values: [statCode, statCode:asc, statCode:desc, createdAt, createdAt:asc, createdAt:desc, updatedAt, updatedAt:asc, updatedAt:desc],and support sort group, eg: sortBy=statCode:asc,createdAt:desc.
+          Sort order for results. Allowed values: `statCode`, `statCode:asc`, `statCode:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, `updatedAt:desc`. Sort fields combine with commas. Defaults to unsorted.
       'stat_codes':
         type: 'Optional[str]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[str]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserStatItemPagingSlicedResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5734,38 +5916,33 @@ symbols:
     name: 'public_query_user_stat_items_2'
     type: 'function'
     description: |-
-      Public list all statItems of user.
-      NOTE:
-                * If stat code does not exist, will ignore this stat code.
-                * If stat item does not exist, will return default value
-      Other detail info:
-                *  Returns : stat items
+      Lists all stat item values for the specified user. Unrecognised stat codes are silently ignored. Stat items not yet initialized return their default value.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping stat item queries.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_codes':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          stat codes
+          Filters results to the specified stat codes.
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          tags
+          Filters results by the specified tags.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          AccelByte user ID
     return_type: 'Tuple[Union[None, List[ADTOObjectForUserStatItemValue]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5799,7 +5976,7 @@ symbols:
 
       Updates game profile attribute, returns updated profile.
       Other detail info:
-                *  Returns : updated attribute
+            *  Returns : updated attribute
     arguments:
       'attribute_name':
         type: 'str'
@@ -5855,7 +6032,7 @@ symbols:
 
       Updates user game profile, returns updated profile.
       Other detail info:
-                *  Returns : updated game profile
+            *  Returns : updated game profile
     arguments:
       'body':
         type: 'Optional[GameProfileRequest]'
@@ -5905,7 +6082,7 @@ symbols:
 
       Updates a slot.
       Other detail info:
-                *  Returns : updated slot
+            *  Returns : updated slot
     arguments:
       'checksum':
         type: 'Optional[str]'
@@ -5976,7 +6153,7 @@ symbols:
 
       Updates the slot metadata.
       Other detail info:
-                *  Returns : updated slot
+            *  Returns : updated slot
     arguments:
       'body':
         type: 'Optional[SlotMetadataUpdate]'
@@ -6023,36 +6200,38 @@ symbols:
     name: 'query_stats'
     type: 'function'
     description: |-
-      Query stats by keyword.
-      Other detail info:
-                *  Returns : stats
+      Searches stats by keyword, returning paginated results. Use `limit` and `offset` to navigate pages.
     arguments:
       'is_global':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter global statcode
+          Flag to filter global statcode
       'is_public':
         type: 'Optional[bool]'
         required: false
         description: |-
-          flag to filter public/private statecode
+          Flag to filter public/private statecode
       'keyword':
         type: 'str'
         required: true
         description: |-
-          keyword
+          The keyword to search for in stat codes and names.
       'limit':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
+        description: |-
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, StatPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6080,7 +6259,7 @@ symbols:
     description: |-
       Reset stat cycle.
       Other detail info:
-                * This endpoint will reset the cycle immediately
+            * This endpoint will reset the cycle immediately
     arguments:
       'cycle_id':
         type: 'str'
@@ -6117,17 +6296,13 @@ symbols:
     name: 'reset_user_stat_item_value'
     type: 'function'
     description: |-
-      Reset user's statitem value for a given namespace and user.
-      User's statitem value will be reset to the default value defined in the statistic configuration.
-
-      Other detail info:
-      + *Returns*: updated user's statItem
+      Resets a user's stat item value to the default value defined in the stat configuration.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          An optional secondary key for identifying a specific stat item variant to reset.
       'body':
         type: 'StatResetInfo'
         required: true
@@ -6135,17 +6310,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat item to reset.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6183,17 +6358,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to reset.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6222,20 +6397,18 @@ symbols:
     name: 'stop_stat_cycle'
     type: 'function'
     description: |-
-      Stop stat cycle.
-      Other detail info:
-                *  Returns : updated stat cycle
+      Stops the stat cycle, transitioning it to a stopped state.
     arguments:
       'cycle_id':
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle to stop.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatCycleInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6266,7 +6439,7 @@ symbols:
 
       Update a slot namespace configuration.
       Other detail info:
-                *  Returns : updated namespace slot config
+            *  Returns : updated namespace slot config
     arguments:
       'body':
         type: 'Optional[SlotConfigUpdate]'
@@ -6301,11 +6474,7 @@ symbols:
     name: 'update_stat'
     type: 'function'
     description: |-
-      Update stat.
-       Update a TIED stat will affect users' data, the updated stat will take effect in the next evaluation.
-      Other detail info:
-                *  Returns : updated stat
-                *  Field globalAggregationMethod will be ignored when the stat is not set as global
+      Updates a stat configuration. Updating a TIED stat affects existing user data; changes take effect in the next evaluation. The `globalAggregationMethod` field has no effect when the stat is not set as global.
     arguments:
       'body':
         type: 'StatUpdate'
@@ -6314,12 +6483,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code of the stat to update.
     return_type: 'Tuple[Union[None, StatInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6344,11 +6513,7 @@ symbols:
     name: 'update_stat_cycle'
     type: 'function'
     description: |-
-      Update stat cycle.
-      Other detail info:
-                * STOPPED cycles cannot be updated
-                * If changing the start time of an ACTIVE cycle to a future time, the status will be set to INIT and the related user data will be removed
-                * If changing the cycle type of an ACTIVE cycle, the related user data will be removed
+      Updates the configuration of an existing stat cycle.
     arguments:
       'body':
         type: 'StatCycleUpdate'
@@ -6357,12 +6522,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          cycle id
+          The unique identifier of the stat cycle to update.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, StatCycleInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6393,7 +6558,7 @@ symbols:
 
       Update a user slot configuration in given namespace.
       Other detail info:
-                *  Returns : updated slot config
+            *  Returns : updated slot config
     arguments:
       'body':
         type: 'Optional[SlotConfigUpdate]'
@@ -6433,24 +6598,13 @@ symbols:
     name: 'update_user_stat_item_value'
     type: 'function'
     description: |-
-      Update user's statitem value for a given namespace and user with a certain update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      The *additionalKey* parameter will be suffixed to *userId* and is used to support multi level user's statitems, such as character's statitems.
-      If provided, user's statitems will be saved with key: *userId_additionalKey*
-
-      Other detail info:
-      + *Returns*: updated user's statItem
+      Updates a stat item value for a user using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). When you specify `additionalKey`, the stat item uses the key `userId_additionalKey`.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping the stat item update. When specified, the stat item uses the key `userId_additionalKey`.
       'body':
         type: 'StatItemUpdate'
         required: true
@@ -6458,17 +6612,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to update.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6496,24 +6650,13 @@ symbols:
     name: 'update_user_stat_item_value_1'
     type: 'function'
     description: |-
-      Public update user's statitem value for a given namespace and user with a certain update strategy.
-      There are four supported update strategies:
-      + *OVERRIDE*: update user statitem with the new value
-      + *INCREMENT*: increment user statitem with the specified value
-      + *MAX*: update user statitem with the specified value if it's larger than the existing value
-      + *MIN*: update user statitem with the specified value if it's lower than the existing value
-
-      The *additionalKey* parameter will be suffixed to *userId* and is used to support multi level user's statitems, such as character's statitems.
-      If provided, user's statitems will be saved with key: *userId_additionalKey*
-
-      Other detail info:
-      + *Returns*: updated user's statItem
+      Updates a stat item value for a user using a specified update strategy. Supported strategies: `OVERRIDE` (set to new value), `INCREMENT` (add the value), `MAX` (set if larger), `MIN` (set if smaller). When you specify `additionalKey`, the stat item uses the key `userId_additionalKey`.
     arguments:
       'additional_key':
         type: 'Optional[str]'
         required: false
         description: |-
-          additional key
+          Secondary identifier for scoping the stat item update. When specified, the stat item uses the key `userId_additionalKey`.
       'body':
         type: 'StatItemUpdate'
         required: true
@@ -6521,17 +6664,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'stat_code':
         type: 'str'
         required: true
         description: |-
-          stat code
+          The stat code identifying the stat item to update.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, StatItemIncResult], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

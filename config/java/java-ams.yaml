@@ -5,10 +5,14 @@ symbols:
     id: 'ApiAccountCreateRequest@jv.ams.mod'
     name: 'ApiAccountCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating an AMS account.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name for the new AMS account.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -19,19 +23,27 @@ symbols:
     id: 'ApiAccountCreateResponse@jv.ams.mod'
     name: 'ApiAccountCreateResponse'
     type: 'model'
+    description: |-
+      AMS account details returned after account creation.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'limits':
         type: 'ApiAccountLimits'
         required: true
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name for the AMS account.
       'namespaces':
         type: 'List<String>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -42,22 +54,34 @@ symbols:
     id: 'ApiAccountLimits@jv.ams.mod'
     name: 'ApiAccountLimits'
     type: 'model'
+    description: |-
+      Limits and quotas configured for an AMS account.
     fields:
       'allowedNodeClasses':
         type: 'List<String>'
         required: false
+        description: |-
+          Node classes the account can use for fleets.
       'allowedRegions':
         type: 'List<String>'
         required: false
+        description: |-
+          Regions the account can use for fleets and services.
       'fleetCount':
         type: 'Integer'
         required: false
+        description: |-
+          Fleet limit for the account.
       'fleetVmCount':
         type: 'Integer'
         required: false
+        description: |-
+          Fleet virtual machine limit for the account.
       'imageStorageQuotaBytes':
         type: 'Long'
         required: false
+        description: |-
+          Image storage quota for the account, in bytes.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -68,10 +92,14 @@ symbols:
     id: 'ApiAccountLinkRequest@jv.ams.mod'
     name: 'ApiAccountLinkRequest'
     type: 'model'
+    description: |-
+      Request body for linking an AMS account to a namespace.
     fields:
       'token':
         type: 'String'
         required: true
+        description: |-
+          Link token used to associate the account with the namespace.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -82,19 +110,27 @@ symbols:
     id: 'ApiAccountLinkResponse@jv.ams.mod'
     name: 'ApiAccountLinkResponse'
     type: 'model'
+    description: |-
+      AMS account details returned after linking an account to a namespace.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'limits':
         type: 'ApiAccountLimits'
         required: true
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name for the AMS account.
       'namespaces':
         type: 'List<String>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -105,10 +141,14 @@ symbols:
     id: 'ApiAccountLinkTokenResponse@jv.ams.mod'
     name: 'ApiAccountLinkTokenResponse'
     type: 'model'
+    description: |-
+      Link token returned for associating an AMS account with a namespace.
     fields:
       'token':
         type: 'String'
         required: true
+        description: |-
+          Link token used to associate the account with the namespace.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -119,19 +159,27 @@ symbols:
     id: 'ApiAccountResponse@jv.ams.mod'
     name: 'ApiAccountResponse'
     type: 'model'
+    description: |-
+      AMS account details associated with the namespace.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the AMS account.
       'limits':
         type: 'ApiAccountLimits'
         required: true
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name for the AMS account.
       'namespaces':
         type: 'List<String>'
         required: true
+        description: |-
+          Namespaces associated with the AMS account.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -142,10 +190,14 @@ symbols:
     id: 'ApiAMSRegionsResponse@jv.ams.mod'
     name: 'ApiAMSRegionsResponse'
     type: 'model'
+    description: |-
+      Available AMS regions returned by the service.
     fields:
       'regions':
         type: 'List<String>'
         required: false
+        description: |-
+          List of region identifiers available for AMS fleets and services.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -156,13 +208,19 @@ symbols:
     id: 'ApiArtifactListResponse@jv.ams.mod'
     name: 'ApiArtifactListResponse'
     type: 'model'
+    description: |-
+      List of artifacts returned by the artifact query.
     fields:
       'data':
         type: 'List<ApiArtifactResponse>'
         required: true
+        description: |-
+          Artifacts that match the requested filters.
       'totalData':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of matching artifacts.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -173,46 +231,70 @@ symbols:
     id: 'ApiArtifactResponse@jv.ams.mod'
     name: 'ApiArtifactResponse'
     type: 'model'
+    description: |-
+      Artifact details returned by the artifact APIs.
     fields:
       'artifactType':
         type: 'String'
         required: true
+        description: |-
+          Artifact type collected for the dedicated server.
       'createdOn':
         type: 'String'
         required: true
       'dsId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the dedicated server associated with the artifact.
       'expiresOn':
         type: 'String'
         required: true
       'filename':
         type: 'String'
         required: true
+        description: |-
+          Filename of the stored artifact.
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the artifact.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the artifact.
       'imageId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image associated with the artifact.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the artifact.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the system collected the artifact.
       'sizeBytes':
         type: 'Long'
         required: true
+        description: |-
+          Artifact size in bytes.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the artifact.
       'reason':
         type: 'String'
         required: false
+        description: |-
+          Reason the system collected or generated the artifact.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -223,13 +305,19 @@ symbols:
     id: 'ApiArtifactSamplingRule@jv.ams.mod'
     name: 'ApiArtifactSamplingRule'
     type: 'model'
+    description: |-
+      Sampling rule that controls whether the system collects an artifact type and at what rate.
     fields:
       'collect':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the system should collect artifacts of this type.
       'percentage':
         type: 'Long'
         required: true
+        description: |-
+          Percentage of matching artifacts to collect.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -240,6 +328,8 @@ symbols:
     id: 'ApiArtifactTypeSamplingRules@jv.ams.mod'
     name: 'ApiArtifactTypeSamplingRules'
     type: 'model'
+    description: |-
+      Sampling rules grouped by artifact outcome type.
     fields:
       'crashed':
         type: 'ApiArtifactSamplingRule'
@@ -260,10 +350,14 @@ symbols:
     id: 'ApiArtifactURLResponse@jv.ams.mod'
     name: 'ApiArtifactURLResponse'
     type: 'model'
+    description: |-
+      Signed URL returned for downloading an artifact.
     fields:
       'url':
         type: 'String'
         required: true
+        description: |-
+          Signed URL clients can use to access the artifact.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -274,16 +368,24 @@ symbols:
     id: 'ApiArtifactUsageResponse@jv.ams.mod'
     name: 'ApiArtifactUsageResponse'
     type: 'model'
+    description: |-
+      Artifact storage usage and quota information for a namespace.
     fields:
       'quotaBytes':
         type: 'Long'
         required: true
+        description: |-
+          Total artifact storage quota for the namespace, in bytes.
       'remainingBytes':
         type: 'Long'
         required: true
+        description: |-
+          Remaining artifact storage available for the namespace, in bytes.
       'usedBytes':
         type: 'Long'
         required: true
+        description: |-
+          Artifact storage currently used by the namespace, in bytes.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -294,13 +396,19 @@ symbols:
     id: 'ApiCapacity@jv.ams.mod'
     name: 'ApiCapacity'
     type: 'model'
+    description: |-
+      Available capacity information for an instance type in a region.
     fields:
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the instance type capacity is available.
       'vmCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of virtual machines available for the instance type in the region.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -311,6 +419,8 @@ symbols:
     id: 'ApiCoredumpSamplingRules@jv.ams.mod'
     name: 'ApiCoredumpSamplingRules'
     type: 'model'
+    description: |-
+      Sampling rules for coredump artifact collection.
     fields:
       'crashed':
         type: 'ApiArtifactSamplingRule'
@@ -325,16 +435,24 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationCreateRequest@jv.ams.mod'
     name: 'ApiDevelopmentServerConfigurationCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating a development server configuration.
     fields:
       'commandLineArguments':
         type: 'String'
         required: true
+        description: |-
+          Command-line arguments passed to the development server process.
       'imageId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image used by the development server configuration.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the development server configuration.
       'expiresAt':
         type: 'String'
         required: false
@@ -348,10 +466,14 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationCreateResponse@jv.ams.mod'
     name: 'ApiDevelopmentServerConfigurationCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after creating a development server configuration.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the created development server configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -362,16 +484,24 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationGetResponse@jv.ams.mod'
     name: 'ApiDevelopmentServerConfigurationGetResponse'
     type: 'model'
+    description: |-
+      Development server configuration returned by the API.
     fields:
       'commandLineArguments':
         type: 'String'
         required: true
+        description: |-
+          Command-line arguments passed to the development server process.
       'imageId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image used by the development server configuration.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the development server configuration.
       'createdAt':
         type: 'String'
         required: false
@@ -388,16 +518,22 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationListResponse@jv.ams.mod'
     name: 'ApiDevelopmentServerConfigurationListResponse'
     type: 'model'
+    description: |-
+      Paginated list of development server configurations.
     fields:
       'data':
         type: 'List<ApiDevelopmentServerConfigurationGetResponse>'
         required: true
+        description: |-
+          Development server configurations returned for the current page.
       'paging':
         type: 'PaginationPaginationInfo'
         required: true
       'totalData':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of development server configurations matching the request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -408,10 +544,14 @@ symbols:
     id: 'ApiDevelopmentServerConfigurationUpdateRequest@jv.ams.mod'
     name: 'ApiDevelopmentServerConfigurationUpdateRequest'
     type: 'model'
+    description: |-
+      Request body for updating a development server configuration.
     fields:
       'commandLineArguments':
         type: 'String'
         required: false
+        description: |-
+          Command-line arguments passed to the development server process.
       'expiresAt':
         type: 'String'
         required: false
@@ -425,6 +565,8 @@ symbols:
     id: 'ApiDSHistoryEvent@jv.ams.mod'
     name: 'ApiDSHistoryEvent'
     type: 'model'
+    description: |-
+      History event recorded for a dedicated server.
     fields:
       'createdAt':
         type: 'String'
@@ -432,24 +574,38 @@ symbols:
       'exitCode':
         type: 'Integer'
         required: true
+        description: |-
+          Process exit code recorded for the server event.
       'ipAddress':
         type: 'String'
         required: true
+        description: |-
+          IP address assigned to the dedicated server during the event.
       'reason':
         type: 'String'
         required: true
+        description: |-
+          Reason associated with the server history event.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the dedicated server was running for the event.
       'serverId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the dedicated server.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session associated with the server event.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Status of the dedicated server during the event.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -460,10 +616,14 @@ symbols:
     id: 'ApiDSHistoryList@jv.ams.mod'
     name: 'ApiDSHistoryList'
     type: 'model'
+    description: |-
+      Paged list of dedicated server history events.
     fields:
       'events':
         type: 'List<ApiDSHistoryEvent>'
         required: true
+        description: |-
+          History events included in the current page of results.
       'paging':
         type: 'ApiPagingInfo'
         required: true
@@ -477,19 +637,29 @@ symbols:
     id: 'ApiDSHostConfiguration@jv.ams.mod'
     name: 'ApiDSHostConfiguration'
     type: 'model'
+    description: |-
+      Dedicated server host configuration details.
     fields:
       'instanceId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the host instance.
       'instanceProvider':
         type: 'String'
         required: true
+        description: |-
+          Infrastructure provider that hosts the instance.
       'instanceType':
         type: 'String'
         required: true
+        description: |-
+          Instance type used for the host machine.
       'serversPerVm':
         type: 'Integer'
         required: true
+        description: |-
+          Number of dedicated servers that can run on each virtual machine.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -500,13 +670,19 @@ symbols:
     id: 'ApiDSHostConfigurationParameters@jv.ams.mod'
     name: 'ApiDSHostConfigurationParameters'
     type: 'model'
+    description: |-
+      Parameters that identify a host instance and its server density.
     fields:
       'instanceId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the host instance.
       'serversPerVm':
         type: 'Integer'
         required: true
+        description: |-
+          Number of dedicated servers that can run on the host instance.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -517,6 +693,8 @@ symbols:
     id: 'ApiFleetArtifactsSampleRules@jv.ams.mod'
     name: 'ApiFleetArtifactsSampleRules'
     type: 'model'
+    description: |-
+      Artifact sampling rules applied to a fleet.
     fields:
       'coredumps':
         type: 'ApiCoredumpSamplingRules'
@@ -534,16 +712,24 @@ symbols:
     id: 'ApiFleetBulkActionErrorItemResponse@jv.ams.mod'
     name: 'ApiFleetBulkActionErrorItemResponse'
     type: 'model'
+    description: |-
+      Error details for a fleet item in a bulk action response.
     fields:
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the error.
       'errorMessage':
         type: 'String'
         required: false
+        description: |-
+          Human-readable error message for the bulk action failure.
       'errorType':
         type: 'String'
         required: false
+        description: |-
+          Category of error returned for the bulk action failure.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -554,10 +740,14 @@ symbols:
     id: 'ApiFleetBulkDeleteRequest@jv.ams.mod'
     name: 'ApiFleetBulkDeleteRequest'
     type: 'model'
+    description: |-
+      Fleet IDs to delete in one bulk request.
     fields:
       'fleetIds':
         type: 'List<String>'
         required: true
+        description: |-
+          Fleet identifiers to delete in the bulk request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -568,16 +758,24 @@ symbols:
     id: 'ApiFleetBulkDeleteResponse@jv.ams.mod'
     name: 'ApiFleetBulkDeleteResponse'
     type: 'model'
+    description: |-
+      Result summary for a bulk fleet delete request.
     fields:
       'errors':
         type: 'List<ApiFleetBulkActionErrorItemResponse>'
         required: true
+        description: |-
+          Fleet delete failures encountered while processing the bulk request.
       'successCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of fleets deleted successfully.
       'totalCount':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of fleets included in the bulk delete request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -588,16 +786,24 @@ symbols:
     id: 'ApiFleetClaimByKeysReq@jv.ams.mod'
     name: 'ApiFleetClaimByKeysReq'
     type: 'model'
+    description: |-
+      Request body for claiming a fleet by claim keys.
     fields:
       'claimKeys':
         type: 'List<String>'
         required: true
+        description: |-
+          Claim keys used to identify an available fleet.
       'regions':
         type: 'List<String>'
         required: true
+        description: |-
+          Regions to search when claiming a fleet.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session requesting the fleet claim.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -608,13 +814,19 @@ symbols:
     id: 'ApiFleetClaimReq@jv.ams.mod'
     name: 'ApiFleetClaimReq'
     type: 'model'
+    description: |-
+      Request body for claiming a fleet in a specific region.
     fields:
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the client should claim the fleet.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session requesting the fleet claim.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -625,22 +837,34 @@ symbols:
     id: 'ApiFleetClaimResponse@jv.ams.mod'
     name: 'ApiFleetClaimResponse'
     type: 'model'
+    description: |-
+      Connection details for a successfully claimed fleet.
     fields:
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the claimed fleet.
       'ip':
         type: 'String'
         required: true
+        description: |-
+          IP address used to connect to the claimed fleet.
       'ports':
         type: 'Map<String, Integer>'
         required: true
+        description: |-
+          Named ports exposed by the claimed fleet.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the client claimed the fleet.
       'serverId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the server assigned to the claimed fleet.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -651,10 +875,14 @@ symbols:
     id: 'ApiFleetCreateResponse@jv.ams.mod'
     name: 'ApiFleetCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after creating a fleet.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the created fleet.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -665,40 +893,60 @@ symbols:
     id: 'ApiFleetGetResponse@jv.ams.mod'
     name: 'ApiFleetGetResponse'
     type: 'model'
+    description: |-
+      Detailed fleet configuration and status information.
     fields:
       'active':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet is active.
       'claimKeys':
         type: 'List<String>'
         required: true
+        description: |-
+          Claim keys clients can use to claim the fleet.
       'dsHostConfiguration':
         type: 'ApiDSHostConfiguration'
         required: true
       'fallbackFleet':
         type: 'String'
         required: true
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet.
       'imageDeploymentProfile':
         type: 'ApiImageDeploymentProfile'
         required: true
       'isLocal':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet is a local fleet.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the fleet.
       'onDemand':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'primaryFleet':
         type: 'String'
         required: true
+        description: |-
+          Name of the primary fleet associated with this fleet.
       'regions':
         type: 'List<ApiRegionConfig>'
         required: true
+        description: |-
+          Region-specific configuration for the fleet.
       'samplingRules':
         type: 'ApiFleetArtifactsSampleRules'
         required: true
@@ -706,7 +954,7 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          Maximum amount of time before an unused on-demand fleet is hibernated, e.g. '1h'
+          Time before the system hibernates an unused on-demand fleet, for example `1h`.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -717,40 +965,64 @@ symbols:
     id: 'ApiFleetListItemResponse@jv.ams.mod'
     name: 'ApiFleetListItemResponse'
     type: 'model'
+    description: |-
+      Fleet summary returned in fleet list responses.
     fields:
       'active':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet is active.
       'counts':
         type: 'List<ApiFleetRegionalServerCounts>'
         required: true
+        description: |-
+          Regional server counts for the fleet.
       'fallbackFleet':
         type: 'String'
         required: true
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet.
       'image':
         type: 'String'
         required: true
+        description: |-
+          Image name associated with the fleet.
       'instanceProvider':
         type: 'String'
         required: true
+        description: |-
+          Infrastructure provider used by the fleet.
       'isLocal':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet is a local fleet.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the fleet.
       'onDemand':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'primaryFleet':
         type: 'String'
         required: true
+        description: |-
+          Name of the primary fleet associated with this fleet.
       'regions':
         type: 'List<String>'
         required: true
+        description: |-
+          Regions where the fleet is available.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -761,10 +1033,14 @@ symbols:
     id: 'ApiFleetListResponse@jv.ams.mod'
     name: 'ApiFleetListResponse'
     type: 'model'
+    description: |-
+      Paginated list of fleets.
     fields:
       'fleets':
         type: 'List<ApiFleetListItemResponse>'
         required: true
+        description: |-
+          Fleet summaries returned for the current page.
       'paging':
         type: 'PaginationPaginationInfo'
         required: true
@@ -778,10 +1054,14 @@ symbols:
     id: 'ApiFleetParameters@jv.ams.mod'
     name: 'ApiFleetParameters'
     type: 'model'
+    description: |-
+      Parameters used to create or update a fleet.
     fields:
       'active':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet is active.
       'dsHostConfiguration':
         type: 'ApiDSHostConfigurationParameters'
         required: true
@@ -791,23 +1071,33 @@ symbols:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the fleet.
       'onDemand':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the fleet uses on-demand capacity.
       'regions':
         type: 'List<ApiRegionConfig>'
         required: true
+        description: |-
+          Region-specific configuration for the fleet.
       'claimKeys':
         type: 'List<String>'
         required: false
+        description: |-
+          Claim keys clients can use to claim the fleet.
       'fallbackFleet':
         type: 'String'
         required: false
+        description: |-
+          Name of the fallback fleet used when this fleet is unavailable.
       'hibernateAfterPeriod':
         type: 'String'
         required: false
         description: |-
-          Amount of time before an unused on-demand fleet is hibernated, e.g. '1h'
+          Time before an unused on-demand fleet hibernates, for example '1h'.
       'samplingRules':
         type: 'ApiFleetArtifactsSampleRules'
         required: false
@@ -821,25 +1111,39 @@ symbols:
     id: 'ApiFleetRegionalServerCounts@jv.ams.mod'
     name: 'ApiFleetRegionalServerCounts'
     type: 'model'
+    description: |-
+      Server and VM counts for a fleet in a specific region.
     fields:
       'claimedServerCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of claimed servers in the region.
       'readyServerCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of ready servers in the region.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region these counts apply to.
       'runningVmCount':
         type: 'Integer'
         required: true
+        description: |-
+          Number of virtual machines currently running in the region.
       'targetDsCount':
         type: 'Integer'
         required: true
+        description: |-
+          Target number of dedicated servers in the region.
       'targetVmCount':
         type: 'Integer'
         required: true
+        description: |-
+          Target number of virtual machines in the region.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -850,6 +1154,8 @@ symbols:
     id: 'ApiFleetServerConnectionInfoResponse@jv.ams.mod'
     name: 'ApiFleetServerConnectionInfoResponse'
     type: 'model'
+    description: |-
+      Connection details clients need to connect to a fleet server.
     fields:
       'expiresAt':
         type: 'String'
@@ -857,12 +1163,18 @@ symbols:
       'host':
         type: 'String'
         required: true
+        description: |-
+          Host name or address for connecting to the fleet server.
       'logstreamPort':
         type: 'Integer'
         required: true
+        description: |-
+          Port used to connect to the fleet server log stream.
       'secret':
         type: 'String'
         required: true
+        description: |-
+          Secret token required to authenticate the connection.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -873,6 +1185,8 @@ symbols:
     id: 'ApiFleetServerHistoryEventResponse@jv.ams.mod'
     name: 'ApiFleetServerHistoryEventResponse'
     type: 'model'
+    description: |-
+      State transition event for a fleet server.
     fields:
       'createdAt':
         type: 'String'
@@ -880,21 +1194,33 @@ symbols:
       'exitCode':
         type: 'Integer'
         required: true
+        description: |-
+          Exit code reported for the server event.
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the event.
       'newState':
         type: 'String'
         required: true
+        description: |-
+          Server state after the event occurred.
       'oldState':
         type: 'String'
         required: true
+        description: |-
+          Server state before the event occurred.
       'reason':
         type: 'String'
         required: true
+        description: |-
+          Reason associated with the server state change.
       'serverId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the server associated with the event.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -905,10 +1231,14 @@ symbols:
     id: 'ApiFleetServerHistoryResponse@jv.ams.mod'
     name: 'ApiFleetServerHistoryResponse'
     type: 'model'
+    description: |-
+      History of state changes for a fleet server.
     fields:
       'events':
         type: 'List<ApiFleetServerHistoryEventResponse>'
         required: true
+        description: |-
+          Server history events returned for the request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -919,6 +1249,8 @@ symbols:
     id: 'ApiFleetServerInfoResponse@jv.ams.mod'
     name: 'ApiFleetServerInfoResponse'
     type: 'model'
+    description: |-
+      Detailed information about a fleet server.
     fields:
       'createdAt':
         type: 'String'
@@ -926,42 +1258,68 @@ symbols:
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the fleet associated with the server.
       'fleetName':
         type: 'String'
         required: true
+        description: |-
+          Name of the fleet associated with the server.
       'imageCmd':
         type: 'String'
         required: true
+        description: |-
+          Command used to launch the server image.
       'imageId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image running on the server.
       'instanceType':
         type: 'String'
         required: true
+        description: |-
+          Instance type used to host the server.
       'ipAddress':
         type: 'String'
         required: true
+        description: |-
+          IP address assigned to the server.
       'portConfiguration':
         type: 'List<ApiPortConfiguration>'
         required: true
+        description: |-
+          Configured port mappings for the server.
       'ports':
         type: 'Map<String, Integer>'
         required: true
+        description: |-
+          Named ports exposed by the server.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the server is running.
       'serverConfiguration':
         type: 'String'
         required: true
+        description: |-
+          Server configuration name associated with the server.
       'serverId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the server.
       'sessionId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the session using the server.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the server.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -972,6 +1330,8 @@ symbols:
     id: 'ApiFleetServersResponse@jv.ams.mod'
     name: 'ApiFleetServersResponse'
     type: 'model'
+    description: |-
+      Paginated fleet server listing with regional counts.
     fields:
       'paging':
         type: 'ApiPagingInfo'
@@ -979,9 +1339,13 @@ symbols:
       'regions':
         type: 'List<ApiFleetRegionalServerCounts>'
         required: true
+        description: |-
+          Regional server counts included with the response.
       'servers':
         type: 'List<ApiFleetServerInfoResponse>'
         required: true
+        description: |-
+          Fleet servers returned for the current page.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -992,16 +1356,24 @@ symbols:
     id: 'ApiImageDeploymentProfile@jv.ams.mod'
     name: 'ApiImageDeploymentProfile'
     type: 'model'
+    description: |-
+      Deployment settings used to run an image.
     fields:
       'commandLine':
         type: 'String'
         required: true
+        description: |-
+          Command line used when launching the image.
       'imageId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image to deploy.
       'portConfigurations':
         type: 'List<ApiPortConfiguration>'
         required: true
+        description: |-
+          Port configurations exposed by the deployed image.
       'timeout':
         type: 'ApiTimeout'
         required: false
@@ -1015,6 +1387,8 @@ symbols:
     id: 'ApiImageDetails@jv.ams.mod'
     name: 'ApiImageDetails'
     type: 'model'
+    description: |-
+      Detailed metadata for an image.
     fields:
       'createdAt':
         type: 'String'
@@ -1022,39 +1396,61 @@ symbols:
       'executable':
         type: 'String'
         required: true
+        description: |-
+          Executable file or entrypoint used by the image.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image.
       'isProtected':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the system protects the image from deletion.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the image.
       'referencingFleets':
         type: 'List<ApiReferencingFleet>'
         required: true
+        description: |-
+          Fleets that currently reference the image.
       'sizeInByte':
         type: 'Long'
         required: true
+        description: |-
+          Size of the image in bytes.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current lifecycle status of the image.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags associated with the image.
       'targetArchitecture':
         type: 'String'
         required: true
+        description: |-
+          Target architecture supported by the image.
       'uploadedAt':
         type: 'String'
         required: true
       'uploadedBy':
         type: 'String'
         required: true
+        description: |-
+          Identity of the user or system that uploaded the image.
       'deleteAt':
         type: 'String'
         required: false
+        description: |-
+          Time when the system will delete the image.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1065,10 +1461,14 @@ symbols:
     id: 'ApiImageList@jv.ams.mod'
     name: 'ApiImageList'
     type: 'model'
+    description: |-
+      Paginated list of images.
     fields:
       'images':
         type: 'List<ApiImageListItem>'
         required: true
+        description: |-
+          Images returned for the current page.
       'paging':
         type: 'ApiPagingInfo'
         required: true
@@ -1082,6 +1482,8 @@ symbols:
     id: 'ApiImageListItem@jv.ams.mod'
     name: 'ApiImageListItem'
     type: 'model'
+    description: |-
+      Summary metadata for an image in list responses.
     fields:
       'createdAt':
         type: 'String'
@@ -1089,42 +1491,66 @@ symbols:
       'executable':
         type: 'String'
         required: true
+        description: |-
+          Executable file or entrypoint used by the image.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the image.
       'isProtected':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the system protects the image from deletion.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the image.
       'referencingConfigs':
         type: 'Integer'
         required: true
+        description: |-
+          Number of development server configurations that reference the image.
       'referencingFleets':
         type: 'Integer'
         required: true
+        description: |-
+          Number of fleets that reference the image.
       'sizeInByte':
         type: 'Long'
         required: true
+        description: |-
+          Size of the image in bytes.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current lifecycle status of the image.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags associated with the image.
       'targetArchitecture':
         type: 'String'
         required: true
+        description: |-
+          Target architecture supported by the image.
       'uploadedAt':
         type: 'String'
         required: true
       'uploadedBy':
         type: 'String'
         required: true
+        description: |-
+          Identity of the user or system that uploaded the image.
       'deleteAt':
         type: 'String'
         required: false
+        description: |-
+          Time when the system will delete the image.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1135,16 +1561,24 @@ symbols:
     id: 'ApiImageStorage@jv.ams.mod'
     name: 'ApiImageStorage'
     type: 'model'
+    description: |-
+      Image storage usage and quota information.
     fields:
       'currentMarkedForDeletionBytes':
         type: 'Long'
         required: true
+        description: |-
+          Bytes currently used by images marked for deletion.
       'currentUsageBytes':
         type: 'Long'
         required: true
+        description: |-
+          Bytes currently used by stored images.
       'quotaBytes':
         type: 'Long'
         required: true
+        description: |-
+          Image storage quota in bytes.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1155,19 +1589,29 @@ symbols:
     id: 'ApiImageUpdate@jv.ams.mod'
     name: 'ApiImageUpdate'
     type: 'model'
+    description: |-
+      Request body for updating image metadata.
     fields:
       'addedTags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to add to the image.
       'removedTags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to remove from the image.
       'isProtected':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the system should protect the image from deletion.
       'name':
         type: 'String'
         required: false
+        description: |-
+          Updated name for the image.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1178,40 +1622,64 @@ symbols:
     id: 'ApiInstanceType@jv.ams.mod'
     name: 'ApiInstanceType'
     type: 'model'
+    description: |-
+      Available compute instance type details.
     fields:
       'capacity':
         type: 'List<ApiCapacity>'
         required: true
+        description: |-
+          Capacity information for the instance type across regions.
       'description':
         type: 'String'
         required: true
+        description: |-
+          Human-readable description of the instance type.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the instance type.
       'isBaremetal':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the instance type is bare metal.
       'memoryGiB':
         type: 'Float'
         required: true
+        description: |-
+          Memory available on the instance type in GiB.
       'minSpeed':
         type: 'String'
         required: true
+        description: |-
+          Lowest network or disk speed associated with the instance type.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Display name of the instance type.
       'ownerAccountId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the account that owns the instance type.
       'processorArchitecture':
         type: 'String'
         required: true
+        description: |-
+          Processor architecture supported by the instance type.
       'provider':
         type: 'String'
         required: true
+        description: |-
+          Infrastructure provider that offers the instance type.
       'virtualCpu':
         type: 'Integer'
         required: true
+        description: |-
+          Number of virtual CPUs available on the instance type.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1222,10 +1690,14 @@ symbols:
     id: 'ApiInstanceTypesResponse@jv.ams.mod'
     name: 'ApiInstanceTypesResponse'
     type: 'model'
+    description: |-
+      List of available instance types.
     fields:
       'availableInstanceTypes':
         type: 'List<ApiInstanceType>'
         required: true
+        description: |-
+          Available instance types returned by the request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1236,31 +1708,49 @@ symbols:
     id: 'ApiPagingInfo@jv.ams.mod'
     name: 'ApiPagingInfo'
     type: 'model'
+    description: |-
+      Pagination metadata for list responses.
     fields:
       'currentPage':
         type: 'Integer'
         required: true
+        description: |-
+          Current page number in the result set.
       'hasNext':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether another page exists after the current page.
       'hasPages':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the result set spans more than one page.
       'hasPrev':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether a page exists before the current page.
       'next':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the next page.
       'pageNums':
         type: 'List<Integer>'
         required: true
+        description: |-
+          Page numbers available for navigation.
       'previous':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the previous page.
       'total':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of items available across all pages.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1271,13 +1761,19 @@ symbols:
     id: 'ApiPortConfiguration@jv.ams.mod'
     name: 'ApiPortConfiguration'
     type: 'model'
+    description: |-
+      Named port configuration exposed by a server or image.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the configured port.
       'protocol':
         type: 'String'
         required: true
+        description: |-
+          Network protocol used by the port.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1288,10 +1784,14 @@ symbols:
     id: 'ApiQoSEndpointResponse@jv.ams.mod'
     name: 'ApiQoSEndpointResponse'
     type: 'model'
+    description: |-
+      Quality-of-service connection details for a region.
     fields:
       'servers':
         type: 'List<ApiQoSServer>'
         required: true
+        description: |-
+          QoS servers returned for the region.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1302,25 +1802,37 @@ symbols:
     id: 'ApiQoSServer@jv.ams.mod'
     name: 'ApiQoSServer'
     type: 'model'
+    description: |-
+      Quality-of-service server details.
     fields:
       'alias':
         type: 'String'
         required: true
+        description: |-
+          Alias used to identify the QoS server.
       'ip':
         type: 'String'
         required: true
+        description: |-
+          IP address of the QoS server.
       'lastUpdate':
         type: 'String'
         required: true
       'port':
         type: 'Integer'
         required: true
+        description: |-
+          Port used to access the QoS server.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region where the QoS server runs.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the QoS server.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1331,16 +1843,24 @@ symbols:
     id: 'ApiReferencingFleet@jv.ams.mod'
     name: 'ApiReferencingFleet'
     type: 'model'
+    description: |-
+      Fleet reference associated with an image.
     fields:
       'environment':
         type: 'String'
         required: true
+        description: |-
+          Environment where the fleet reference exists.
       'fleetId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the referencing fleet.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the referencing fleet.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1351,22 +1871,34 @@ symbols:
     id: 'ApiRegionConfig@jv.ams.mod'
     name: 'ApiRegionConfig'
     type: 'model'
+    description: |-
+      Per-region fleet scaling configuration.
     fields:
       'bufferSize':
         type: 'Integer'
         required: true
+        description: |-
+          Servers kept ready in the region buffer.
       'dynamicBuffer':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the region buffer size adjusts dynamically.
       'maxServerCount':
         type: 'Integer'
         required: true
+        description: |-
+          Server limit for the region.
       'minServerCount':
         type: 'Integer'
         required: true
+        description: |-
+          Server floor for the region.
       'region':
         type: 'String'
         required: true
+        description: |-
+          Region these scaling settings apply to.
       'state':
         type: 'String'
         required: false
@@ -1387,27 +1919,27 @@ symbols:
         type: 'Long'
         required: false
         description: |-
-          Maximum time allowed for the DS to be claimed after it is created. (e.g. '4h')
+          Time clients have to claim the dedicated server after creation, for example `4h`.
       'creation':
         type: 'Long'
         required: false
         description: |-
-          Maximum time allowed for the DS to become ready. (e.g. '30s')
+          Time allowed for the DS to become ready, for example '30s'.
       'drain':
         type: 'Long'
         required: false
         description: |-
-          Maximum time allowed for the DS to drain gracefully after a drain signal before being terminated. (e.g. '30s')
+          Time allowed for the DS to drain gracefully after a drain signal before termination, for example '30s'.
       'session':
         type: 'Long'
         required: false
         description: |-
-          Maximum time the game session will be allowed to run, (e.g. '1h30m')
+          Time the game session can run, for example `1h30m`.
       'unresponsive':
         type: 'Long'
         required: false
         description: |-
-          Maximum time allowed for the DS to be unresponsive before being terminated. (e.g. '1m')
+          Time allowed for the DS to remain unresponsive before termination, for example '1m'.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1418,10 +1950,14 @@ symbols:
     id: 'ApiUpdateServerRequest@jv.ams.mod'
     name: 'ApiUpdateServerRequest'
     type: 'model'
+    description: |-
+      Request body for updating a server.
     fields:
       'status':
         type: 'String'
         required: true
+        description: |-
+          Updated status to apply to the server.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1432,22 +1968,34 @@ symbols:
     id: 'PaginationPaginationInfo@jv.ams.mod'
     name: 'PaginationPaginationInfo'
     type: 'model'
+    description: |-
+      Cursor-based pagination metadata for list responses.
     fields:
       'first':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the first page.
       'last':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the last page.
       'next':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the next page.
       'previous':
         type: 'String'
         required: true
+        description: |-
+          Cursor or link used to fetch the previous page.
       'total':
         type: 'Integer'
         required: true
+        description: |-
+          Total number of items available across all pages.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1458,16 +2006,24 @@ symbols:
     id: 'ResponseErrorResponse@jv.ams.mod'
     name: 'ResponseErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned by the API.
     fields:
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable error message.
       'errorType':
         type: 'String'
         required: true
+        description: |-
+          Category of error returned by the API.
       'traceId':
         type: 'String'
         required: true
+        description: |-
+          Trace identifier clients can use to correlate logs for the error.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.ams.models.*;'
@@ -1483,13 +2039,13 @@ symbols:
     name: 'AccountGet'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:AMS:ACCOUNT [READ]
+      Retrieves the AMS account associated with the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1514,13 +2070,15 @@ symbols:
     tags:
       - 'account'
       - 'get'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:ACCOUNT [READ]'
 
   'AdminAccountCreate@jv.ams.fun':
     id: 'AdminAccountCreate@jv.ams.fun'
     name: 'AdminAccountCreate'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]
+      Creates an AMS account for the namespace.
     arguments:
       'body':
         type: 'ApiAccountCreateRequest'
@@ -1529,7 +2087,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountCreateResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1556,19 +2114,21 @@ symbols:
       - 'account'
       - 'admin'
       - 'create'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]'
 
   'AdminAccountGet@jv.ams.fun':
     id: 'AdminAccountGet@jv.ams.fun'
     name: 'AdminAccountGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]
+      Retrieves the AMS account associated with the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1594,15 +2154,15 @@ symbols:
       - 'account'
       - 'admin'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]'
 
   'AdminAccountLink@jv.ams.fun':
     id: 'AdminAccountLink@jv.ams.fun'
     name: 'AdminAccountLink'
     type: 'function'
     description: |-
-      This route will attempt to register the account to namespace linkage in AMS and requires a valid account link token. This route fails if an account is already linked
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]
+      Links an existing AMS account to the namespace by using a valid account link token. The request fails if the namespace is already linked to an account.
     arguments:
       'body':
         type: 'ApiAccountLinkRequest'
@@ -1611,7 +2171,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountLinkResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1638,21 +2198,21 @@ symbols:
       - 'account'
       - 'admin'
       - 'link'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [CREATE]'
 
   'AdminAccountLinkTokenGet@jv.ams.fun':
     id: 'AdminAccountLinkTokenGet@jv.ams.fun'
     name: 'AdminAccountLinkTokenGet'
     type: 'function'
     description: |-
-      The link token returned can be used to connect another namespace to the account in which the provided namespace is linked. This route fails if there is no account linked to the specified namespace.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]
+      Returns a link token that lets you connect another namespace to the account associated with the provided namespace. This operation fails if the specified namespace is not linked to an account.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAccountLinkTokenResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1680,34 +2240,36 @@ symbols:
       - 'get'
       - 'link'
       - 'token'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:ACCOUNT [READ]'
 
   'ArtifactBulkDelete@jv.ams.fun':
     id: 'ArtifactBulkDelete@jv.ams.fun'
     name: 'ArtifactBulkDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [DELETE]
+      Deletes artifacts in bulk that match the provided filters.
     arguments:
       'artifactType':
         type: 'String'
         required: false
         description: |-
-          artifact type (can be repeated)
+          Artifact type filter. Repeat this parameter to target more than one artifact type.
       'fleetId':
         type: 'String'
         required: false
         description: |-
-          fleet ID (can be repeated)
+          Fleet ID filter. Repeat this parameter to target artifacts from more than one fleet.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'uploadedBefore':
         type: 'String'
         required: false
         description: |-
-          uploaded before date
+          Uploaded before date
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1737,24 +2299,26 @@ symbols:
       - 'artifacts'
       - 'bulk'
       - 'delete'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [DELETE]'
 
   'ArtifactDelete@jv.ams.fun':
     id: 'ArtifactDelete@jv.ams.fun'
     name: 'ArtifactDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [DELETE]
+      Deletes the specified artifact.
     arguments:
       'artifactID':
         type: 'String'
         required: true
         description: |-
-          the id of the artifact
+          Unique identifier for the artifact to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1781,91 +2345,91 @@ symbols:
       - 'artifact'
       - 'artifacts'
       - 'delete'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [DELETE]'
 
   'ArtifactGet@jv.ams.fun':
     id: 'ArtifactGet@jv.ams.fun'
     name: 'ArtifactGet'
     type: 'function'
     description: |-
-      Get all artifacts matching the provided search criteria. When criteria is not specified the data returned won't have been filtered on those parameters
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Returns artifacts that match the provided search criteria. When you omit a filter, the operation does not filter results by that field.
     arguments:
       'artifactType':
         type: 'String'
         required: false
         description: |-
-          one of: log, coredump
+          Artifact type to include. Valid values: log, coredump.
       'count':
         type: 'Integer'
         required: false
         description: |-
-          defines the maximum number of records returned in one page.
+          Defines the largest number of records returned in one page.
       'endDate':
         type: 'String'
         required: false
         description: |-
-          omit artifacts with collection dates newer than
+          Omit artifacts with collection dates newer than
       'fleetID':
         type: 'String'
         required: false
         description: |-
-          id of the fleet where the artifact was collected
+          Fleet ID filter for the artifact query.
       'imageID':
         type: 'String'
         required: false
         description: |-
-          id of the image being used on the server when artifact was collected
+          Image ID filter for the artifact query.
       'maxSize':
         type: 'Integer'
         required: false
         description: |-
-          maximum artifact size in bytes
+          Largest artifact size to include, in bytes.
       'minSize':
         type: 'Integer'
         required: false
         description: |-
-          minimum artifact size in bytes
+          Smallest artifact size to include, in bytes.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          specifies the start index for the records returned. Useful for implementing pagination.
+          Number of results to skip for pagination
       'region':
         type: 'String'
         required: false
         description: |-
-          region of the server where the artifact was collected
+          Region filter for the artifact query.
       'serverId':
         type: 'String'
         required: false
         description: |-
-          id of the server (ds) where the artifact was collected
+          Server ID filter for the artifact query.
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          field name to sort the artifact
+          Field name to sort the artifact
       'sortDirection':
         type: 'String'
         required: false
         description: |-
-          the sort direction
+          Sort order for the returned artifacts.
       'startDate':
         type: 'String'
         required: false
         description: |-
-          omit artifacts with collection dates older than
+          Omit artifacts with collection dates older than
       'status':
         type: 'String'
         required: false
         description: |-
-          one of: success, skipped_sample, skipped_usage, failed
+          Artifact processing status. Valid values: success, skipped_sample, skipped_usage, failed.
     return_type: 'ApiArtifactListResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1905,24 +2469,26 @@ symbols:
       - 'artifact'
       - 'artifacts'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'ArtifactGetURL@jv.ams.fun':
     id: 'ArtifactGetURL@jv.ams.fun'
     name: 'ArtifactGetURL'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves a signed URL for the specified artifact.
     arguments:
       'artifactID':
         type: 'String'
         required: true
         description: |-
-          the id of the artifact
+          Unique identifier for the artifact to download.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiArtifactURLResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1950,19 +2516,21 @@ symbols:
       - 'artifacts'
       - 'get'
       - 'url'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'ArtifactUsageGet@jv.ams.fun':
     id: 'ArtifactUsageGet@jv.ams.fun'
     name: 'ArtifactUsageGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves artifact storage usage for the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiArtifactUsageResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1989,13 +2557,15 @@ symbols:
       - 'artifacts'
       - 'get'
       - 'usage'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'AuthCheck@jv.ams.fun':
     id: 'AuthCheck@jv.ams.fun'
     name: 'AuthCheck'
     type: 'function'
     description: |-
-      Check if fleet commander is authorized to talk to AMS with this IAM
+      Checks whether Fleet Commander can communicate with AMS using the current IAM credentials.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2023,6 +2593,8 @@ symbols:
     id: 'BasicHealthCheck@jv.ams.fun'
     name: 'BasicHealthCheck'
     type: 'function'
+    description: |-
+      Returns the health status of the service.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2054,9 +2626,7 @@ symbols:
     name: 'BulkFleetDelete'
     type: 'function'
     description: |-
-      Maximum of 1000 fleets allowed
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes up to 1000 fleets in a single request using the fleet IDs sent with the request.
     arguments:
       'body':
         type: 'ApiFleetBulkDeleteRequest'
@@ -2065,7 +2635,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetBulkDeleteResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2093,15 +2663,15 @@ symbols:
       - 'delete'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'DevelopmentServerConfigurationCreate@jv.ams.fun':
     id: 'DevelopmentServerConfigurationCreate@jv.ams.fun'
     name: 'DevelopmentServerConfigurationCreate'
     type: 'function'
     description: |-
-      Configuration name can be up to 128 characters and must conform to ^[.a-zA-Z0-9_-]+$
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]
+      Creates a development server configuration for the namespace. Configuration names can be up to 128 characters and must match `^[.a-zA-Z0-9_-]+$`.
     arguments:
       'body':
         type: 'ApiDevelopmentServerConfigurationCreateRequest'
@@ -2110,7 +2680,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiDevelopmentServerConfigurationCreateResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2138,24 +2708,26 @@ symbols:
       - 'create'
       - 'development'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]'
 
   'DevelopmentServerConfigurationDelete@jv.ams.fun':
     id: 'DevelopmentServerConfigurationDelete@jv.ams.fun'
     name: 'DevelopmentServerConfigurationDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes the specified development server configuration.
     arguments:
       'developmentServerConfigID':
         type: 'String'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2183,24 +2755,26 @@ symbols:
       - 'delete'
       - 'development'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'DevelopmentServerConfigurationGet@jv.ams.fun':
     id: 'DevelopmentServerConfigurationGet@jv.ams.fun'
     name: 'DevelopmentServerConfigurationGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves the specified development server configuration.
     arguments:
       'developmentServerConfigID':
         type: 'String'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiDevelopmentServerConfigurationGetResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2228,49 +2802,51 @@ symbols:
       - 'development'
       - 'get'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'DevelopmentServerConfigurationList@jv.ams.fun':
     id: 'DevelopmentServerConfigurationList@jv.ams.fun'
     name: 'DevelopmentServerConfigurationList'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Lists development server configurations for the namespace.
     arguments:
       'count':
         type: 'Integer'
         required: false
         description: |-
-          defines the maximum number of records returned in one page.
+          Defines the largest number of records returned in one page.
       'imageId':
         type: 'String'
         required: false
         description: |-
-          filter by image ID
+          Filter by image ID
       'name':
         type: 'String'
         required: false
         description: |-
-          filter by config name
+          Filter by config name
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          specifies the start index for the records returned.
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort records by the given field
+          Sort records by the given field
       'sortDirection':
         type: 'String'
         required: false
         description: |-
-          sort direction (ascending or descending)
+          Sort direction (ascending or descending)
     return_type: 'ApiDevelopmentServerConfigurationListResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2303,13 +2879,15 @@ symbols:
       - 'development'
       - 'list'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'DevelopmentServerConfigurationPatch@jv.ams.fun':
     id: 'DevelopmentServerConfigurationPatch@jv.ams.fun'
     name: 'DevelopmentServerConfigurationPatch'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]
+      Updates the specified development server configuration.
     arguments:
       'body':
         type: 'ApiDevelopmentServerConfigurationUpdateRequest'
@@ -2318,12 +2896,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the name of the development server configuration
+          The name of the development server configuration
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2352,24 +2930,26 @@ symbols:
       - 'development'
       - 'patch'
       - 'server'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]'
 
   'FleetArtifactSamplingRulesGet@jv.ams.fun':
     id: 'FleetArtifactSamplingRulesGet@jv.ams.fun'
     name: 'FleetArtifactSamplingRulesGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]
+      Retrieves artifact sampling rules for the specified fleet.
     arguments:
       'fleetID':
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetArtifactsSampleRules'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2399,13 +2979,15 @@ symbols:
       - 'get'
       - 'rules'
       - 'sampling'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [READ]'
 
   'FleetArtifactSamplingRulesSet@jv.ams.fun':
     id: 'FleetArtifactSamplingRulesSet@jv.ams.fun'
     name: 'FleetArtifactSamplingRulesSet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [UPDATE]
+      Sets artifact sampling rules for the specified fleet.
     arguments:
       'body':
         type: 'ApiFleetArtifactsSampleRules'
@@ -2414,12 +2996,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet whose artifact sampling rules to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetArtifactsSampleRules'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2450,13 +3032,15 @@ symbols:
       - 'rules'
       - 'sampling'
       - 'set'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:ARTIFACT [UPDATE]'
 
   'FleetClaimByID@jv.ams.fun':
     id: 'FleetClaimByID@jv.ams.fun'
     name: 'FleetClaimByID'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]
+      Claims a dedicated server from the specified fleet.
     arguments:
       'body':
         type: 'ApiFleetClaimReq'
@@ -2465,12 +3049,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to claim a dedicated server from.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetClaimResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2500,17 +3084,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'id'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]'
 
   'FleetClaimByKeys@jv.ams.fun':
     id: 'FleetClaimByKeys@jv.ams.fun'
     name: 'FleetClaimByKeys'
     type: 'function'
     description: |-
-      Claim a dedicated server from fleets with matching claim keys.
-      If the claim key is for a regular fleet (non development), the request will instantly fail if there are no DS available (HTTP 404).
-      If the claim key is for a development fleet and there are no DS available, a new DS will be launched and the request might take up to 8 seconds to return (depending on the environment configuration). If it's not ready after that duration the request will still return HTTP 404. In either case, the call to this endpoint may be retried at any time to check if a DS has become available.
-
-      Required Permission: NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]
+      Claims a dedicated server from fleets with matching claim keys. Claims for regular fleets fail immediately when no server is available, while claims for development fleets can wait briefly for a new server to start before returning `404` if none is ready.
     arguments:
       'body':
         type: 'ApiFleetClaimByKeysReq'
@@ -2519,7 +3101,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetClaimResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2548,15 +3130,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'keys'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:SERVER:CLAIM [UPDATE]'
 
   'FleetCreate@jv.ams.fun':
     id: 'FleetCreate@jv.ams.fun'
     name: 'FleetCreate'
     type: 'function'
     description: |-
-      Optionally, sampling rules for the fleet can also be specified
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]
+      Creates a fleet for the namespace using the provided fleet configuration. You can also include sampling rules for fleet artifacts.
     arguments:
       'body':
         type: 'ApiFleetParameters'
@@ -2565,7 +3147,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetCreateResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2592,24 +3174,26 @@ symbols:
       - 'create'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [CREATE]'
 
   'FleetDelete@jv.ams.fun':
     id: 'FleetDelete@jv.ams.fun'
     name: 'FleetDelete'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]
+      Deletes the specified fleet.
     arguments:
       'fleetID':
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2636,19 +3220,21 @@ symbols:
       - 'delete'
       - 'fleet'
       - 'fleets'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [DELETE]'
 
   'FleetGet@jv.ams.fun':
     id: 'FleetGet@jv.ams.fun'
     name: 'FleetGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves the specified fleet.
     arguments:
       'fleetID':
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to retrieve.
       'includeInactiveRegions':
         type: 'Boolean'
         required: false
@@ -2658,7 +3244,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiFleetGetResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2686,24 +3272,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'get'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetList@jv.ams.fun':
     id: 'FleetList@jv.ams.fun'
     name: 'FleetList'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Lists fleets in the namespace.
     arguments:
       'active':
         type: 'Boolean'
         required: false
         description: |-
-          filter fleets by active status
+          Filter fleets by active status
       'count':
         type: 'Integer'
         required: false
         description: |-
-          the number of fleets to return
+          The number of fleets to return
       'includeInactiveRegions':
         type: 'Boolean'
         required: false
@@ -2713,32 +3301,32 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          filter fleets by name
+          Filter fleets by name
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          the pagination offset
+          Number of results to skip for pagination
       'region':
         type: 'String'
         required: false
         description: |-
-          filter fleets by region
+          Filter fleets by region
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          sort fleets by column name
+          Sort fleets by column name
       'sortDirection':
         type: 'String'
         required: false
         description: |-
-          sort direction (ascending or descending)
+          Sort direction (ascending or descending)
     return_type: 'ApiFleetListResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2772,24 +3360,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'list'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServerConnectionInfo@jv.ams.fun':
     id: 'FleetServerConnectionInfo@jv.ams.fun'
     name: 'FleetServerConnectionInfo'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:DS:LOGS [READ]
+      Retrieves connection information for the specified dedicated server.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'serverID':
         type: 'String'
         required: true
         description: |-
-          the ID of the dedicated server
+          The ID of the dedicated server
     return_type: 'ApiFleetServerConnectionInfoResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2818,34 +3408,36 @@ symbols:
       - 'info'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:DS:LOGS [READ]'
 
   'FleetServerHistory@jv.ams.fun':
     id: 'FleetServerHistory@jv.ams.fun'
     name: 'FleetServerHistory'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves server history records for the specified fleet.
     arguments:
       'count':
         type: 'Integer'
         required: false
         description: |-
-          Defines the maximum number of records returned in one page. Default is 1000 when not provided.
+          Defines the largest number of records returned in one page. Defaults to 1000 when not provided.
       'fleetID':
         type: 'String'
         required: true
         description: |-
-          ID of the fleet
+          Unique identifier for the fleet whose server history to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          Specifies the start index for the records returned. Useful for implementing pagination. Default is 0 when not provided.
+          Number of results to skip for pagination
       'reason':
         type: 'String'
         required: false
@@ -2855,7 +3447,7 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          Region
+          Region to filter the dedicated server history by.
       'serverId':
         type: 'String'
         required: false
@@ -2865,7 +3457,7 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          The direction of the sort on the 'createdAt' column, 'asc' for ascending and 'desc' for descending. Defaults to 'asc' when not provided.
+          Sort direction for the `createdAt` column. Defaults to `asc` when not provided.
       'status':
         type: 'String'
         required: false
@@ -2905,24 +3497,26 @@ symbols:
       - 'history'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServerInfo@jv.ams.fun':
     id: 'FleetServerInfo@jv.ams.fun'
     name: 'FleetServerInfo'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves details for the specified dedicated server.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'serverID':
         type: 'String'
         required: true
         description: |-
-          the id of the dedicated server
+          The id of the dedicated server
     return_type: 'ApiFleetServerInfoResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2950,59 +3544,61 @@ symbols:
       - 'info'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetServers@jv.ams.fun':
     id: 'FleetServers@jv.ams.fun'
     name: 'FleetServers'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves server details and counts for the specified fleet.
     arguments:
       'count':
         type: 'Integer'
         required: false
         description: |-
-          the data limit
+          The data limit
       'fleetID':
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet whose servers to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          the data offset
+          Number of results to skip for pagination
       'region':
         type: 'String'
         required: false
         description: |-
-          the servers region
+          The servers region
       'serverId':
         type: 'String'
         required: false
         description: |-
-          the id of the server
+          Unique identifier for the server to filter by.
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          the field by which to order the data
+          The field by which to order the data
       'sortDirection':
         type: 'String'
         required: false
         description: |-
-          the data ordering direction
+          The data ordering direction
       'status':
         type: 'String'
         required: false
         description: |-
-          the servers status
+          The servers status
     return_type: 'ApiFleetServersResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3036,15 +3632,15 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'FleetUpdate@jv.ams.fun':
     id: 'FleetUpdate@jv.ams.fun'
     name: 'FleetUpdate'
     type: 'function'
     description: |-
-      Optionally, sampling rules for the fleet can also be updated
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]
+      Updates the fleet configuration and replaces the current fleet settings with the values in the request. You can also update the fleet artifact sampling rules.
     arguments:
       'body':
         type: 'ApiFleetParameters'
@@ -3053,12 +3649,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the id of the fleet
+          Unique identifier for the fleet to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3086,24 +3682,26 @@ symbols:
       - 'fleet'
       - 'fleets'
       - 'update'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [UPDATE]'
 
   'ImageGet@jv.ams.fun':
     id: 'ImageGet@jv.ams.fun'
     name: 'ImageGet'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Retrieves the specified image.
     arguments:
       'imageID':
         type: 'String'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageDetails'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3130,71 +3728,71 @@ symbols:
       - 'get'
       - 'image'
       - 'images'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageList@jv.ams.fun':
     id: 'ImageList@jv.ams.fun'
     name: 'ImageList'
     type: 'function'
     description: |-
-      Returns images which exist (uploaded, uploading, or building) in the linked account. This route fails if no account is linked
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Returns images that currently exist in the linked account, including uploaded, uploading, and building images. This operation fails if the namespace is not linked to an account.
     arguments:
       'count':
         type: 'Integer'
         required: false
         description: |-
-          the count of image list
+          The count of image list
       'inUse':
         type: 'String'
         required: false
         description: |-
-          the inUse filter
+          Whether to return only images that are currently in use.
       'isProtected':
         type: 'Boolean'
         required: false
         description: |-
-          the image protected
+          The image protected
       'name':
         type: 'String'
         required: false
         description: |-
-          the image name
+          The image name
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          the offset of image list
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          the sortBy parameter specifies the attribute by which to sort the results
+          Field to sort the returned images by.
       'sortDirection':
         type: 'String'
         required: false
         description: |-
-          the sort direction parameter
+          Sort direction for the returned images.
       'status':
         type: 'String'
         required: false
         description: |-
-          the image status
+          The image status
       'tag':
         type: 'String'
         required: false
         description: |-
-          the image tag
+          The image tag
       'targetArchitecture':
         type: 'String'
         required: false
         description: |-
-          the target architecture (currently only 'linux-x86_64' and 'linux-arm_64' are supported)
+          Target architecture to filter by. Supported values: `linux-x86_64`, `linux-arm_64`.
     return_type: 'ApiImageList'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3230,26 +3828,26 @@ symbols:
       - 'image'
       - 'images'
       - 'list'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageMarkForDeletion@jv.ams.fun':
     id: 'ImageMarkForDeletion@jv.ams.fun'
     name: 'ImageMarkForDeletion'
     type: 'function'
     description: |-
-      Marks an image for deletion. The image will stop being available for fleets and will eventually be deleted.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]
+      Marks an image for deletion. The image stops being available to fleets, and the cleanup process deletes it later.
     arguments:
       'imageID':
         type: 'String'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3278,15 +3876,15 @@ symbols:
       - 'image'
       - 'images'
       - 'mark'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]'
 
   'ImagePatch@jv.ams.fun':
     id: 'ImagePatch@jv.ams.fun'
     name: 'ImagePatch'
     type: 'function'
     description: |-
-      This allows editing of the image name, toggling `IsProtected`, or adding & removal of tags
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [UPDATE]
+      Updates the image name, protection setting, and tags for the specified image.
     arguments:
       'body':
         type: 'ApiImageUpdate'
@@ -3295,12 +3893,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageDetails'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3328,21 +3926,21 @@ symbols:
       - 'image'
       - 'images'
       - 'patch'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [UPDATE]'
 
   'ImagesStorage@jv.ams.fun':
     id: 'ImagesStorage@jv.ams.fun'
     name: 'ImagesStorage'
     type: 'function'
     description: |-
-      Returns information regarding the account's usage for images storage including the free tier quota
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]
+      Returns the account's image storage usage, including the free tier quota.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiImageStorage'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3367,26 +3965,26 @@ symbols:
     tags:
       - 'images'
       - 'storage'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [READ]'
 
   'ImageUnmarkForDeletion@jv.ams.fun':
     id: 'ImageUnmarkForDeletion@jv.ams.fun'
     name: 'ImageUnmarkForDeletion'
     type: 'function'
     description: |-
-      Unmarks an image for deletion. The image will be available for fleets.
-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]
+      Restores an image marked for deletion so fleets can use it again.
     arguments:
       'imageID':
         type: 'String'
         required: true
         description: |-
-          the id of the image
+          Unique identifier for the image to restore.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3415,19 +4013,21 @@ symbols:
       - 'image'
       - 'images'
       - 'unmark'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:AMS:IMAGE [DELETE]'
 
   'InfoRegions@jv.ams.fun':
     id: 'InfoRegions@jv.ams.fun'
     name: 'InfoRegions'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [READ]
+      Retrieves the AMS regions available to the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiAMSRegionsResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3453,19 +4053,21 @@ symbols:
       - 'ams'
       - 'info'
       - 'regions'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [READ]'
 
   'InfoSupportedInstances@jv.ams.fun':
     id: 'InfoSupportedInstances@jv.ams.fun'
     name: 'InfoSupportedInstances'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA [READ]
+      Retrieves the supported instance types for the current account in the namespace.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ApiInstanceTypesResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3492,26 +4094,26 @@ symbols:
       - 'info'
       - 'instances'
       - 'supported'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA [READ]'
 
   'LocalWatchdogConnect@jv.ams.fun':
     id: 'LocalWatchdogConnect@jv.ams.fun'
     name: 'LocalWatchdogConnect'
     type: 'function'
     description: |-
-      This is to support local ds development scenarios
-
-      Required Permission: NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]
+      Supports local dedicated server development scenarios.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'watchdogID':
         type: 'String'
         required: true
         description: |-
-          the id of the watchdog
+          Identifier for the local watchdog to connect.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3539,11 +4141,15 @@ symbols:
       - 'local'
       - 'watchdog'
       - 'watchdogs'
+    permissions:
+      - 'NAMESPACE:{namespace}:AMS:LOCALDS [CREATE]'
 
   'PortalHealthCheck@jv.ams.fun':
     id: 'PortalHealthCheck@jv.ams.fun'
     name: 'PortalHealthCheck'
     type: 'function'
+    description: |-
+      Checks whether the AMS portal service is reachable and responding. Use this operation for basic service health verification.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3575,30 +4181,13 @@ symbols:
     name: 'QoSRegionsGet'
     type: 'function'
     description: |-
-      ```
-      Required Permission: ADMIN:NAMESPACE:{namespace}:QOS:SERVER [READ]
-
-      This endpoint lists all QoS services available in all regions.
-
-      This endpoint is intended to be called by game client to find out all available regions.
-      After getting a list of QoS on each region, game client is expected to ping each one with UDP
-      connection as described below:
-
-      1. Make UDP connection to each QoS's IP:Port
-      2. Send string "PING" after connection established
-      3. Wait for string "PONG" response
-      4. Note the request-response latency for each QoS in each region
-
-      The game then can use ping latency information to either:
-      1. Inform the player on these latencies and let player choose preferred region
-      2. Send the latency list to Matchmaking Service so that player can be matched with other players
-      in nearby regions
+      Lists the available AMS QoS services for each region. Game clients can ping the returned IP and port pairs to measure latency, help players choose a region, or send latency results to matchmaking.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'status':
         type: 'String'
         required: false
@@ -3632,16 +4221,15 @@ symbols:
       - 'qo'
       - 'regions'
       - 's'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:QOS:SERVER [READ]'
 
   'QoSRegionsUpdate@jv.ams.fun':
     id: 'QoSRegionsUpdate@jv.ams.fun'
     name: 'QoSRegionsUpdate'
     type: 'function'
     description: |-
-      ```
-      Required Permission: ADMIN:NAMESPACE:{namespace}:QOS:SERVER [UPDATE]
-
-      This endpoint updates the registered QoS service's configurable configuration.
+      Updates the configurable status for the QoS service registered in the specified region.
     arguments:
       'body':
         type: 'ApiUpdateServerRequest'
@@ -3650,12 +4238,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'region':
         type: 'String'
         required: true
         description: |-
-          region of the QoS
+          Region of the QoS
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3685,24 +4273,26 @@ symbols:
       - 'regions'
       - 's'
       - 'update'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:QOS:SERVER [UPDATE]'
 
   'ServerHistory@jv.ams.fun':
     id: 'ServerHistory@jv.ams.fun'
     name: 'ServerHistory'
     type: 'function'
     description: |-
-      Required Permission: ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]
+      Retrieves history records for the specified dedicated server.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'serverID':
         type: 'String'
         required: true
         description: |-
-          the id of the dedicated server
+          The id of the dedicated server
     return_type: 'ApiFleetServerHistoryResponse'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3729,11 +4319,15 @@ symbols:
       - 'history'
       - 'server'
       - 'servers'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:ARMADA:FLEET [READ]'
 
   'UploadURLGet@jv.ams.fun':
     id: 'UploadURLGet@jv.ams.fun'
     name: 'UploadURLGet'
     type: 'function'
+    description: |-
+      Returns a temporary URL that clients can use to upload an image.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3764,6 +4358,8 @@ symbols:
     id: 'VersionInfo@jv.ams.fun'
     name: 'VersionInfo'
     type: 'function'
+    description: |-
+      Returns version information for the AMS service.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3794,18 +4390,18 @@ symbols:
     name: 'WatchdogConnect'
     type: 'function'
     description: |-
-      Required Permission: NAMESPACE:{namespace}:ARMADA:WATCHDOG [CREATE]
+      Connects the specified watchdog.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'watchdogID':
         type: 'String'
         required: true
         description: |-
-          the id of the watchdog
+          Identifier for the watchdog to connect.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3832,4 +4428,6 @@ symbols:
       - 'connect'
       - 'watchdog'
       - 'watchdogs'
+    permissions:
+      - 'NAMESPACE:{namespace}:ARMADA:WATCHDOG [CREATE]'
   # endregion functions

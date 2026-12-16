@@ -5,25 +5,39 @@ symbols:
     id: 'HandlersGetUsersPresenceResponse@py.lobby.mod'
     name: 'HandlersGetUsersPresenceResponse'
     type: 'model'
+    description: |-
+      Aggregated presence counts by availability status and individual presence records for a set of queried users.
     fields:
       'away':
         type: 'int'
         required: true
+        description: |-
+          Number of users with away availability status.
       'busy':
         type: 'int'
         required: true
+        description: |-
+          Number of users with busy availability status.
       'data':
         type: 'List[HandlersUserPresence]'
         required: true
+        description: |-
+          Individual presence records for each queried user.
       'invisible':
         type: 'int'
         required: true
+        description: |-
+          Number of users with invisible availability status.
       'offline':
         type: 'int'
         required: true
+        description: |-
+          Number of users with offline availability status.
       'online':
         type: 'int'
         required: true
+        description: |-
+          Number of users with online availability status.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -36,25 +50,39 @@ symbols:
     id: 'HandlersUserPresence@py.lobby.mod'
     name: 'HandlersUserPresence'
     type: 'model'
+    description: |-
+      Presence record for a single user, including current availability, activity, platform, and last seen time.
     fields:
       'activity':
         type: 'str'
         required: true
+        description: |-
+          User-defined activity string, such as the current in-game activity or status text.
       'availability':
         type: 'str'
         required: true
+        description: |-
+          Availability status of the user, such as online, offline, away, busy, or invisible.
       'last_seen_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the user was last seen online. Format: ISO 8601.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the user belongs to.
       'platform':
         type: 'str'
         required: true
+        description: |-
+          Platform the user is currently active on, such as steam, psn, or xbox.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -67,25 +95,39 @@ symbols:
     id: 'LogAppMessageDeclaration@py.lobby.mod'
     name: 'LogAppMessageDeclaration'
     type: 'model'
+    description: |-
+      Declares a loggable application message with its code, section, service, and attribute metadata.
     fields:
       'attributes':
         type: 'List[str]'
         required: true
+        description: |-
+          List of attribute keys associated with this message.
       'code':
         type: 'str'
         required: true
+        description: |-
+          Code identifying this message type.
       'code_name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable name for the message code.
       'section':
         type: 'str'
         required: true
+        description: |-
+          Application section that emits this message.
       'service':
         type: 'str'
         required: true
+        description: |-
+          Service name that emits this message.
       'text':
         type: 'str'
         required: true
+        description: |-
+          Message text template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -98,19 +140,29 @@ symbols:
     id: 'LogconfigConfiguration@py.lobby.mod'
     name: 'LogconfigConfiguration'
     type: 'model'
+    description: |-
+      Log configuration for the service, controlling log level, database log level, slow query threshold, and socket logging.
     fields:
       'log_level':
         type: 'Union[str, LogLevelEnum]'
         required: false
+        description: |-
+          Log level for the application.
       'log_level_db':
         type: 'Union[str, LogLevelDBEnum]'
         required: false
+        description: |-
+          Log level for database queries.
       'slow_query_threshold':
         type: 'int'
         required: false
+        description: |-
+          Threshold in milliseconds above which the system marks database queries as slow.
       'socket_log_enabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether socket-level logging is active.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -123,10 +175,14 @@ symbols:
     id: 'ModelBulkFriendsRequest@py.lobby.mod'
     name: 'ModelBulkFriendsRequest'
     type: 'model'
+    description: |-
+      List of friend user IDs for a bulk friend operation.
     fields:
       'friend_ids':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs of the friends to add or remove in bulk.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -139,10 +195,14 @@ symbols:
     id: 'ModelBulkFriendsResponse@py.lobby.mod'
     name: 'ModelBulkFriendsResponse'
     type: 'model'
+    description: |-
+      Result of a bulk friend operation indicating how many records the operation affected.
     fields:
       'rows_affected':
         type: 'int'
         required: true
+        description: |-
+          Number of friend records created or deleted.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -155,18 +215,24 @@ symbols:
     id: 'ModelBulkUsersFreeFormNotificationRequestV1@py.lobby.mod'
     name: 'ModelBulkUsersFreeFormNotificationRequestV1'
     type: 'model'
+    description: |-
+      Request to send a freeform notification message to a list of users.
     fields:
       'message':
         type: 'str'
         required: true
         description: |-
-          free form message
+          Free form message
       'topic_name':
         type: 'str'
         required: true
+        description: |-
+          Topic name used to target the notification.
       'user_ids':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs of the notification recipients.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -179,22 +245,24 @@ symbols:
     id: 'ModelCreateTemplateRequest@py.lobby.mod'
     name: 'ModelCreateTemplateRequest'
     type: 'model'
+    description: |-
+      Request to create a new notification template with content, language, and identifier.
     fields:
       'template_content':
         type: 'str'
         required: true
         description: |-
-          template content, use handle bar {{key}} for replaceable context
+          Template content, use handle bar {{key}} for replaceable context
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template identifier, only alphabet characters and hyphens are permitted
+          Template identifier; accepts only alphabetic characters and hyphens.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -207,17 +275,19 @@ symbols:
     id: 'ModelCreateTopicRequest@py.lobby.mod'
     name: 'ModelCreateTopicRequest'
     type: 'model'
+    description: |-
+      Request to create a new notification topic with a name and description.
     fields:
       'description':
         type: 'str'
         required: true
         description: |-
-          topic description
+          Topic description
       'topic':
         type: 'str'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -230,17 +300,19 @@ symbols:
     id: 'ModelCreateTopicRequestV1@py.lobby.mod'
     name: 'ModelCreateTopicRequestV1'
     type: 'model'
+    description: |-
+      Request to create a new notification topic with a name and description.
     fields:
       'description':
         type: 'str'
         required: true
         description: |-
-          topic description
+          Topic description
       'topic_name':
         type: 'str'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -253,15 +325,19 @@ symbols:
     id: 'ModelFreeFormNotificationRequest@py.lobby.mod'
     name: 'ModelFreeFormNotificationRequest'
     type: 'model'
+    description: |-
+      Request to send a freeform notification to all connected users in a namespace.
     fields:
       'message':
         type: 'str'
         required: true
         description: |-
-          free form message
+          Free form message
       'topic':
         type: 'str'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -274,15 +350,19 @@ symbols:
     id: 'ModelFreeFormNotificationRequestV1@py.lobby.mod'
     name: 'ModelFreeFormNotificationRequestV1'
     type: 'model'
+    description: |-
+      Request to send a freeform notification to all connected users in a namespace.
     fields:
       'message':
         type: 'str'
         required: true
         description: |-
-          free form message
+          Free form message
       'topic_name':
         type: 'str'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -295,13 +375,19 @@ symbols:
     id: 'ModelFriendshipConnection@py.lobby.mod'
     name: 'ModelFriendshipConnection'
     type: 'model'
+    description: |-
+      Friendship connection record linking a friend to the subject user.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the friend.
       'subject_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the subject (the user who has the friend).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -314,10 +400,14 @@ symbols:
     id: 'ModelFriendshipConnectionResponse@py.lobby.mod'
     name: 'ModelFriendshipConnectionResponse'
     type: 'model'
+    description: |-
+      Paginated list of friendship connections for a user.
     fields:
       'data':
         type: 'List[ModelFriendshipConnection]'
         required: true
+        description: |-
+          List of friendship connection records.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -333,13 +423,19 @@ symbols:
     id: 'ModelFriendWithPlatform@py.lobby.mod'
     name: 'ModelFriendWithPlatform'
     type: 'model'
+    description: |-
+      Friend record linking a user to their platform identifier.
     fields:
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the friend.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -352,10 +448,14 @@ symbols:
     id: 'ModelGetAllNotificationTemplateSlugResp@py.lobby.mod'
     name: 'ModelGetAllNotificationTemplateSlugResp'
     type: 'model'
+    description: |-
+      Paginated list of notification template localizations for a given template slug.
     fields:
       'data':
         type: 'List[ModelLocalization]'
         required: true
+        description: |-
+          List of template localization records.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -371,10 +471,14 @@ symbols:
     id: 'ModelGetAllNotificationTopicsResponse@py.lobby.mod'
     name: 'ModelGetAllNotificationTopicsResponse'
     type: 'model'
+    description: |-
+      Paginated list of notification topics in a namespace.
     fields:
       'data':
         type: 'List[ModelNotificationTopicResponseV1]'
         required: true
+        description: |-
+          List of notification topic records.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -390,19 +494,27 @@ symbols:
     id: 'ModelGetFriendsResponse@py.lobby.mod'
     name: 'ModelGetFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's friends, including platform information and friendship timestamps.
     fields:
       'friend_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of the friends.
       'friends_since_times':
         type: 'List[str]'
         required: true
+        description: |-
+          Timestamps indicating when each friendship began. Format: ISO 8601.
       'paging':
         type: 'ModelPagination'
         required: true
       'friends':
         type: 'List[ModelFriendWithPlatform]'
         required: false
+        description: |-
+          Friend records including platform information.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -415,16 +527,22 @@ symbols:
     id: 'ModelGetUserFriendsResponse@py.lobby.mod'
     name: 'ModelGetUserFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's friends, including platform information.
     fields:
       'friend_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of the friends.
       'paging':
         type: 'ModelPagination'
         required: true
       'friends':
         type: 'List[ModelFriendWithPlatform]'
         required: false
+        description: |-
+          Friend records including platform information.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -437,10 +555,14 @@ symbols:
     id: 'ModelGetUserIncomingFriendsResponse@py.lobby.mod'
     name: 'ModelGetUserIncomingFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of pending incoming friend requests for the current user.
     fields:
       'friend_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of users who sent friend requests.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -456,10 +578,14 @@ symbols:
     id: 'ModelGetUserOutgoingFriendsResponse@py.lobby.mod'
     name: 'ModelGetUserOutgoingFriendsResponse'
     type: 'model'
+    description: |-
+      Paginated list of a user's pending outgoing friend requests.
     fields:
       'friend_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of users who received friend requests.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -475,25 +601,39 @@ symbols:
     id: 'ModelGlobalConfiguration@py.lobby.mod'
     name: 'ModelGlobalConfiguration'
     type: 'model'
+    description: |-
+      Global configuration for matchmaking, including region URL mapping and retry settings.
     fields:
       'region_retry_mapping':
         type: 'Dict[str, List[str]]'
         required: true
+        description: |-
+          Map of region to ordered list of fallback regions for retry logic.
       'region_url_mapping':
         type: 'List[str]'
         required: true
+        description: |-
+          List of region URLs available for matchmaking.
       'test_game_mode':
         type: 'str'
         required: true
+        description: |-
+          Game mode used when testing with the test region URL mapping.
       'test_region_url_mapping':
         type: 'List[str]'
         required: true
+        description: |-
+          List of region URLs used when testing the matchmaking configuration.
       'test_target_user_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs targeted when testing the matchmaking configuration.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when this configuration was last updated. Format: ISO 8601.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -506,13 +646,19 @@ symbols:
     id: 'ModelIncomingFriendsWithTimeData@py.lobby.mod'
     name: 'ModelIncomingFriendsWithTimeData'
     type: 'model'
+    description: |-
+      Incoming friend request record with the requester's user ID and request timestamp.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the user who sent the friend request.
       'requested_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the sender submitted the friend request. Format: ISO 8601.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -525,10 +671,14 @@ symbols:
     id: 'ModelListBulkUserPlatformsResponse@py.lobby.mod'
     name: 'ModelListBulkUserPlatformsResponse'
     type: 'model'
+    description: |-
+      List of friends with their associated platform information.
     fields:
       'data':
         type: 'List[ModelUserWithPlatformInfo]'
         required: true
+        description: |-
+          Friend records including platform information.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -541,10 +691,14 @@ symbols:
     id: 'ModelLoadIncomingFriendsWithTimeResponse@py.lobby.mod'
     name: 'ModelLoadIncomingFriendsWithTimeResponse'
     type: 'model'
+    description: |-
+      Paginated list of incoming friend requests with request timestamps.
     fields:
       'data':
         type: 'List[ModelIncomingFriendsWithTimeData]'
         required: true
+        description: |-
+          List of incoming friend request records.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -560,10 +714,14 @@ symbols:
     id: 'ModelLoadOutgoingFriendsWithTimeResponse@py.lobby.mod'
     name: 'ModelLoadOutgoingFriendsWithTimeResponse'
     type: 'model'
+    description: |-
+      Paginated list of outgoing friend requests with request timestamps.
     fields:
       'data':
         type: 'List[ModelOutgoingFriendsWithTimeData]'
         required: true
+        description: |-
+          List of outgoing friend request records.
       'paging':
         type: 'ModelPagination'
         required: true
@@ -579,19 +737,27 @@ symbols:
     id: 'ModelLocalization@py.lobby.mod'
     name: 'ModelLocalization'
     type: 'model'
+    description: |-
+      Notification template localization record for a specific language, including draft and publish timestamps.
     fields:
       'last_draft_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the template localization was last saved as a draft. Format: ISO 8601.
       'last_published_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the template localization was last published. Format: ISO 8601.
       'template_content':
         type: 'ModelTemplateContent'
         required: true
       'template_language':
         type: 'str'
         required: true
+        description: |-
+          Language code for this localization, following IETF BCP 47.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -604,22 +770,34 @@ symbols:
     id: 'ModelNativeFriendRequest@py.lobby.mod'
     name: 'ModelNativeFriendRequest'
     type: 'model'
+    description: |-
+      Request to sync native platform friends with AccelByte friends.
     fields:
       'is_login':
         type: 'bool'
         required: true
+        description: |-
+          Whether the sync runs at login.
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'platform_token':
         type: 'str'
         required: false
+        description: |-
+          Access token from the native platform used to retrieve the friend list.
       'psn_env':
         type: 'str'
         required: false
+        description: |-
+          PlayStation Network environment. Required for PSN platforms; use prod for production or np for the test environment.
       'sync_deleted_friend':
         type: 'bool'
         required: false
+        description: |-
+          Whether to remove AccelByte friends who are no longer friends on the native platform.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -632,16 +810,24 @@ symbols:
     id: 'ModelNativeFriendSyncResponse@py.lobby.mod'
     name: 'ModelNativeFriendSyncResponse'
     type: 'model'
+    description: |-
+      Result of a native platform friend sync operation for a single platform.
     fields:
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'status':
         type: 'str'
         required: true
+        description: |-
+          Status of the sync operation.
       'detail':
         type: 'str'
         required: false
+        description: |-
+          Detail about the sync result, such as an error message.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -654,13 +840,19 @@ symbols:
     id: 'ModelNativeUserBlockRequest@py.lobby.mod'
     name: 'ModelNativeUserBlockRequest'
     type: 'model'
+    description: |-
+      Request to sync native platform blocked users with AccelByte.
     fields:
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'psn_env':
         type: 'str'
         required: false
+        description: |-
+          PlayStation Network environment. Required for PSN platforms; use prod for production or np for the test environment.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -673,16 +865,24 @@ symbols:
     id: 'ModelNativeUserBlockResponse@py.lobby.mod'
     name: 'ModelNativeUserBlockResponse'
     type: 'model'
+    description: |-
+      Result of a native platform blocked user sync operation for a single platform.
     fields:
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'status':
         type: 'str'
         required: true
+        description: |-
+          Status of the blocked user sync operation.
       'detail':
         type: 'str'
         required: false
+        description: |-
+          Detail about the block result, such as an error message.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -695,25 +895,39 @@ symbols:
     id: 'ModelNotification@py.lobby.mod'
     name: 'ModelNotification'
     type: 'model'
+    description: |-
+      Notification message delivered to a user or party.
     fields:
       'type_':
         type: 'str'
         required: true
+        description: |-
+          Notification type identifier.
       'from_':
         type: 'str'
         required: false
+        description: |-
+          Sender's user ID or service identifier.
       'payload':
         type: 'str'
         required: false
+        description: |-
+          Notification content as a JSON-encoded string.
       'sent_at_ms':
         type: 'int'
         required: false
+        description: |-
+          Timestamp when the service sent the notification, in milliseconds since epoch.
       'to':
         type: 'str'
         required: false
+        description: |-
+          Recipient's user ID.
       'topic':
         type: 'str'
         required: false
+        description: |-
+          Topic name associated with this notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -726,43 +940,69 @@ symbols:
     id: 'ModelNotificationResponse@py.lobby.mod'
     name: 'ModelNotificationResponse'
     type: 'model'
+    description: |-
+      Notification record with metadata for tracking and display.
     fields:
       'sequence_id':
         type: 'int'
         required: true
+        description: |-
+          Unique sequence identifier for deduplication and ordering.
       'sequence_number':
         type: 'int'
         required: true
+        description: |-
+          Incremental sequence number within the current session.
       'type_':
         type: 'str'
         required: true
+        description: |-
+          Notification type identifier.
       'from_':
         type: 'str'
         required: false
+        description: |-
+          Sender's user ID or service identifier.
       'id_':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the notification.
       'lobby_session_id':
         type: 'str'
         required: false
+        description: |-
+          Lobby session ID associated with this notification.
       'login_type':
         type: 'str'
         required: false
+        description: |-
+          Login category of the session that received the notification.
       'payload':
         type: 'str'
         required: false
+        description: |-
+          Notification content as a JSON-encoded string.
       'reconnect_from_code':
         type: 'int'
         required: false
+        description: |-
+          Disconnect code that triggered a reconnect, if applicable.
       'sent_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp when the service sent the notification. Format: ISO 8601.
       'to':
         type: 'str'
         required: false
+        description: |-
+          Recipient's user ID.
       'topic':
         type: 'str'
         required: false
+        description: |-
+          Topic name associated with this notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -775,10 +1015,14 @@ symbols:
     id: 'ModelNotificationsResponse@py.lobby.mod'
     name: 'ModelNotificationsResponse'
     type: 'model'
+    description: |-
+      List of notification messages.
     fields:
       'data':
         type: 'List[ModelNotification]'
         required: true
+        description: |-
+          Notification records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -791,13 +1035,19 @@ symbols:
     id: 'ModelNotificationTemplateResponse@py.lobby.mod'
     name: 'ModelNotificationTemplateResponse'
     type: 'model'
+    description: |-
+      Notification template with its localizations grouped by slug.
     fields:
       'template_localizations':
         type: 'List[ModelLocalization]'
         required: true
+        description: |-
+          List of localizations for this template, one per language.
       'template_slug':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -810,21 +1060,27 @@ symbols:
     id: 'ModelNotificationTopicResponse@py.lobby.mod'
     name: 'ModelNotificationTopicResponse'
     type: 'model'
+    description: |-
+      Notification topic record with its name, namespace, and description.
     fields:
       'created_at':
         type: 'int'
         required: true
+        description: |-
+          Timestamp when the system created the topic, in seconds since epoch.
       'description':
         type: 'str'
         required: true
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'topic':
         type: 'str'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -837,21 +1093,27 @@ symbols:
     id: 'ModelNotificationTopicResponseV1@py.lobby.mod'
     name: 'ModelNotificationTopicResponseV1'
     type: 'model'
+    description: |-
+      Notification topic record with its name, namespace, and description.
     fields:
       'created_at':
         type: 'int'
         required: true
+        description: |-
+          Timestamp when the system created the topic, in seconds since epoch.
       'description':
         type: 'str'
         required: true
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'topic_name':
         type: 'str'
         required: true
         description: |-
-          topic name, should be alphabets, no special char except underscore, uppercase and no spacing
+          Topic name, should be alphabets, no special char except underscore, uppercase and no spacing
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -864,19 +1126,29 @@ symbols:
     id: 'ModelNotificationWithTemplateRequest@py.lobby.mod'
     name: 'ModelNotificationWithTemplateRequest'
     type: 'model'
+    description: |-
+      Request to send a templated notification to a party or user.
     fields:
       'template_context':
         type: 'Dict[str, str]'
         required: true
+        description: |-
+          Key-value map providing values for each template variable in the template.
       'template_language':
         type: 'str'
         required: true
+        description: |-
+          Language code of the template localization to use, following IETF BCP 47.
       'template_slug':
         type: 'str'
         required: true
+        description: |-
+          Identifier of the template to use. Publish the template before use.
       'topic':
         type: 'str'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -889,19 +1161,29 @@ symbols:
     id: 'ModelNotificationWithTemplateRequestV1@py.lobby.mod'
     name: 'ModelNotificationWithTemplateRequestV1'
     type: 'model'
+    description: |-
+      Request to send a templated notification to a party or user.
     fields:
       'template_context':
         type: 'Dict[str, str]'
         required: true
+        description: |-
+          Key-value map providing values for each template variable in the template.
       'template_language':
         type: 'str'
         required: true
+        description: |-
+          Language code of the template localization to use, following IETF BCP 47.
       'template_slug':
         type: 'str'
         required: true
+        description: |-
+          Identifier of the template to use. Publish the template before use.
       'topic_name':
         type: 'str'
         required: true
+        description: |-
+          Topic name used to target the notification.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -914,13 +1196,19 @@ symbols:
     id: 'ModelOutgoingFriendsWithTimeData@py.lobby.mod'
     name: 'ModelOutgoingFriendsWithTimeData'
     type: 'model'
+    description: |-
+      Outgoing friend request record with the recipient's user ID and request timestamp.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the user who received the friend request.
       'requested_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the user sent the friend request. Format: ISO 8601.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -933,19 +1221,29 @@ symbols:
     id: 'ModelPagination@py.lobby.mod'
     name: 'ModelPagination'
     type: 'model'
+    description: |-
+      Pagination cursor URLs for navigating result sets.
     fields:
       'first':
         type: 'str'
         required: true
+        description: |-
+          URL for the first page of results.
       'last':
         type: 'str'
         required: true
+        description: |-
+          URL for the last page of results.
       'next_':
         type: 'str'
         required: true
+        description: |-
+          URL for the next page of results.
       'previous':
         type: 'str'
         required: true
+        description: |-
+          URL for the previous page of results.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -958,22 +1256,34 @@ symbols:
     id: 'ModelPutGlobalConfigurationRequest@py.lobby.mod'
     name: 'ModelPutGlobalConfigurationRequest'
     type: 'model'
+    description: |-
+      Request to create or update the global matchmaking configuration.
     fields:
       'region_retry_mapping':
         type: 'Dict[str, List[str]]'
         required: true
+        description: |-
+          Map of region to ordered list of fallback regions for retry logic.
       'region_url_mapping':
         type: 'List[str]'
         required: true
+        description: |-
+          List of region URLs available for matchmaking.
       'test_game_mode':
         type: 'str'
         required: true
+        description: |-
+          Game mode used when testing with the test region URL mapping.
       'test_region_url_mapping':
         type: 'List[str]'
         required: true
+        description: |-
+          List of region URLs used when testing the matchmaking configuration.
       'test_target_user_i_ds':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs targeted when testing the matchmaking configuration.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -986,10 +1296,14 @@ symbols:
     id: 'ModelRequestUserPresence@py.lobby.mod'
     name: 'ModelRequestUserPresence'
     type: 'model'
+    description: |-
+      Request to query presence status for a list of users.
     fields:
       'user_i_ds':
         type: 'List[str]'
         required: false
+        description: |-
+          AccelByte user IDs to query presence for.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1002,13 +1316,19 @@ symbols:
     id: 'ModelTemplateContent@py.lobby.mod'
     name: 'ModelTemplateContent'
     type: 'model'
+    description: |-
+      Draft and published content versions of a notification template localization.
     fields:
       'draft':
         type: 'str'
         required: true
+        description: |-
+          Draft content of the template, not yet published.
       'published':
         type: 'str'
         required: true
+        description: |-
+          Published content of the template currently in use.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1021,22 +1341,32 @@ symbols:
     id: 'ModelTemplateLocalization@py.lobby.mod'
     name: 'ModelTemplateLocalization'
     type: 'model'
+    description: |-
+      Template localization record for a specific language, including content, draft, and published timestamps.
     fields:
       'last_draft_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the template was last saved as a draft. Format: ISO 8601.
       'last_published_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the template was last published. Format: ISO 8601.
       'template_content':
         type: 'ModelTemplateContent'
         required: true
       'template_language':
         type: 'str'
         required: true
+        description: |-
+          Language code for this localization, following IETF BCP 47.
       'template_slug':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1049,30 +1379,34 @@ symbols:
     id: 'ModelTemplateLocalizationResponse@py.lobby.mod'
     name: 'ModelTemplateLocalizationResponse'
     type: 'model'
+    description: |-
+      Paginated list of template localizations for a given template slug.
     fields:
       'first':
         type: 'str'
         required: true
         description: |-
-          url for first page
+          URL for the first page of results.
       'last':
         type: 'str'
         required: true
         description: |-
-          url for last page
+          URL for the last page of results.
       'next_':
         type: 'str'
         required: true
         description: |-
-          url for next page
+          URL for the next page of results.
       'previous':
         type: 'str'
         required: true
         description: |-
-          url for previous page
+          URL for the previous page of results.
       'template_localization':
         type: 'List[ModelTemplateLocalization]'
         required: true
+        description: |-
+          List of template localization records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1085,13 +1419,19 @@ symbols:
     id: 'ModelTemplateResponse@py.lobby.mod'
     name: 'ModelTemplateResponse'
     type: 'model'
+    description: |-
+      Notification template with its localizations grouped by slug.
     fields:
       'localizations':
         type: 'List[ModelLocalization]'
         required: true
+        description: |-
+          List of template localizations, one per language.
       'template_slug':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1104,30 +1444,34 @@ symbols:
     id: 'ModelTopicByNamespacesResponse@py.lobby.mod'
     name: 'ModelTopicByNamespacesResponse'
     type: 'model'
+    description: |-
+      Paginated list of notification topics in a namespace.
     fields:
       'first':
         type: 'str'
         required: true
         description: |-
-          url for first page
+          URL for the first page of results.
       'last':
         type: 'str'
         required: true
         description: |-
-          url for last page
+          URL for the last page of results.
       'next_':
         type: 'str'
         required: true
         description: |-
-          url for next page
+          URL for the next page of results.
       'previous':
         type: 'str'
         required: true
         description: |-
-          url for previous page
+          URL for the previous page of results.
       'topics':
         type: 'List[ModelNotificationTopicResponse]'
         required: true
+        description: |-
+          List of notification topic records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1140,10 +1484,14 @@ symbols:
     id: 'ModelUpdateTemplateRequest@py.lobby.mod'
     name: 'ModelUpdateTemplateRequest'
     type: 'model'
+    description: |-
+      Request to update the content of a notification template localization.
     fields:
       'template_content':
         type: 'str'
         required: true
+        description: |-
+          New template content, using handlebar syntax for dynamic values.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1156,12 +1504,14 @@ symbols:
     id: 'ModelUpdateTopicRequest@py.lobby.mod'
     name: 'ModelUpdateTopicRequest'
     type: 'model'
+    description: |-
+      Request to update the description of a notification topic.
     fields:
       'description':
         type: 'str'
         required: true
         description: |-
-          topic description
+          Topic description
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1174,10 +1524,14 @@ symbols:
     id: 'ModelUserAcceptFriendRequest@py.lobby.mod'
     name: 'ModelUserAcceptFriendRequest'
     type: 'model'
+    description: |-
+      Request to accept a pending incoming friend request.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to accept.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1190,10 +1544,14 @@ symbols:
     id: 'ModelUserCancelFriendRequest@py.lobby.mod'
     name: 'ModelUserCancelFriendRequest'
     type: 'model'
+    description: |-
+      Request to cancel a pending outgoing friend request.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to cancel.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1206,13 +1564,19 @@ symbols:
     id: 'ModelUserGetFriendshipStatusResponse@py.lobby.mod'
     name: 'ModelUserGetFriendshipStatusResponse'
     type: 'model'
+    description: |-
+      Friendship status between the current user and another user.
     fields:
       'code':
         type: 'int'
         required: true
+        description: |-
+          Numeric code representing the friendship status.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Human-readable label for the friendship status, such as friend, outgoing, or incoming.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1225,16 +1589,24 @@ symbols:
     id: 'ModelUserPlatformInfo@py.lobby.mod'
     name: 'ModelUserPlatformInfo'
     type: 'model'
+    description: |-
+      Platform information for a user on a third-party platform.
     fields:
       'platform_display_name':
         type: 'str'
         required: true
+        description: |-
+          Display name of the user on the platform.
       'platform_name':
         type: 'str'
         required: true
+        description: |-
+          Name of the third-party platform.
       'platform_user_id':
         type: 'str'
         required: true
+        description: |-
+          User identifier on the third-party platform.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1247,10 +1619,14 @@ symbols:
     id: 'ModelUserRejectFriendRequest@py.lobby.mod'
     name: 'ModelUserRejectFriendRequest'
     type: 'model'
+    description: |-
+      Request to reject a pending incoming friend request.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the user whose friend request to reject.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1263,16 +1639,24 @@ symbols:
     id: 'ModelUserRequestFriendRequest@py.lobby.mod'
     name: 'ModelUserRequestFriendRequest'
     type: 'model'
+    description: |-
+      Request to send a friend request to another user.
     fields:
       'friend_id':
         type: 'str'
         required: false
+        description: |-
+          AccelByte user ID of the user to send a friend request to.
       'friend_public_id':
         type: 'str'
         required: false
+        description: |-
+          Public ID of the user to send a friend request to. Used as an alternative to friendId.
       'metadata':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Optional key-value metadata attached to the friend request.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1285,10 +1669,14 @@ symbols:
     id: 'ModelUserUnfriendRequest@py.lobby.mod'
     name: 'ModelUserUnfriendRequest'
     type: 'model'
+    description: |-
+      Request to remove an existing friend.
     fields:
       'friend_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the friend to remove.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1301,22 +1689,34 @@ symbols:
     id: 'ModelUserWithPlatformInfo@py.lobby.mod'
     name: 'ModelUserWithPlatformInfo'
     type: 'model'
+    description: |-
+      User profile with display information and linked platform accounts.
     fields:
       'avatar_url':
         type: 'str'
         required: true
+        description: |-
+          URL of the user's avatar image.
       'display_name':
         type: 'str'
         required: true
+        description: |-
+          User-facing display name.
       'platform_infos':
         type: 'List[ModelUserPlatformInfo]'
         required: true
+        description: |-
+          List of linked third-party platform accounts.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID.
       'username':
         type: 'str'
         required: false
+        description: |-
+          Unique username for the user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1329,13 +1729,19 @@ symbols:
     id: 'ModelsAdminAddProfanityFilterIntoListRequest@py.lobby.mod'
     name: 'ModelsAdminAddProfanityFilterIntoListRequest'
     type: 'model'
+    description: |-
+      Request to add a single profanity filter word to a list.
     fields:
       'filter_':
         type: 'str'
         required: true
+        description: |-
+          The word or phrase to add as a profanity filter.
       'note':
         type: 'str'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1348,13 +1754,19 @@ symbols:
     id: 'ModelsAdminAddProfanityFiltersFilterRequest@py.lobby.mod'
     name: 'ModelsAdminAddProfanityFiltersFilterRequest'
     type: 'model'
+    description: |-
+      A single profanity filter entry with a word or phrase and an administrative note.
     fields:
       'filter_':
         type: 'str'
         required: true
+        description: |-
+          The word or phrase to add as a profanity filter.
       'note':
         type: 'str'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1367,10 +1779,14 @@ symbols:
     id: 'ModelsAdminAddProfanityFiltersRequest@py.lobby.mod'
     name: 'ModelsAdminAddProfanityFiltersRequest'
     type: 'model'
+    description: |-
+      Request to add profanity filter words to a list in bulk.
     fields:
       'filters':
         type: 'List[ModelsAdminAddProfanityFiltersFilterRequest]'
         required: true
+        description: |-
+          List of filter entries to add, each with a word and an administrative note.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1383,16 +1799,24 @@ symbols:
     id: 'ModelsAdminCreateProfanityListRequest@py.lobby.mod'
     name: 'ModelsAdminCreateProfanityListRequest'
     type: 'model'
+    description: |-
+      Request to create a new profanity filter list.
     fields:
       'is_enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'is_mandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the profanity filter list.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1405,10 +1829,14 @@ symbols:
     id: 'ModelsAdminDeleteProfanityFilterRequest@py.lobby.mod'
     name: 'ModelsAdminDeleteProfanityFilterRequest'
     type: 'model'
+    description: |-
+      Request to delete a single profanity filter word from a list.
     fields:
       'filter_':
         type: 'str'
         required: true
+        description: |-
+          The word or phrase to remove from the profanity filter list.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1421,10 +1849,14 @@ symbols:
     id: 'ModelsAdminGetProfanityListFiltersV1Response@py.lobby.mod'
     name: 'ModelsAdminGetProfanityListFiltersV1Response'
     type: 'model'
+    description: |-
+      List of profanity filters contained in a filter list.
     fields:
       'filters':
         type: 'List[ModelsProfanityFilter]'
         required: true
+        description: |-
+          Profanity filter records in the list.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1437,16 +1869,24 @@ symbols:
     id: 'ModelsAdminGetProfanityListsListResponse@py.lobby.mod'
     name: 'ModelsAdminGetProfanityListsListResponse'
     type: 'model'
+    description: |-
+      Summary of a profanity filter list, including its name, enabled state, and mandatory flag.
     fields:
       'is_enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'is_mandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the profanity filter list.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1459,10 +1899,14 @@ symbols:
     id: 'ModelsAdminSetProfanityRuleForNamespaceRequest@py.lobby.mod'
     name: 'ModelsAdminSetProfanityRuleForNamespaceRequest'
     type: 'model'
+    description: |-
+      Request to set the active profanity filtering rule for a namespace.
     fields:
       'rule':
         type: 'str'
         required: true
+        description: |-
+          Profanity filtering rule to apply to this namespace.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1475,16 +1919,24 @@ symbols:
     id: 'ModelsAdminUpdateProfanityList@py.lobby.mod'
     name: 'ModelsAdminUpdateProfanityList'
     type: 'model'
+    description: |-
+      Request to update a profanity filter list's name, enabled state, or mandatory flag.
     fields:
       'is_enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity list is active and applied to messages.
       'is_mandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether this list is always active; namespace administrators cannot disable it.
       'new_name':
         type: 'str'
         required: true
+        description: |-
+          New name for the profanity filter list.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1497,13 +1949,19 @@ symbols:
     id: 'ModelsAdminVerifyMessageProfanityRequest@py.lobby.mod'
     name: 'ModelsAdminVerifyMessageProfanityRequest'
     type: 'model'
+    description: |-
+      Request to check a message against the profanity filter at a given strictness level.
     fields:
       'message':
         type: 'str'
         required: true
+        description: |-
+          Message text to verify for profanity.
       'profanity_level':
         type: 'str'
         required: true
+        description: |-
+          Strictness level for profanity detection.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1516,13 +1974,19 @@ symbols:
     id: 'ModelsAdminVerifyMessageProfanityResponse@py.lobby.mod'
     name: 'ModelsAdminVerifyMessageProfanityResponse'
     type: 'model'
+    description: |-
+      Result of a profanity check, including a filtered version of the message.
     fields:
       'filtered_message':
         type: 'str'
         required: true
+        description: |-
+          Version of the message with profane words replaced or removed.
       'has_profanity':
         type: 'bool'
         required: true
+        description: |-
+          Whether the message contained profane words.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1535,13 +1999,19 @@ symbols:
     id: 'ModelsBlockedByPlayerData@py.lobby.mod'
     name: 'ModelsBlockedByPlayerData'
     type: 'model'
+    description: |-
+      Record of a player who has blocked the current user.
     fields:
       'blocked_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the block took effect. Format: ISO 8601.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the player who blocked the current user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1554,13 +2024,19 @@ symbols:
     id: 'ModelsBlockedPlayerData@py.lobby.mod'
     name: 'ModelsBlockedPlayerData'
     type: 'model'
+    description: |-
+      Record of a player that the current user has blocked.
     fields:
       'blocked_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the block took effect. Format: ISO 8601.
       'blocked_user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the blocked player.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1573,10 +2049,14 @@ symbols:
     id: 'ModelsBlockPlayerRequest@py.lobby.mod'
     name: 'ModelsBlockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to block a player by user ID.
     fields:
       'blocked_user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the player to block.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1589,79 +2069,129 @@ symbols:
     id: 'ModelsConfig@py.lobby.mod'
     name: 'ModelsConfig'
     type: 'model'
+    description: |-
+      Lobby service configuration for a namespace, controlling connection behavior, rate limits, party settings, and feature flags.
     fields:
       'max_ds_wait_time':
         type: 'int'
         required: true
+        description: |-
+          Time in seconds to wait for a dedicated server to become available.
       'unregister_delay':
         type: 'int'
         required: true
+        description: |-
+          Delay in seconds before a disconnected user's session is fully unregistered.
       'allow_invite_non_connected_user':
         type: 'bool'
         required: false
+        description: |-
+          Whether users who are not connected to the lobby can receive party invitations.
       'allow_join_party_during_matchmaking':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can join a party while matchmaking is in progress.
       'auto_kick_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether users are automatically removed from their party when they disconnect.
       'auto_kick_on_disconnect_delay':
         type: 'int'
         required: false
+        description: |-
+          Delay in milliseconds before the server removes a disconnected user from their party.
       'cancel_ticket_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server cancels matchmaking tickets when the user disconnects.
       'chat_rate_limit_burst':
         type: 'int'
         required: false
+        description: |-
+          Number of chat messages allowed in a burst before rate limiting applies.
       'chat_rate_limit_duration':
         type: 'int'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the chat rate limit burst.
       'concurrent_users_limit':
         type: 'int'
         required: false
+        description: |-
+          Number of concurrent connected users allowed for this namespace.
       'disable_invitation_on_join_party':
         type: 'bool'
         required: false
+        description: |-
+          Whether joining a party disables party invitations.
       'disable_remove_socket_old_connection':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server retains the old socket connection when a user reconnects instead of removing it.
       'enable_chat':
         type: 'bool'
         required: false
+        description: |-
+          Whether in-lobby chat is active for this namespace.
       'entitlement_check':
         type: 'bool'
         required: false
+        description: |-
+          Whether users must pass entitlement verification before connecting to the lobby.
       'entitlement_item_id':
         type: 'str'
         required: false
+        description: |-
+          Item ID of the entitlement users must hold when entitlement check is active.
       'general_rate_limit_burst':
         type: 'int'
         required: false
+        description: |-
+          Number of general lobby requests allowed in a burst before rate limiting applies.
       'general_rate_limit_duration':
         type: 'int'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the general rate limit burst.
       'keep_presence_activity_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user's presence activity persists after disconnecting.
       'max_friends_limit':
         type: 'int'
         required: false
+        description: |-
+          Number of friends a user can have in this namespace.
       'max_party_member':
         type: 'int'
         required: false
+        description: |-
+          Number of members allowed in a party.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace this configuration applies to.
       'profanity_filter':
         type: 'bool'
         required: false
+        description: |-
+          Whether profanity filtering is active for chat messages.
       'ready_consent_timeout':
         type: 'int'
         required: false
+        description: |-
+          Timeout in seconds for players to confirm readiness before the server cancels the match.
       'request_metadata_max_size':
         type: 'int'
         required: false
+        description: |-
+          Size in bytes of request metadata attached to matchmaking tickets.
       'ws_read_timeout':
         type: 'int'
         required: false
@@ -1677,10 +2207,14 @@ symbols:
     id: 'ModelsConfigList@py.lobby.mod'
     name: 'ModelsConfigList'
     type: 'model'
+    description: |-
+      List of lobby service configurations across namespaces.
     fields:
       'configs':
         type: 'List[ModelsConfig]'
         required: true
+        description: |-
+          Lobby configuration records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1693,73 +2227,119 @@ symbols:
     id: 'ModelsConfigReq@py.lobby.mod'
     name: 'ModelsConfigReq'
     type: 'model'
+    description: |-
+      Request to create or update the lobby service configuration for a namespace.
     fields:
       'allow_invite_non_connected_user':
         type: 'bool'
         required: false
+        description: |-
+          Whether users who are not connected to the lobby can receive party invitations.
       'allow_join_party_during_matchmaking':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can join a party while matchmaking is in progress.
       'auto_kick_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether users are automatically removed from their party when they disconnect.
       'auto_kick_on_disconnect_delay':
         type: 'int'
         required: false
+        description: |-
+          Delay in milliseconds before the server removes a disconnected user from their party.
       'cancel_ticket_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the server cancels matchmaking tickets when the user disconnects.
       'chat_rate_limit_burst':
         type: 'int'
         required: false
+        description: |-
+          Number of chat messages allowed in a burst before rate limiting applies.
       'chat_rate_limit_duration':
         type: 'int'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the chat rate limit burst.
       'concurrent_users_limit':
         type: 'int'
         required: false
+        description: |-
+          Number of concurrent connected users allowed for this namespace.
       'disable_invitation_on_join_party':
         type: 'bool'
         required: false
+        description: |-
+          Whether joining a party disables party invitations.
       'enable_chat':
         type: 'bool'
         required: false
+        description: |-
+          Whether in-lobby chat is active for this namespace.
       'entitlement_check':
         type: 'bool'
         required: false
+        description: |-
+          Whether users must pass entitlement verification before connecting to the lobby.
       'entitlement_item_id':
         type: 'str'
         required: false
+        description: |-
+          Item ID of the entitlement users must hold when entitlement check is active.
       'general_rate_limit_burst':
         type: 'int'
         required: false
+        description: |-
+          Number of general lobby requests allowed in a burst before rate limiting applies.
       'general_rate_limit_duration':
         type: 'int'
         required: false
+        description: |-
+          Duration in nanoseconds for measuring the general rate limit burst.
       'keep_presence_activity_on_disconnect':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user's presence activity persists after disconnecting.
       'max_ds_wait_time':
         type: 'int'
         required: false
+        description: |-
+          Time in seconds to wait for a dedicated server to become available.
       'max_friends_limit':
         type: 'int'
         required: false
+        description: |-
+          Number of friends a user can have in this namespace.
       'max_party_member':
         type: 'int'
         required: false
+        description: |-
+          Number of members allowed in a party.
       'profanity_filter':
         type: 'bool'
         required: false
+        description: |-
+          Whether profanity filtering is active for chat messages.
       'ready_consent_timeout':
         type: 'int'
         required: false
+        description: |-
+          Timeout in seconds for players to confirm readiness before the server cancels the match.
       'request_metadata_max_size':
         type: 'int'
         required: false
+        description: |-
+          Size in bytes of request metadata attached to matchmaking tickets.
       'unregister_delay':
         type: 'int'
         required: false
+        description: |-
+          Delay in seconds before a disconnected user's session is fully unregistered.
       'ws_read_timeout':
         type: 'int'
         required: false
@@ -1775,10 +2355,14 @@ symbols:
     id: 'ModelsCreateConfigRequest@py.lobby.mod'
     name: 'ModelsCreateConfigRequest'
     type: 'model'
+    description: |-
+      Request to create a Steam third-party integration configuration.
     fields:
       'api_key':
         type: 'str'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1791,13 +2375,19 @@ symbols:
     id: 'ModelsCreateConfigResponse@py.lobby.mod'
     name: 'ModelsCreateConfigResponse'
     type: 'model'
+    description: |-
+      Created Steam third-party integration configuration.
     fields:
       'api_key':
         type: 'str'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1810,10 +2400,14 @@ symbols:
     id: 'ModelsDebugProfanityFilterRequest@py.lobby.mod'
     name: 'ModelsDebugProfanityFilterRequest'
     type: 'model'
+    description: |-
+      Request to identify which profanity filters would change a given phrase.
     fields:
       'text':
         type: 'str'
         required: true
+        description: |-
+          Text to test against the profanity filter.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1826,10 +2420,14 @@ symbols:
     id: 'ModelsGetAllPlayerBlockedByUsersResponse@py.lobby.mod'
     name: 'ModelsGetAllPlayerBlockedByUsersResponse'
     type: 'model'
+    description: |-
+      List of players who have blocked the specified user.
     fields:
       'data':
         type: 'List[ModelsBlockedByPlayerData]'
         required: true
+        description: |-
+          Records of players who have blocked this user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1842,10 +2440,14 @@ symbols:
     id: 'ModelsGetAllPlayerBlockedUsersResponse@py.lobby.mod'
     name: 'ModelsGetAllPlayerBlockedUsersResponse'
     type: 'model'
+    description: |-
+      List of players blocked by the specified user.
     fields:
       'data':
         type: 'List[ModelsBlockedPlayerData]'
         required: true
+        description: |-
+          Records of players blocked by this user.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1858,10 +2460,14 @@ symbols:
     id: 'ModelsGetAllPlayerSessionAttributeResponse@py.lobby.mod'
     name: 'ModelsGetAllPlayerSessionAttributeResponse'
     type: 'model'
+    description: |-
+      All session attributes for a player, as a key-value map.
     fields:
       'attributes':
         type: 'Dict[str, str]'
         required: true
+        description: |-
+          Map of session attribute key-value pairs for the player.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1874,10 +2480,14 @@ symbols:
     id: 'ModelsGetBulkAllPlayerBlockedUsersRequest@py.lobby.mod'
     name: 'ModelsGetBulkAllPlayerBlockedUsersRequest'
     type: 'model'
+    description: |-
+      Request to retrieve blocked player lists for users in bulk.
     fields:
       'list_blocked_user_id':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs to retrieve blocked player lists for.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1890,10 +2500,14 @@ symbols:
     id: 'ModelsGetBulkAllPlayerBlockedUsersResponse@py.lobby.mod'
     name: 'ModelsGetBulkAllPlayerBlockedUsersResponse'
     type: 'model'
+    description: |-
+      Map of user IDs to their respective blocked player lists.
     fields:
       'data':
         type: 'Dict[str, List[ModelsBlockedPlayerData]]'
         required: true
+        description: |-
+          Map of user ID to list of blocked player records.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1906,13 +2520,19 @@ symbols:
     id: 'ModelsGetConfigResponse@py.lobby.mod'
     name: 'ModelsGetConfigResponse'
     type: 'model'
+    description: |-
+      Steam third-party integration configuration for a namespace.
     fields:
       'api_key':
         type: 'str'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1925,10 +2545,14 @@ symbols:
     id: 'ModelsGetLobbyCcuResponse@py.lobby.mod'
     name: 'ModelsGetLobbyCcuResponse'
     type: 'model'
+    description: |-
+      Current number of players connected to the lobby.
     fields:
       'count_current_users':
         type: 'int'
         required: true
+        description: |-
+          Number of players currently connected to the lobby.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1941,13 +2565,19 @@ symbols:
     id: 'ModelsGetPlayerSessionAttributeResponse@py.lobby.mod'
     name: 'ModelsGetPlayerSessionAttributeResponse'
     type: 'model'
+    description: |-
+      A single session attribute key-value pair for a player.
     fields:
       'key':
         type: 'str'
         required: true
+        description: |-
+          Attribute key name.
       'value':
         type: 'str'
         required: true
+        description: |-
+          Attribute value.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1960,19 +2590,29 @@ symbols:
     id: 'ModelsImportConfigResponse@py.lobby.mod'
     name: 'ModelsImportConfigResponse'
     type: 'model'
+    description: |-
+      Result of a configuration import operation, categorizing each namespace config by outcome.
     fields:
       'failed_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Namespace names whose configuration import failed due to errors.
       'ignored_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Namespace names the importer skipped because the configurations had no changes.
       'new_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Namespace names for which the importer created new configurations.
       'replaced_configs':
         type: 'List[str]'
         required: true
+        description: |-
+          Namespace names whose existing configurations the importer replaced.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -1985,10 +2625,14 @@ symbols:
     id: 'ModelsListBlockedPlayerRequest@py.lobby.mod'
     name: 'ModelsListBlockedPlayerRequest'
     type: 'model'
+    description: |-
+      Request to block players in a single operation.
     fields:
       'list_blocked_user_id':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of the players to block.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2001,10 +2645,14 @@ symbols:
     id: 'ModelsListUnblockPlayerRequest@py.lobby.mod'
     name: 'ModelsListUnblockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to unblock players in a single operation.
     fields:
       'list_unblock_user_id':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of the players to unblock.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2017,28 +2665,44 @@ symbols:
     id: 'ModelsPartyData@py.lobby.mod'
     name: 'ModelsPartyData'
     type: 'model'
+    description: |-
+      Party record including members, leader, pending invitees, and custom attributes.
     fields:
       'custom_attribute':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom key-value attributes attached to the party.
       'invitees':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of users with pending party invitations.
       'leader':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the party leader.
       'members':
         type: 'List[str]'
         required: true
+        description: |-
+          AccelByte user IDs of the party members.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the party belongs to.
       'party_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the party.
       'updated_at':
         type: 'int'
         required: true
+        description: |-
+          Timestamp when the party was last updated, in seconds since epoch.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2051,13 +2715,19 @@ symbols:
     id: 'ModelsPartyPUTCustomAttributesRequest@py.lobby.mod'
     name: 'ModelsPartyPUTCustomAttributesRequest'
     type: 'model'
+    description: |-
+      Request to update a party's custom attributes.
     fields:
       'custom_attribute':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Updated custom key-value attributes for the party.
       'updated_at':
         type: 'int'
         required: true
+        description: |-
+          Timestamp of the last known update, used for optimistic concurrency control, in seconds since epoch.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2070,10 +2740,14 @@ symbols:
     id: 'ModelsPartyPUTLimitSizeRequest@py.lobby.mod'
     name: 'ModelsPartyPUTLimitSizeRequest'
     type: 'model'
+    description: |-
+      Request to set the member limit for a party.
     fields:
       'limit':
         type: 'int'
         required: true
+        description: |-
+          Number of members allowed in the party.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2086,19 +2760,29 @@ symbols:
     id: 'ModelsProfanityFilter@py.lobby.mod'
     name: 'ModelsProfanityFilter'
     type: 'model'
+    description: |-
+      Profanity filter entry with the word, source list, namespace, and administrative note.
     fields:
       'filter_':
         type: 'str'
         required: true
+        description: |-
+          Word or phrase the profanity filter targets.
       'list_name':
         type: 'str'
         required: true
+        description: |-
+          Name of the profanity filter list that contains this entry.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace this profanity filter belongs to.
       'note':
         type: 'str'
         required: true
+        description: |-
+          Administrative note explaining the reason for adding this filter.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2111,13 +2795,19 @@ symbols:
     id: 'ModelsProfanityRule@py.lobby.mod'
     name: 'ModelsProfanityRule'
     type: 'model'
+    description: |-
+      Profanity filtering rule configured for a namespace.
     fields:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the rule applies to.
       'rule':
         type: 'str'
         required: true
+        description: |-
+          Profanity filtering rule identifier.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2130,10 +2820,14 @@ symbols:
     id: 'ModelsSetPlayerSessionAttributeRequest@py.lobby.mod'
     name: 'ModelsSetPlayerSessionAttributeRequest'
     type: 'model'
+    description: |-
+      Request to set session attributes for a player.
     fields:
       'attributes':
         type: 'Dict[str, str]'
         required: true
+        description: |-
+          Key-value map of session attributes to set for the player.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2146,10 +2840,14 @@ symbols:
     id: 'ModelsUnblockPlayerRequest@py.lobby.mod'
     name: 'ModelsUnblockPlayerRequest'
     type: 'model'
+    description: |-
+      Request to unblock a blocked player.
     fields:
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID of the player to unblock.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2162,10 +2860,14 @@ symbols:
     id: 'ModelsUpdateConfigRequest@py.lobby.mod'
     name: 'ModelsUpdateConfigRequest'
     type: 'model'
+    description: |-
+      Request to update the Steam third-party integration configuration.
     fields:
       'api_key':
         type: 'str'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2178,13 +2880,19 @@ symbols:
     id: 'ModelsUpdateConfigResponse@py.lobby.mod'
     name: 'ModelsUpdateConfigResponse'
     type: 'model'
+    description: |-
+      Updated Steam third-party integration configuration.
     fields:
       'api_key':
         type: 'str'
         required: true
+        description: |-
+          Steam Web API key used for server-to-server calls.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2197,13 +2905,19 @@ symbols:
     id: 'ResponseError@py.lobby.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2216,13 +2930,19 @@ symbols:
     id: 'RestapiErrorResponseBody@py.lobby.mod'
     name: 'RestapiErrorResponseBody'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2235,13 +2955,19 @@ symbols:
     id: 'RestapiErrorResponseV1@py.lobby.mod'
     name: 'RestapiErrorResponseV1'
     type: 'model'
+    description: |-
+      Standard error response containing an error code and message.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.lobby.models as lobby_models'
@@ -2259,7 +2985,7 @@ symbols:
     name: 'add_friends_without_confirmation'
     type: 'function'
     description: |-
-      Friends request in a namespace.
+      Adds one or more users as friends in bulk without requiring confirmation from the target users.
     arguments:
       'body':
         type: 'ModelBulkFriendsRequest'
@@ -2268,12 +2994,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2391,12 +3117,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2433,12 +3159,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2572,7 +3298,7 @@ symbols:
     name: 'admin_delete_global_config'
     type: 'function'
     description: |-
-      Remove the global configuration record. This operation is permanent.
+      Delete of global configuration data.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2711,129 +3437,13 @@ symbols:
     name: 'admin_export_config_v1'
     type: 'function'
     description: |-
-      Export lobby configuration to a json file. The file can then be imported from the /import endpoint.
-
-      JSON Schema of the exported file:
-      {
-      "required": [
-      "namespace",
-      "entitlementItemID",
-      "chatRateLimitDuration",
-      "unregisterDelay",
-      "generalRateLimitDuration",
-      "autoKickOnDisconnectDelay",
-      "chatRateLimitBurst",
-      "generalRateLimitBurst",
-      "maxPartyMember",
-      "autoKickOnDisconnect",
-      "profanityFilter",
-      "enableChat",
-      "entitlementCheck",
-      "cancelTicketOnDisconnect",
-      "concurrentUsersLimit",
-      "readyConsentTimeout",
-      "disableInvitationOnJoinParty",
-      "allowJoinPartyDuringMatchmaking",
-      "allowInviteNonConnectedUser",
-      "keepPresenceActivityOnDisconnect",
-      "maxDSWaitTime",
-      "maxFriendsLimit",
-      "requestMetadataMaxSize"
-      ],
-      "properties": {
-      "allowInviteNonConnectedUser": {
-      "type": "boolean"
-      },
-      "allowJoinPartyDuringMatchmaking": {
-      "type": "boolean"
-      },
-      "autoKickOnDisconnect": {
-      "type": "boolean"
-      },
-      "autoKickOnDisconnectDelay": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "cancelTicketOnDisconnect": {
-      "type": "boolean"
-      },
-      "chatRateLimitBurst": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "chatRateLimitDuration": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "concurrentUsersLimit": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "disableInvitationOnJoinParty": {
-      "type": "boolean"
-      },
-      "enableChat": {
-      "type": "boolean"
-      },
-      "entitlementCheck": {
-      "type": "boolean"
-      },
-      "entitlementItemID": {
-      "type": "string"
-      },
-      "generalRateLimitBurst": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "generalRateLimitDuration": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "keepPresenceActivityOnDisconnect": {
-      "type": "boolean"
-      },
-      "maxDSWaitTime": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "maxFriendsLimit": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "maxPartyMember": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "namespace": {
-      "type": "string"
-      },
-      "profanityFilter": {
-      "type": "boolean"
-      },
-      "readyConsentTimeout": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "requestMetadataMaxSize": {
-      "type": "integer",
-      "format": "int32"
-      },
-      "unregisterDelay": {
-      "type": "integer",
-      "format": "int64"
-      },
-      "wsReadTimeout": {
-      "type": "integer",
-      "format": "int64"
-      }
-      }
-      }
+      Exports the lobby configuration for the namespace to a JSON file. The exported file can be re-imported using the import operation.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Any], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2859,8 +3469,7 @@ symbols:
     name: 'admin_get_all_config_v1'
     type: 'function'
     description: |-
-      Get lobby config of all namespaces.
-      default MaxDSWaitTime is 120 (second)
+      Get lobby config of all namespaces. default MaxDSWaitTime is 120 (second)
     return_type: 'Tuple[Union[None, ModelsConfigList], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2935,7 +3544,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGetBulkAllPlayerBlockedUsersResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2964,14 +3573,13 @@ symbols:
     name: 'admin_get_config_v1'
     type: 'function'
     description: |-
-      Get lobby config of a namespace.
-      default MaxDSWaitTime is 120 (second)
+      Get lobby config of a namespace. default MaxDSWaitTime is 120 (second)
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsConfigReq], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3030,7 +3638,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGetLobbyCcuResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3131,12 +3739,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsGetAllPlayerBlockedByUsersResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3171,12 +3779,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelsGetAllPlayerBlockedUsersResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3421,21 +4029,18 @@ symbols:
     name: 'admin_import_config_v1'
     type: 'function'
     description: |-
-      Import config configuration from file. The existing configuration will be replaced.
-      The json file to import can be obtained from the /export endpoint.
-
-      MaxDSWaitTime value is cannot less than 1, if null it will use default value in 120 (second)
+      Imports lobby configuration from a JSON file, replacing the existing configuration. Use the export operation to generate the import file. The `MaxDSWaitTime` value must be at least 1; if omitted, it defaults to 120 seconds.
     arguments:
       'file':
         type: 'Optional[Any]'
         required: false
         description: |-
-          file to be imported
+          Configuration JSON file to import.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsImportConfigResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3547,38 +4152,38 @@ symbols:
     name: 'admin_list_friends_of_friends'
     type: 'function'
     description: |-
-      Load list friends and friends of friends in a namespace. Response subjectId will be different with requested userId if the user is not directly friend
+      Lists the friends and friends-of-friends for the specified user in the namespace. Supports offset/limit pagination. The `subjectId` in the response may differ from the requested `userId` when the user is not a direct friend.
     arguments:
       'friend_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          friend userId to check if the user is friend of friend
+          Friend userId to check if the user is friend of friend
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'nopaging':
         type: 'Optional[bool]'
         required: false
         description: |-
-          no paging for faster performance, next will always empty regardless of the data
+          No paging for faster performance, next will always empty regardless of the data
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelFriendshipConnectionResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3717,8 +4322,7 @@ symbols:
     name: 'admin_update_config_v1'
     type: 'function'
     description: |-
-      Update lobby config of a namespace.
-      MaxDSWaitTime value is cannot less than 1, if null it will use default value in 120 (second)
+      Updates the lobby configuration for a namespace. MaxDSWaitTime must not be less than 1; if null, it defaults to 120 seconds.
     arguments:
       'body':
         type: 'ModelsConfigReq'
@@ -3727,7 +4331,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsConfigReq], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3753,7 +4357,7 @@ symbols:
     name: 'admin_update_global_config'
     type: 'function'
     description: |-
-      Overwrite existing global configuration with the provided values. Creates the record if it does not exist.
+      Upsert global configuration data.
     arguments:
       'body':
         type: 'ModelPutGlobalConfigurationRequest'
@@ -3939,7 +4543,7 @@ symbols:
     name: 'bulk_delete_friends'
     type: 'function'
     description: |-
-      Friends request in a namespace.
+      Removes one or more users from the friend list and deletes any related pending friend requests in bulk.
     arguments:
       'body':
         type: 'ModelBulkFriendsRequest'
@@ -3948,12 +4552,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelBulkFriendsResponse], Union[None, HttpResponse, ModelBulkFriendsResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3979,10 +4583,7 @@ symbols:
     name: 'create_notification_template_v1_admin'
     type: 'function'
     description: |-
-      Create new notification template. Include handlebars {{key}} for replaceable contexts. The key inside
-      handlebars will be the key to be replaced when sending notification. Already existing template with the same
-      slug and language can not be created.
-      Check model description for detailed input restrictions.
+      Creates a new notification template. Use `{{key}}` placeholders in the template body for values to substitute when sending. A slug and language uniquely identify each template; creating a duplicate slug/language combination is not allowed.
     arguments:
       'body':
         type: 'ModelCreateTemplateRequest'
@@ -3991,7 +4592,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4018,9 +4619,7 @@ symbols:
     name: 'create_notification_topic_v1_admin'
     type: 'function'
     description: |-
-      Create new notification topic.
-      Topic name must be uppercase alphabets and underscores only, no spaces or special characters (e.g. TOPIC_TEST).
-      Already existing topics cannot be created again.
+      Creates a new notification topic. Topic names must consist of uppercase letters and underscores only (e.g., `TOPIC_TEST`). Creating a duplicate topic name is not allowed.
     arguments:
       'body':
         type: 'ModelCreateTopicRequestV1'
@@ -4029,7 +4628,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4056,11 +4655,7 @@ symbols:
     name: 'create_template'
     type: 'function'
     description: |-
-      Create new notification template. Include handlebars {{key}} for replaceable contexts. The the key inside
-      handlebars will be the key to be replaced when sending notification. Already existing template with the same
-      slug and language can not be created.
-
-      Check model description for detailed input restrictions.
+      Creates a new notification template. Use `{{key}}` placeholders in the template body for values to substitute when sending. A slug and language uniquely identify each template; creating a duplicate slug/language combination is not allowed.
     arguments:
       'body':
         type: 'ModelCreateTemplateRequest'
@@ -4069,7 +4664,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4095,10 +4690,7 @@ symbols:
     name: 'create_topic'
     type: 'function'
     description: |-
-      Create new notification topic.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Creates a new notification topic. Topic names must consist of uppercase letters and underscores only (e.g., `TOPIC_TEST`). Creating a duplicate topic name is not allowed.
     arguments:
       'body':
         type: 'ModelCreateTopicRequest'
@@ -4107,7 +4699,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4133,18 +4725,18 @@ symbols:
     name: 'delete_notification_template_slug_v1_admin'
     type: 'function'
     description: |-
-      Delete all localizations for the given notification template slug.
+      Deletes the specified notification template and all associated language localisations.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to delete.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4172,18 +4764,18 @@ symbols:
     name: 'delete_notification_topic_v1_admin'
     type: 'function'
     description: |-
-      Delete a notification topic by topic name.
+      Deletes the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'topic_name':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Name of the notification topic to delete.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4210,23 +4802,23 @@ symbols:
     name: 'delete_template_localization'
     type: 'function'
     description: |-
-      Delete all template in a slug
+      Deletes the localisation for the specified template slug and language.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language
+          Language of the localisation to delete.
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4253,23 +4845,23 @@ symbols:
     name: 'delete_template_localization_v1_admin'
     type: 'function'
     description: |-
-      Delete a notification template localization by slug and language.
+      Deletes the specified language localisation from a notification template.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4303,12 +4895,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to delete.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4335,21 +4927,18 @@ symbols:
     name: 'delete_topic_by_topic_name'
     type: 'function'
     description: |-
-      delete topic information by topic name.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Deletes the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'topic':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4386,7 +4975,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4421,12 +5010,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4455,33 +5044,33 @@ symbols:
     name: 'get_incoming_friend_requests'
     type: 'function'
     description: |-
-      Get list of incoming friend requests.
+      Lists pending incoming friend requests for the specified user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'friend_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          friend userId
+          Friend userId
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelLoadIncomingFriendsWithTimeResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4508,38 +5097,38 @@ symbols:
     name: 'get_list_of_friends'
     type: 'function'
     description: |-
-      Get list of friends in a namespace.
+      Lists friends for the specified user in the namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'friend_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          friend userId
+          Friend userId
       'friend_ids':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          friend userIds
+          Friend userIds
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelGetFriendsResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4565,28 +5154,28 @@ symbols:
     name: 'get_outgoing_friend_requests'
     type: 'function'
     description: |-
-      Get list of outgoing friend requests in a namespace.
+      Lists pending outgoing friend requests for the specified user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ModelLoadOutgoingFriendsWithTimeResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4613,13 +5202,13 @@ symbols:
     name: 'get_all_notification_templates_v1_admin'
     type: 'function'
     description: |-
-      Get all notification templates in a namespace.
+      Lists all notification templates in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ModelNotificationTemplateResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4647,28 +5236,28 @@ symbols:
     name: 'get_all_notification_topics_v1_admin'
     type: 'function'
     description: |-
-      Get all notification topics in a namespace.
+      Lists notification topics in the namespace.
     arguments:
       'after':
         type: 'Optional[str]'
         required: false
         description: |-
-          last topic name of previous page
+          Cursor for forward pagination
       'before':
         type: 'Optional[str]'
         required: false
         description: |-
-          first topic name of next page
+          Cursor for backward pagination
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelGetAllNotificationTopicsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4702,7 +5291,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ModelTemplateResponse]], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4735,17 +5324,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language
+          Language of the localisation to retrieve.
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'Tuple[Union[None, ModelTemplateLocalization], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4772,35 +5361,33 @@ symbols:
     name: 'get_my_notifications'
     type: 'function'
     description: |-
-      Get list of notifications in a namespace.
-      The query parameters **startTime** and **endTime** can be filled with the **sequenceID** value in the notification, where the value is an epoch timestamp.
-      Example **sequenceID** or epoch timestamp value: **1706595813**
+      Lists notifications in the current user's namespace. Use the `startTime` and `endTime` query parameters to filter by time range; both accept the `sequenceID` value (epoch timestamp) from a previous notification result. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'end_time':
         type: 'Optional[int]'
         required: false
         description: |-
-          filter data until a certain end time (sequenceID) value in the notification
+          Filter data until a certain end time (sequenceID) value in the notification
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          data size for pagination
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          data offset for pagination
+          Number of results to skip for pagination
       'start_time':
         type: 'Optional[int]'
         required: false
         description: |-
-          filter data starting from a certain start time (sequenceID) value in the notification
+          Filter data starting from a certain start time (sequenceID) value in the notification
     return_type: 'Tuple[Union[None, ModelNotificationResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4833,7 +5420,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelNotificationsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4859,18 +5446,18 @@ symbols:
     name: 'get_notification_topic_v1_admin'
     type: 'function'
     description: |-
-      Get notification topic information by topic name.
+      Retrieves information about the specified notification topic.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'topic_name':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Name of the notification topic to retrieve.
     return_type: 'Tuple[Union[None, ModelNotificationTopicResponseV1], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4897,23 +5484,23 @@ symbols:
     name: 'get_single_template_localization_v1_admin'
     type: 'function'
     description: |-
-      Get a single notification template localization by slug and language.
+      Retrieves the specified language localisation for a notification template.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'Tuple[Union[None, ModelLocalization], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4948,27 +5535,27 @@ symbols:
         type: 'Optional[str]'
         required: false
         description: |-
-          last language code of previous page
+          Cursor for forward pagination
       'before':
         type: 'Optional[str]'
         required: false
         description: |-
-          first language code of next page
+          Cursor for backward pagination
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to retrieve localisations for.
     return_type: 'Tuple[Union[None, ModelTemplateLocalizationResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -4995,33 +5582,33 @@ symbols:
     name: 'get_template_slug_localizations_template_v1_admin'
     type: 'function'
     description: |-
-      Get all localization variants for a given notification template slug.
+      Lists all language localisations for the specified notification template.
     arguments:
       'after':
         type: 'Optional[str]'
         required: false
         description: |-
-          last language code of previous page
+          Cursor for forward pagination
       'before':
         type: 'Optional[str]'
         required: false
         description: |-
-          first language code of next page
+          Cursor for backward pagination
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template to retrieve localisations for.
     return_type: 'Tuple[Union[None, ModelGetAllNotificationTemplateSlugResp], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5050,28 +5637,28 @@ symbols:
     name: 'get_topic_by_namespace'
     type: 'function'
     description: |-
-      get topic by namespace.
+      Get topic by namespace.
     arguments:
       'after':
         type: 'Optional[str]'
         required: false
         description: |-
-          last topic name of previous page
+          Cursor for forward pagination
       'before':
         type: 'Optional[str]'
         required: false
         description: |-
-          first topic name of next page
+          Cursor for backward pagination
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelTopicByNamespacesResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5099,18 +5686,18 @@ symbols:
     name: 'get_topic_by_topic_name'
     type: 'function'
     description: |-
-      get topic information by topic name.
+      Get topic information by topic name.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'topic':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'Tuple[Union[None, ModelNotificationTopicResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5138,24 +5725,24 @@ symbols:
     name: 'get_user_friends_updated'
     type: 'function'
     description: |-
-      Get list of friends in a namespace.
+      Lists friends in the current user's namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'Tuple[Union[None, List[ModelGetUserFriendsResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
+          Number of results to skip for pagination
+    return_type: 'Tuple[Union[None, ModelGetUserFriendsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'from accelbyte_py_sdk.core import HttpResponse'
@@ -5179,23 +5766,23 @@ symbols:
     name: 'get_user_friends_with_platform'
     type: 'function'
     description: |-
-      Get list of friends with platform data in a namespace.
+      Lists the current user's friends along with their linked third-party platform accounts. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ModelListBulkUserPlatformsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5221,24 +5808,24 @@ symbols:
     name: 'get_user_incoming_friends'
     type: 'function'
     description: |-
-      Get list of incoming friends in a namespace.
+      Lists pending incoming friend requests for the current user in the namespace. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'Tuple[Union[None, List[ModelGetUserIncomingFriendsResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
+          Number of results to skip for pagination
+    return_type: 'Tuple[Union[None, ModelGetUserIncomingFriendsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'from accelbyte_py_sdk.core import HttpResponse'
@@ -5262,24 +5849,24 @@ symbols:
     name: 'get_user_incoming_friends_with_time'
     type: 'function'
     description: |-
-      Get list of incoming friends with requested time info in a namespace.
+      Lists pending incoming friend requests for the current user, including the timestamp when the sender submitted each request. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'Tuple[Union[None, List[ModelLoadIncomingFriendsWithTimeResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
+          Number of results to skip for pagination
+    return_type: 'Tuple[Union[None, ModelLoadIncomingFriendsWithTimeResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'from accelbyte_py_sdk.core import HttpResponse'
@@ -5305,24 +5892,24 @@ symbols:
     name: 'get_user_outgoing_friends'
     type: 'function'
     description: |-
-      Get list of outgoing friends in a namespace.
+      Lists pending outgoing friend requests sent by the current user. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'Tuple[Union[None, List[ModelGetUserOutgoingFriendsResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
+          Number of results to skip for pagination
+    return_type: 'Tuple[Union[None, ModelGetUserOutgoingFriendsResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'from accelbyte_py_sdk.core import HttpResponse'
@@ -5346,24 +5933,24 @@ symbols:
     name: 'get_user_outgoing_friends_with_time'
     type: 'function'
     description: |-
-      Get list of outgoing friends with requested time info in a namespace.
+      Lists pending outgoing friend requests the current user sent, including the timestamp when each request was submitted. Supports offset/limit pagination via the `limit` and `offset` query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          maximum number of data
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          numbers of row to skip within the result
-    return_type: 'Tuple[Union[None, List[ModelLoadOutgoingFriendsWithTimeResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
+          Number of results to skip for pagination
+    return_type: 'Tuple[Union[None, ModelLoadOutgoingFriendsWithTimeResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'from accelbyte_py_sdk.core import HttpResponse'
@@ -5389,12 +5976,7 @@ symbols:
     name: 'notification_with_template'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace with predefined template.
-
-      In the request body, specify which template slug (template identifier) to use and the template language.
-
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be use to send notifications
+      Sends a notification to a user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'body':
         type: 'ModelNotificationWithTemplateRequest'
@@ -5403,7 +5985,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5429,12 +6011,7 @@ symbols:
     name: 'notification_with_template_by_user_id'
     type: 'function'
     description: |-
-      Sends notification to a user with predefined template.
-
-      In the request body, specify which template slug (template identifier) to use and the template language.
-
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be use to send notifications
+      Sends a notification to a user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'body':
         type: 'ModelNotificationWithTemplateRequest'
@@ -5443,12 +6020,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5477,7 +6054,7 @@ symbols:
     name: 'public_get_messages'
     type: 'function'
     description: |-
-      get the list of messages.
+      Get the list of messages.
     return_type: 'Tuple[Union[None, List[LogAppMessageDeclaration]], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5502,7 +6079,12 @@ symbols:
     name: 'public_get_party_data_v1'
     type: 'function'
     description: |-
-      Load party data in a namespace by Party ID.
+      Required valid user authorization
+
+
+      load personal party data in a namespace based on Party ID
+
+      Action Code: 50101
     arguments:
       'namespace':
         type: 'str'
@@ -5538,13 +6120,13 @@ symbols:
     name: 'public_get_player_blocked_by_players_v1'
     type: 'function'
     description: |-
-      Load players who have blocked the current user in a namespace.
+      Lists players who have blocked the current user in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGetAllPlayerBlockedByUsersResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5571,13 +6153,13 @@ symbols:
     name: 'public_get_player_blocked_players_v1'
     type: 'function'
     description: |-
-      Load blocked players in a namespace for the current user.
+      Lists players blocked by the current user in the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGetAllPlayerBlockedUsersResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5604,8 +6186,6 @@ symbols:
     type: 'function'
     description: |-
       Required valid user authorization
-
-
       add blocked players in a namespace based on user id
     arguments:
       'body':
@@ -5615,7 +6195,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5683,7 +6263,6 @@ symbols:
     type: 'function'
     description: |-
       Required valid user authorization
-
       unblock player in a namespace based on user id
     arguments:
       'body':
@@ -5693,7 +6272,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5759,23 +6338,23 @@ symbols:
     name: 'publish_template'
     type: 'function'
     description: |-
-      Publish notification template draft. Empty draft can not be published.
+      Publishes the notification template localisation draft. An empty draft will fail to publish.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language
+          Language of the draft to publish.
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5801,23 +6380,23 @@ symbols:
     name: 'publish_template_localization_v1_admin'
     type: 'function'
     description: |-
-      Publish a notification template draft. Empty drafts cannot be published.
+      Publishes the notification template localisation draft. An empty draft will fail to publish.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5845,7 +6424,7 @@ symbols:
     name: 'send_multiple_users_freeform_notification_v1_admin'
     type: 'function'
     description: |-
-      Sends freeform notification to multiple users by user ID list.
+      Sends a freeform notification to a list of users in the namespace.
     arguments:
       'body':
         type: 'ModelBulkUsersFreeFormNotificationRequestV1'
@@ -5854,7 +6433,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -5972,7 +6551,7 @@ symbols:
     name: 'send_specific_user_freeform_notification_v1_admin'
     type: 'function'
     description: |-
-      Sends notification to a user.
+      Sends a freeform notification to the specified user.
     arguments:
       'body':
         type: 'ModelFreeFormNotificationRequestV1'
@@ -5981,12 +6560,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6015,10 +6594,7 @@ symbols:
     name: 'send_specific_user_templated_notification_v1_admin'
     type: 'function'
     description: |-
-      Sends templated notification to a user.
-      In the request body, specify which template slug (template identifier) to use and the template language.
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be used to send notifications.
+      Sends a notification to the specified user using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable. Publish the template before use.
     arguments:
       'body':
         type: 'ModelNotificationWithTemplateRequestV1'
@@ -6027,12 +6603,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user ID
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6061,7 +6637,7 @@ symbols:
     name: 'send_users_freeform_notification_v1_admin'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace.
+      Sends a freeform notification to all currently connected users in the namespace.
     arguments:
       'body':
         type: 'ModelFreeFormNotificationRequestV1'
@@ -6070,7 +6646,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6098,10 +6674,7 @@ symbols:
     name: 'send_users_templated_notification_v1_admin'
     type: 'function'
     description: |-
-      Sends notification to all connected users in a namespace with predefined template.
-      In the request body, specify which template slug (template identifier) to use and the template language.
-      NotificationTemplate context is the key-value pair defining the value of each handlebar specified in the template content.
-      Template need to be published before it can be used to send notifications.
+      Sends a notification to all connected users using a predefined template. Specify the template slug and language in the request. Use the context map to provide values for each template variable defined in the template. Publish the template before use.
     arguments:
       'body':
         type: 'ModelNotificationWithTemplateRequestV1'
@@ -6110,7 +6683,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6150,7 +6723,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ModelNativeUserBlockResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6175,14 +6748,7 @@ symbols:
     name: 'sync_native_friends'
     type: 'function'
     description: |-
-      Sync friends using server to server call to native first party server.
-      Supported platforms:
-      steam: The platform_tokenâs value is the binary ticket returned by Steam.
-      If this ticket was generated by Steam GetAuthTicketForWebApi with version >= 1.57, then platform token should use this style: {identity}:{ticket}
-      the {identity} was the parameter to call GetAuthTicketForWebApi when the ticket was created. Note: Do not contain : in this {identity}
-      ps4: The platform_tokenâs value is the authorization code returned by Sony OAuth.
-      ps5: The platform_tokenâs value is the authorization code returned by Sony OAuth.
-      pspc: The platform_tokenâs value is the authorization code returned by Sony OAuth.
+      Syncs the current user's friend list with their linked native first-party platform accounts. Supported platforms: steam (uses a binary platform ticket), ps4, ps5, and pspc (use an authorization code from Sony OAuth).
     arguments:
       'body':
         type: 'List[ModelNativeFriendRequest]'
@@ -6191,7 +6757,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[ModelNativeFriendSyncResponse]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6215,7 +6781,7 @@ symbols:
     name: 'update_localization_template'
     type: 'function'
     description: |-
-      Modify draft template
+      Modifies the draft for the specified notification template localisation.
     arguments:
       'body':
         type: 'ModelUpdateTemplateRequest'
@@ -6224,17 +6790,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language
+          Language of the draft to update.
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          template slug
+          Identifier of the notification template.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6261,8 +6827,7 @@ symbols:
     name: 'update_notification_topic_v1_admin'
     type: 'function'
     description: |-
-      Update notification topic information by topic name.
-      Topic name must be uppercase alphabets and underscores only, no spaces or special characters (e.g. TOPIC_TEST).
+      Updates information for the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'body':
         type: 'ModelUpdateTopicRequest'
@@ -6271,12 +6836,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Name of the notification topic to update.
       'topic_name':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Name of the topic to update. Must consist of uppercase letters and underscores only.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6303,7 +6868,7 @@ symbols:
     name: 'update_template_localization_v1_admin'
     type: 'function'
     description: |-
-      Update the content and subject of an existing notification template localization.
+      Updates the specified language localisation for a notification template.
     arguments:
       'body':
         type: 'ModelUpdateTemplateRequest'
@@ -6312,17 +6877,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'template_language':
         type: 'str'
         required: true
         description: |-
-          template language, follows IETF BCP 47 standard
+          Template language, follows IETF BCP 47 standard
       'template_slug':
         type: 'str'
         required: true
         description: |-
-          Template Identifier, only alphabet characters and hyphens are permitted
+          Template slug. Accepts only alphabetical characters and hyphens.
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6350,10 +6915,7 @@ symbols:
     name: 'update_topic_by_topic_name'
     type: 'function'
     description: |-
-      update topic information by topic name.
-
-      topic should be alphabets, no special char except underscore, uppercase and no spacing. for example: TOPIC_TEST.
-      Already existing topic can not be created
+      Updates information for the specified notification topic. Topic names must consist of uppercase letters and underscores only.
     arguments:
       'body':
         type: 'ModelUpdateTopicRequest'
@@ -6362,12 +6924,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'topic':
         type: 'str'
         required: true
         description: |-
-          topic name
+          Topic name
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6395,7 +6957,7 @@ symbols:
     name: 'user_accept_friend_request'
     type: 'function'
     description: |-
-      User accept friend.
+      Accepts a pending incoming friend request from another user.
     arguments:
       'body':
         type: 'ModelUserAcceptFriendRequest'
@@ -6404,7 +6966,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6430,7 +6992,7 @@ symbols:
     name: 'user_cancel_friend_request'
     type: 'function'
     description: |-
-      User cancel a friend request.
+      Cancels a previously sent outgoing friend request.
     arguments:
       'body':
         type: 'ModelUserCancelFriendRequest'
@@ -6439,7 +7001,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6465,22 +7027,24 @@ symbols:
     name: 'user_get_friendship_status'
     type: 'function'
     description: |-
-      User get friendship status.
-      Code: 0 - Message: "not friend"
-      Code: 1 - Message: "outgoing"
-      Code: 2 - Message: "incoming"
-      Code: 3 - Message: "friend"
+      Returns the friendship status between the current user and the specified user.
+
+      Status codes:
+      - `0` â not friends
+      - `1` â outgoing request sent
+      - `2` â incoming request received
+      - `3` â friends
     arguments:
       'friend_id':
         type: 'str'
         required: true
         description: |-
-          Friend ID
+          AccelByte user ID of the friend whose relationship status to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ModelUserGetFriendshipStatusResponse], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6506,7 +7070,7 @@ symbols:
     name: 'user_reject_friend_request'
     type: 'function'
     description: |-
-      User reject a friend request.
+      Rejects a pending incoming friend request from another user.
     arguments:
       'body':
         type: 'ModelUserRejectFriendRequest'
@@ -6515,7 +7079,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6541,9 +7105,7 @@ symbols:
     name: 'user_request_friend'
     type: 'function'
     description: |-
-      Client should provide either friendID or friendPublicID. If both are provided, friendID will be chosen to be used.
-      This endpoint will only send a pending invite that can be either rejected/accepted.
-      Metadata is optional parameter which will be sent over via friend request notification.
+      Sends a friend request to the specified user. Provide either `friendID` or `friendPublicID`; if both are present, `friendID` takes precedence. The request remains pending until accepted or rejected. Optionally include metadata, which is delivered in the friend request notification.
     arguments:
       'body':
         type: 'ModelUserRequestFriendRequest'
@@ -6552,7 +7114,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6583,12 +7145,12 @@ symbols:
         type: 'Optional[bool]'
         required: false
         description: |-
-          return only number of players for each availability status
+          Return only number of players for each availability status
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
       'user_ids':
         type: 'str'
         required: true
@@ -6626,12 +7188,12 @@ symbols:
         type: 'Optional[bool]'
         required: false
         description: |-
-          return only number of players for each availability status
+          Return only number of players for each availability status
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, HandlersGetUsersPresenceResponse], Union[None, HttpResponse, RestapiErrorResponseBody]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -6655,7 +7217,7 @@ symbols:
     name: 'user_unfriend_request'
     type: 'function'
     description: |-
-      User unfriend a friend.
+      Removes the specified user from the current user's friend list.
     arguments:
       'body':
         type: 'ModelUserUnfriendRequest'
@@ -6664,7 +7226,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, RestapiErrorResponseV1]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

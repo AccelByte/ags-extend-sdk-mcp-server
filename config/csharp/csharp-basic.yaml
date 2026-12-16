@@ -5,16 +5,24 @@ symbols:
     id: 'AddCountryGroupRequest@cs.basic.mod'
     name: 'AddCountryGroupRequest'
     type: 'model'
+    description: |-
+      Request to add a new country group.
     fields:
       'Countries':
         type: 'List<CountryObject>'
         required: false
+        description: |-
+          List of countries to include in the group.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -26,16 +34,24 @@ symbols:
     id: 'AddCountryGroupResponse@cs.basic.mod'
     name: 'AddCountryGroupResponse'
     type: 'model'
+    description: |-
+      Newly created country group.
     fields:
       'Countries':
         type: 'List<CountryObject>'
         required: false
+        description: |-
+          List of countries in the group.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -47,17 +63,19 @@ symbols:
     id: 'ConfigCreate@cs.basic.mod'
     name: 'ConfigCreate'
     type: 'model'
+    description: |-
+      Configuration entry for creation, with a key-value pair.
     fields:
       'Key':
         type: 'string'
         required: true
         description: |-
-          key, only accept alphabet and numeric
+          Key, only accept alphabet and numeric
       'Value':
         type: 'string'
         required: true
         description: |-
-          value
+          Configuration value to assign to the key.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -69,22 +87,34 @@ symbols:
     id: 'ConfigInfo@cs.basic.mod'
     name: 'ConfigInfo'
     type: 'model'
+    description: |-
+      Configuration entry details, including the key, value, namespace, and timestamps.
     fields:
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the configuration entry. Format: ISO 8601 (RFC 3339).
       'Key':
         type: 'string'
         required: false
+        description: |-
+          Configuration key. Only alphanumeric characters allowed.
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the configuration belongs to.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the configuration entry was last updated. Format: ISO 8601.
       'Value':
         type: 'string'
         required: false
+        description: |-
+          Configuration value assigned to the key.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -96,12 +126,14 @@ symbols:
     id: 'ConfigUpdate@cs.basic.mod'
     name: 'ConfigUpdate'
     type: 'model'
+    description: |-
+      Configuration update with a new value.
     fields:
       'Value':
         type: 'string'
         required: true
         description: |-
-          value
+          New configuration value to assign to the key.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -113,16 +145,24 @@ symbols:
     id: 'CountryGroupObject@cs.basic.mod'
     name: 'CountryGroupObject'
     type: 'model'
+    description: |-
+      Country group with a code, name, and list of member countries.
     fields:
       'Countries':
         type: 'List<CountryObject>'
         required: false
+        description: |-
+          List of countries in the group.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -134,13 +174,19 @@ symbols:
     id: 'CountryObject@cs.basic.mod'
     name: 'CountryObject'
     type: 'model'
+    description: |-
+      Country entry with an ISO 3166-1 alpha-2 code and display name.
     fields:
       'Code':
         type: 'string'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code.
       'Name':
         type: 'string'
         required: false
+        description: |-
+          Full display name of the country.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -152,27 +198,29 @@ symbols:
     id: 'ErrorEntity@cs.basic.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Error response with an error code, message, and optional template variables.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'ErrorMessage':
         type: 'string'
         required: true
         description: |-
-          error message
+          Human-readable error description.
       'DevStackTrace':
         type: 'string'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'MessageVariables':
         type: 'Dictionary<string, string>'
         required: false
         description: |-
-          message variables
+          Template variables substituted into the error message.
       'RequiredPermission':
         type: 'Permission'
         required: false
@@ -187,22 +235,34 @@ symbols:
     id: 'FieldValidationError@cs.basic.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation error for a specific field, including the field name, rejected value, and error details.
     fields:
       'ErrorCode':
         type: 'string'
         required: false
+        description: |-
+          Error code identifying the validation rule that failed.
       'ErrorField':
         type: 'string'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'ErrorMessage':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the validation error.
       'ErrorValue':
         type: 'string'
         required: false
+        description: |-
+          The value that caused the validation failure.
       'MessageVariables':
         type: 'Dictionary<string, string>'
         required: false
+        description: |-
+          Template variables substituted into the error message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -214,6 +274,8 @@ symbols:
     id: 'FileUploadUrlInfo@cs.basic.mod'
     name: 'FileUploadUrlInfo'
     type: 'model'
+    description: |-
+      Pre-signed upload URL with content type and HTTP method for uploading a file.
     fields:
       'AccessUrl':
         type: 'string'
@@ -247,28 +309,28 @@ symbols:
     name: 'NamespaceContext'
     type: 'model'
     description: |-
-      This model is used to indicate the context of a namespace
+      Contextual metadata for a namespace, including its associated publisher and studio namespaces.
     fields:
       'Namespace':
         type: 'string'
         required: false
         description: |-
-          target namespace which need to get its context
+          Target namespace which need to get its context
       'PublisherNamespace':
         type: 'string'
         required: false
         description: |-
-          publisher namespace
+          Publisher namespace associated with this namespace.
       'StudioNamespace':
         type: 'string'
         required: false
         description: |-
-          studio namespace, it will be empty when input namespace is publisher namespace
+          Studio namespace, it will be empty when input namespace is publisher namespace
       'Type':
         type: 'string'
         required: false
         description: |-
-          input namespace type
+          Input namespace type
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -280,17 +342,19 @@ symbols:
     id: 'NamespaceCreate@cs.basic.mod'
     name: 'NamespaceCreate'
     type: 'model'
+    description: |-
+      Namespace creation details, including the namespace identifier and display name.
     fields:
       'DisplayName':
         type: 'string'
         required: true
         description: |-
-          display name
+          User-facing name displayed in the console and documentation.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric. Will be converted to lowercase
+          Namespace identifier. Only alphanumeric characters allowed. Converted to lowercase on creation.
       'IsTesting':
         type: 'bool'
         required: false
@@ -307,25 +371,29 @@ symbols:
     id: 'NamespaceInfo@cs.basic.mod'
     name: 'NamespaceInfo'
     type: 'model'
+    description: |-
+      Namespace details including display name, status, timestamps, and multi-tenant context.
     fields:
       'DisplayName':
         type: 'string'
         required: true
         description: |-
-          namespace display name
+          Namespace display name
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Namespace identifier.
       'ClientId':
         type: 'string'
         required: false
         description: |-
-          clientId is only present on multi tenant mode with namespace is not publisher namespace
+          ClientId is only present on multi tenant mode with namespace is not publisher namespace
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the namespace. Format: ISO 8601 (RFC 3339).
       'IsTesting':
         type: 'bool'
         required: false
@@ -335,13 +403,17 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          parentNamespace is only present in multi tenant mode
+          ParentNamespace is only present in multi tenant mode
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Current status of the namespace. Valid values: `ACTIVE`, `INACTIVE`, `DELETED`.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the namespace was last updated. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -353,17 +425,19 @@ symbols:
     id: 'NamespacePublisherInfo@cs.basic.mod'
     name: 'NamespacePublisherInfo'
     type: 'model'
+    description: |-
+      Publisher namespace association info for a namespace.
     fields:
       'Publisher':
         type: 'bool'
         required: false
         description: |-
-          inform whether the specified namespace is publisher namespace or not
+          Inform whether the specified namespace is publisher namespace or not
       'PublisherNamespace':
         type: 'string'
         required: false
         description: |-
-          name of publisher namespace
+          Name of publisher namespace
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -375,12 +449,14 @@ symbols:
     id: 'NamespaceSimpleInfo@cs.basic.mod'
     name: 'NamespaceSimpleInfo'
     type: 'model'
+    description: |-
+      Minimal namespace information containing only the display name.
     fields:
       'DisplayName':
         type: 'string'
         required: true
         description: |-
-          namespace display name
+          Namespace display name
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -399,7 +475,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace status
+          Namespace status
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -430,12 +506,14 @@ symbols:
     id: 'NamespaceUpdate@cs.basic.mod'
     name: 'NamespaceUpdate'
     type: 'model'
+    description: |-
+      Namespace update with a new display name.
     fields:
       'DisplayName':
         type: 'string'
         required: true
         description: |-
-          display name
+          New user-facing name for the namespace.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -447,13 +525,19 @@ symbols:
     id: 'Permission@cs.basic.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      Permission entry with a resource identifier and the allowed action bitmask.
     fields:
       'Action':
         type: 'int'
         required: false
+        description: |-
+          Bitmask of allowed actions (1=CREATE, 2=READ, 4=UPDATE, 8=DELETE).
       'Resource':
         type: 'string'
         required: false
+        description: |-
+          Resource identifier string for the permission.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -465,16 +549,24 @@ symbols:
     id: 'RetrieveCountryGroupResponse@cs.basic.mod'
     name: 'RetrieveCountryGroupResponse'
     type: 'model'
+    description: |-
+      Country group details returned from a retrieval operation.
     fields:
       'Countries':
         type: 'List<CountryObject>'
         required: false
+        description: |-
+          List of countries in the group.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Unique code identifying the country group.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Display name of the country group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -486,10 +578,14 @@ symbols:
     id: 'RetrieveTimeResponse@cs.basic.mod'
     name: 'RetrieveTimeResponse'
     type: 'model'
+    description: |-
+      Server time response.
     fields:
       'CurrentTime':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          Current server time. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -501,13 +597,19 @@ symbols:
     id: 'UpdateCountryGroupRequest@cs.basic.mod'
     name: 'UpdateCountryGroupRequest'
     type: 'model'
+    description: |-
+      Request to update an existing country group's name or member countries.
     fields:
       'Countries':
         type: 'List<CountryObject>'
         required: false
+        description: |-
+          Updated list of member countries. Omit or pass an empty array to leave unchanged.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          New display name for the country group. Omit or pass a blank value to leave unchanged.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -526,56 +628,62 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's large avatar image. Must be a valid OWASP-compliant URL.
       'AvatarSmallUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's small avatar image. Must be a valid OWASP-compliant URL.
       'AvatarUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's avatar image. Must be a valid OWASP-compliant URL.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'DateOfBirth':
         type: 'DateTime'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Preferred language in BCP 47 format, e.g. `en` or `en-US`. Supports RFC 5646 and IETF language tags.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'PrivateCustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Private custom attributes visible only to the user and admins, as a JSON object.
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Profile status. Valid values: `ACTIVE`, `INACTIVE`.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
       'ZipCode':
         type: 'string'
         required: false
         description: |-
-          zip code
+          User's postal zip code.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -587,6 +695,8 @@ symbols:
     id: 'UserProfileBulkRequest@cs.basic.mod'
     name: 'UserProfileBulkRequest'
     type: 'model'
+    description: |-
+      Bulk request containing a list of user IDs for profile retrieval.
     fields:
       'UserIds':
         type: 'List<string>'
@@ -611,45 +721,47 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's large avatar image. Must be a valid OWASP-compliant URL.
       'AvatarSmallUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's small avatar image. Must be a valid OWASP-compliant URL.
       'AvatarUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          URL of the user's avatar image. Must be a valid OWASP-compliant URL.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'DateOfBirth':
         type: 'DateTime'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Preferred language in BCP 47 format, e.g. `en` or `en-US`. Supports RFC 5646 and IETF language tags.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -661,53 +773,79 @@ symbols:
     id: 'UserProfileInfo@cs.basic.mod'
     name: 'UserProfileInfo'
     type: 'model'
+    description: |-
+      User profile information including avatar URLs, personal details, custom attributes, and status.
     fields:
       'AvatarLargeUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's large avatar image.
       'AvatarSmallUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's small avatar image.
       'AvatarUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's avatar image.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Freeform custom attributes for the user profile as a JSON object.
       'DateOfBirth':
         type: 'DateTime'
         required: false
+        description: |-
+          User's date of birth in `YYYY-MM-DD` format.
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
+        description: |-
+          User's preferred language in BCP 47 format, e.g. `en` or `en-US`.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'PublicId':
         type: 'string'
         required: false
+        description: |-
+          Publicly shareable identifier for the user profile.
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Profile status. Valid values: `ACTIVE`, `INACTIVE`.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          User's preferred time zone in IANA format, e.g. `Asia/Shanghai`.
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID.
       'ZipCode':
         type: 'string'
         required: false
+        description: |-
+          User's postal zip code.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -726,48 +864,52 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'AvatarSmallUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'AvatarUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'DateOfBirth':
         type: 'DateTime'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Language value from language tag. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'PrivateCustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -779,56 +921,84 @@ symbols:
     id: 'UserProfilePrivateInfo@cs.basic.mod'
     name: 'UserProfilePrivateInfo'
     type: 'model'
+    description: |-
+      Private user profile data including personal details, custom attributes, and account status.
     fields:
       'AvatarLargeUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's large avatar image. Must conform to the OWASP URL format.
       'AvatarSmallUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's small avatar image. Must conform to the OWASP URL format.
       'AvatarUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's avatar image. Must conform to the OWASP URL format.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'DateOfBirth':
         type: 'DateTime'
         required: false
+        description: |-
+          User's date of birth. Format: yyyy-MM-dd. Valid range: 1905-01-01 to the current date.
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
+        description: |-
+          User's preferred language. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'PrivateCustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'PublicId':
         type: 'string'
         required: false
+        description: |-
+          Public identifier for the user profile.
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Account status of the user profile. Valid values: ACTIVE, INACTIVE.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          User's time zone in IANA format, e.g. Asia/Shanghai.
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID.
       'ZipCode':
         type: 'string'
         required: false
+        description: |-
+          User's postal ZIP code.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -840,31 +1010,49 @@ symbols:
     id: 'UserProfilePublicInfo@cs.basic.mod'
     name: 'UserProfilePublicInfo'
     type: 'model'
+    description: |-
+      Publicly visible user profile data including avatar URLs and custom attributes.
     fields:
       'AvatarLargeUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's large avatar image. Must conform to the OWASP URL format.
       'AvatarSmallUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's small avatar image. Must conform to the OWASP URL format.
       'AvatarUrl':
         type: 'string'
         required: false
+        description: |-
+          URL of the user's avatar image. Must conform to the OWASP URL format.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the user profile belongs to.
       'PublicId':
         type: 'string'
         required: false
+        description: |-
+          Public identifier for the user profile.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
+        description: |-
+          User's time zone in IANA format, e.g. Asia/Shanghai.
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -883,7 +1071,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          status, ACTIVE or INACTIVE
+          Status, ACTIVE or INACTIVE
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -902,53 +1090,57 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'AvatarSmallUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'AvatarUrl':
         type: 'string'
         required: false
         description: |-
-          should be comply with OWASP url format
+          Must conform to the OWASP URL format.
       'CustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Custom attributes for the user profile, stored as key-value pairs.
       'DateOfBirth':
         type: 'DateTime'
         required: false
         description: |-
-          date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
+          Date of birth, allowed format: yyyy-MM-dd, valid date range from 1905-01-01 until present
       'FirstName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'Language':
         type: 'string'
         required: false
         description: |-
-          language value from language tag, allowed format: en, en-US.<p>Supported language tag : [RFC5646](https://gist.github.com/msikma/8912e62ed866778ff8cd) and [IETF](https://datahub.io/core/language-codes#resource-ietf-language-tags)</p>
+          Language value from language tag. Allowed format: en, en-US. Must conform to RFC 5646 and IETF language tag conventions.
       'LastName':
         type: 'string'
         required: false
         description: |-
-          deprecated
+          Deprecated
       'PrivateCustomAttributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Private custom attributes visible only to the user, stored as key-value pairs.
       'TimeZone':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          time zone, allowed IANA time zone, e.g.Asia/Shanghai
+          Time zone, allowed IANA time zone, e.g.Asia/Shanghai
       'ZipCode':
         type: 'string'
         required: false
         description: |-
-          zip code
+          User's postal ZIP code.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -960,10 +1152,14 @@ symbols:
     id: 'UserZipCode@cs.basic.mod'
     name: 'UserZipCode'
     type: 'model'
+    description: |-
+      User's postal ZIP code.
     fields:
       'ZipCode':
         type: 'string'
         required: false
+        description: |-
+          User's postal ZIP code.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -975,12 +1171,14 @@ symbols:
     id: 'UserZipCodeUpdate@cs.basic.mod'
     name: 'UserZipCodeUpdate'
     type: 'model'
+    description: |-
+      Request body for updating a user's postal ZIP code.
     fields:
       'ZipCode':
         type: 'string'
         required: true
         description: |-
-          zip code, accept alphabet and numeric string default
+          Zip code, accept alphabet and numeric string default
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -992,20 +1190,24 @@ symbols:
     id: 'ValidationErrorEntity@cs.basic.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response containing a numeric error code, a human-readable message, and field-level validation errors.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'ErrorMessage':
         type: 'string'
         required: true
         description: |-
-          error message
+          Human-readable description of the error.
       'Errors':
         type: 'List<FieldValidationError>'
         required: false
+        description: |-
+          List of field-level validation errors, each identifying the field and the reason it failed validation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1022,12 +1224,7 @@ symbols:
     name: 'AddCountryGroup'
     type: 'function'
     description: |-
-      Add a country groups
-      Country code must follow ISO3166-1 alpha-2.
-      Other detail info:
-
-        * Action code : 11201
-        *  Returns : newly created country group
+      Adds a new country group to the namespace. Country codes must follow ISO 3166-1 alpha-2.
     arguments:
       'Body':
         type: 'AddCountryGroupRequest'
@@ -1036,7 +1233,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'AddCountryGroupResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1072,12 +1269,7 @@ symbols:
     name: 'AdminGetUserProfilePublicInfoByIds'
     type: 'function'
     description: |-
-      Admin get user public profile by ids.
-      Other detail info:
-
-        * Required permission : resource= "ADMIN:NAMESPACE:{namespace}:PROFILE" , action=2 (GET)
-        *  Action code : 11405
-        *  Returns : user public profiles
+      Retrieves public user profile information for a list of user IDs. Accepts up to 100 user IDs per request.
     arguments:
       'Body':
         type: 'UserProfileBulkRequest'
@@ -1086,7 +1278,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'List<UserProfilePublicInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1124,21 +1316,18 @@ symbols:
     name: 'AnonymizeUserProfile'
     type: 'function'
     description: |-
-      Anonymize user profile.
-      Other detail info:
-
-        * Action code : 11501
+      Anonymizes the user profile by removing or obfuscating personally identifiable information.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1171,11 +1360,7 @@ symbols:
     name: 'ChangeNamespaceStatus'
     type: 'function'
     description: |-
-      Change a namespace status.
-      Other detail info:
-
-        * Action code : 11306
-        *  Returns : updated namespace
+      Changes the status of the specified namespace to `ACTIVE` or `INACTIVE`.
     arguments:
       'Body':
         type: 'NamespaceStatusUpdate'
@@ -1184,7 +1369,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespaceInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1219,10 +1404,7 @@ symbols:
     name: 'CreateConfig'
     type: 'function'
     description: |-
-      Create a config.
-      Other detail info:
-
-        * Returns : created config
+      Creates a namespace configuration entry with a key-value pair.
     arguments:
       'Body':
         type: 'ConfigCreate'
@@ -1230,6 +1412,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'ConfigInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1263,18 +1447,7 @@ symbols:
     name: 'CreateMyProfile'
     type: 'function'
     description: |-
-      Create my profile.
-       Client with user token can create user profile in target namespace
-      Other detail info:
-
-        * Action code : 11401
-        *  Returns : Created user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to create publisher user profile
-          * can be filled with game namespace in order to create game user profile
-        *  Language : allowed format: en, en-US
-        *  Country : ISO3166-1 alpha-2 two letter, e.g. US
-        * Timezone : IANA time zone, e.g. Asia/Shanghai
+      Creates the authenticated user's profile in the specified namespace. Use the publisher namespace to create a publisher user profile, or the game namespace for a game user profile. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'Body':
         type: 'UserProfilePrivateCreate'
@@ -1283,7 +1456,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1319,22 +1492,7 @@ symbols:
     name: 'CreateNamespace'
     type: 'function'
     description: |-
-      Create a namespace.
-      By default the namespace is enabled.
-      In multi tenant mode, parentNamespace will be automatically filled with requester namespace if the requester is using studio or publisher token, and it will be filled with studio namespace if the requester uses game token. An oauth client will also be created and the id will be returned.
-      displayName rule:
-
-
-        * Alphanumeric lowercase and uppercase are allowed
-        * Allowed Special Character: ',. -
-        * Must start and end with alphanumeric
-        * Spaces and special character are allowed but cannot appear twice in a row
-
-
-      Other detail info:
-
-        * Action code : 11301
-        *  Returns : created namespace
+      Creates a new namespace, enabled by default. In multi-tenant mode, AccelByte fills `parentNamespace` automatically: studio or publisher tokens use the requester's namespace, game tokens use the studio namespace. The operation also creates an OAuth client and returns its ID. `displayName` rules: alphanumeric characters (upper and lowercase) and the special characters `'`, `,`, `.`, `-`. Must start and end with an alphanumeric character. Spaces and special characters cannot appear consecutively.
     arguments:
       'Body':
         type: 'NamespaceCreate'
@@ -1371,17 +1529,18 @@ symbols:
     name: 'DeleteConfig'
     type: 'function'
     description: |-
-      Delete a config.
-      Other detail info:
-
-        * Returns : created config
+      Deletes the specified configuration entry from the namespace.
     arguments:
       'ConfigKey':
         type: 'string'
         required: true
+        description: |-
+          Configuration key to delete.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1412,18 +1571,18 @@ symbols:
     name: 'DeleteCountryGroup'
     type: 'function'
     description: |-
-      Delete a country groups by its country group code. This endpoint usually used for testing purpose to cleanup test data.
+      Deletes a country group by its country group code. Typically used to remove test data.
     arguments:
       'CountryGroupCode':
         type: 'string'
         required: true
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1456,17 +1615,13 @@ symbols:
     name: 'DeleteNamespace'
     type: 'function'
     description: |-
-      Delete a namespace.
-      Other detail info:
-
-        * Action code : 11307
-        *  Returns : deleted namespace
+      Deletes the specified namespace and returns its details.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespaceInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1497,22 +1652,18 @@ symbols:
     name: 'DeleteUserProfile'
     type: 'function'
     description: |-
-      Delete user profile.
-      Other detail info:
-
-        * Action code : 11407
-        *  Returns : Delete user profile
+      Deletes the profile of the specified user.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1544,27 +1695,23 @@ symbols:
     name: 'GeneratedUploadUrl'
     type: 'function'
     description: |-
-      Generate an upload URL. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11101
-        *  Returns : URL data
+      Generates a pre-signed upload URL for the specified folder. The URL is valid for 10 minutes.
     arguments:
       'FileType':
         type: 'string'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
       'Folder':
         type: 'string'
         required: true
         description: |-
-          the name of folder where the file will be uploaded, must be between 1-256 characters, all characters allowed no whitespace
+          Destination folder for the uploaded file. Must be 1–6 characters; `\` and `<>` are not allowed.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'FileUploadUrlInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1597,11 +1744,7 @@ symbols:
     name: 'GeneratedUserUploadContentUrl'
     type: 'function'
     description: |-
-      Generate an upload URL for user content. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11102
-        *  Returns : URL data
+      Generates a pre-signed upload URL for user content. The URL is valid for 10 minutes.
     arguments:
       'Category':
         type: 'string'
@@ -1612,17 +1755,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp, mp4, webm
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'FileUploadUrlInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1662,21 +1805,18 @@ symbols:
     name: 'GetChildNamespaces'
     type: 'function'
     description: |-
-      Get child namespaces.
-      If input namespace is publisher namespace, then it will return its all studio namespace.
-      If input namespace is studio namespace, then it will return its all game namespace.
-      Other detail info:
-
-        * Returns : list of child namespaces
+      Retrieves the child namespaces of the specified namespace. Publisher namespaces return their studio namespaces; studio namespaces return their game namespaces. Use the `activeOnly` parameter to filter results to active namespaces only.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'List<NamespaceInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1712,19 +1852,18 @@ symbols:
     name: 'GetConfig'
     type: 'function'
     description: |-
-      Get a config.
-      Other detail info:
-
-        * Returns : config
+      Retrieves a configuration entry by key from the specified namespace.
     arguments:
       'ConfigKey':
         type: 'string'
         required: true
+        description: |-
+          Configuration key to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'ConfigInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1755,11 +1894,7 @@ symbols:
     name: 'GetCountries'
     type: 'function'
     description: |-
-      List countries.
-      Other detail info:
-
-        * Action code : 11204
-        *  Returns : country code list
+      Lists available countries with their ISO 3166-1 alpha-2 codes and display names. Pass lang to return display names in the requested language.
     arguments:
       'Lang':
         type: 'string'
@@ -1803,22 +1938,18 @@ symbols:
     name: 'GetCountryGroups'
     type: 'function'
     description: |-
-      List country groups. Will return all available country groups if the query param is not specified
-      Other detail info:
-
-        * Action code : 11203
-        *  Returns : list of country groups
+      Lists country groups in the namespace. Returns all country groups if `groupCode` is not specified.
     arguments:
       'GroupCode':
         type: 'string'
         required: false
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'List<RetrieveCountryGroupResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1854,22 +1985,18 @@ symbols:
     name: 'GetCustomAttributesInfo'
     type: 'function'
     description: |-
-      Get user custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the custom attributes of the specified user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1904,21 +2031,18 @@ symbols:
     name: 'GetGameNamespaces'
     type: 'function'
     description: |-
-      Get game namespaces.
-      In multi tenant mode, a given super admin namespace will return all game namespaces of studio namespaces
-      Other detail info:
-
-        * Action code : 11308
-        *  Returns : list of namespaces
+      Retrieves game namespaces. In multi-tenant mode, a super admin namespace returns all game namespaces across its studio namespaces. Use `activeOnly` to filter results to active namespaces.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'List<NamespaceInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1954,17 +2078,13 @@ symbols:
     name: 'GetLanguages'
     type: 'function'
     description: |-
-      List languages.
-      Other detail info:
-
-        * Action code : 11206
-        *  Returns : language list
+      Lists all supported languages available in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Dictionary<string, string>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1994,17 +2114,13 @@ symbols:
     name: 'GetMyPrivateCustomAttributesInfo'
     type: 'function'
     description: |-
-      Get my private custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the private custom attributes of the authenticated user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2041,23 +2157,13 @@ symbols:
     name: 'GetMyProfileInfo'
     type: 'function'
     description: |-
-      Get my profile
-       Client with user token can get user profile in target namespace
-      Other detail info:
-
-        * Action code : 11403
-        *  Returns : user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to get publisher user profile
-          * can be filled with game namespace in order to get game user profile
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
+      Retrieves the profile of the authenticated user in the specified namespace. Use the publisher namespace to get the publisher user profile, or the game namespace to get the game user profile. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2091,17 +2197,13 @@ symbols:
     name: 'GetMyZipCode'
     type: 'function'
     description: |-
-      Get my zip code.
-      Other detail info:
-
-        * Action code : 11407
-        *  Returns : user zip code
+      Retrieves the zip code from the authenticated user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'UserZipCode'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2136,23 +2238,18 @@ symbols:
     name: 'GetNamespace'
     type: 'function'
     description: |-
-      Get a namespace.
-      In multi tenant mode, parentNamespace will be returned.
-      Other detail info:
-
-        * Action code : 11304
-        *  Returns : namespace
+      Retrieves the specified namespace. In multi-tenant mode, the response includes the `parentNamespace` field.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespaceInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2186,16 +2283,13 @@ symbols:
     name: 'GetNamespace1'
     type: 'function'
     description: |-
-      Get a namespace info.
-      Other detail info:
-
-        * Returns : namespace info
+      Retrieves information about the specified namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespaceSimpleInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2225,17 +2319,18 @@ symbols:
     name: 'GetNamespaceContext'
     type: 'function'
     description: |-
-      Get context of namespace.
-      Other detail info:
-
-        * Returns : context of namespace
+      Retrieves contextual metadata for the specified namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'RefreshOnCacheMiss':
         type: 'bool'
         required: false
+        description: |-
+          Whether to refresh the context when absent from the cache.
     return_type: 'NamespaceContext'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2270,17 +2365,13 @@ symbols:
     name: 'GetNamespacePublisher'
     type: 'function'
     description: |-
-      Get namespace info related publisher namespace.
-      Other detail info:
-
-        * Action code : 11305
-        *  Returns : Namespace info related publisher namespace
+      Retrieves information about the publisher namespace associated with the specified namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespacePublisherInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2312,17 +2403,13 @@ symbols:
     name: 'GetNamespaces'
     type: 'function'
     description: |-
-      Get all namespaces.
-      Other detail info:
-
-        * Action code : 11303
-        *  Returns : list of namespaces
+      Retrieves all game namespaces. Use the `activeOnly` query parameter to filter results to active namespaces only.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
       'IsTesting':
         type: 'bool'
         required: false
@@ -2362,22 +2449,18 @@ symbols:
     name: 'GetPrivateCustomAttributesInfo'
     type: 'function'
     description: |-
-      Get user private custom attributes.
-      Other detail info:
-
-        * Returns : custom attributes
-        *  Action code : 11403
+      Retrieves the private custom attributes of the specified user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2413,20 +2496,18 @@ symbols:
     name: 'GetPublisherConfig'
     type: 'function'
     description: |-
-      Get a publisher config.
-      It will return a publisher namespace config of the given namespace and key.
-      Other detail info:
-
-        * Returns : config
+      Retrieves a configuration entry from the publisher namespace by key.
     arguments:
       'ConfigKey':
         type: 'string'
         required: true
+        description: |-
+          Configuration key to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'ConfigInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2458,17 +2539,13 @@ symbols:
     name: 'GetTimeZones'
     type: 'function'
     description: |-
-      List time zones.
-      Other detail info:
-
-        * Action code : 11205
-        *  Returns : time zones
+      Lists all supported time zones available in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'List<string>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2499,22 +2576,18 @@ symbols:
     name: 'GetUserProfileInfo'
     type: 'function'
     description: |-
-      Get user profile.
-      Other detail info:
-
-        * Returns : user profile
-        *  Action code : 11403
+      Retrieves the profile of the specified user.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2547,21 +2620,18 @@ symbols:
     name: 'GetUserProfileInfoByPublicId'
     type: 'function'
     description: |-
-      Get user profile by public id.
-      Other detail info:
-
-        * Returns : user profile info
+      Retrieves a user profile by its public ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'PublicId':
         type: 'string'
         required: true
         description: |-
-          user public id
+          User public id
     return_type: 'UserProfileInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2597,10 +2667,7 @@ symbols:
     name: 'PublicBulkGetUserProfilePublicInfo'
     type: 'function'
     description: |-
-      Bulk get user public profile by ids.
-      Other detail info:
-
-        * Returns : user public profiles
+      Retrieves public profile information for a list of user IDs.
     arguments:
       'Body':
         type: 'UserProfileBulkRequest'
@@ -2609,7 +2676,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'List<UserProfilePublicInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2645,13 +2712,7 @@ symbols:
     name: 'PublicCreateUserProfile'
     type: 'function'
     description: |-
-      Create user profile.
-      Other detail info:
-
-        * Action code : 11401
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
-        *  Returns : Created user profile
+      Creates a profile for the specified user. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'Body':
         type: 'UserProfileCreate'
@@ -2660,12 +2721,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfileInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2702,27 +2763,23 @@ symbols:
     name: 'PublicGeneratedUploadUrl'
     type: 'function'
     description: |-
-      Generate an upload URL. It's valid for 10 minutes.
-      Other detail info:
-
-        * Action code : 11101
-        *  Returns : URL data
+      Generates a pre-signed upload URL for the specified folder. The URL is valid for 10 minutes.
     arguments:
       'FileType':
         type: 'string'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
       'Folder':
         type: 'string'
         required: true
         description: |-
-          the name of folder where the file will be uploaded, must be between 1-256 characters, all characters allowed no whitespace
+          Destination folder for the uploaded file. Must be 1–6 characters; `\` and `<>` are not allowed.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'FileUploadUrlInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2756,22 +2813,10 @@ symbols:
     name: 'PublicGeneratedUserUploadContentUrl'
     type: 'function'
     description: |-
-      Generate an upload URL for user content. It's valid for 10 minutes.
-      There are two types of storage limits per user: maximum file count and maximum total file size.
-      These limits vary depending on the upload category used.
+      Generates a pre-signed upload URL for user content. The URL is valid for 10 minutes. Storage limits vary by upload category:
 
-       1. Default category:
-      - Maximum file count per user: 10 files
-      - Maximum total file size per user: 100MB
-       2. Reporting category:
-      - Maximum file count per user: 3 files every 1 hour
-      - Maximum total file size per user: 30MB every 1 hour
-
-
-      Other detail info:
-
-        * Action code : 11102
-        *  Returns : URL data
+      - **Default**: 10 files and 100 MB per user.
+      - **Reporting**: 3 files and 30 MB per user per hour.
     arguments:
       'Category':
         type: 'string'
@@ -2782,17 +2827,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          one of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
+          One of the these types: jpeg, jpg, png, bmp, gif, mp3, bin, webp
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'FileUploadUrlInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2833,10 +2878,7 @@ symbols:
     name: 'PublicGetCountries'
     type: 'function'
     description: |-
-      List countries.
-      Other detail info:
-
-        * Returns : country code list
+      Lists available countries with their ISO 3166-1 alpha-2 codes and display names. Pass lang to return display names in the requested language.
     arguments:
       'Lang':
         type: 'string'
@@ -2881,22 +2923,18 @@ symbols:
     name: 'PublicGetCustomAttributesInfo'
     type: 'function'
     description: |-
-      Get custom attributes info.
-      Other detail info:
-
-        * Action code : 11404
-        *  Returns : user custom attributes
+      Retrieves the custom attributes of the specified user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2930,16 +2968,13 @@ symbols:
     name: 'PublicGetLanguages'
     type: 'function'
     description: |-
-      List languages.
-      Other detail info:
-
-        * Returns : language list
+      Lists all supported languages available in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2970,17 +3005,13 @@ symbols:
     name: 'PublicGetNamespacePublisher'
     type: 'function'
     description: |-
-      Get namespace info related publisher namespace.
-      Other detail info:
-
-        * Action code : 11305
-        *  Returns : Namespace info related publisher namespace
+      Retrieves information about the publisher namespace associated with the specified namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespacePublisherInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3013,17 +3044,13 @@ symbols:
     name: 'PublicGetNamespaces'
     type: 'function'
     description: |-
-      Get all namespaces.
-      Other detail info:
-
-        * Action code : 11303
-        *  Returns : list of namespaces
+      Retrieves all game namespaces. Use the `activeOnly` query parameter to filter results to active namespaces only.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          only retrieves active namespaces
+          Only retrieves active namespaces
     return_type: 'List<NamespaceInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3056,7 +3083,7 @@ symbols:
     name: 'PublicGetTime'
     type: 'function'
     description: |-
-      Get server time
+      Returns the current server time as an ISO 8601 timestamp. Useful for clock synchronisation and validating time-sensitive operations.
     return_type: 'RetrieveTimeResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3087,16 +3114,13 @@ symbols:
     name: 'PublicGetTimeZones'
     type: 'function'
     description: |-
-      List time zones.
-      Other detail info:
-
-        * Returns : time zones
+      Lists all supported time zones available in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'List<string>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3128,22 +3152,18 @@ symbols:
     name: 'PublicGetUserProfileInfo'
     type: 'function'
     description: |-
-      Get user profile.
-      Other detail info:
-
-        * Action code : 11403
-        *  Returns : user profile
+      Retrieves the profile of the specified user.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfileInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3177,21 +3197,18 @@ symbols:
     name: 'PublicGetUserProfileInfoByPublicId'
     type: 'function'
     description: |-
-      Get user public profile by public id.
-      Other detail info:
-
-        * Returns : user public profile
+      Retrieves the public user profile associated with the given public ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'PublicId':
         type: 'string'
         required: true
         description: |-
-          user public id
+          User public id
     return_type: 'UserProfilePublicInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3225,22 +3242,18 @@ symbols:
     name: 'PublicGetUserProfilePublicInfo'
     type: 'function'
     description: |-
-      Get user profile public info.
-      Other detail info:
-
-        * Action code : 11404
-        *  Returns : user public profile
+      Retrieves the public profile of the specified user.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfilePublicInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3272,17 +3285,13 @@ symbols:
     name: 'PublicGetUserProfilePublicInfoByIds'
     type: 'function'
     description: |-
-      Get user public profile by ids.
-      Other detail info:
-
-        * Action code : 11405
-        *  Returns : user public profiles
+      Retrieves public profile information for the specified user IDs.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserIds':
         type: 'string'
         required: true
@@ -3321,12 +3330,7 @@ symbols:
     name: 'PublicUpdateCustomAttributesPartially'
     type: 'function'
     description: |-
-      Update partially custom attributes tied to user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'Body':
         type: 'Dictionary<string, object>'
@@ -3335,12 +3339,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3380,13 +3384,7 @@ symbols:
     name: 'PublicUpdateUserProfile'
     type: 'function'
     description: |-
-      Update user profile.
-      Other detail info:
-
-        * Action code : 11402
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
-        *  Returns : Updated user profile
+      Updates the profile of the specified user. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'Body':
         type: 'UserProfileUpdate'
@@ -3395,12 +3393,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfileInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3437,11 +3435,7 @@ symbols:
     name: 'PublicUpdateUserProfileStatus'
     type: 'function'
     description: |-
-      Update user profile status.
-      Other detail info:
-
-        * Action code : 11406
-        *  Returns : user profile
+      Updates the status of the specified user's profile to `ACTIVE` or `INACTIVE`.
     arguments:
       'Body':
         type: 'UserProfileStatusUpdate'
@@ -3450,12 +3444,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfileInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3493,10 +3487,7 @@ symbols:
     name: 'UpdateConfig'
     type: 'function'
     description: |-
-      Update a config.
-      Other detail info:
-
-        * Returns : created config
+      Updates the value of the specified configuration entry in the namespace.
     arguments:
       'Body':
         type: 'ConfigUpdate'
@@ -3504,9 +3495,13 @@ symbols:
       'ConfigKey':
         type: 'string'
         required: true
+        description: |-
+          Configuration key to update.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'ConfigInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3541,14 +3536,7 @@ symbols:
     name: 'UpdateCountryGroup'
     type: 'function'
     description: |-
-      Update a country groups. The countryGroupCode must be exist beforehand.
-      Valid update behaviour :
-      - To update countryGroupName only, do not include countries key or just specify it with empty array.
-      - To update countries only, do not include countryGroupName key or just specify it with blank value.
-      Other detail info:
-
-        * Action code : 11202
-        *  Returns : updated country group
+      Updates a country group. The group identified by `countryGroupCode` must already exist. To update only `countryGroupName`, omit `countries` or pass an empty array. To update only `countries`, omit `countryGroupName` or pass a blank value.
     arguments:
       'Body':
         type: 'UpdateCountryGroupRequest'
@@ -3557,12 +3545,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          groupCode, only accept alphabet and whitespace
+          GroupCode, only accept alphabet and whitespace
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'CountryGroupObject'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3599,12 +3587,7 @@ symbols:
     name: 'UpdateCustomAttributesPartially'
     type: 'function'
     description: |-
-      Update partially custom attributes tied to the user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'Body':
         type: 'Dictionary<string, object>'
@@ -3613,12 +3596,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3657,12 +3640,7 @@ symbols:
     name: 'UpdateMyPrivateCustomAttributesPartially'
     type: 'function'
     description: |-
-      Update partially private custom attributes tied to me.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the private custom attributes of the authenticated user's profile. The body must be a JSON object.
     arguments:
       'Body':
         type: 'Dictionary<string, object>'
@@ -3671,7 +3649,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3711,17 +3689,7 @@ symbols:
     name: 'UpdateMyProfile'
     type: 'function'
     description: |-
-      Update my profile.
-      Updates user profile in the target namespace (namespace in the path). If token's namespace doesn't match the target namespace, the service automatically maps the token's user ID into the user ID in the target namespace. The endpoint returns the updated user profile on a successful call.
-      Other detail info:
-
-        * Action code : 11402
-        *  Returns : user profile
-        *  Path's namespace :
-          * can be filled with publisher namespace in order to update publisher user profile
-          * can be filled with game namespace in order to update game user profile
-        *  Language : allowed format: en, en-US
-        *  Timezone : IANA time zone, e.g. Asia/Shanghai
+      Updates the authenticated user's profile in the target namespace. If the token's namespace differs from the target namespace, AccelByte automatically maps the user ID. Language format: `en`, `en-US`. Timezone: IANA format, e.g. `Asia/Shanghai`.
     arguments:
       'Body':
         type: 'UserProfileUpdate'
@@ -3730,7 +3698,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3766,17 +3734,13 @@ symbols:
     name: 'UpdateMyZipCode'
     type: 'function'
     description: |-
-      Update my zip code.
-      Other detail info:
-
-        * Action code : 11408
-        *  Returns : user zip code
+      Updates the zip code in the authenticated user's profile.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserZipCodeUpdate':
         type: 'UserZipCodeUpdate'
         required: true
@@ -3814,20 +3778,7 @@ symbols:
     name: 'UpdateNamespace'
     type: 'function'
     description: |-
-      Update namespace basic info.
-      displayName rule:
-
-
-        * Alphanumeric lowercase and uppercase are allowed
-        * Allowed Special Character: ',. -
-        * Must start and end with alphanumeric
-        * Spaces and special character are allowed but cannot appear twice in a row
-
-
-      Other detail info:
-
-        * Action code : 11302
-        *  Returns : updated namespace
+      Updates the display name of the specified namespace. `displayName` rules: alphanumeric characters (upper and lowercase) and the special characters `'`, `,`, `.`, `-`. Must start and end with an alphanumeric character. Spaces and special characters cannot appear consecutively.
     arguments:
       'Body':
         type: 'NamespaceUpdate'
@@ -3836,7 +3787,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
     return_type: 'NamespaceInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3870,12 +3821,7 @@ symbols:
     name: 'UpdatePrivateCustomAttributesPartially'
     type: 'function'
     description: |-
-      Update partially private custom attributes tied to the user id.
-      Other detail info:
-
-        * Action code : 11402
-        *  Request body : allowed format: JSON object
-        *  Returns : Updated custom attributes
+      Updates the private custom attributes of the specified user's profile. The body must be a JSON object.
     arguments:
       'Body':
         type: 'Dictionary<string, object>'
@@ -3884,12 +3830,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'Dictionary<string, object>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3978,11 +3924,7 @@ symbols:
     name: 'UpdateUserProfile'
     type: 'function'
     description: |-
-      Update user profile.
-      Other detail info:
-
-        * Action code : 11402
-        *  Returns : Updated user profile
+      Updates the profile of the specified user.
     arguments:
       'Body':
         type: 'UserProfileAdmin'
@@ -3991,12 +3933,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4032,11 +3974,7 @@ symbols:
     name: 'UpdateUserProfileStatus'
     type: 'function'
     description: |-
-      Update user profile status.
-      Other detail info:
-
-        * Action code : 11406
-        *  Returns : user profile
+      Updates the status of the specified user's profile to `ACTIVE` or `INACTIVE`.
     arguments:
       'Body':
         type: 'UserProfileStatusUpdate'
@@ -4045,12 +3983,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace, only accept alphabet and numeric
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user's id, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'UserProfilePrivateInfo'
     imports:
       - 'using AccelByte.Sdk.Core;'

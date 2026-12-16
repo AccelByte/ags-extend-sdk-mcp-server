@@ -5,6 +5,8 @@ symbols:
     id: 'RestapiActionApiRequest@cs.reporting.mod'
     name: 'RestapiActionApiRequest'
     type: 'model'
+    description: |-
+      Request to register a custom auto-moderation action.
     fields:
       'ActionId':
         type: 'string'
@@ -32,16 +34,24 @@ symbols:
     id: 'RestapiActionApiResponse@cs.reporting.mod'
     name: 'RestapiActionApiResponse'
     type: 'model'
+    description: |-
+      Custom auto-moderation action registered with the service.
     fields:
       'ActionId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the action.
       'ActionName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the auto-moderation action.
       'EventName':
         type: 'string'
         required: true
+        description: |-
+          Event name published when the action triggers.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -53,10 +63,14 @@ symbols:
     id: 'RestapiActionListApiResponse@cs.reporting.mod'
     name: 'RestapiActionListApiResponse'
     type: 'model'
+    description: |-
+      List of custom auto-moderation actions.
     fields:
       'Data':
         type: 'List<RestapiActionApiResponse>'
         required: true
+        description: |-
+          List of action records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -68,10 +82,14 @@ symbols:
     id: 'RestapiAdminAllReasonsResponse@cs.reporting.mod'
     name: 'RestapiAdminAllReasonsResponse'
     type: 'model'
+    description: |-
+      All reasons for a namespace, returned without pagination.
     fields:
       'Data':
         type: 'List<RestapiPublicReasonResponse>'
         required: true
+        description: |-
+          List of reasons.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -83,10 +101,14 @@ symbols:
     id: 'RestapiAdminReasonListResponse@cs.reporting.mod'
     name: 'RestapiAdminReasonListResponse'
     type: 'model'
+    description: |-
+      Paginated list of reasons.
     fields:
       'Data':
         type: 'List<RestapiAdminReasonResponse>'
         required: true
+        description: |-
+          List of reason records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -101,28 +123,44 @@ symbols:
     id: 'RestapiAdminReasonResponse@cs.reporting.mod'
     name: 'RestapiAdminReasonResponse'
     type: 'model'
+    description: |-
+      Reason record with title, description, and associated groups.
     fields:
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the reason. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Free-text description of the reason.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reason.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the reason belongs to.
       'Title':
         type: 'string'
         required: true
+        description: |-
+          Title of the reason.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the reason was last updated. Format: ISO 8601 (RFC 3339).
       'Groups':
         type: 'List<RestapiPublicReasonGroupResponse>'
         required: false
+        description: |-
+          Reason groups this reason belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -134,6 +172,8 @@ symbols:
     id: 'RestapiBanAccountActionRequest@cs.reporting.mod'
     name: 'RestapiBanAccountActionRequest'
     type: 'model'
+    description: |-
+      Ban account action configuration for a moderation rule.
     fields:
       'Duration':
         type: 'int'
@@ -171,6 +211,8 @@ symbols:
     id: 'RestapiBanAccountActionResponse@cs.reporting.mod'
     name: 'RestapiBanAccountActionResponse'
     type: 'model'
+    description: |-
+      Ban account action result returned after applying the ban.
     fields:
       'Duration':
         type: 'int'
@@ -208,18 +250,24 @@ symbols:
     id: 'RestapiCategoryLimit@cs.reporting.mod'
     name: 'RestapiCategoryLimit'
     type: 'model'
+    description: |-
+      Max report count per ticket for a report category.
     fields:
       'MaxReportPerTicket':
         type: 'int'
         required: true
         description: |-
-          must between 1 to 2147483647
+          Must between 1 to 2147483647
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Report category name this limit applies to.
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Extension sub-category this limit applies to, if any.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -231,16 +279,22 @@ symbols:
     id: 'RestapiConfigResponse@cs.reporting.mod'
     name: 'RestapiConfigResponse'
     type: 'model'
+    description: |-
+      Reporting service configuration for a namespace.
     fields:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
       'ReportingLimit':
         type: 'RestapiReportingLimit'
         required: true
       'UpdatedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the configuration was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -252,15 +306,19 @@ symbols:
     id: 'RestapiCreateReasonGroupRequest@cs.reporting.mod'
     name: 'RestapiCreateReasonGroupRequest'
     type: 'model'
+    description: |-
+      Request to create a new reason group.
     fields:
       'Title':
         type: 'string'
         required: true
         description: |-
-          max 256 chars
+          Max 256 chars
       'ReasonIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of reason IDs to include in the group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -272,20 +330,24 @@ symbols:
     id: 'RestapiCreateReasonRequest@cs.reporting.mod'
     name: 'RestapiCreateReasonRequest'
     type: 'model'
+    description: |-
+      Request to create a new report reason.
     fields:
       'Description':
         type: 'string'
         required: true
         description: |-
-          max 280 chars
+          Max 280 chars
       'GroupIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of reason group IDs to associate the reason with.
       'Title':
         type: 'string'
         required: true
         description: |-
-          max 256 chars
+          Max 256 chars
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -297,13 +359,19 @@ symbols:
     id: 'RestapiErrorResponse@cs.reporting.mod'
     name: 'RestapiErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable error message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -315,6 +383,8 @@ symbols:
     id: 'RestapiExtensionCategoryApiRequest@cs.reporting.mod'
     name: 'RestapiExtensionCategoryApiRequest'
     type: 'model'
+    description: |-
+      Request to register an extension category for custom reporting sub-categories.
     fields:
       'ExtensionCategory':
         type: 'string'
@@ -330,7 +400,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Extension category service source (eg. service source 'marketplace' for extension category 'salesItem')
+          Extension category service source (e.g. service source 'marketplace' for extension category 'salesItem').
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -342,16 +412,24 @@ symbols:
     id: 'RestapiExtensionCategoryApiResponse@cs.reporting.mod'
     name: 'RestapiExtensionCategoryApiResponse'
     type: 'model'
+    description: |-
+      Extension category record returned from the service.
     fields:
       'ExtensionCategory':
         type: 'string'
         required: true
+        description: |-
+          Extension sub-category identifier.
       'ExtensionCategoryName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the extension category.
       'ServiceSource':
         type: 'string'
         required: true
+        description: |-
+          Service source the extension category belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -363,10 +441,14 @@ symbols:
     id: 'RestapiExtensionCategoryListApiResponse@cs.reporting.mod'
     name: 'RestapiExtensionCategoryListApiResponse'
     type: 'model'
+    description: |-
+      List of extension categories.
     fields:
       'Data':
         type: 'List<RestapiExtensionCategoryApiResponse>'
         required: true
+        description: |-
+          List of extension category records.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -378,6 +460,8 @@ symbols:
     id: 'RestapiModerationRuleActionsRequest@cs.reporting.mod'
     name: 'RestapiModerationRuleActionsRequest'
     type: 'model'
+    description: |-
+      Action configurations to apply when a moderation rule reaches its threshold.
     fields:
       'AutoResolve':
         type: 'bool'
@@ -415,6 +499,8 @@ symbols:
     id: 'RestapiModerationRuleActionsResponse@cs.reporting.mod'
     name: 'RestapiModerationRuleActionsResponse'
     type: 'model'
+    description: |-
+      Action configurations returned from a moderation rule.
     fields:
       'AutoResolve':
         type: 'bool'
@@ -435,7 +521,7 @@ symbols:
         type: 'List<string>'
         required: false
         description: |-
-          custom service mod actions
+          Custom service mod actions
       'HideContent':
         type: 'bool'
         required: false
@@ -452,10 +538,14 @@ symbols:
     id: 'RestapiModerationRuleActiveRequest@cs.reporting.mod'
     name: 'RestapiModerationRuleActiveRequest'
     type: 'model'
+    description: |-
+      Request to enable or disable a moderation rule.
     fields:
       'Active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the moderation rule is active.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -467,27 +557,29 @@ symbols:
     id: 'RestapiModerationRuleRequest@cs.reporting.mod'
     name: 'RestapiModerationRuleRequest'
     type: 'model'
+    description: |-
+      Request to create or update an auto-moderation rule, specifying the category, reason, threshold, and actions to take.
     fields:
       'Active':
         type: 'bool'
         required: true
         description: |-
-          status of this rule
+          Status of this rule
       'Category':
         type: 'string'
         required: true
         description: |-
-          Report category, must select from pre defined list
+          Report category, must select from predefined list.
       'Reason':
         type: 'string'
         required: true
         description: |-
-          Reason of report, can select from pre defined list, max 128 chars
+          Reason of report, can select from predefined list, max 128 chars.
       'Threshold':
         type: 'int'
         required: true
         description: |-
-          the threshold to trigger auto moderation
+          The threshold to trigger auto moderation
       'Action':
         type: 'string'
         required: false
@@ -502,7 +594,7 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          Report extension category, consist of custom services sub-category (eg. salesItem,challenge,etc)
+          Report extension category, consisting of custom services sub-category (e.g. salesItem, challenge, etc.).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -514,6 +606,8 @@ symbols:
     id: 'RestapiModerationRuleResponse@cs.reporting.mod'
     name: 'RestapiModerationRuleResponse'
     type: 'model'
+    description: |-
+      Moderation rule configuration including category, reason, threshold, and action settings.
     fields:
       'Actions':
         type: 'RestapiModerationRuleActionsResponse'
@@ -523,24 +617,38 @@ symbols:
       'Active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the moderation rule is currently active.
       'Category':
         type: 'string'
         required: true
+        description: |-
+          Report category that triggers the rule. Valid values: CHAT, EXTENSION, UGC, USER.
       'CreatedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the moderation rule. Format: ISO 8601 (RFC 3339).
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the moderation rule.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the moderation rule belongs to.
       'Reason':
         type: 'string'
         required: true
+        description: |-
+          Report reason that triggers the rule.
       'Threshold':
         type: 'int'
         required: true
+        description: |-
+          Number of reports required to trigger the rule.
       'Action':
         type: 'string'
         required: false
@@ -549,9 +657,13 @@ symbols:
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Report extension category for custom service sub-categories.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the moderation rule was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -563,10 +675,14 @@ symbols:
     id: 'RestapiModerationRulesList@cs.reporting.mod'
     name: 'RestapiModerationRulesList'
     type: 'model'
+    description: |-
+      Paginated list of moderation rules.
     fields:
       'Data':
         type: 'List<RestapiModerationRuleResponse>'
         required: true
+        description: |-
+          List of moderation rule records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -581,19 +697,29 @@ symbols:
     id: 'RestapiPagination@cs.reporting.mod'
     name: 'RestapiPagination'
     type: 'model'
+    description: |-
+      Pagination cursor links for navigating through paginated results.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          Cursor for the first page.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          Cursor for the last page.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor for the next page.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor for the previous page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -605,13 +731,19 @@ symbols:
     id: 'RestapiPublicReasonGroupResponse@cs.reporting.mod'
     name: 'RestapiPublicReasonGroupResponse'
     type: 'model'
+    description: |-
+      Reason group with its ID and title.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reason group.
       'Title':
         type: 'string'
         required: true
+        description: |-
+          Title of the reason group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -623,10 +755,14 @@ symbols:
     id: 'RestapiPublicReasonListResponse@cs.reporting.mod'
     name: 'RestapiPublicReasonListResponse'
     type: 'model'
+    description: |-
+      Paginated list of publicly visible reasons.
     fields:
       'Data':
         type: 'List<RestapiPublicReasonResponse>'
         required: true
+        description: |-
+          List of reason records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -641,13 +777,19 @@ symbols:
     id: 'RestapiPublicReasonResponse@cs.reporting.mod'
     name: 'RestapiPublicReasonResponse'
     type: 'model'
+    description: |-
+      Publicly visible reason with its title and description.
     fields:
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Free-text description of the reason.
       'Title':
         type: 'string'
         required: true
+        description: |-
+          Title of the reason.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -659,10 +801,14 @@ symbols:
     id: 'RestapiReasonGroupListResponse@cs.reporting.mod'
     name: 'RestapiReasonGroupListResponse'
     type: 'model'
+    description: |-
+      Paginated list of reason groups.
     fields:
       'Data':
         type: 'List<RestapiPublicReasonGroupResponse>'
         required: true
+        description: |-
+          List of reason group records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -677,16 +823,24 @@ symbols:
     id: 'RestapiReasonGroupResponse@cs.reporting.mod'
     name: 'RestapiReasonGroupResponse'
     type: 'model'
+    description: |-
+      Reason group with its associated reasons.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reason group.
       'Title':
         type: 'string'
         required: true
+        description: |-
+          Title of the reason group.
       'Reasons':
         type: 'List<RestapiAdminReasonResponse>'
         required: false
+        description: |-
+          Reasons belonging to this group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -698,20 +852,24 @@ symbols:
     id: 'RestapiReportingLimit@cs.reporting.mod'
     name: 'RestapiReportingLimit'
     type: 'model'
+    description: |-
+      Rate limiting configuration for reporting, defining time intervals and max reports per user.
     fields:
       'CategoryLimits':
         type: 'List<RestapiCategoryLimit>'
         required: true
+        description: |-
+          Per-category report limits within a ticket.
       'TimeInterval':
         type: 'long'
         required: true
         description: |-
-          the unit is nanoseconds, must between 1 to 6000000 seconds
+          The unit is nanoseconds, must between 1 to 6000000 seconds
       'UserMaxReportPerTimeInterval':
         type: 'int'
         required: true
         description: |-
-          must between 1 to 2147483647
+          Must between 1 to 2147483647
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -723,10 +881,14 @@ symbols:
     id: 'RestapiReportListResponse@cs.reporting.mod'
     name: 'RestapiReportListResponse'
     type: 'model'
+    description: |-
+      Paginated list of reports.
     fields:
       'Data':
         type: 'List<RestapiReportResponse>'
         required: true
+        description: |-
+          List of report records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -741,49 +903,79 @@ symbols:
     id: 'RestapiReportResponse@cs.reporting.mod'
     name: 'RestapiReportResponse'
     type: 'model'
+    description: |-
+      Individual report submitted by a user against a content object or another user.
     fields:
       'AdditionalInfo':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Structured information about the reported content, in JSON format.
       'Category':
         type: 'string'
         required: true
+        description: |-
+          Report category. Valid values: CHAT, EXTENSION, UGC, USER.
       'Comment':
         type: 'string'
         required: true
+        description: |-
+          Optional comment provided by the reporter.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the report. Format: ISO 8601 (RFC 3339).
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the report.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the report belongs to.
       'ObjectId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported content object.
       'ObjectType':
         type: 'string'
         required: true
+        description: |-
+          The reported object's content type.
       'Reason':
         type: 'string'
         required: true
+        description: |-
+          Reason provided for the report.
       'ReporterId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user who submitted the report.
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the ticket associated with this report.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the report was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported user.
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Extension sub-category, if the report category is EXTENSION.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -795,47 +987,49 @@ symbols:
     id: 'RestapiSubmitReportRequest@cs.reporting.mod'
     name: 'RestapiSubmitReportRequest'
     type: 'model'
+    description: |-
+      Report submission request with category, reason, and targeted user or content.
     fields:
       'Category':
         type: 'string'
         required: true
         description: |-
-          Report category, must select from pre defined list
+          Report category, must select from predefined list.
       'Reason':
         type: 'string'
         required: true
         description: |-
-          Reason of report, can select from pre defined list, max 128 chars
+          Reason of report, can select from predefined list, max 128 chars.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID being reported, in UUID4 format
+          User ID of the user to report, in UUID4 format.
       'AdditionalInfo':
         type: 'Dictionary<string, object>'
         required: false
         description: |-
-          Additional info regarding reported user / content, JSON formatted
+          Extra info about the reported user or content, in JSON format.
       'Comment':
         type: 'string'
         required: false
         description: |-
-          Additional comment if any, max 280 chars
+          Optional comment, max 280 chars.
       'ExtensionCategory':
         type: 'string'
         required: false
         description: |-
-          Report extension category, must select from pre defined list
+          Report extension category, must select from predefined list.
       'ObjectId':
         type: 'string'
         required: false
         description: |-
-          ID of content being reported, uuid4WithoutHyphens. Required for UGC category
+          ID of the reported content, in UUID format. Required for UGC category.
       'ObjectType':
         type: 'string'
         required: false
         description: |-
-          Type of content being reported, max 64 chars. Required for UGC category
+          Content category to report, max 64 chars. Required for UGC category.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -847,37 +1041,59 @@ symbols:
     id: 'RestapiSubmitReportResponse@cs.reporting.mod'
     name: 'RestapiSubmitReportResponse'
     type: 'model'
+    description: |-
+      Report submission result, including the associated ticket details.
     fields:
       'Category':
         type: 'string'
         required: true
+        description: |-
+          Report category. Valid values: CHAT, EXTENSION, UGC, USER.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the report. Format: ISO 8601 (RFC 3339).
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the report belongs to.
       'ObjectId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported content object.
       'ObjectType':
         type: 'string'
         required: true
+        description: |-
+          The reported object's content type.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the ticket. Valid values: AUTO_MODERATED, CLOSED, OPEN, UNKNOWN.
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the ticket associated with this report.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the report was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported user.
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Extension sub-category, if the report category is EXTENSION.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -889,10 +1105,14 @@ symbols:
     id: 'RestapiTicketListResponse@cs.reporting.mod'
     name: 'RestapiTicketListResponse'
     type: 'model'
+    description: |-
+      Paginated list of tickets.
     fields:
       'Data':
         type: 'List<RestapiTicketResponse>'
         required: true
+        description: |-
+          List of ticket records.
       'Paging':
         type: 'RestapiPagination'
         required: true
@@ -907,43 +1127,69 @@ symbols:
     id: 'RestapiTicketResponse@cs.reporting.mod'
     name: 'RestapiTicketResponse'
     type: 'model'
+    description: |-
+      Moderation ticket grouping reports for a specific content object or user.
     fields:
       'Category':
         type: 'string'
         required: true
+        description: |-
+          Report category. Valid values: CHAT, EXTENSION, UGC, USER.
       'CreatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the ticket. Format: ISO 8601 (RFC 3339).
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the ticket.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the ticket belongs to.
       'Notes':
         type: 'string'
         required: true
+        description: |-
+          Moderation notes added on ticket resolution.
       'ObjectId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported content object.
       'ObjectType':
         type: 'string'
         required: true
+        description: |-
+          The reported object's content type.
       'ReportsCount':
         type: 'int'
         required: true
+        description: |-
+          Number of reports associated with this ticket.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the ticket. Valid values: AUTO_MODERATED, CLOSED, OPEN, UNKNOWN.
       'UpdatedAt':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the ticket was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the reported user.
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Extension sub-category, if the ticket category is EXTENSION.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -955,16 +1201,24 @@ symbols:
     id: 'RestapiTicketStatisticResponse@cs.reporting.mod'
     name: 'RestapiTicketStatisticResponse'
     type: 'model'
+    description: |-
+      Ticket count statistics for a namespace.
     fields:
       'ModeratedCount':
         type: 'long'
         required: true
+        description: |-
+          Number of moderated tickets.
       'OpenCount':
         type: 'long'
         required: true
+        description: |-
+          Number of tickets currently in OPEN status.
       'TotalCount':
         type: 'long'
         required: true
+        description: |-
+          Total number of tickets.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -976,10 +1230,14 @@ symbols:
     id: 'RestapiUnusedReasonListResponse@cs.reporting.mod'
     name: 'RestapiUnusedReasonListResponse'
     type: 'model'
+    description: |-
+      List of reasons not currently assigned to any reason group.
     fields:
       'Reasons':
         type: 'List<RestapiPublicReasonResponse>'
         required: true
+        description: |-
+          List of unused reasons.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -991,15 +1249,19 @@ symbols:
     id: 'RestapiUpdateReasonGroupRequest@cs.reporting.mod'
     name: 'RestapiUpdateReasonGroupRequest'
     type: 'model'
+    description: |-
+      Request to update a reason group's title or associated reasons.
     fields:
       'Title':
         type: 'string'
         required: true
         description: |-
-          max 256 chars
+          Max 256 chars
       'ReasonIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of reason IDs to associate with the group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1011,12 +1273,14 @@ symbols:
     id: 'RestapiUpdateTicketResolutionsRequest@cs.reporting.mod'
     name: 'RestapiUpdateTicketResolutionsRequest'
     type: 'model'
+    description: |-
+      Request to update a ticket's resolution status.
     fields:
       'Notes':
         type: 'string'
         required: true
         description: |-
-          Info regarding the resolution status, max 280 chars
+          Notes about the resolution status, max 280 chars.
       'Status':
         type: 'string'
         required: true
@@ -1038,7 +1302,7 @@ symbols:
     name: 'AdminCreateExtensionCategory'
     type: 'function'
     description: |-
-      Create extension category data
+      Creates a new extension category in the system.
     arguments:
       'Body':
         type: 'RestapiExtensionCategoryApiRequest'
@@ -1080,7 +1344,7 @@ symbols:
     name: 'AdminCreateModAction'
     type: 'function'
     description: |-
-      Create auto moderation action
+      Creates a new auto moderation action in the system.
     arguments:
       'Body':
         type: 'RestapiActionApiRequest'
@@ -1123,7 +1387,7 @@ symbols:
     name: 'AdminFindActionList'
     type: 'function'
     description: |-
-      Get a list of auto moderation actions
+      Returns all auto moderation actions available in the system.
     return_type: 'RestapiActionListApiResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1162,18 +1426,18 @@ symbols:
     name: 'AdminFindExtensionCategoryList'
     type: 'function'
     description: |-
-      Get a list of extension category data with the specified name
+      Returns all extension categories, optionally filtered by name.
     arguments:
       'Order':
         type: 'string'
         required: false
         description: |-
-          data order, asc or desc (default: asc)
+          Sort order for results. Valid values: asc or desc. Defaults to asc.
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          data order key, valid key : 'extensionCategory', and 'extensionCategoryName'
+          Sort field for results. Valid values: extensionCategory or extensionCategoryName. Defaults to extensionCategory.
     return_type: 'RestapiExtensionCategoryListApiResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1215,11 +1479,13 @@ symbols:
     name: 'AdminGetAllReasons'
     type: 'function'
     description: |-
-      This endpoint get all reasons without pagination.
+      Returns all reasons in the namespace in a single response, without pagination.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiAdminAllReasonsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1252,14 +1518,18 @@ symbols:
     name: 'AdminGetReason'
     type: 'function'
     description: |-
-      This endpoint get a single reason.
+      Retrieves the report reason with the specified ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'ReasonId':
         type: 'string'
         required: true
+        description: |-
+          Report reason ID.
     return_type: 'RestapiAdminReasonResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1292,31 +1562,33 @@ symbols:
     name: 'AdminGetReasons'
     type: 'function'
     description: |-
-      This endpoint get reasons with pagination
+      Lists reasons for a namespace with offset/limit pagination. Filter results by reason group title or reason title.
     arguments:
       'Group':
         type: 'string'
         required: false
         description: |-
-          query reasons under specified reason group
+          Query reasons under specified reason group
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
       'Title':
         type: 'string'
         required: false
         description: |-
-          query reason(s) by title
+          Query reason(s) by title
     return_type: 'RestapiAdminReasonListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1354,17 +1626,23 @@ symbols:
     name: 'AdminGetUnusedReasons'
     type: 'function'
     description: |-
-      This endpoint get reasons not used by moderation rules.
+      Lists reasons in the namespace that are not assigned to any moderation rule.
     arguments:
       'Category':
         type: 'string'
         required: true
+        description: |-
+          Report category to filter unused reasons for.
       'ExtensionCategory':
         type: 'string'
         required: false
+        description: |-
+          Extension category to further filter unused reasons.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiUnusedReasonListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1401,22 +1679,23 @@ symbols:
     name: 'AdminListReasonGroups'
     type: 'function'
     description: |-
-      Return list of reason groups ID and title under given namespace.
-      To fetch the reasons inside a group, use get reason group endpoint.
+      Lists reason groups for a namespace, returning each group's ID and title. Supports offset/limit pagination. To retrieve the reasons within a group, call the get reason group operation.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
     return_type: 'RestapiReasonGroupListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1454,14 +1733,7 @@ symbols:
     name: 'AdminSubmitReport'
     type: 'function'
     description: |-
-      Submit a report and will return ticket for reported object.
-      New ticket will be created if no OPEN ticket present for reported object (based by objectId and objectType) in a namespace.
-
-      Admin can only submit report once for each different user / object reported in the same OPEN ticket.
-      Reporting the same user / object in the same OPEN ticket will return HTTP code 409 (conflict).
-
-      Fill the 'reason' field with a 'reason title'
-      Supported category: - UGC - USER - CHAT - EXTENSION
+      Submits a report for the specified user or content object and returns the associated ticket. Creates a new ticket if no open ticket exists for the reported object (matched by object ID and type) in the namespace. An admin can submit only one report per distinct user or object per open ticket; reporting the same target on the same open ticket returns a 409 conflict. Set the reason field to a reason title. Supported categories: UGC, USER, CHAT, EXTENSION.
     arguments:
       'Body':
         type: 'RestapiSubmitReportRequest'
@@ -1469,6 +1741,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiSubmitReportResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1501,17 +1775,7 @@ symbols:
     name: 'CreateModerationRule'
     type: 'function'
     description: |-
-      This endpoint create moderation rule.
-      Supported Category: - UGC - USER - CHAT - EXTENSION
-      Supported Action (GOING TO DEPRECATE, for replacement please use "actions"):
-
-      * HideContent
-
-      Supported Actions:
-
-      * **hideContent**: Hide the content
-      * **banAccount**: Ban the user account
-      * **deleteChat**: Delete chat
+      Creates an auto moderation rule for the namespace. Supported categories: UGC, USER, CHAT, EXTENSION. Supported actions: `hideContent` (hides the content), banAccount (bans the user account), deleteChat (deletes the chat). The action field (deprecated) â use the actions field instead.
     arguments:
       'Body':
         type: 'RestapiModerationRuleRequest'
@@ -1519,6 +1783,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1551,7 +1817,7 @@ symbols:
     name: 'CreateReason'
     type: 'function'
     description: |-
-      This endpoint create a reason for a namespace.
+      Creates a report reason that users can select when submitting a report.
     arguments:
       'Body':
         type: 'RestapiCreateReasonRequest'
@@ -1559,6 +1825,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiAdminReasonResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1591,9 +1859,7 @@ symbols:
     name: 'CreateReasonGroup'
     type: 'function'
     description: |-
-      Create a reason group for easier query. You can query reasons by specifying
-      the group title in the list reasons query. Reason group title is case insensitive,
-      meaning you can't have **reason** if you already create a reason titled **Reason**
+      Creates a reason group to make querying reasons easier. Reasons can then be queried by specifying the group title. Group titles are case-insensitive â you cannot create a group titled **reason** if one already exists titled **Reason**.
     arguments:
       'Body':
         type: 'RestapiCreateReasonGroupRequest'
@@ -1601,6 +1867,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiReasonGroupResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1634,14 +1902,18 @@ symbols:
     name: 'DeleteModerationRule'
     type: 'function'
     description: |-
-      This endpoint delete moderation rule.
+      Deletes the auto moderation rule with the specified ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'RuleId':
         type: 'string'
         required: true
+        description: |-
+          Auto moderation rule ID.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1674,14 +1946,18 @@ symbols:
     name: 'DeleteReason'
     type: 'function'
     description: |-
-      This endpoint delete a reason for a namespace with ID.
+      Deletes the report reason with the specified ID from the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'ReasonId':
         type: 'string'
         required: true
+        description: |-
+          Report reason ID.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1714,7 +1990,7 @@ symbols:
     name: 'DeleteReasonGroup'
     type: 'function'
     description: |-
-      This endpoint delete a reason group for a namespace with ID.
+      Deletes the reason group with the specified ID from the namespace.
     arguments:
       'GroupId':
         type: 'string'
@@ -1724,6 +2000,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1757,14 +2035,18 @@ symbols:
     name: 'DeleteTicket'
     type: 'function'
     description: |-
-      This endpoint will delete ticket and all its reports.
+      Deletes the ticket and all its associated reports.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Ticket ID.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1797,20 +2079,21 @@ symbols:
     name: 'Get'
     type: 'function'
     description: |-
-      TimeInterval is in nanoseconds.
-      When there's no configuration set, the response is the default value (configurable through envar).
+      Retrieves the reporting rate-limit configuration for the namespace. Time intervals use nanoseconds. Without a configuration, the response returns service default values.
     arguments:
       'Category':
         type: 'string'
         required: false
         description: |-
-          configuration category flag.
+          Configuration category flag.
           			set this to 'all' to retrieve all category configurations
           			set this to 'extension' to retrieve [EXTENSION] category configurations
           			leave it blank to retrieve core categories [UGC,USER,CHAT] configurations
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1845,14 +2128,18 @@ symbols:
     name: 'GetModerationRuleDetails'
     type: 'function'
     description: |-
-      This endpoint get moderation rule.
+      Retrieves the auto moderation rule with the specified ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'RuleId':
         type: 'string'
         required: true
+        description: |-
+          Auto moderation rule ID.
     return_type: 'RestapiModerationRuleResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1886,31 +2173,33 @@ symbols:
     name: 'GetModerationRules'
     type: 'function'
     description: |-
-      This endpoint get moderation rules.
+      Lists auto moderation rules for a namespace with offset/limit pagination.
     arguments:
       'Category':
         type: 'string'
         required: false
         description: |-
-          filter rules by category
+          Filter rules by category
       'ExtensionCategory':
         type: 'string'
         required: false
         description: |-
-          filter rules by extension category
+          Filter rules by extension category
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
     return_type: 'RestapiModerationRulesList'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1949,6 +2238,8 @@ symbols:
     id: 'GetReasonGroup@cs.reporting.fun'
     name: 'GetReasonGroup'
     type: 'function'
+    description: |-
+      Retrieves a reason group and its associated reasons by ID.
     arguments:
       'GroupId':
         type: 'string'
@@ -1958,6 +2249,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiReasonGroupResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1991,24 +2284,28 @@ symbols:
     name: 'GetReportsByTicket'
     type: 'function'
     description: |-
-      List reports ordered by createdAt in descending order.
+      Lists reports for the specified ticket, ordered by createdAt descending. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Ticket ID.
     return_type: 'RestapiReportListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2048,14 +2345,18 @@ symbols:
     name: 'GetTicketDetail'
     type: 'function'
     description: |-
-      This endpoint will return ticket detail with ticket id.
+      Retrieves the ticket details for the specified ticket ID.
     arguments:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Ticket ID.
     return_type: 'RestapiTicketResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2089,39 +2390,38 @@ symbols:
     name: 'ListReports'
     type: 'function'
     description: |-
-      Required permission: ADMIN:NAMESPACE:{namespace}:TICKET [READ]
-      Reports list can be ordered by:
-      - createdAt
-      - updatedAt
+      Lists submitted reports for a namespace with offset/limit pagination. Supports sorting by createdAt or updatedAt.
     arguments:
       'Category':
         type: 'string'
         required: false
         description: |-
-          filter reports by category
+          Filter reports by category
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
       'ReportedUserId':
         type: 'string'
         required: false
         description: |-
-          filter reports by reportedUserId
+          Filter reports by reportedUserId
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt:desc
+          Sort field and direction. Valid values: createdAt:asc, createdAt:desc, updatedAt:asc, updatedAt:desc. Defaults to createdAt:desc.
     return_type: 'RestapiReportListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2160,54 +2460,53 @@ symbols:
     name: 'ListTickets'
     type: 'function'
     description: |-
-      Tickets list can be ordered by:
-      - createdAt
-      - reportsCount
-      - status (currently there are OPEN, AUTO_MODERATED and CLOSED statuses, desc order will put ticket with CLOSED status at the top)
+      Lists report tickets for a namespace with offset/limit pagination. Supports sorting by createdAt, reportsCount, or status.
     arguments:
       'Category':
         type: 'string'
         required: false
         description: |-
-          filter tickets by category
+          Filter tickets by category
       'ExtensionCategory':
         type: 'string'
         required: false
         description: |-
-          filter tickets by extension category
+          Filter tickets by extension category
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
       'Order':
         type: 'string'
         required: false
         description: |-
-          data order, asc or desc (default: desc)
+          Sort order for results. Valid values: asc or desc. Defaults to desc.
       'ReportedUserId':
         type: 'string'
         required: false
         description: |-
-          filter reports by reportedUserId
+          Filter reports by reportedUserId
       'SortBy':
         type: 'string'
         required: false
         description: |-
-          data order key, valid keys are createdAt, reportsCount, and status (default: createdAt)
+          Sort key for results. Valid values: createdAt, reportsCount, status. Defaults to createdAt.
       'Status':
         type: 'string'
         required: false
         description: |-
-          filter tickets by status (OPEN, AUTO_MODERATED or CLOSED)
+          Filter tickets by status. Valid values: OPEN, AUTO_MODERATED, CLOSED.
     return_type: 'RestapiTicketListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2248,30 +2547,34 @@ symbols:
     id: 'PublicGetReasons@cs.reporting.fun'
     name: 'PublicGetReasons'
     type: 'function'
+    description: |-
+      Lists reasons for the specified namespace, optionally filtered by reason group or title. Supports offset/limit pagination.
     arguments:
       'Group':
         type: 'string'
         required: false
         description: |-
-          query reasons under specified reason group
+          Query reasons under specified reason group
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
       'Title':
         type: 'string'
         required: false
         description: |-
-          query reason(s) by title
+          Query reason(s) by title
     return_type: 'RestapiPublicReasonListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2307,21 +2610,23 @@ symbols:
     name: 'PublicListReasonGroups'
     type: 'function'
     description: |-
-      Return list of reason groups ID and title under given namespace.
+      Lists reason groups by ID and title for the specified namespace. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          number of data requested (default 25)
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          number of data offset (default 0)
+          Number of results to skip for pagination
     return_type: 'RestapiReasonGroupListResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2357,9 +2662,8 @@ symbols:
     name: 'SubmitReport'
     type: 'function'
     description: |-
-      User need to be authenticated to access this endpoint.
       Submit a report and will return ticket for reported object.
-      New ticket will be created if no OPEN ticket present for reported object (based by objectId and objectType) in a namespace.
+      The system creates a new ticket if no OPEN ticket exists for the reported object (based by `objectId` and `objectType`) in a namespace.
 
       User can only submit report once for each different user / object reported in the same OPEN ticket.
       Reporting the same user / object in the same OPEN ticket will return HTTP code 409 (conflict).
@@ -2373,6 +2677,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiSubmitReportResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2403,23 +2709,23 @@ symbols:
     name: 'TicketStatistic'
     type: 'function'
     description: |-
-      Ticket statistic can be filtered by:
-      - category
-      - extension category
+      Retrieves ticket statistics for the namespace, filterable by category and extension category.
     arguments:
       'Category':
         type: 'string'
         required: true
         description: |-
-          filter statistic by category
+          Filter statistic by category
       'ExtensionCategory':
         type: 'string'
         required: false
         description: |-
-          filter statistic by extension category
+          Filter statistic by extension category
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiTicketStatisticResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2456,15 +2762,7 @@ symbols:
     name: 'UpdateModerationRule'
     type: 'function'
     description: |-
-      This endpoint update moderation rule.
-      Supported Category:- UGC - USER - CHAT - EXTENSION
-      Supported Action (GOING TO DEPRECATE, for replacement please use "actions"):
-      * HideContent
-
-      Supported Actions:
-      * **hideContent**: Hide the content
-      * **banAccount**: Ban the user account
-      * **deleteChat**: Delete chat
+      Updates an auto moderation rule for the namespace. Supported categories: UGC, USER, CHAT, EXTENSION. Supported actions: `hideContent` (hides the content), banAccount (bans the user account), deleteChat (deletes the chat). The action field (deprecated) â use the actions field instead.
     arguments:
       'Body':
         type: 'RestapiModerationRuleRequest'
@@ -2472,9 +2770,13 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'RuleId':
         type: 'string'
         required: true
+        description: |-
+          Auto moderation rule ID.
     return_type: 'RestapiModerationRuleResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2507,7 +2809,7 @@ symbols:
     name: 'UpdateModerationRuleStatus'
     type: 'function'
     description: |-
-      This endpoint enable/disable moderation rule status.
+      Enables or disables the auto moderation rule with the specified ID.
     arguments:
       'Body':
         type: 'RestapiModerationRuleActiveRequest'
@@ -2515,9 +2817,13 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'RuleId':
         type: 'string'
         required: true
+        description: |-
+          Auto moderation rule ID.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2551,7 +2857,7 @@ symbols:
     name: 'UpdateReason'
     type: 'function'
     description: |-
-      This endpoint update a reason for a namespace with ID.
+      Updates the report reason with the specified ID.
     arguments:
       'Body':
         type: 'RestapiCreateReasonRequest'
@@ -2559,9 +2865,13 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'ReasonId':
         type: 'string'
         required: true
+        description: |-
+          Report reason ID.
     return_type: 'RestapiAdminReasonResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2594,8 +2904,7 @@ symbols:
     name: 'UpdateReasonGroup'
     type: 'function'
     description: |-
-      Reason group title is case insensitive, meaning you can't have **reason** if you already create a reason titled **Reason**
-      If no reasonIds passed when updating, the current reasons under the reason group will be kept (reasons will not be removed from the group).
+      Reason group titles are case-insensitive: you cannot create a group titled 'reason' if one titled 'Reason' already exists. When updating without reason IDs, the group retains its current reasons.
     arguments:
       'Body':
         type: 'RestapiUpdateReasonGroupRequest'
@@ -2608,6 +2917,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiReasonGroupResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2641,7 +2952,7 @@ symbols:
     name: 'UpdateTicketResolutions'
     type: 'function'
     description: |-
-      Update ticket resolution status to either OPEN or CLOSED. It is mandatory to provide notes
+      Updates the resolution status of the specified ticket to OPEN or CLOSED. You must include notes.
     arguments:
       'Body':
         type: 'RestapiUpdateTicketResolutionsRequest'
@@ -2649,9 +2960,13 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Ticket ID.
     return_type: 'RestapiTicketResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2685,9 +3000,7 @@ symbols:
     name: 'Upsert'
     type: 'function'
     description: |-
-      The behaviour of this endpoint is upsert based on the namespace.
-      So, you can use this for both creating & updating the configuration.
-      TimeInterval is in nanoseconds.
+      Creates or updates the reporting rate-limit configuration for the namespace. Time intervals use nanoseconds.
     arguments:
       'Body':
         type: 'RestapiReportingLimit'
@@ -2695,6 +3008,8 @@ symbols:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace
     return_type: 'RestapiConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'

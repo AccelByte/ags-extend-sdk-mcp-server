@@ -5,16 +5,24 @@ symbols:
     id: 'ApiBackFillAcceptRequest@py.match2.mod'
     name: 'ApiBackFillAcceptRequest'
     type: 'model'
+    description: |-
+      Request body for accepting a backfill proposal, specifying which tickets to accept.
     fields:
       'proposal_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the backfill proposal to accept.
       'stop':
         type: 'bool'
         required: true
+        description: |-
+          Whether to stop the backfill ticket after accepting the proposal.
       'accepted_ticket_ids':
         type: 'List[str]'
         required: false
+        description: |-
+          List of ticket IDs within the proposal to accept. The matchmaker rejects and reactivates any unlisted tickets for future proposals. Omit or set to nil to accept all tickets.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -27,13 +35,19 @@ symbols:
     id: 'ApiBackFillCreateRequest@py.match2.mod'
     name: 'ApiBackFillCreateRequest'
     type: 'model'
+    description: |-
+      Request body for creating a backfill ticket.
     fields:
       'match_pool':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool to create the backfill ticket for.
       'session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the game session requesting backfill.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -46,10 +60,14 @@ symbols:
     id: 'ApiBackfillCreateResponse@py.match2.mod'
     name: 'ApiBackfillCreateResponse'
     type: 'model'
+    description: |-
+      Response returned after successfully creating a backfill ticket.
     fields:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the created backfill ticket.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -62,22 +80,32 @@ symbols:
     id: 'ApiBackfillGetResponse@py.match2.mod'
     name: 'ApiBackfillGetResponse'
     type: 'model'
+    description: |-
+      A backfill ticket representing an open slot in an existing game session, awaiting more players.
     fields:
       'created_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp of backfill ticket creation. Format: ISO 8601 (RFC 3339).
       'match_pool':
         type: 'str'
         required: false
+        description: |-
+          Name of the match pool the backfill ticket belongs to.
       'match_session_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this backfill ticket.
       'partial_match':
         type: 'ApiMatch'
         required: false
       'ticket_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the backfill ticket.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -90,28 +118,44 @@ symbols:
     id: 'ApiBackfillProposalResponse@py.match2.mod'
     name: 'ApiBackfillProposalResponse'
     type: 'model'
+    description: |-
+      Proposed backfill match for an active backfill ticket.
     fields:
       'backfill_ticket_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the backfill ticket this proposal belongs to.
       'created_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp of backfill proposal creation. Format: ISO 8601 (RFC 3339).
       'match_pool':
         type: 'str'
         required: false
+        description: |-
+          Name of the match pool for this backfill proposal.
       'match_session_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this proposal.
       'proposal_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of this backfill proposal.
       'proposed_teams':
         type: 'List[ApiTeam]'
         required: false
+        description: |-
+          Proposed team assignments for the backfill match.
       'tickets':
         type: 'List[ApiTicket]'
         required: false
+        description: |-
+          Tickets included in this backfill proposal.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -124,13 +168,19 @@ symbols:
     id: 'ApiBackFillRejectRequest@py.match2.mod'
     name: 'ApiBackFillRejectRequest'
     type: 'model'
+    description: |-
+      Request body for rejecting a backfill match proposal.
     fields:
       'proposal_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the backfill proposal to reject.
       'stop':
         type: 'bool'
         required: true
+        description: |-
+          Whether to stop the backfill process entirely after rejecting this proposal.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -143,10 +193,14 @@ symbols:
     id: 'ApiExternalFailureMetricRecord@py.match2.mod'
     name: 'ApiExternalFailureMetricRecord'
     type: 'model'
+    description: |-
+      Record of an external flow failure metric for a match pool.
     fields:
       'type_':
         type: 'Union[str, TypeEnum]'
         required: true
+        description: |-
+          The external failure category. Valid values: connectDS, getExternalDS.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -159,10 +213,14 @@ symbols:
     id: 'ApiListBackfillQueryResponse@py.match2.mod'
     name: 'ApiListBackfillQueryResponse'
     type: 'model'
+    description: |-
+      Paginated list of backfill tickets.
     fields:
       'data':
         type: 'List[ApiBackfillGetResponse]'
         required: true
+        description: |-
+          List of backfill ticket records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -178,10 +236,14 @@ symbols:
     id: 'ApiListEnvironmentVariablesResponse@py.match2.mod'
     name: 'ApiListEnvironmentVariablesResponse'
     type: 'model'
+    description: |-
+      List of environment variables and their current values.
     fields:
       'data':
         type: 'List[ConfigEnvironmentVariable]'
         required: true
+        description: |-
+          List of environment variable definitions.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -194,16 +256,22 @@ symbols:
     id: 'ApiListMatchFunctionsResponse@py.match2.mod'
     name: 'ApiListMatchFunctionsResponse'
     type: 'model'
+    description: |-
+      Paginated list of match functions.
     fields:
       'functions':
         type: 'List[str]'
         required: true
+        description: |-
+          List of registered match function names.
       'pagination':
         type: 'ModelsPagination'
         required: true
       'configs':
         type: 'List[ApiMatchFunctionConfig]'
         required: false
+        description: |-
+          List of match function configurations.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -216,10 +284,14 @@ symbols:
     id: 'ApiListMatchPoolsResponse@py.match2.mod'
     name: 'ApiListMatchPoolsResponse'
     type: 'model'
+    description: |-
+      Paginated list of match pools.
     fields:
       'data':
         type: 'List[ApiMatchPool]'
         required: false
+        description: |-
+          List of match pool records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -235,13 +307,19 @@ symbols:
     id: 'ApiListMatchPoolTicketsResponse@py.match2.mod'
     name: 'ApiListMatchPoolTicketsResponse'
     type: 'model'
+    description: |-
+      Paginated list of tickets in a match pool queue.
     fields:
       'data':
         type: 'List[MatchmakerMatchTicketRecord]'
         required: true
+        description: |-
+          List of match ticket records currently in the queue.
       'total_data':
         type: 'int'
         required: true
+        description: |-
+          Total number of tickets currently in the match pool queue.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -257,10 +335,14 @@ symbols:
     id: 'ApiListRuleSetsResponse@py.match2.mod'
     name: 'ApiListRuleSetsResponse'
     type: 'model'
+    description: |-
+      Paginated list of rule sets.
     fields:
       'data':
         type: 'List[ApiMatchRuleSetNameData]'
         required: false
+        description: |-
+          List of rule set name records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -276,28 +358,44 @@ symbols:
     id: 'ApiMatch@py.match2.mod'
     name: 'ApiMatch'
     type: 'model'
+    description: |-
+      A completed or in-progress match, including teams, tickets, and server information.
     fields:
       'backfill':
         type: 'bool'
         required: false
+        description: |-
+          Whether backfill created this match.
       'client_version':
         type: 'str'
         required: false
+        description: |-
+          Client version required for this match.
       'match_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Arbitrary attributes associated with this match, used by the match function.
       'region_preference':
         type: 'List[str]'
         required: false
+        description: |-
+          Ordered list of preferred regions for the match server.
       'server_name':
         type: 'str'
         required: false
+        description: |-
+          Name of the dedicated server assigned to this match.
       'teams':
         type: 'List[ApiTeam]'
         required: false
+        description: |-
+          Teams assigned in this match.
       'tickets':
         type: 'List[ApiTicket]'
         required: false
+        description: |-
+          Matchmaking tickets included in this match.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -310,16 +408,24 @@ symbols:
     id: 'ApiMatchFunctionConfig@py.match2.mod'
     name: 'ApiMatchFunctionConfig'
     type: 'model'
+    description: |-
+      Configuration for a registered match function, including its name and service address.
     fields:
       'match_function':
         type: 'str'
         required: true
+        description: |-
+          Name of the match function.
       'url':
         type: 'str'
         required: true
+        description: |-
+          URL of the gRPC service implementing this match function.
       'service_app_name':
         type: 'str'
         required: false
+        description: |-
+          Name of the service application hosting this match function.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -332,22 +438,34 @@ symbols:
     id: 'ApiMatchFunctionOverride@py.match2.mod'
     name: 'ApiMatchFunctionOverride'
     type: 'model'
+    description: |-
+      Per-phase match function overrides, allowing custom logic for specific matchmaking stages.
     fields:
       'backfill_matches':
         type: 'str'
         required: false
+        description: |-
+          Match function to use for the backfill matches phase.
       'enrichment':
         type: 'List[str]'
         required: false
+        description: |-
+          Match functions to use for the enrichment phase.
       'make_matches':
         type: 'str'
         required: false
+        description: |-
+          Match function to use for the make matches phase.
       'stat_codes':
         type: 'List[str]'
         required: false
+        description: |-
+          Stat codes to fetch for enrichment during matchmaking.
       'validation':
         type: 'List[str]'
         required: false
+        description: |-
+          Match functions to use for the validation phase.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -360,16 +478,24 @@ symbols:
     id: 'ApiMatchFunctionRequest@py.match2.mod'
     name: 'ApiMatchFunctionRequest'
     type: 'model'
+    description: |-
+      Request body for creating or updating a match function registration.
     fields:
       'match_function':
         type: 'str'
         required: true
+        description: |-
+          Name of the match function to register.
       'url':
         type: 'str'
         required: true
+        description: |-
+          URL of the gRPC service implementing this match function.
       'service_app_name':
         type: 'str'
         required: false
+        description: |-
+          Name of the service application hosting this match function.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -382,43 +508,67 @@ symbols:
     id: 'ApiMatchPool@py.match2.mod'
     name: 'ApiMatchPool'
     type: 'model'
+    description: |-
+      Matchmaking pool configuration, defining rules, match functions, and ticket timeout settings.
     fields:
       'auto_accept_backfill_proposal':
         type: 'bool'
         required: true
+        description: |-
+          Whether to automatically accept backfill proposals without requiring explicit player acceptance.
       'backfill_proposal_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a backfill proposal expires if not accepted or rejected.
       'backfill_ticket_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a backfill ticket expires. Defaults to 300.
       'match_function':
         type: 'str'
         required: true
+        description: |-
+          Name of the match function used for matchmaking in this pool.
       'match_function_override':
         type: 'ApiMatchFunctionOverride'
         required: true
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool.
       'rule_set':
         type: 'str'
         required: true
+        description: |-
+          Name of the rule set applied to this match pool.
       'session_template':
         type: 'str'
         required: true
+        description: |-
+          Name of the session template used to create game sessions for matches in this pool.
       'ticket_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a matchmaking ticket expires. Defaults to 300.
       'best_latency_calculation_method':
         type: 'str'
         required: false
+        description: |-
+          Method used to calculate the best latency when selecting a region for the match.
       'crossplay_disabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether this pool disables cross-platform play. Defaults to false.
       'platform_group_enabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether this pool enables platform grouping, restricting matches to players on the same platform group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -431,40 +581,62 @@ symbols:
     id: 'ApiMatchPoolConfig@py.match2.mod'
     name: 'ApiMatchPoolConfig'
     type: 'model'
+    description: |-
+      Configuration fields for creating or updating a match pool.
     fields:
       'auto_accept_backfill_proposal':
         type: 'bool'
         required: true
+        description: |-
+          Whether to automatically accept backfill proposals without requiring explicit player acceptance.
       'backfill_proposal_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a backfill proposal expires if not accepted or rejected.
       'backfill_ticket_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a backfill ticket expires. Defaults to 300.
       'match_function':
         type: 'str'
         required: true
+        description: |-
+          Name of the match function used for matchmaking in this pool.
       'match_function_override':
         type: 'ApiMatchFunctionOverride'
         required: true
       'rule_set':
         type: 'str'
         required: true
+        description: |-
+          Name of the rule set applied to this match pool.
       'session_template':
         type: 'str'
         required: true
+        description: |-
+          Name of the session template used to create game sessions for matches in this pool.
       'ticket_expiration_seconds':
         type: 'int'
         required: true
+        description: |-
+          Number of seconds before a matchmaking ticket expires. Defaults to 300.
       'best_latency_calculation_method':
         type: 'str'
         required: false
+        description: |-
+          Method used to calculate the best latency when selecting a region for the match.
       'crossplay_disabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether this pool disables cross-platform play. Defaults to false.
       'platform_group_enabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether this pool enables platform grouping.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -477,10 +649,14 @@ symbols:
     id: 'ApiMatchRuleSetNameData@py.match2.mod'
     name: 'ApiMatchRuleSetNameData'
     type: 'model'
+    description: |-
+      Name reference for a rule set.
     fields:
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the rule set.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -493,27 +669,39 @@ symbols:
     id: 'ApiMatchTicketRequest@py.match2.mod'
     name: 'ApiMatchTicketRequest'
     type: 'model'
+    description: |-
+      Request body for creating a matchmaking ticket.
     fields:
       'attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Custom attributes for the matchmaking ticket, passed to the match function.
       'latencies':
         type: 'Dict[str, int]'
         required: true
+        description: |-
+          Map of region name to player latency in milliseconds, used for region selection.
       'match_pool':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool to submit this ticket to.
       'excluded_sessions':
         type: 'List[str]'
         required: false
+        description: |-
+          List of game session IDs to exclude from match results, such as sessions the player recently left.
       'session_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier of the game session associated with this ticket.
       'storage':
         type: 'Dict[str, Any]'
         required: false
         description: |-
-          leader session storage
+          Leader session storage
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -526,13 +714,19 @@ symbols:
     id: 'ApiMatchTicketResponse@py.match2.mod'
     name: 'ApiMatchTicketResponse'
     type: 'model'
+    description: |-
+      Response returned after successfully creating a matchmaking ticket.
     fields:
       'match_ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the created matchmaking ticket.
       'queue_time':
         type: 'int'
         required: true
+        description: |-
+          Estimated time in seconds the ticket may spend in the queue.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -545,25 +739,39 @@ symbols:
     id: 'ApiMatchTicketStatus@py.match2.mod'
     name: 'ApiMatchTicketStatus'
     type: 'model'
+    description: |-
+      Current status of a match ticket, including match pool assignment, match result, and session details.
     fields:
       'match_found':
         type: 'bool'
         required: true
+        description: |-
+          Whether the matchmaker has found a match for this ticket.
       'session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the session associated with the matched proposal.
       'is_active':
         type: 'bool'
         required: false
+        description: |-
+          Whether the match ticket is currently active in the matchmaking queue.
       'match_pool':
         type: 'str'
         required: false
+        description: |-
+          Name of the match pool where this ticket queues.
       'match_ticket_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the match ticket.
       'proposed_proposal':
         type: 'ApiProposedProposal'
         required: false
+        description: |-
+          The proposed match returned once the matchmaker finds a match.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -576,10 +784,14 @@ symbols:
     id: 'ApiMatchTicketStatuses@py.match2.mod'
     name: 'ApiMatchTicketStatuses'
     type: 'model'
+    description: |-
+      Paginated list of match ticket status records.
     fields:
       'data':
         type: 'List[ApiMatchTicketStatus]'
         required: true
+        description: |-
+          List of match ticket status records.
       'pagination':
         type: 'ModelsPagination'
         required: false
@@ -595,10 +807,14 @@ symbols:
     id: 'ApiNamespaceConfigList@py.match2.mod'
     name: 'ApiNamespaceConfigList'
     type: 'model'
+    description: |-
+      List of namespace-level matchmaking configuration records.
     fields:
       'configs':
         type: 'List[ConfigmodelsNamespaceConfig]'
         required: true
+        description: |-
+          Namespace configuration entries.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -611,13 +827,19 @@ symbols:
     id: 'ApiParty@py.match2.mod'
     name: 'ApiParty'
     type: 'model'
+    description: |-
+      A group of players queuing together as a single matchmaking unit.
     fields:
       'party_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the party.
       'user_i_ds':
         type: 'List[str]'
         required: false
+        description: |-
+          List of user IDs belonging to the party.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -630,24 +852,34 @@ symbols:
     id: 'ApiPatchNamespaceConfigRequest@py.match2.mod'
     name: 'ApiPatchNamespaceConfigRequest'
     type: 'model'
+    description: |-
+      Partial update request for namespace-level matchmaking configuration.
     fields:
       'cross_platform_no_current_platform':
         type: 'bool'
         required: false
+        description: |-
+          Whether to exclude the player's current platform from cross-platform matching.
       'extra_platforms':
         type: 'List[str]'
         required: false
         description: |-
-          additional platforms that will be included in the cross_platform attribute alongside the login method
+          Extra platforms included alongside the login method in the cross-platform attribute.
       'match_any_common':
         type: 'bool'
         required: false
+        description: |-
+          Whether to match players that share any common platform, rather than requiring an exact platform match.
       'platform_group':
         type: 'Dict[str, List[str]]'
         required: false
+        description: |-
+          Mapping of platform group names to the list of platform identifiers in each group.
       'xray_max_whitelisted_user_count':
         type: 'int'
         required: false
+        description: |-
+          Number of users whitelisted for X-Ray analytics in this namespace.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -660,16 +892,24 @@ symbols:
     id: 'ApiPlayerData@py.match2.mod'
     name: 'ApiPlayerData'
     type: 'model'
+    description: |-
+      Player-specific data attached to a match ticket, including identity and matchmaking attributes.
     fields:
       'attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Arbitrary key-value matchmaking attributes for the player.
       'party_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the party this player belongs to.
       'player_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the player.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -682,10 +922,14 @@ symbols:
     id: 'ApiPlayerMetricRecord@py.match2.mod'
     name: 'ApiPlayerMetricRecord'
     type: 'model'
+    description: |-
+      Metric record containing the count of players currently in the matchmaking queue.
     fields:
       'player_in_queue':
         type: 'int'
         required: true
+        description: |-
+          Number of players currently waiting in the matchmaking queue.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -698,16 +942,24 @@ symbols:
     id: 'ApiProposedProposal@py.match2.mod'
     name: 'ApiProposedProposal'
     type: 'model'
+    description: |-
+      A proposed match returned to a player's ticket when the matchmaker finds a suitable match.
     fields:
       'backfill_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the backfill proposal, if this is a backfill match.
       'proposal_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the match proposal.
       'status':
         type: 'str'
         required: false
+        description: |-
+          Current status of the match proposal.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -720,16 +972,24 @@ symbols:
     id: 'ApiRuleSetPayload@py.match2.mod'
     name: 'ApiRuleSetPayload'
     type: 'model'
+    description: |-
+      Data for creating or updating a rule set used to configure matchmaking logic.
     fields:
       'data':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Rule set configuration data defining the matchmaking rules and criteria.
       'enable_custom_match_function':
         type: 'bool'
         required: true
+        description: |-
+          Whether to enable a custom match function for this rule set instead of the default matchmaking logic.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the rule set.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -742,16 +1002,24 @@ symbols:
     id: 'ApiTeam@py.match2.mod'
     name: 'ApiTeam'
     type: 'model'
+    description: |-
+      A team formed by the matchmaker, consisting of parties and their member players.
     fields:
       'parties':
         type: 'List[ApiParty]'
         required: false
+        description: |-
+          Parties assigned to this team.
       'team_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the team.
       'user_i_ds':
         type: 'List[str]'
         required: false
+        description: |-
+          User IDs of all players on this team.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -764,31 +1032,49 @@ symbols:
     id: 'ApiTicket@py.match2.mod'
     name: 'ApiTicket'
     type: 'model'
+    description: |-
+      A matchmaking ticket representing a player or party's request to join a game session through matchmaking.
     fields:
       'created_at':
         type: 'str'
         required: false
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'latencies':
         type: 'Dict[str, int]'
         required: false
+        description: |-
+          Map of region names to the player's measured latency in milliseconds for each region.
       'match_pool':
         type: 'str'
         required: false
+        description: |-
+          Name of the match pool where this ticket queues.
       'namespace':
         type: 'str'
         required: false
+        description: |-
+          Namespace the ticket belongs to.
       'party_session_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'players':
         type: 'List[ApiPlayerData]'
         required: false
+        description: |-
+          Players included in this ticket, each with their individual matchmaking attributes.
       'ticket_attributes':
         type: 'Dict[str, Any]'
         required: false
+        description: |-
+          Arbitrary key-value attributes attached to the ticket for matchmaking rule evaluation.
       'ticket_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the match ticket.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -801,10 +1087,14 @@ symbols:
     id: 'ApiTicketMetricResultRecord@py.match2.mod'
     name: 'ApiTicketMetricResultRecord'
     type: 'model'
+    description: |-
+      Metric record for a match ticket, containing queue time statistics.
     fields:
       'queue_time':
         type: 'int'
         required: true
+        description: |-
+          Total time the ticket spent in the matchmaking queue, in seconds.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -817,19 +1107,29 @@ symbols:
     id: 'ConfigEnvironmentVariable@py.match2.mod'
     name: 'ConfigEnvironmentVariable'
     type: 'model'
+    description: |-
+      An environment variable used to configure the service, including its name, default value, and current effective value.
     fields:
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the environment variable.
       'actual_value':
         type: 'str'
         required: false
+        description: |-
+          The effective value of the environment variable as resolved at runtime.
       'default_value':
         type: 'str'
         required: false
+        description: |-
+          The default value of the environment variable when not explicitly set.
       'description':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of what this environment variable controls.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -842,25 +1142,39 @@ symbols:
     id: 'ConfigmodelsNamespaceConfig@py.match2.mod'
     name: 'ConfigmodelsNamespaceConfig'
     type: 'model'
+    description: |-
+      Namespace-level configuration for cross-platform matchmaking behavior.
     fields:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
       'xray_max_whitelisted_user_count':
         type: 'int'
         required: true
+        description: |-
+          Number of users whitelisted for X-Ray analytics in this namespace.
       'cross_platform_no_current_platform':
         type: 'bool'
         required: false
+        description: |-
+          Whether to exclude the player's current platform from cross-platform matching.
       'extra_platforms':
         type: 'List[str]'
         required: false
+        description: |-
+          Extra platforms included alongside the login method in the cross-platform attribute.
       'match_any_common':
         type: 'bool'
         required: false
+        description: |-
+          Whether to match players that share any common platform, rather than requiring an exact platform match.
       'platform_group':
         type: 'Dict[str, List[str]]'
         required: false
+        description: |-
+          Mapping of platform group names to the list of platform identifiers in each group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -873,10 +1187,14 @@ symbols:
     id: 'LogconfigConfiguration@py.match2.mod'
     name: 'LogconfigConfiguration'
     type: 'model'
+    description: |-
+      Logging configuration for the service.
     fields:
       'log_level':
         type: 'Union[str, LogLevelEnum]'
         required: false
+        description: |-
+          Severity level threshold for log messages. Valid values: trace, debug, info, warning, error, fatal, panic.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -889,34 +1207,50 @@ symbols:
     id: 'MatchmakerMatchTicketRecord@py.match2.mod'
     name: 'MatchmakerMatchTicketRecord'
     type: 'model'
+    description: |-
+      Persistent record of a match ticket stored by the matchmaker, including its current state and associated session.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'expired_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the ticket expires. Format: ISO 8601 (RFC 3339).
       'is_active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the ticket is currently active in the matchmaking queue.
       'party_session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'proposed_proposal':
         type: 'MatchmakerProposedProposal'
         required: true
       'session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the game session assigned once the matchmaker finds a match.
       'ticket':
         type: 'MatchmakerTicket'
         required: true
       'ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the match ticket.
       'unique_ticket_id':
         type: 'str'
         required: true
+        description: |-
+          System-generated globally unique identifier for the ticket, distinct from the user-facing ticket ID.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -929,13 +1263,19 @@ symbols:
     id: 'MatchmakerParty@py.match2.mod'
     name: 'MatchmakerParty'
     type: 'model'
+    description: |-
+      A group of players queuing together as a single matchmaking unit, as tracked by the matchmaker.
     fields:
       'party_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the party.
       'user_i_ds':
         type: 'List[str]'
         required: false
+        description: |-
+          List of user IDs belonging to the party.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -948,16 +1288,24 @@ symbols:
     id: 'MatchmakerProposedProposal@py.match2.mod'
     name: 'MatchmakerProposedProposal'
     type: 'model'
+    description: |-
+      A proposed match as tracked internally by the matchmaker, including backfill and proposal identifiers.
     fields:
       'backfill_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the backfill proposal, if this is a backfill match.
       'proposal_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the match proposal.
       'status':
         type: 'str'
         required: true
+        description: |-
+          Current status of the match proposal.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -970,16 +1318,24 @@ symbols:
     id: 'MatchmakerTeam@py.match2.mod'
     name: 'MatchmakerTeam'
     type: 'model'
+    description: |-
+      A team formed by the matchmaker, as tracked in the matchmaker's internal record.
     fields:
       'parties':
         type: 'List[MatchmakerParty]'
         required: false
+        description: |-
+          Parties assigned to this team.
       'team_id':
         type: 'str'
         required: false
+        description: |-
+          Unique identifier for the team.
       'user_i_ds':
         type: 'List[str]'
         required: false
+        description: |-
+          User IDs of all players on this team.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -992,52 +1348,82 @@ symbols:
     id: 'MatchmakerTicket@py.match2.mod'
     name: 'MatchmakerTicket'
     type: 'model'
+    description: |-
+      Internal matchmaker representation of a match ticket, containing full state used during the matching process.
     fields:
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of ticket creation. Format: ISO 8601 (RFC 3339).
       'excluded_sessions':
         type: 'List[str]'
         required: true
+        description: |-
+          Session IDs the matchmaker must not place this ticket into.
       'is_active':
         type: 'bool'
         required: true
+        description: |-
+          Whether the ticket is currently active in the matchmaking queue.
       'is_pivot':
         type: 'bool'
         required: true
+        description: |-
+          Whether this ticket is the pivot ticket driving the current match attempt.
       'is_single_play':
         type: 'bool'
         required: true
+        description: |-
+          Whether this ticket is for a single-play session that does not allow rejoining.
       'latencies':
         type: 'Dict[str, int]'
         required: true
+        description: |-
+          Map of region names to the player's measured latency in milliseconds for each region.
       'match_pool':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool where this ticket queues.
       'matched_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of match completion. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the ticket belongs to.
       'party_session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the party session associated with this ticket.
       'players':
         type: 'List[PlayerPlayerData]'
         required: true
+        description: |-
+          Players included in this ticket, each with their individual matchmaking attributes.
       'proposed_proposal':
         type: 'MatchmakerProposedProposal'
         required: true
       'ticket_attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Arbitrary key-value attributes attached to the ticket for matchmaking rule evaluation.
       'ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the match ticket.
       'ticket_information':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Supplemental metadata about the ticket used internally by the matchmaker.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1050,37 +1436,59 @@ symbols:
     id: 'ModelsConfiguration@py.match2.mod'
     name: 'ModelsConfiguration'
     type: 'model'
+    description: |-
+      Game session configuration defining player limits, timeouts, joinability, and server deployment settings.
     fields:
       'client_version':
         type: 'str'
         required: true
+        description: |-
+          Lowest client version that can join the session.
       'deployment':
         type: 'str'
         required: true
+        description: |-
+          Deployment configuration name used to provision the dedicated server.
       'inactive_timeout':
         type: 'int'
         required: true
+        description: |-
+          Duration in seconds before an inactive session is automatically terminated.
       'invite_timeout':
         type: 'int'
         required: true
+        description: |-
+          Duration in seconds before an unanswered session invite expires.
       'joinability':
         type: 'str'
         required: true
+        description: |-
+          Joinability setting controlling who can join the session.
       'max_players':
         type: 'int'
         required: true
+        description: |-
+          Player cap for the session.
       'min_players':
         type: 'int'
         required: true
+        description: |-
+          Number of players required to start the session.
       'name':
         type: 'str'
         required: true
+        description: |-
+          Name of the session configuration template.
       'requested_regions':
         type: 'List[str]'
         required: true
+        description: |-
+          Preferred regions for dedicated server allocation, in priority order.
       'type_':
         type: 'str'
         required: true
+        description: |-
+          Session type determining the server provisioning model.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1093,22 +1501,32 @@ symbols:
     id: 'ModelsDSInformation@py.match2.mod'
     name: 'ModelsDSInformation'
     type: 'model'
+    description: |-
+      Dedicated server allocation information for a game session, including server details and provisioning status.
     fields:
       'min_players':
         type: 'int'
         required: true
+        description: |-
+          Number of players required before the system provisions the dedicated server.
       'requested_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of the dedicated server request. Format: ISO 8601 (RFC 3339).
       'requested_regions':
         type: 'List[str]'
         required: true
+        description: |-
+          Preferred regions for dedicated server allocation, in priority order.
       'server':
         type: 'ModelsServer'
         required: true
       'status':
         type: 'str'
         required: true
+        description: |-
+          Current provisioning status of the dedicated server.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1121,55 +1539,85 @@ symbols:
     id: 'ModelsGameSession@py.match2.mod'
     name: 'ModelsGameSession'
     type: 'model'
+    description: |-
+      A game session created after a successful match, containing team assignments, server details, and session state.
     fields:
       'attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Arbitrary key-value attributes for the session, used to store custom game data.
       'backfill_ticket_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the active backfill ticket, if backfill is in progress for this session.
       'configuration':
         type: 'ModelsConfiguration'
         required: true
       'created_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp of game session creation. Format: ISO 8601 (RFC 3339).
       'ds_information':
         type: 'ModelsDSInformation'
         required: true
       'game_mode':
         type: 'str'
         required: true
+        description: |-
+          Game mode for this session.
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the game session.
       'is_full':
         type: 'bool'
         required: true
+        description: |-
+          Whether the session has reached its player capacity.
       'join_type':
         type: 'str'
         required: true
+        description: |-
+          Join type determining how players can enter the session.
       'leader_id':
         type: 'str'
         required: true
+        description: |-
+          User ID of the session leader.
       'match_pool':
         type: 'str'
         required: true
+        description: |-
+          Name of the match pool that created this session.
       'members':
         type: 'List[ModelsUser]'
         required: true
+        description: |-
+          Current members in the game session.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the game session belongs to.
       'teams':
         type: 'List[MatchmakerTeam]'
         required: true
+        description: |-
+          Teams formed by the matchmaker for this session.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the game session was last updated. Format: ISO 8601 (RFC 3339).
       'version':
         type: 'int'
         required: true
+        description: |-
+          Optimistic-lock version number, incremented on each update.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1182,19 +1630,29 @@ symbols:
     id: 'ModelsPagination@py.match2.mod'
     name: 'ModelsPagination'
     type: 'model'
+    description: |-
+      Cursor-based pagination metadata for navigating large result sets.
     fields:
       'first':
         type: 'str'
         required: true
+        description: |-
+          Cursor pointing to the first page of results.
       'last':
         type: 'str'
         required: true
+        description: |-
+          Cursor pointing to the last page of results.
       'next_':
         type: 'str'
         required: true
+        description: |-
+          Cursor for the next page of results. Empty when on the last page.
       'previous':
         type: 'str'
         required: true
+        description: |-
+          Cursor for the previous page of results. Empty when on the first page.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1207,13 +1665,19 @@ symbols:
     id: 'ModelsPlayFeatureFlag@py.match2.mod'
     name: 'ModelsPlayFeatureFlag'
     type: 'model'
+    description: |-
+      Feature flags controlling automatic match cancellation behavior for a namespace.
     fields:
       'enable_auto_cancel_match_user_disconnect':
         type: 'bool'
         required: true
+        description: |-
+          Whether to automatically cancel a match when a player disconnects.
       'enable_auto_cancel_match_user_leave':
         type: 'bool'
         required: true
+        description: |-
+          Whether to automatically cancel a match when a player leaves the session.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1226,58 +1690,94 @@ symbols:
     id: 'ModelsServer@py.match2.mod'
     name: 'ModelsServer'
     type: 'model'
+    description: |-
+      Dedicated server instance details, including network address, deployment configuration, and current status.
     fields:
       'alternate_ips':
         type: 'List[str]'
         required: true
+        description: |-
+          Alternate IP addresses for the server.
       'custom_attribute':
         type: 'str'
         required: true
+        description: |-
+          Custom attribute string set on the server at provisioning time.
       'deployment':
         type: 'str'
         required: true
+        description: |-
+          Deployment configuration name used to provision this server.
       'game_version':
         type: 'str'
         required: true
+        description: |-
+          Game version running on the server.
       'image_version':
         type: 'str'
         required: true
+        description: |-
+          Container image version used to run the server.
       'ip':
         type: 'str'
         required: true
+        description: |-
+          Primary IP address of the server.
       'is_override_game_version':
         type: 'bool'
         required: true
+        description: |-
+          Whether the game version on this server overrides the default deployment version.
       'last_update':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the server record was last updated. Format: ISO 8601 (RFC 3339).
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Namespace the server belongs to.
       'pod_name':
         type: 'str'
         required: true
+        description: |-
+          Kubernetes pod name for the dedicated server instance.
       'port':
         type: 'int'
         required: true
+        description: |-
+          Primary network port the server listens on.
       'ports':
         type: 'Dict[str, int]'
         required: true
+        description: |-
+          Map of named port labels to port numbers exposed by the server.
       'protocol':
         type: 'str'
         required: true
+        description: |-
+          Network protocol used by the server.
       'provider':
         type: 'str'
         required: true
+        description: |-
+          Cloud or infrastructure provider hosting the server.
       'region':
         type: 'str'
         required: true
+        description: |-
+          Deployment region hosting the server.
       'session_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the session this server is hosting.
       'status':
         type: 'str'
         required: true
+        description: |-
+          Current operational status of the dedicated server.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1290,28 +1790,44 @@ symbols:
     id: 'ModelsUser@py.match2.mod'
     name: 'ModelsUser'
     type: 'model'
+    description: |-
+      A user member within a game session, including their platform identity and session status.
     fields:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the user.
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'platform_user_id':
         type: 'str'
         required: true
+        description: |-
+          User identifier on the third-party platform.
       'status':
         type: 'str'
         required: true
+        description: |-
+          Current session status of the user.
       'status_v2':
         type: 'str'
         required: true
+        description: |-
+          Current session status of the user, using the v2 status schema.
       'updated_at':
         type: 'str'
         required: true
+        description: |-
+          Timestamp when the user's session record was last updated. Format: ISO 8601 (RFC 3339).
       'previous_status':
         type: 'str'
         required: false
+        description: |-
+          The user's session status before the most recent status change.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1324,10 +1840,14 @@ symbols:
     id: 'ModelsXRayConfigHttpResponse@py.match2.mod'
     name: 'ModelsXRayConfigHttpResponse'
     type: 'model'
+    description: |-
+      X-Ray analytics configuration response, including the list of whitelisted users.
     fields:
       'whitelisted_users':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs whitelisted to receive X-Ray analytics data.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1340,10 +1860,14 @@ symbols:
     id: 'ModelsXRayConfigHttpUpdateRequest@py.match2.mod'
     name: 'ModelsXRayConfigHttpUpdateRequest'
     type: 'model'
+    description: |-
+      Request body for updating X-Ray analytics configuration.
     fields:
       'whitelisted_users':
         type: 'List[str]'
         required: true
+        description: |-
+          User IDs to whitelist for X-Ray analytics data.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1356,19 +1880,29 @@ symbols:
     id: 'PlayerPlayerData@py.match2.mod'
     name: 'PlayerPlayerData'
     type: 'model'
+    description: |-
+      Player-specific data used by the matchmaker, including identity, party assignment, and matchmaking attributes.
     fields:
       'attributes':
         type: 'Dict[str, Any]'
         required: true
+        description: |-
+          Arbitrary key-value matchmaking attributes for the player.
       'party_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the party this player belongs to.
       'platform_id':
         type: 'str'
         required: true
+        description: |-
+          Third-party platform identifier.
       'player_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier for the player.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1381,13 +1915,19 @@ symbols:
     id: 'ResponseError@py.match2.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error returned when a request fails.
     fields:
       'error_code':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific failure condition.
       'error_message':
         type: 'str'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.match2.models as match2_models'
@@ -1405,15 +1945,13 @@ symbols:
     name: 'accept_backfill'
     type: 'function'
     description: |-
-      Accept backfill proposal.
-      Field **acceptedTicketIds** can be used to accept specific tickets within a backfill proposal. If the ticketIDs are not mentioned in this field, those tickets will be rejected and reactivated for future proposals.
-      If **acceptedTicketIds** is nil or not specified, then all tickets in the proposal will be accepted.
+      Accepts a backfill proposal for the specified backfill ticket. Use **acceptedTicketIds** to selectively accept specific tickets; the matchmaker rejects and reactivates any unlisted tickets for future proposals. Omit **acceptedTicketIds** or leave it nil to accept all tickets in the proposal.
     arguments:
       'backfill_id':
         type: 'str'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket whose proposal to accept.
       'body':
         type: 'ApiBackFillAcceptRequest'
         required: true
@@ -1421,7 +1959,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsGameSession], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1453,7 +1991,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1480,7 +2018,7 @@ symbols:
     name: 'admin_get_all_config_v1'
     type: 'function'
     description: |-
-      Get matchmaking config of all namespaces. Will only return namespace configs than have been updated.
+      Lists matchmaking configurations across all namespaces. Only includes namespaces with a custom configuration applied.
     return_type: 'Tuple[Union[None, ApiNamespaceConfigList], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1507,13 +2045,13 @@ symbols:
     name: 'admin_get_config_v1'
     type: 'function'
     description: |-
-      Get matchmaking config of a namespaces.
+      Returns the matchmaking configuration for the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigmodelsNamespaceConfig], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1539,7 +2077,7 @@ symbols:
     name: 'admin_get_log_config'
     type: 'function'
     description: |-
-      Get Log Configuration.
+      Returns the log configuration for the service.
     return_type: 'Tuple[Union[None, LogconfigConfiguration], Union[None, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1565,25 +2103,23 @@ symbols:
     name: 'admin_get_match_pool_tickets'
     type: 'function'
     description: |-
-      Get tickets in queue for a specific match pool
-
-      Result: number of tickets and list of ticket detail in a match pool.
+      Retrieves the current tickets in the matchmaking queue for a match pool. Returns the count and details for each queued ticket. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
       'pool':
         type: 'str'
         required: true
@@ -1616,13 +2152,13 @@ symbols:
     name: 'admin_get_play_feature_flag'
     type: 'function'
     description: |-
-      Get matchmaking Play Feature Flag.
+      Returns the matchmaking play feature flag for the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsPlayFeatureFlag], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1649,13 +2185,13 @@ symbols:
     name: 'admin_get_x_ray_config'
     type: 'function'
     description: |-
-      Get XRay config
+      Retrieves the X-Ray analytics configuration for the namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsXRayConfigHttpResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1682,7 +2218,7 @@ symbols:
     name: 'admin_patch_config_v1'
     type: 'function'
     description: |-
-      Patch update matchmaking config of a namespaces. Partially update matchmaking config, will only update value that defined on the request.
+      Partially updates the matchmaking configuration for the namespace. Only fields included in the update take effect; omitted fields are left unchanged.
     arguments:
       'body':
         type: 'ApiPatchNamespaceConfigRequest'
@@ -1691,7 +2227,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ConfigmodelsNamespaceConfig], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1717,7 +2253,7 @@ symbols:
     name: 'admin_patch_update_log_config'
     type: 'function'
     description: |-
-      Update Log Configuration.
+      Updates the log configuration for the service.
     arguments:
       'body':
         type: 'LogconfigConfiguration'
@@ -1748,61 +2284,58 @@ symbols:
     name: 'admin_query_backfill'
     type: 'function'
     description: |-
-      Admin Query backfill ticket.
-
-      Supports filtering by session ID, match pool, time range, active status, player ID, and region.
-      Use pagination parameters offset and limit to control result size.
+      Queries backfill tickets in the namespace. Supports filtering by active status, match pool, time range, session ID, player ID, and region. Pagination is offset-based using the limit and offset parameters.
     arguments:
       'from_time':
         type: 'Optional[str]'
         required: false
         description: |-
-          beginning of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
+          Beginning of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
       'is_active':
         type: 'Optional[bool]'
         required: false
         description: |-
-          backfill isActive flag
+          Whether to filter to only active backfill tickets. Omit to return both active and inactive.
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit of the returned data
+          Number of results to return
       'match_pool':
         type: 'Optional[str]'
         required: false
         description: |-
-          ticket match pool
+          Name of the match pool to filter backfill tickets by.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset of the data
+          Number of results to skip for pagination
       'player_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          player ID of the backfilled session (WARNING: slow)
+          Player ID of the backfilled session (WARNING: slow)
       'region':
         type: 'Optional[str]'
         required: false
         description: |-
-          preferred region of the backfilled session (WARNING: slow)
+          Preferred region of the backfilled session (WARNING: slow)
       'session_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          backfill Session ID
+          Unique identifier of the backfill session to filter by.
       'to_time':
         type: 'Optional[str]'
         required: false
         description: |-
-          end of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
+          End of backfill ticket creation time range in RFC 3339 format e.g. 2022-10-21T07:20:50Z
     return_type: 'Tuple[Union[None, ApiListBackfillQueryResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1827,7 +2360,7 @@ symbols:
     name: 'admin_update_x_ray_config'
     type: 'function'
     description: |-
-      Admin update XRay config
+      Updates the X-Ray analytics configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsXRayConfigHttpUpdateRequest'
@@ -1836,7 +2369,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1863,7 +2396,7 @@ symbols:
     name: 'admin_upsert_play_feature_flag'
     type: 'function'
     description: |-
-      Upsert matchmaking Play Feature Flag.
+      Creates or updates the play feature flag configuration for the namespace.
     arguments:
       'body':
         type: 'ModelsPlayFeatureFlag'
@@ -1872,7 +2405,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ModelsPlayFeatureFlag], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1899,7 +2432,7 @@ symbols:
     name: 'create_backfill'
     type: 'function'
     description: |-
-      Create backfill ticket.
+      Creates a backfill ticket for the specified namespace.
     arguments:
       'body':
         type: 'ApiBackFillCreateRequest'
@@ -1908,7 +2441,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApiBackfillCreateResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1942,7 +2475,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -1971,21 +2504,18 @@ symbols:
     description: |-
       Creates a new matchmaking pool.
 
-      A pool is isolated from other pools (i.e. tickets may be matched with other tickets in the same pool, but not with tickets in other pools).
-      Each pool has its own matchmaking rules and/or logic.
+      A pool operates independently of other pools â tickets only match with other tickets in the same pool. Each pool has its own matchmaking rules and logic.
 
-      ticket_expiration_seconds and backfill_ticket_expiration_seconds will be set to 300 seconds (5 minutes) by default if not filled.
+      `ticket_expiration_seconds` and `backfill_ticket_expiration_seconds` default to 300 seconds (5 minutes) if not provided.
 
-      Match Function holds information about the name of the match logic server that matchmaking can refers to. By default we provide ("default" and "basic").
-      Match Function will be used as reference value for Match Function Overrides if not set.
-      In case Customer would like to use matchmaking service default match logic, then specify it in "match_function_overrides".
-      This sample configuration will let matchmaking service will use "default" match logic for make matches, while validation will hit both "default" and "custom" match logics.
-      e.g.
+      Match Function specifies the name of the match logic server that matchmaking refers to. By default, "default" and "basic" are available. Match Function serves as the reference value for Match Function Overrides when not explicitly set.
+
+      To use the matchmaking service default match logic, specify it in match_function_overrides. Example:
       {
       "match_function": "custom",
       "match_function_overrides": {
-      "validation": []{"default","custom"},
-      "make_matches": "default",
+      "validation": ["default","custom"],
+      "make_matches": "default"
       }
       }
     arguments:
@@ -1996,7 +2526,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2026,8 +2556,8 @@ symbols:
       Creates a new request for matchmaking.
 
       Cross Platform: Allow player to play game with "all" registered platforms.
-      1. Cross Platform can be enabled through session service or create match ticket.
-      a. via ticket: specify several cross_platform on create match ticket attributes. **[DEPRECATED]** client should not send from attribute `cross_platform` will be populated from backend
+      1. You can enable Cross Platform through session service or create match ticket.
+      a. via ticket: specify several cross_platform on create match ticket attributes. **[DEPRECATED]** client should not send from attribute; the backend populates `cross_platform` automatically.
       This value will override player attributes in session service. e.g. cross_platform:[xbox,psn,steam]
       b. via session service: set player/party cross_platform attributes.
       c. Enable match options ruleset with name cross_platform and type "all".
@@ -2053,8 +2583,8 @@ symbols:
       3. When matchpool `crossplay_disabled=false`
       * request attribute cross_platform is empty **[Recommended]**:
       * Matchmaking will consider Party leader `crossplayEnabled` preference or Session attribute `crossplayEnabled` preference.
-      * When `crossplayEnabled=true` `cross_platforms` attributes will be populated from [active login methods](/iam/apidocs/#/Third%20Party%20Credential/RetrieveAllActiveThirdPartyLoginPlatformCredentialPublicV3) otherwise it will set to leader current platform
-      * When `crossplayEnabled=false` `cross_platforms` attributes will be set to user's currentPlatform
+      * When `crossplayEnabled=true` matchmaking populates `cross_platforms` attributes from [active login methods](/iam/apidocs/#/Third%20Party%20Credential/RetrieveAllActiveThirdPartyLoginPlatformCredentialPublicV3), otherwise it sets them to the leader's current platform.
+      * When `crossplayEnabled=false` matchmaking sets `cross_platforms` attributes to the user's currentPlatform.
       * request attribute cross_platform is not empty **[Not Recommended]**:
       * Cross Platform can be disabled with specify only ONE cross_platform. Current matchmaking use this behavior. e.g. cross_platform:[xbox]
       * Multiple cross_platform values is considered to be crossplay enabled
@@ -2069,7 +2599,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApiMatchTicketResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2096,14 +2626,13 @@ symbols:
     name: 'create_rule_set'
     type: 'function'
     description: |-
-      Creates a new rules set.
+      Creates a new rule set.
 
-      A rule set has a name and contains arbitrary data which is meaningful to some particular match function(s)
-      The name is used for a match pool to select the ruleset data that should be sent to the match function when matchmaking in that pool.
+      A rule set has a name and contains arbitrary data meaningful to one or more match functions. A match pool uses the name to select the rule set data to send to the match function when matchmaking in that pool.
 
-      To use custom rules set please set enable_custom_match_function=true. Default (false).
+      To use a custom rule set, set enable_custom_match_function=true. Default: false.
 
-      When custom enable_custom_match_function=true, the ruleset will only validate if the rule is valid json.
+      When enable_custom_match_function=true, the rule set only checks whether the rule is valid JSON.
     arguments:
       'body':
         type: 'ApiRuleSetPayload'
@@ -2112,7 +2641,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, Optional[str]], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2139,18 +2668,18 @@ symbols:
     name: 'delete_backfill'
     type: 'function'
     description: |-
-      Delete backfill ticket.
+      Deletes an existing backfill ticket.
     arguments:
       'backfill_id':
         type: 'str'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[None, Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2181,12 +2710,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          name of the match function
+          Name of the match function
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2219,7 +2748,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2257,7 +2786,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ticketid':
         type: 'str'
         required: true
@@ -2295,7 +2824,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'str'
         required: true
@@ -2327,7 +2856,7 @@ symbols:
     name: 'environment_variable_list'
     type: 'function'
     description: |-
-      List environment variables.
+      Lists all environment variables available to the service.
     return_type: 'Tuple[Union[None, ApiListEnvironmentVariablesResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2354,18 +2883,18 @@ symbols:
     name: 'get_backfill'
     type: 'function'
     description: |-
-      Get backfill ticket by ID
+      Returns a backfill ticket by its ID.
     arguments:
       'backfill_id':
         type: 'str'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApiBackfillGetResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2390,21 +2919,18 @@ symbols:
     name: 'get_backfill_proposal'
     type: 'function'
     description: |-
-      Get backfill proposal for the given session.
-
-      Returns the current pending backfill proposal associated with the session ID.
-      Returns 404 if no proposal exists for the session.
+      Returns the current backfill proposal for the specified namespace.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'session_id':
         type: 'str'
         required: true
         description: |-
-          Session ID information
+          Unique identifier of the game session to retrieve a backfill proposal for.
     return_type: 'Tuple[Union[None, ApiBackfillProposalResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2429,6 +2955,8 @@ symbols:
     id: 'get_healthcheck_info@py.match2.fun'
     name: 'get_healthcheck_info'
     type: 'function'
+    description: |-
+      Checks whether the Match2 service is running and reachable. Returns a 200 response with no body when healthy.
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2450,6 +2978,8 @@ symbols:
     id: 'get_healthcheck_info_v1@py.match2.fun'
     name: 'get_healthcheck_info_v1'
     type: 'function'
+    description: |-
+      Checks whether the Match2 service is running and reachable. Returns a 200 response with no body when healthy.
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2473,28 +3003,28 @@ symbols:
     name: 'get_my_match_tickets'
     type: 'function'
     description: |-
-      Get my match tickets.
+      Retrieves matchmaking tickets belonging to the current user. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit of the returned data
+          Number of results to return
       'match_pool':
         type: 'Optional[str]'
         required: false
         description: |-
-          ticket match pool
+          Name of the match pool to filter tickets by.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset of the data
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ApiMatchTicketStatuses], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2521,13 +3051,13 @@ symbols:
     name: 'get_player_metric'
     type: 'function'
     description: |-
-      Get player metric for a specific match pool
+      Returns player metrics for the specified match pool.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2560,18 +3090,18 @@ symbols:
     name: 'match_function_get'
     type: 'function'
     description: |-
-      Get custom match function by name.
+      Returns a custom match function by its name.
     arguments:
       'name':
         type: 'str'
         required: true
         description: |-
-          name of the custom match function
+          Name of the custom match function
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApiMatchFunctionConfig], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2598,23 +3128,23 @@ symbols:
     name: 'match_function_list'
     type: 'function'
     description: |-
-      List existing match functions.
+      Lists match functions registered in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ApiListMatchFunctionsResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2641,14 +3171,13 @@ symbols:
     name: 'match_pool_details'
     type: 'function'
     description: |-
-      Get details for a specific match pool, including its configuration such as match function,
-      ticket expiration, ruleset, and backfill settings.
+      Returns configuration and details for the specified match pool.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2680,13 +3209,13 @@ symbols:
     name: 'match_pool_list'
     type: 'function'
     description: |-
-      List matchmaking pools.
+      Lists matchmaking pools in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'name':
         type: 'Optional[str]'
         required: false
@@ -2696,12 +3225,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ApiListMatchPoolsResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2728,15 +3257,13 @@ symbols:
     name: 'match_pool_metric'
     type: 'function'
     description: |-
-      Get metric for a specific match pool
-
-      Result: queueTime in seconds
+      Returns metrics for the specified match pool. The result includes queueTime in seconds.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2768,19 +3295,18 @@ symbols:
     name: 'match_ticket_details'
     type: 'function'
     description: |-
-      Get details for a specific match ticket, including its current matching status and
-      the session ID if a match has been found.
+      Returns the details of the specified matchmaking ticket.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ticketid':
         type: 'str'
         required: true
         description: |-
-          id of the ticket to get the status of
+          Id of the ticket to get the status of
     return_type: 'Tuple[Union[None, ApiMatchTicketStatus], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2807,10 +3333,7 @@ symbols:
     name: 'post_match_error_metric'
     type: 'function'
     description: |-
-      Post metrics for external flow failure in a specific match pool.
-
-      Records an external match error metric for the given match pool. Used to track failures
-      from custom (gRPC) match functions during the matchmaking process.
+      Records metrics for an external flow failure in the specified match pool.
     arguments:
       'body':
         type: 'ApiExternalFailureMetricRecord'
@@ -2819,7 +3342,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2852,13 +3375,13 @@ symbols:
     name: 'public_get_player_metric'
     type: 'function'
     description: |-
-      Public get player metric for a specific match pool
+      Returns player metrics for the specified match pool.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -2891,13 +3414,13 @@ symbols:
     name: 'reject_backfill'
     type: 'function'
     description: |-
-      Reject backfill proposal
+      Rejects the current backfill proposal for the specified namespace.
     arguments:
       'backfill_id':
         type: 'str'
         required: true
         description: |-
-          backfill Ticket ID
+          Unique identifier of the backfill ticket whose proposal to reject.
       'body':
         type: 'ApiBackFillRejectRequest'
         required: true
@@ -2905,7 +3428,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2930,14 +3453,13 @@ symbols:
     name: 'rule_set_details'
     type: 'function'
     description: |-
-      Get details for a specific rule set, including its name and the rule data used to
-      configure matchmaking logic.
+      Returns the configuration and details for the specified rule set.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'str'
         required: true
@@ -2969,13 +3491,13 @@ symbols:
     name: 'rule_set_list'
     type: 'function'
     description: |-
-      List rule sets.
+      Lists rule sets registered in the namespace. Pagination is offset-based using the limit and offset query parameters.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination limit
+          Number of results to return
       'name':
         type: 'Optional[str]'
         required: false
@@ -2985,12 +3507,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          Pagination offset
+          Number of results to skip for pagination
     return_type: 'Tuple[Union[None, ApiListRuleSetsResponse], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3017,7 +3539,7 @@ symbols:
     name: 'update_match_function'
     type: 'function'
     description: |-
-      Update existing matchmaking function.
+      Updates an existing matchmaking function.
     arguments:
       'body':
         type: 'ApiMatchFunctionRequest'
@@ -3026,12 +3548,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          name of the match function
+          Name of the match function
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'Tuple[Union[None, ApiMatchFunctionConfig], Union[None, HttpResponse, ResponseError]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3060,18 +3582,16 @@ symbols:
     description: |-
       Updates an existing matchmaking pool.
 
-      ticket_expiration_seconds and backfill_ticket_expiration_seconds will be set to 300 seconds (5 minutes) by default if not filled.
+      ticket_expiration_seconds and backfill_ticket_expiration_seconds default to 300 seconds (5 minutes) if not provided.
 
-      Match Function holds information about the name of the match logic server that matchmaking can refers to. By default we provide ("default" and "basic").
-      Match Function will be used as reference value for Match Function Overrides if not set.
-      In case Customer would like to use matchmaking service default match logic, then specify it in "match_function_overrides".
-      This sample configuration will let matchmaking service will use "default" match logic for make matches, while validation will hit both "default" and "custom" match logics.
-      e.g.
+      Match Function specifies the name of the match logic server that matchmaking refers to. By default, "default" and "basic" are available. Match Function serves as the reference value for Match Function Overrides when not explicitly set.
+
+      To use the matchmaking service default match logic, specify it in match_function_overrides. Example:
       {
       "match_function": "custom",
       "match_function_overrides": {
-      "validation": []{"default","custom"},
-      "make_matches": "default",
+      "validation": ["default","custom"],
+      "make_matches": "default"
       }
       }
     arguments:
@@ -3082,7 +3602,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'pool':
         type: 'str'
         required: true
@@ -3116,9 +3636,9 @@ symbols:
     description: |-
       Updates an existing matchmaking rule set.
 
-      To use custom rules set please set enable_custom_match_function=true. Default (false).
+      To use a custom rule set, set enable_custom_match_function=true. Default: false.
 
-      When custom enable_custom_match_function=true, the ruleset will only validate if the rule is valid json.
+      When enable_custom_match_function=true, the rule set only checks whether the rule is valid JSON.
     arguments:
       'body':
         type: 'ApiRuleSetPayload'
@@ -3127,7 +3647,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'ruleset':
         type: 'str'
         required: true
@@ -3158,6 +3678,8 @@ symbols:
     id: 'version_check_handler@py.match2.fun'
     name: 'version_check_handler'
     type: 'function'
+    description: |-
+      Returns the current version of the Match2 service.
     return_type: 'Tuple[Union[None, HttpResponse], Union[None, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

@@ -5,16 +5,24 @@ symbols:
     id: 'ModelsArchiveLeaderboardReq@cs.leaderboard.mod'
     name: 'ModelsArchiveLeaderboardReq'
     type: 'model'
+    description: |-
+      Request body for archiving leaderboard ranking data.
     fields:
       'LeaderboardCodes':
         type: 'List<string>'
         required: true
+        description: |-
+          Leaderboard codes identifying the leaderboards to archive.
       'Limit':
         type: 'long'
         required: true
+        description: |-
+          Number of ranking records to archive per leaderboard.
       'Slug':
         type: 'string'
         required: true
+        description: |-
+          Slug identifying the archive destination.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -26,13 +34,19 @@ symbols:
     id: 'ModelsArchiveLeaderboardSignedURLResponse@cs.leaderboard.mod'
     name: 'ModelsArchiveLeaderboardSignedURLResponse'
     type: 'model'
+    description: |-
+      Response containing a signed URL for downloading archived leaderboard ranking data.
     fields:
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Url':
         type: 'string'
         required: true
+        description: |-
+          Pre-signed URL for downloading the archived ranking data.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -44,10 +58,14 @@ symbols:
     id: 'ModelsBulkUserIDsRequest@cs.leaderboard.mod'
     name: 'ModelsBulkUserIDsRequest'
     type: 'model'
+    description: |-
+      Request body for bulk retrieval of user rankings by user ID.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of AccelByte user IDs to retrieve rankings for.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -59,10 +77,14 @@ symbols:
     id: 'ModelsBulkUserRankingResponseV3@cs.leaderboard.mod'
     name: 'ModelsBulkUserRankingResponseV3'
     type: 'model'
+    description: |-
+      Response containing ranking data for a set of users.
     fields:
       'Data':
         type: 'List<ModelsUserRankingResponseV3>'
         required: true
+        description: |-
+          List of user ranking entries.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -89,10 +111,14 @@ symbols:
     id: 'ModelsDailyConfig@cs.leaderboard.mod'
     name: 'ModelsDailyConfig'
     type: 'model'
+    description: |-
+      Configuration for the daily leaderboard reset schedule.
     fields:
       'ResetTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Time of day when the daily leaderboard resets. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -104,13 +130,19 @@ symbols:
     id: 'ModelsDeleteBulkLeaderboardFailedResp@cs.leaderboard.mod'
     name: 'ModelsDeleteBulkLeaderboardFailedResp'
     type: 'model'
+    description: |-
+      Entry for a leaderboard the bulk delete operation could not remove, with an error reason.
     fields:
       'Error':
         type: 'string'
         required: true
+        description: |-
+          Error message explaining why the leaderboard deletion failed.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard the delete operation failed on.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -122,10 +154,14 @@ symbols:
     id: 'ModelsDeleteBulkLeaderboardsReq@cs.leaderboard.mod'
     name: 'ModelsDeleteBulkLeaderboardsReq'
     type: 'model'
+    description: |-
+      Request body for a bulk leaderboard delete operation.
     fields:
       'LeaderboardCodes':
         type: 'List<string>'
         required: true
+        description: |-
+          Leaderboard codes identifying the leaderboards to delete.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -137,13 +173,19 @@ symbols:
     id: 'ModelsDeleteBulkLeaderboardsResp@cs.leaderboard.mod'
     name: 'ModelsDeleteBulkLeaderboardsResp'
     type: 'model'
+    description: |-
+      Response from a bulk leaderboard delete operation, listing both successful and failed deletions.
     fields:
       'Failed':
         type: 'List<ModelsDeleteBulkLeaderboardFailedResp>'
         required: true
+        description: |-
+          Entries for leaderboards the delete operation could not remove, each with a failure reason.
       'Success':
         type: 'List<ModelsDeleteBulkLeaderboardSuccessResp>'
         required: true
+        description: |-
+          Leaderboards that were successfully deleted.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -155,10 +197,14 @@ symbols:
     id: 'ModelsDeleteBulkLeaderboardSuccessResp@cs.leaderboard.mod'
     name: 'ModelsDeleteBulkLeaderboardSuccessResp'
     type: 'model'
+    description: |-
+      Details of a leaderboard that was successfully deleted in a bulk delete operation.
     fields:
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard the delete operation removed.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -170,10 +216,14 @@ symbols:
     id: 'ModelsGetAllLeaderboardConfigsPublicResp@cs.leaderboard.mod'
     name: 'ModelsGetAllLeaderboardConfigsPublicResp'
     type: 'model'
+    description: |-
+      Paginated list of public leaderboard configurations.
     fields:
       'Data':
         type: 'List<ModelsGetLeaderboardConfigPublicResp>'
         required: true
+        description: |-
+          List of public leaderboard configuration entries.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -188,10 +238,14 @@ symbols:
     id: 'ModelsGetAllLeaderboardConfigsPublicRespV3@cs.leaderboard.mod'
     name: 'ModelsGetAllLeaderboardConfigsPublicRespV3'
     type: 'model'
+    description: |-
+      Paginated list of public leaderboard configurations (v3).
     fields:
       'Data':
         type: 'List<ModelsGetLeaderboardConfigPublicRespV3>'
         required: true
+        description: |-
+          List of public leaderboard configuration entries.
       'Paging':
         type: 'ModelsPaginationV3'
         required: true
@@ -206,10 +260,14 @@ symbols:
     id: 'ModelsGetAllLeaderboardConfigsResp@cs.leaderboard.mod'
     name: 'ModelsGetAllLeaderboardConfigsResp'
     type: 'model'
+    description: |-
+      Paginated list of leaderboard configurations.
     fields:
       'Data':
         type: 'List<ModelsGetLeaderboardConfigResp>'
         required: true
+        description: |-
+          List of leaderboard configuration entries.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -224,10 +282,14 @@ symbols:
     id: 'ModelsGetAllLeaderboardConfigsRespV3@cs.leaderboard.mod'
     name: 'ModelsGetAllLeaderboardConfigsRespV3'
     type: 'model'
+    description: |-
+      Paginated list of leaderboard configurations (v3).
     fields:
       'Data':
         type: 'List<ModelsGetLeaderboardConfigRespV3>'
         required: true
+        description: |-
+          List of leaderboard configuration entries.
       'Paging':
         type: 'ModelsPaginationV3'
         required: true
@@ -242,10 +304,14 @@ symbols:
     id: 'ModelsGetAllUserLeaderboardsResp@cs.leaderboard.mod'
     name: 'ModelsGetAllUserLeaderboardsResp'
     type: 'model'
+    description: |-
+      Paginated list of a user's rankings across all leaderboards.
     fields:
       'Data':
         type: 'List<ModelsUserLeaderboardRanking>'
         required: true
+        description: |-
+          List of the user's ranking entries across leaderboards.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -260,10 +326,14 @@ symbols:
     id: 'ModelsGetAllUserLeaderboardsRespV3@cs.leaderboard.mod'
     name: 'ModelsGetAllUserLeaderboardsRespV3'
     type: 'model'
+    description: |-
+      Paginated list of a user's rankings across all leaderboards (v3).
     fields:
       'Data':
         type: 'List<ModelsUserLeaderboardRankingV3>'
         required: true
+        description: |-
+          List of the user's ranking entries across leaderboards.
       'Paging':
         type: 'ModelsPaginationV3'
         required: true
@@ -278,10 +348,14 @@ symbols:
     id: 'ModelsGetHiddenUserResponse@cs.leaderboard.mod'
     name: 'ModelsGetHiddenUserResponse'
     type: 'model'
+    description: |-
+      Paginated list of users hidden from leaderboard rankings.
     fields:
       'Data':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs the leaderboard hides from public rankings.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -296,19 +370,29 @@ symbols:
     id: 'ModelsGetLeaderboardConfigPublicResp@cs.leaderboard.mod'
     name: 'ModelsGetLeaderboardConfigPublicResp'
     type: 'model'
+    description: |-
+      Leaderboard configuration fields visible to the public, including the code, name, icon, and stat code.
     fields:
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -320,25 +404,39 @@ symbols:
     id: 'ModelsGetLeaderboardConfigPublicRespV3@cs.leaderboard.mod'
     name: 'ModelsGetLeaderboardConfigPublicRespV3'
     type: 'model'
+    description: |-
+      Public leaderboard configuration details (v3).
     fields:
       'AllTime':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard tracks all-time rankings.
       'CycleIds':
         type: 'List<string>'
         required: true
+        description: |-
+          IDs of ranking cycles associated with this leaderboard.
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'CycleMetadata':
         type: 'Dictionary<string, ModelsCycleInfo>'
         required: false
@@ -353,6 +451,8 @@ symbols:
     id: 'ModelsGetLeaderboardConfigResp@cs.leaderboard.mod'
     name: 'ModelsGetLeaderboardConfigResp'
     type: 'model'
+    description: |-
+      Full leaderboard configuration details including schedule and scoring settings.
     fields:
       'Daily':
         type: 'ModelsDailyConfig'
@@ -360,39 +460,59 @@ symbols:
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard sorts rankings in descending order (highest score first).
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'IsArchived':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard is in an archived state.
       'IsDeleted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard has been soft-deleted.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Monthly':
         type: 'ModelsMonthlyConfig'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'SeasonPeriod':
         type: 'int'
         required: true
+        description: |-
+          Duration of the season period in days.
       'StartTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the leaderboard became active. Format: ISO 8601.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'Weekly':
         type: 'ModelsWeeklyConfig'
         required: true
       'DeletedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Deletion timestamp for the leaderboard. Null if the leaderboard has not been soft-deleted. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -404,19 +524,29 @@ symbols:
     id: 'ModelsGetLeaderboardConfigRespV3@cs.leaderboard.mod'
     name: 'ModelsGetLeaderboardConfigRespV3'
     type: 'model'
+    description: |-
+      Full leaderboard configuration details including schedule, scoring, and cycle settings (v3).
     fields:
       'AllTime':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard tracks all-time rankings.
       'CreatedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Creation timestamp for the leaderboard configuration. Format: ISO 8601.
       'CycleIds':
         type: 'List<string>'
         required: true
+        description: |-
+          IDs of ranking cycles associated with this leaderboard.
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard sorts rankings in descending order (highest score first).
       'EnableServerHiddenFilter':
         type: 'bool'
         required: true
@@ -425,30 +555,44 @@ symbols:
       'IsDeleted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the leaderboard has been soft-deleted.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'UpdatedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the leaderboard configuration was last updated. Format: ISO 8601.
       'CycleMetadata':
         type: 'Dictionary<string, ModelsCycleInfo>'
         required: false
       'DeletedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Deletion timestamp for the leaderboard. Null if the leaderboard has not been soft-deleted. Format: ISO 8601.
       'Description':
         type: 'string'
         required: false
       'IconURL':
         type: 'string'
         required: false
+        description: |-
+          URL of the leaderboard icon image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -460,10 +604,14 @@ symbols:
     id: 'ModelsGetLeaderboardRankingResp@cs.leaderboard.mod'
     name: 'ModelsGetLeaderboardRankingResp'
     type: 'model'
+    description: |-
+      Paginated leaderboard ranking data.
     fields:
       'Data':
         type: 'List<ModelsUserPoint>'
         required: true
+        description: |-
+          List of user point entries in ranked order.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -478,16 +626,24 @@ symbols:
     id: 'ModelsGetUserVisibilityResponse@cs.leaderboard.mod'
     name: 'ModelsGetUserVisibilityResponse'
     type: 'model'
+    description: |-
+      A user's leaderboard visibility setting.
     fields:
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Game namespace.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'Visibility':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user appears on the leaderboard. When false, the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -499,6 +655,8 @@ symbols:
     id: 'ModelsLeaderboardConfigReq@cs.leaderboard.mod'
     name: 'ModelsLeaderboardConfigReq'
     type: 'model'
+    description: |-
+      Request body for creating a leaderboard configuration.
     fields:
       'Daily':
         type: 'ModelsDailyConfig'
@@ -506,27 +664,41 @@ symbols:
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether to sort rankings in descending order (highest score first).
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Monthly':
         type: 'ModelsMonthlyConfig'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'SeasonPeriod':
         type: 'int'
         required: true
+        description: |-
+          Duration of the season period in days.
       'StartTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the leaderboard becomes active. Format: ISO 8601.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'Weekly':
         type: 'ModelsWeeklyConfig'
         required: true
@@ -541,25 +713,39 @@ symbols:
     id: 'ModelsLeaderboardConfigReqV3@cs.leaderboard.mod'
     name: 'ModelsLeaderboardConfigReqV3'
     type: 'model'
+    description: |-
+      Request body for creating a leaderboard configuration (v3).
     fields:
       'AllTime':
         type: 'bool'
         required: true
+        description: |-
+          Whether to track all-time rankings for this leaderboard.
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether to sort rankings in descending order (highest score first).
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'CycleIds':
         type: 'List<string>'
         required: false
+        description: |-
+          IDs of ranking cycles to associate with this leaderboard.
       'Description':
         type: 'string'
         required: false
@@ -571,6 +757,8 @@ symbols:
       'IconURL':
         type: 'string'
         required: false
+        description: |-
+          URL of the leaderboard icon image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -582,13 +770,19 @@ symbols:
     id: 'ModelsMonthlyConfig@cs.leaderboard.mod'
     name: 'ModelsMonthlyConfig'
     type: 'model'
+    description: |-
+      Configuration for the monthly leaderboard reset schedule.
     fields:
       'ResetDate':
         type: 'long'
         required: true
+        description: |-
+          Day of the month when the monthly leaderboard resets (1–31).
       'ResetTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Time of day when the monthly leaderboard resets. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -600,19 +794,29 @@ symbols:
     id: 'ModelsPagination@cs.leaderboard.mod'
     name: 'ModelsPagination'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          URL of the first page of results.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          URL of the last page of results.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          URL of the next page of results. Empty when on the last page.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          URL of the previous page of results. Empty when on the first page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -624,19 +828,29 @@ symbols:
     id: 'ModelsPaginationV3@cs.leaderboard.mod'
     name: 'ModelsPaginationV3'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          URL of the first page of results.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          URL of the last page of results.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          URL of the next page of results. Empty when on the last page.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          URL of the previous page of results. Empty when on the first page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -648,10 +862,14 @@ symbols:
     id: 'ModelsSetUserVisibilityRequest@cs.leaderboard.mod'
     name: 'ModelsSetUserVisibilityRequest'
     type: 'model'
+    description: |-
+      Request body for setting a user's leaderboard visibility.
     fields:
       'Visibility':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user should be visible on the leaderboard. Set to false to hide the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -663,6 +881,8 @@ symbols:
     id: 'ModelsUpdateLeaderboardConfigReq@cs.leaderboard.mod'
     name: 'ModelsUpdateLeaderboardConfigReq'
     type: 'model'
+    description: |-
+      Request body for updating a leaderboard configuration.
     fields:
       'Daily':
         type: 'ModelsDailyConfig'
@@ -670,24 +890,36 @@ symbols:
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether to sort rankings in descending order (highest score first).
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'Monthly':
         type: 'ModelsMonthlyConfig'
         required: true
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'SeasonPeriod':
         type: 'int'
         required: true
+        description: |-
+          Duration of the season period in days.
       'StartTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the leaderboard becomes active. Format: ISO 8601.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
       'Weekly':
         type: 'ModelsWeeklyConfig'
         required: true
@@ -702,19 +934,29 @@ symbols:
     id: 'ModelsUpdateLeaderboardConfigReqV3@cs.leaderboard.mod'
     name: 'ModelsUpdateLeaderboardConfigReqV3'
     type: 'model'
+    description: |-
+      Request body for updating a leaderboard configuration (v3).
     fields:
       'AllTime':
         type: 'bool'
         required: true
+        description: |-
+          Whether to track all-time rankings for this leaderboard.
       'Descending':
         type: 'bool'
         required: true
+        description: |-
+          Whether to sort rankings in descending order (highest score first).
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'CycleIds':
         type: 'List<string>'
         required: false
+        description: |-
+          IDs of ranking cycles to associate with this leaderboard.
       'Description':
         type: 'string'
         required: false
@@ -726,6 +968,8 @@ symbols:
       'IconURL':
         type: 'string'
         required: false
+        description: |-
+          URL of the leaderboard icon image.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -737,13 +981,19 @@ symbols:
     id: 'ModelsUpdateUserPointAdminV1Request@cs.leaderboard.mod'
     name: 'ModelsUpdateUserPointAdminV1Request'
     type: 'model'
+    description: |-
+      Request body for updating a user's point total on a leaderboard.
     fields:
       'Inc':
         type: 'double'
         required: true
+        description: |-
+          Amount to add to the user's current point total. Use a negative value to decrease.
       'LatestValue':
         type: 'double'
         required: true
+        description: |-
+          Absolute point value to set as the user's latest score.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -755,13 +1005,19 @@ symbols:
     id: 'ModelsUpdateUserPointAdminV1Response@cs.leaderboard.mod'
     name: 'ModelsUpdateUserPointAdminV1Response'
     type: 'model'
+    description: |-
+      Updated point total for a user on a leaderboard.
     fields:
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's updated point total.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -773,22 +1029,34 @@ symbols:
     id: 'ModelsUserCycleRankingResponseDetail@cs.leaderboard.mod'
     name: 'ModelsUserCycleRankingResponseDetail'
     type: 'model'
+    description: |-
+      A user's ranking details for a specific ranking cycle.
     fields:
       'CycleId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the ranking cycle.
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's point total for this cycle.
       'Rank':
         type: 'long'
         required: true
+        description: |-
+          The user's position on the leaderboard for this cycle.
       'AdditionalData':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Extra metadata associated with the ranking entry.
       'Hidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -800,6 +1068,8 @@ symbols:
     id: 'ModelsUserLeaderboardRanking@cs.leaderboard.mod'
     name: 'ModelsUserLeaderboardRanking'
     type: 'model'
+    description: |-
+      A user's ranking across all time periods for a single leaderboard.
     fields:
       'AllTime':
         type: 'ModelsUserRankingResponseDetail'
@@ -813,15 +1083,21 @@ symbols:
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'LeaderboardName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'Monthly':
         type: 'ModelsUserRankingResponseDetail'
         required: true
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'Weekly':
         type: 'ModelsUserRankingResponseDetail'
         required: true
@@ -836,19 +1112,29 @@ symbols:
     id: 'ModelsUserLeaderboardRankingV3@cs.leaderboard.mod'
     name: 'ModelsUserLeaderboardRankingV3'
     type: 'model'
+    description: |-
+      A user's ranking across all time periods and cycles for a single leaderboard (v3).
     fields:
       'Cycles':
         type: 'List<ModelsUserCycleRankingResponseDetail>'
         required: true
+        description: |-
+          The user's ranking details for each ranking cycle.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'LeaderboardName':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'AllTime':
         type: 'ModelsUserRankingResponseDetailV3'
         required: false
@@ -863,19 +1149,29 @@ symbols:
     id: 'ModelsUserPoint@cs.leaderboard.mod'
     name: 'ModelsUserPoint'
     type: 'model'
+    description: |-
+      A user's point total and ranking entry on a leaderboard.
     fields:
       'AdditionalData':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Extra metadata associated with the ranking entry.
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's point total on the leaderboard.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'Hidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -887,6 +1183,8 @@ symbols:
     id: 'ModelsUserRankingResponse@cs.leaderboard.mod'
     name: 'ModelsUserRankingResponse'
     type: 'model'
+    description: |-
+      A user's ranking across all time periods on a leaderboard.
     fields:
       'AllTime':
         type: 'ModelsUserRankingResponseDetail'
@@ -903,6 +1201,8 @@ symbols:
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'Weekly':
         type: 'ModelsUserRankingResponseDetail'
         required: true
@@ -917,19 +1217,29 @@ symbols:
     id: 'ModelsUserRankingResponseDetail@cs.leaderboard.mod'
     name: 'ModelsUserRankingResponseDetail'
     type: 'model'
+    description: |-
+      A user's ranking details for a specific period on a leaderboard.
     fields:
       'AdditionalData':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Extra metadata associated with the ranking entry.
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's point total for this period.
       'Rank':
         type: 'long'
         required: true
+        description: |-
+          The user's position on the leaderboard for this period.
       'Hidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -941,19 +1251,29 @@ symbols:
     id: 'ModelsUserRankingResponseDetailV3@cs.leaderboard.mod'
     name: 'ModelsUserRankingResponseDetailV3'
     type: 'model'
+    description: |-
+      A user's ranking details for a specific period on a leaderboard (v3).
     fields:
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's point total for this period.
       'Rank':
         type: 'long'
         required: true
+        description: |-
+          The user's position on the leaderboard for this period.
       'AdditionalData':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Extra metadata associated with the ranking entry.
       'Hidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -965,13 +1285,19 @@ symbols:
     id: 'ModelsUserRankingResponseV3@cs.leaderboard.mod'
     name: 'ModelsUserRankingResponseV3'
     type: 'model'
+    description: |-
+      A user's ranking across all time periods and cycles on a leaderboard (v3).
     fields:
       'Cycles':
         type: 'List<ModelsUserCycleRankingResponseDetail>'
         required: true
+        description: |-
+          The user's ranking details for each ranking cycle.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID.
       'AllTime':
         type: 'ModelsUserRankingResponseDetailV3'
         required: false
@@ -986,13 +1312,19 @@ symbols:
     id: 'ModelsWeeklyConfig@cs.leaderboard.mod'
     name: 'ModelsWeeklyConfig'
     type: 'model'
+    description: |-
+      Configuration for the weekly leaderboard reset schedule.
     fields:
       'ResetDay':
         type: 'long'
         required: true
+        description: |-
+          Day of the week when the weekly leaderboard resets (0 = Sunday, 6 = Saturday).
       'ResetTime':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Time of day when the weekly leaderboard resets. Format: ISO 8601.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1004,13 +1336,19 @@ symbols:
     id: 'ResponseErrorResponse@cs.leaderboard.mod'
     name: 'ResponseErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned when a request fails.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          Numeric error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable message describing the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1022,16 +1360,24 @@ symbols:
     id: 'V2Entry@cs.leaderboard.mod'
     name: 'V2Entry'
     type: 'model'
+    description: |-
+      A leaderboard ranking entry for a user.
     fields:
       'Point':
         type: 'double'
         required: true
+        description: |-
+          The user's point total on the leaderboard.
       'AdditionalData':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Extra metadata associated with the ranking entry.
       'Hidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether the leaderboard hides the user's ranking from public views.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1043,10 +1389,14 @@ symbols:
     id: 'V2GetAllLeaderboardConfigsPublicResp@cs.leaderboard.mod'
     name: 'V2GetAllLeaderboardConfigsPublicResp'
     type: 'model'
+    description: |-
+      Paginated list of public leaderboard configurations (v2).
     fields:
       'Data':
         type: 'List<V2GetLeaderboardConfigPublicResp>'
         required: true
+        description: |-
+          List of public leaderboard configuration entries.
       'Paging':
         type: 'V2PaginationV2'
         required: true
@@ -1061,19 +1411,29 @@ symbols:
     id: 'V2GetLeaderboardConfigPublicResp@cs.leaderboard.mod'
     name: 'V2GetLeaderboardConfigPublicResp'
     type: 'model'
+    description: |-
+      Public leaderboard configuration details (v2).
     fields:
       'IconURL':
         type: 'string'
         required: true
+        description: |-
+          URL of the leaderboard icon image.
       'LeaderboardCode':
         type: 'string'
         required: true
+        description: |-
+          Human-readable unique code identifying the leaderboard.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the leaderboard.
       'StatCode':
         type: 'string'
         required: true
+        description: |-
+          Stat code used to compute leaderboard rankings.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1085,10 +1445,14 @@ symbols:
     id: 'V2GetPublicLeaderboardRankingResponse@cs.leaderboard.mod'
     name: 'V2GetPublicLeaderboardRankingResponse'
     type: 'model'
+    description: |-
+      Paginated leaderboard ranking data (v2).
     fields:
       'Data':
         type: 'List<V2Entry>'
         required: true
+        description: |-
+          List of ranked entries.
       'Paging':
         type: 'V2PaginationV2'
         required: true
@@ -1103,19 +1467,29 @@ symbols:
     id: 'V2PaginationV2@cs.leaderboard.mod'
     name: 'V2PaginationV2'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'First':
         type: 'string'
         required: true
+        description: |-
+          URL of the first page of results.
       'Last':
         type: 'string'
         required: true
+        description: |-
+          URL of the last page of results.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          URL of the next page of results. Empty when on the last page.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          URL of the previous page of results. Empty when on the first page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1132,18 +1506,18 @@ symbols:
     name: 'AdminAnonymizeUserLeaderboardAdminV1'
     type: 'function'
     description: |-
-      This API will delete specified user leaderboard
+      Anonymizes all leaderboard data for the specified user, replacing identifying information with anonymous values.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1180,23 +1554,23 @@ symbols:
     name: 'AdminGetArchivedLeaderboardRankingDataV1Handler'
     type: 'function'
     description: |-
-      Admin Get signed url in an all time leaderboard that archived. Notes: This will be a bulk endpoint to get sign url
+      Retrieves signed download URLs for archived all-time leaderboard ranking data. Accepts leaderboard codes as a comma-separated list.
     arguments:
       'LeaderboardCodes':
         type: 'string'
         required: true
         description: |-
-          list of leaderboard codes split by comma
+          List of leaderboard codes split by comma
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Slug':
         type: 'string'
         required: false
         description: |-
-          slug type of leaderboard
+          Slug variant of the leaderboard to retrieve archived data for.
     return_type: 'List<ModelsArchiveLeaderboardSignedURLResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1248,17 +1622,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsBulkUserRankingResponseV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1300,8 +1674,7 @@ symbols:
     name: 'CreateArchivedLeaderboardRankingDataV1Handler'
     type: 'function'
     description: |-
-      Archive leaderboard ranking data for specified leaderboard codes. NOTE: This will remove all data of the leaderboard on every slug,
-      remove the leaderboard code on stat mapping, and remove the leaderboard on the queue reset. This will be a bulk endpoint
+      Archives ranking data for the specified leaderboard codes. This is a bulk operation that removes all leaderboard data for each slug, removes the leaderboard code from stat mapping, and removes the leaderboard from the reset queue.
     arguments:
       'Body':
         type: 'ModelsArchiveLeaderboardReq'
@@ -1310,7 +1683,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1348,36 +1721,7 @@ symbols:
     name: 'CreateLeaderboardConfigurationAdminV1'
     type: 'function'
     description: |-
-      Fields :
-
-
-
-
-        * LeaderboardConfig code must be lowercase and maximum length is 48 characters. (required).
-
-
-        * Maximum length for leaderboard name is 128 characters. (required).
-
-
-        * Start time must be follow RFC3339 standard. e.g. 2020-10-02T15:00:00.05Z (required).
-
-
-        * Season period must be greater than 31 days.
-
-
-        * If seasonPeriod is filled, the LeaderboardConfig would have seasonal leaderboard.
-
-
-        * Reset Date must be a number 1 - 31. Default is '1'.
-
-
-        * Reset Day must be a number 0 - 6. 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday (day of week). Default is '0'.
-
-
-        * Reset time must be hours:minutes in 24 hours format e.g. 01:30, 10:30, 15:30, 23:15.Default is '00:00'.
-
-
-        * Stat Code is related with statistic code in statistic service. (required).
+      Creates a new leaderboard configuration in the specified namespace. The leaderboard code must be lowercase, up to 48 characters, and the name must not exceed 128 characters. Start time must follow RFC 3339 format (for example, `2020-10-02T15:00:00.05Z`). The stat code must reference a valid statistic in the Statistics service. To enable seasonal tracking, set a season period greater than 31 days and configure the reset date (1â31), reset day (0 = Sunday through 6 = Saturday), and reset time in 24-hour HH:MM format (for example, `00:00`).
     arguments:
       'Body':
         type: 'ModelsLeaderboardConfigReq'
@@ -1386,7 +1730,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsLeaderboardConfigReq'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1422,36 +1766,7 @@ symbols:
     name: 'CreateLeaderboardConfigurationAdminV3'
     type: 'function'
     description: |-
-      Fields :
-
-
-
-
-        * leaderboardCode: unique leaderboard config code must be lowercase and maximum length is 48 characters. (required).
-
-
-        * name: leaderboard name, maximum length for leaderboard name is 128 characters. (required).
-
-
-        * description: leaderboard description, maximum length for leaderboard description is 2048 characters. (optional).
-
-
-        * iconURL: leaderboard icon image url. (optional).
-
-
-        * allTime: if true, all time leaderboard will be created. (required).
-
-
-        * descending: leaderboard order. If true, the points will be sorted in descending order. (required).
-
-
-        * statCode: Stat Code is related with statistic code in statistic service. (required).
-
-
-        * cycleIds: Statistic cycle ids that will be tracked in the leaderboard. (required).
-
-
-        * enableServerHiddenFilter: if true, the leaderboard will filter hidden users on server side. If false, the leaderboard will not filter hidden users. default is false. (optional).
+      Creates a new leaderboard configuration in the specified namespace. The leaderboard code must be lowercase, up to 48 characters. Requires a name (up to 128 characters); description is optional (up to 2048 characters). Set `allTime` to true to enable all-time rankings, and `descending` to control sort order. The `statCode` must reference a valid statistic in the Statistics service, and `cycleIds` specifies the statistic cycle IDs to track.
     arguments:
       'Body':
         type: 'ModelsLeaderboardConfigReqV3'
@@ -1460,7 +1775,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1496,40 +1811,7 @@ symbols:
     name: 'CreateLeaderboardConfigurationPublicV1'
     type: 'function'
     description: |-
-      Public endpoint to create a new leaderboard.
-
-
-
-       Fields :
-
-
-
-
-        * LeaderboardConfig code must be lowercase and maximum length is 48 characters. (required).
-
-
-        * Maximum length for leaderboard name is 128 characters. (required).
-
-
-        * Start time must be follow RFC3339 standard. e.g. 2020-10-02T15:00:00.05Z (required).
-
-
-        * Season period must be greater than 31 days.
-
-
-        * If seasonPeriod is filled, the LeaderboardConfig would have seasonal leaderboard.
-
-
-        * Reset Date must be a number 1 - 31. Default is '1'.
-
-
-        * Reset Day must be a number 0 - 6. 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday (day of week). Default is '0'.
-
-
-        * Reset time must be hours:minutes in 24 hours format e.g. 01:30, 10:30, 15:30, 23:15.Default is '00:00'.
-
-
-        * Stat Code is related with statistic code in statistic service. (required).
+      Creates a new leaderboard configuration in the specified namespace. The leaderboard code must be lowercase, up to 48 characters, and the name must not exceed 128 characters. Start time must follow RFC 3339 format (for example, `2020-10-02T15:00:00.05Z`). The stat code must reference a valid statistic in the Statistics service. To enable seasonal tracking, set a season period greater than 31 days and configure the reset date (1â31), reset day (0 = Sunday through 6 = Saturday), and reset time in 24-hour HH:MM format (for example, `00:00`).
     arguments:
       'Body':
         type: 'ModelsLeaderboardConfigReq'
@@ -1538,7 +1820,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsLeaderboardConfigReq'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1574,12 +1856,7 @@ symbols:
     name: 'DeleteAllUserRankingByCycleIdAdminV3'
     type: 'function'
     description: |-
-      This endpoint will delete user ranking by cycleId
-
-
-
-
-      Warning : This will permanently delete your data. Make sure to back up anything important before continuing.
+      Deletes all user rankings for the specified leaderboard cycle. Warning: This action permanently deletes all ranking data. Make sure to back up anything important before continuing.
     arguments:
       'CycleId':
         type: 'string'
@@ -1590,12 +1867,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          human readable unique code to identify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1637,7 +1914,7 @@ symbols:
     name: 'DeleteBulkLeaderboardConfigurationAdminV1'
     type: 'function'
     description: |-
-      This endpoint delete multiple leaderboards configuration in one request
+      Deletes leaderboard configurations in a single request. The response lists any configurations that failed to delete along with the reason for each failure.
     arguments:
       'Body':
         type: 'ModelsDeleteBulkLeaderboardsReq'
@@ -1646,7 +1923,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsDeleteBulkLeaderboardsResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1683,7 +1960,7 @@ symbols:
     name: 'DeleteBulkLeaderboardConfigurationAdminV3'
     type: 'function'
     description: |-
-      This endpoint delete multiple leaderboards configuration in one request
+      Deletes leaderboard configurations in a single request. The response lists any configurations that failed to delete along with the reason for each failure.
     arguments:
       'Body':
         type: 'ModelsDeleteBulkLeaderboardsReq'
@@ -1692,7 +1969,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsDeleteBulkLeaderboardsResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1729,18 +2006,18 @@ symbols:
     name: 'DeleteLeaderboardConfigurationAdminV1'
     type: 'function'
     description: |-
-      This endpoint delete a leaderboard configuration
+      Deletes the leaderboard configuration identified by the specified code.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1776,18 +2053,18 @@ symbols:
     name: 'DeleteLeaderboardConfigurationAdminV3'
     type: 'function'
     description: |-
-      This endpoint delete a leaderboard configuration
+      Deletes the leaderboard configuration identified by the specified code.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1823,27 +2100,23 @@ symbols:
     name: 'DeleteUserRankingAdminV1'
     type: 'function'
     description: |-
-      Delete user ranking
-
-      Remove entry with provided userId from leaderboard.
-      If leaderboard with given leaderboard code not found, it will return http status not found (404).
-      If the leaderboard is found and no entry found in it, it will still return success (204)
+      Removes a user's ranking entry from the specified leaderboard. Returns 204 regardless of whether the user had an existing entry.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1881,27 +2154,23 @@ symbols:
     name: 'DeleteUserRankingAdminV3'
     type: 'function'
     description: |-
-      Delete user ranking
-
-      Remove entry with provided userId from leaderboard.
-      If leaderboard with given leaderboard code not found, it will return http status not found (404).
-      If the leaderboard is found and no entry found in it, it will still return success (204)
+      Removes a user's ranking entry from the specified leaderboard. Returns 204 regardless of whether the user had an existing entry.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1939,11 +2208,7 @@ symbols:
     name: 'DeleteUserRankingByCycleIdAdminV3'
     type: 'function'
     description: |-
-      Delete user ranking by cycle id
-
-      Remove entry with provided cycleId and userId from leaderboard.
-      If leaderboard with given leaderboard code not found, it will return http status not found (404).
-      If the leaderboard is found and no entry found in it, it will still return success (204)
+      Removes a user's ranking entry from the specified leaderboard cycle. Returns 204 regardless of whether the user had an existing entry.
     arguments:
       'CycleId':
         type: 'string'
@@ -1954,17 +2219,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2005,23 +2270,18 @@ symbols:
     name: 'DeleteUserRankingByLeaderboardCodeAdminV1'
     type: 'function'
     description: |-
-      This endpoint will delete user ranking by leaderboard code
-
-
-
-
-      Warning : This will permanently delete your data. Make sure to back up anything important before continuing.
+      Deletes all user rankings for the specified leaderboard code. Warning: This action permanently deletes all ranking data. Make sure to back up anything important before continuing.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2061,23 +2321,18 @@ symbols:
     name: 'DeleteUserRankingByLeaderboardCodeAdminV3'
     type: 'function'
     description: |-
-      This endpoint will delete user ranking by leaderboard code
-
-
-
-
-      Warning : This will permanently delete your data. Make sure to back up anything important before continuing.
+      Deletes all user rankings for the specified leaderboard code. Warning: This action permanently deletes all ranking data. Make sure to back up anything important before continuing.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2117,27 +2372,23 @@ symbols:
     name: 'DeleteUserRankingPublicV1'
     type: 'function'
     description: |-
-      Delete user ranking
-
-      Remove entry with provided userId from leaderboard.
-      If leaderboard with given leaderboard code not found, it will return http status not found (404).
-      If the leaderboard is found and no entry found in it, it will still return success (204)
+      Removes a user's ranking entry from the specified leaderboard. Returns 204 regardless of whether the user had an existing entry.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2175,25 +2426,23 @@ symbols:
     name: 'DeleteUserRankingsAdminV1'
     type: 'function'
     description: |-
-      Delete user ranking across leaderboard
-
-      Remove entry with provided userId from leaderboard.
+      Removes the specified user's ranking entries from all leaderboards in the namespace.
     arguments:
       'LeaderboardCode':
         type: 'List<string>'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48. At least one leaderboard code MUST be provided
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2231,25 +2480,23 @@ symbols:
     name: 'DeleteUserRankingsAdminV3'
     type: 'function'
     description: |-
-      Delete user ranking across leaderboard
-
-      Remove entry with provided userId from leaderboard.
+      Removes the specified user's ranking entries from all leaderboards in the namespace.
     arguments:
       'LeaderboardCode':
         type: 'List<string>'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48. At least one leaderboard code MUST be provided
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID used for leaderboard entry
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2287,28 +2534,28 @@ symbols:
     name: 'GetAllTimeLeaderboardRankingAdminV1'
     type: 'function'
     description: |-
-      Get rankings in an all time leaderboard.
+      Retrieves rankings from the all-time leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2352,7 +2599,7 @@ symbols:
     name: 'GetAllTimeLeaderboardRankingAdminV3'
     type: 'function'
     description: |-
-      Get rankings in an all time leaderboard.
+      Retrieves rankings from the all-time leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'IncludeHiddenUsers':
         type: 'bool'
@@ -2363,22 +2610,22 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2423,28 +2670,28 @@ symbols:
     name: 'GetAllTimeLeaderboardRankingPublicV1'
     type: 'function'
     description: |-
-      Get rankings in an all time leaderboard.
+      Retrieves rankings from the all-time leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2478,34 +2725,36 @@ symbols:
       - 'ranking'
       - 'time'
       - 'v1'
+    scopes:
+      - 'social'
 
   'GetAllTimeLeaderboardRankingPublicV2@cs.leaderboard.fun':
     id: 'GetAllTimeLeaderboardRankingPublicV2@cs.leaderboard.fun'
     name: 'GetAllTimeLeaderboardRankingPublicV2'
     type: 'function'
     description: |-
-      Get rankings in an all time leaderboard.
+      Retrieves rankings from the all-time leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'V2GetPublicLeaderboardRankingResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2539,34 +2788,36 @@ symbols:
       - 'ranking'
       - 'time'
       - 'v2'
+    scopes:
+      - 'social'
 
   'GetAllTimeLeaderboardRankingPublicV3@cs.leaderboard.fun':
     id: 'GetAllTimeLeaderboardRankingPublicV3@cs.leaderboard.fun'
     name: 'GetAllTimeLeaderboardRankingPublicV3'
     type: 'function'
     description: |-
-      Get rankings in an all time leaderboard.
+      Retrieves rankings from the all-time leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2608,28 +2859,28 @@ symbols:
     name: 'GetArchivedLeaderboardRankingDataV1Handler'
     type: 'function'
     description: |-
-      Get signed url in an all time leaderboard that archived. NOTE: This will be a bulk endpoint to get sign url
+      Retrieves signed download URLs for archived all-time leaderboard ranking data. Accepts leaderboard codes as a comma-separated list.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'LeaderboardCodes':
         type: 'string'
         required: true
         description: |-
-          list of leaderboard codes split by comma
+          List of leaderboard codes split by comma
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Slug':
         type: 'string'
         required: false
         description: |-
-          slug type of leaderboard
+          Slug variant of the leaderboard to retrieve archived data for.
     return_type: 'List<ModelsArchiveLeaderboardSignedURLResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2670,13 +2921,13 @@ symbols:
     name: 'GetCurrentCycleLeaderboardRankingAdminV3'
     type: 'function'
     description: |-
-      Get rankings in cycle leaderboard.
+      Retrieves rankings for the specified leaderboard cycle. Use `limit` and `offset` to paginate results.
     arguments:
       'CycleId':
         type: 'string'
         required: true
         description: |-
-          the cycle id
+          Unique identifier of the leaderboard cycle.
       'IncludeHiddenUsers':
         type: 'bool'
         required: false
@@ -2686,27 +2937,27 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2753,38 +3004,38 @@ symbols:
     name: 'GetCurrentCycleLeaderboardRankingPublicV3'
     type: 'function'
     description: |-
-      Get rankings in cycle leaderboard.
+      Retrieves rankings for the specified leaderboard cycle. Use `limit` and `offset` to paginate results.
     arguments:
       'CycleId':
         type: 'string'
         required: true
         description: |-
-          the cycle id
+          Unique identifier of the leaderboard cycle.
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2828,33 +3079,33 @@ symbols:
     name: 'GetCurrentMonthLeaderboardRankingAdminV1'
     type: 'function'
     description: |-
-      Get rankings in current month leaderboard.
+      Retrieves rankings from the current-month leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2899,33 +3150,33 @@ symbols:
     name: 'GetCurrentMonthLeaderboardRankingPublicV1'
     type: 'function'
     description: |-
-      Get rankings in current month leaderboard.
+      Retrieves rankings from the current-month leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2960,39 +3211,41 @@ symbols:
       - 'public'
       - 'ranking'
       - 'v1'
+    scopes:
+      - 'social'
 
   'GetCurrentSeasonLeaderboardRankingAdminV1@cs.leaderboard.fun':
     id: 'GetCurrentSeasonLeaderboardRankingAdminV1@cs.leaderboard.fun'
     name: 'GetCurrentSeasonLeaderboardRankingAdminV1'
     type: 'function'
     description: |-
-      Get rankings in current season leaderboard.
+      Retrieves rankings from the current-season leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3037,33 +3290,33 @@ symbols:
     name: 'GetCurrentSeasonLeaderboardRankingPublicV1'
     type: 'function'
     description: |-
-      Get rankings in current season leaderboard.
+      Retrieves rankings from the current-season leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3098,39 +3351,41 @@ symbols:
       - 'ranking'
       - 'season'
       - 'v1'
+    scopes:
+      - 'social'
 
   'GetCurrentWeekLeaderboardRankingAdminV1@cs.leaderboard.fun':
     id: 'GetCurrentWeekLeaderboardRankingAdminV1@cs.leaderboard.fun'
     name: 'GetCurrentWeekLeaderboardRankingAdminV1'
     type: 'function'
     description: |-
-      Get rankings in current week leaderboard.
+      Retrieves rankings from the current-week leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3175,33 +3430,33 @@ symbols:
     name: 'GetCurrentWeekLeaderboardRankingPublicV1'
     type: 'function'
     description: |-
-      Get rankings in current week leaderboard.
+      Retrieves rankings from the current-week leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3236,34 +3491,36 @@ symbols:
       - 'ranking'
       - 'v1'
       - 'week'
+    scopes:
+      - 'social'
 
   'GetHiddenUsersV2@cs.leaderboard.fun':
     id: 'GetHiddenUsersV2@cs.leaderboard.fun'
     name: 'GetHiddenUsersV2'
     type: 'function'
     description: |-
-      Return hidden users on a leaderboard
+      Retrieves users with hidden entries on the specified leaderboard. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetHiddenUserResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3305,28 +3562,28 @@ symbols:
     name: 'GetHiddenUsersV3'
     type: 'function'
     description: |-
-      Return hidden users on a leaderboard
+      Retrieves users with hidden entries on the specified leaderboard. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetHiddenUserResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3368,18 +3625,18 @@ symbols:
     name: 'GetLeaderboardConfigurationAdminV1'
     type: 'function'
     description: |-
-      This endpoint returns a leaderboard configuration
+      Retrieves the leaderboard configuration identified by the specified code.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3415,18 +3672,18 @@ symbols:
     name: 'GetLeaderboardConfigurationAdminV3'
     type: 'function'
     description: |-
-      This endpoint returns a leaderboard configuration
+      Retrieves the leaderboard configuration identified by the specified code.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3462,18 +3719,18 @@ symbols:
     name: 'GetLeaderboardConfigurationPublicV3'
     type: 'function'
     description: |-
-      This endpoint returns a leaderboard configuration
+      Retrieves the leaderboard configuration identified by the specified code.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigPublicRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3507,33 +3764,33 @@ symbols:
     name: 'GetLeaderboardConfigurationsAdminV1'
     type: 'function'
     description: |-
-      This endpoint return all leaderboard configurations
+      Lists all leaderboard configurations in the specified namespace. Use the `limit` and `offset` parameters to paginate results.
     arguments:
       'IsArchived':
         type: 'bool'
         required: false
         description: |-
-          filter for archived leaderboard
+          Filter for archived leaderboard
       'IsDeleted':
         type: 'bool'
         required: false
         description: |-
-          filter for deleted leaderboard config
+          Filter for deleted leaderboard config
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetAllLeaderboardConfigsResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3576,28 +3833,28 @@ symbols:
     name: 'GetLeaderboardConfigurationsAdminV3'
     type: 'function'
     description: |-
-      This endpoint return all leaderboard configurations
+      Lists all leaderboard configurations in the specified namespace. Use the `limit` and `offset` parameters to paginate results.
     arguments:
       'IsDeleted':
         type: 'bool'
         required: false
         description: |-
-          filter for deleted leaderboard config
+          Filter for deleted leaderboard config
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetAllLeaderboardConfigsRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3639,33 +3896,33 @@ symbols:
     name: 'GetLeaderboardConfigurationsPublicV1'
     type: 'function'
     description: |-
-      This endpoint return all leaderboard configurations
+      Lists all leaderboard configurations in the specified namespace. Use the `limit` and `offset` parameters to paginate results.
     arguments:
       'IsArchived':
         type: 'bool'
         required: false
         description: |-
-          filter for archived leaderboard
+          Filter for archived leaderboard
       'IsDeleted':
         type: 'bool'
         required: false
         description: |-
-          filter for deleted leaderboard config
+          Filter for deleted leaderboard config
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetAllLeaderboardConfigsPublicResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3706,23 +3963,23 @@ symbols:
     name: 'GetLeaderboardConfigurationsPublicV2'
     type: 'function'
     description: |-
-      This endpoint return all leaderboard configurations
+      Lists all leaderboard configurations in the specified namespace. Use the `limit` and `offset` parameters to paginate results.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'V2GetAllLeaderboardConfigsPublicResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3753,34 +4010,36 @@ symbols:
       - 'leaderboard'
       - 'public'
       - 'v2'
+    scopes:
+      - 'social'
 
   'GetLeaderboardConfigurationsPublicV3@cs.leaderboard.fun':
     id: 'GetLeaderboardConfigurationsPublicV3@cs.leaderboard.fun'
     name: 'GetLeaderboardConfigurationsPublicV3'
     type: 'function'
     description: |-
-      This endpoint return all leaderboard configurations
+      Lists all leaderboard configurations in the specified namespace. Use the `limit` and `offset` parameters to paginate results.
     arguments:
       'IsDeleted':
         type: 'bool'
         required: false
         description: |-
-          filter for deleted leaderboard config
+          Filter for deleted leaderboard config
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
     return_type: 'ModelsGetAllLeaderboardConfigsPublicRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3820,33 +4079,33 @@ symbols:
     name: 'GetTodayLeaderboardRankingAdminV1'
     type: 'function'
     description: |-
-      Get rankings in today leaderboard.
+      Retrieves rankings from today's leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3890,33 +4149,33 @@ symbols:
     name: 'GetTodayLeaderboardRankingPublicV1'
     type: 'function'
     description: |-
-      Get rankings in today leaderboard.
+      Retrieves rankings from today's leaderboard for the specified code. Use `limit` and `offset` to paginate results.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
     return_type: 'ModelsGetLeaderboardRankingResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3950,39 +4209,41 @@ symbols:
       - 'ranking'
       - 'today'
       - 'v1'
+    scopes:
+      - 'social'
 
   'GetUserLeaderboardRankingsAdminV1@cs.leaderboard.fun':
     id: 'GetUserLeaderboardRankingsAdminV1@cs.leaderboard.fun'
     name: 'GetUserLeaderboardRankingsAdminV1'
     type: 'function'
     description: |-
-      Get user leaderboard rankings
+      Retrieves a user's rankings across all leaderboards in the namespace. Use `limit` and `offset` to paginate results.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, > 1 will be archived/history leaderboard data. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back. Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetAllUserLeaderboardsResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4026,33 +4287,33 @@ symbols:
     name: 'GetUserLeaderboardRankingsAdminV3'
     type: 'function'
     description: |-
-      Get user leaderboard rankings
+      Retrieves a user's rankings across all leaderboards in the namespace. Use `limit` and `offset` to paginate results.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          size of displayed data
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          The start position that points to query data
+          Number of results to skip for pagination
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetAllUserLeaderboardsRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4096,28 +4357,28 @@ symbols:
     name: 'GetUserRankingAdminV1'
     type: 'function'
     description: |-
-      Get user ranking in leaderboard
+      Returns the user's current rank, score, and position within the specified leaderboard.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsUserRankingResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4160,28 +4421,28 @@ symbols:
     name: 'GetUserRankingAdminV3'
     type: 'function'
     description: |-
-      Get user ranking in leaderboard
+      Returns the user's current rank, score, and position within the specified leaderboard.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsUserRankingResponseV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4224,28 +4485,28 @@ symbols:
     name: 'GetUserRankingPublicV1'
     type: 'function'
     description: |-
-      Get user ranking in leaderboard
+      Returns the user's current rank, score, and position within the specified leaderboard.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsUserRankingResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4286,28 +4547,28 @@ symbols:
     name: 'GetUserRankingPublicV3'
     type: 'function'
     description: |-
-      Get user ranking in leaderboard
+      Returns the user's current rank, score, and position within the specified leaderboard.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'PreviousVersion':
         type: 'long'
         required: false
         description: |-
-          Specify specific version of leaderboard data, If the value of version is more than 0, it’ll retrieve the achieved history of leaderboard data. For example, if value of PreviousVersionParam is 1, means it’ll fetch one previous version. Currently only support 1 previous version, default value will be 0 (active leaderboard)
+          Version of leaderboard data to retrieve. When greater than 0, returns historical data that many versions back (for example, `1` returns the previous version). Currently supports up to 1 previous version. Defaults to `0` for the active leaderboard.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsUserRankingResponseV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4348,23 +4609,23 @@ symbols:
     name: 'GetUserVisibilityStatusV2'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Returns the user's current visibility status on the leaderboard. When visibility is false, the user's entry has the hidden attribute set to true.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4400,23 +4661,23 @@ symbols:
     name: 'GetUserVisibilityStatusV3'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Returns the user's current visibility status on the leaderboard. When visibility is false, the user's entry has the hidden attribute set to true.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4452,33 +4713,18 @@ symbols:
     name: 'HardDeleteLeaderboardAdminV1'
     type: 'function'
     description: |-
-      [Test Facility Only]
-
-
-
-
-      Required permission 'ADMIN:NAMESPACE:{namespace}:LEADERBOARD:HARDDELETE [DELETE]'
-
-
-
-
-      This endpoint will delete leaderboard configuration and its data
-
-
-
-
-      Note: this endpoint only works on development environment, you might want to use archive endpoint instead hard delete.
+      [Test Facility Only] Permanently deletes the leaderboard configuration and all associated data. Only available in development environments; use the archive operation instead for production use.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4515,33 +4761,18 @@ symbols:
     name: 'HardDeleteLeaderboardAdminV3'
     type: 'function'
     description: |-
-      [Test Facility Only]
-
-
-
-
-      Required permission 'ADMIN:NAMESPACE:{namespace}:LEADERBOARD:HARDDELETE [DELETE]'
-
-
-
-
-      This endpoint will delete leaderboard configuration and its data
-
-
-
-
-      Note: this endpoint only works on development environment, you might want to use archive endpoint instead hard delete.
+      [Test Facility Only] Permanently deletes the leaderboard configuration and all associated data. Only available in development environments; use the archive operation instead for production use.
     arguments:
       'LeaderboardCode':
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4578,7 +4809,7 @@ symbols:
     name: 'SetUserLeaderboardVisibilityStatusV2'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Sets the user's visibility status on the specified leaderboard. When set to false, the user's entry has the hidden attribute set to true.
     arguments:
       'Body':
         type: 'ModelsSetUserVisibilityRequest'
@@ -4587,17 +4818,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4634,7 +4865,7 @@ symbols:
     name: 'SetUserLeaderboardVisibilityV3'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Sets the user's visibility status on the specified leaderboard. When set to false, the user's entry has the hidden attribute set to true.
     arguments:
       'Body':
         type: 'ModelsSetUserVisibilityRequest'
@@ -4643,17 +4874,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Leaderboard Code
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4689,7 +4920,7 @@ symbols:
     name: 'SetUserVisibilityStatusV2'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Sets the user's visibility status across all leaderboards. When set to false, the user's entries have the hidden attribute set to true.
     arguments:
       'Body':
         type: 'ModelsSetUserVisibilityRequest'
@@ -4698,12 +4929,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4739,7 +4970,7 @@ symbols:
     name: 'SetUserVisibilityV3'
     type: 'function'
     description: |-
-      User with false visibility status will have hidden attribute set to true on it's leaderboard entry
+      Sets the user's visibility status across all leaderboards. When set to false, the user's entries have the hidden attribute set to true.
     arguments:
       'Body':
         type: 'ModelsSetUserVisibilityRequest'
@@ -4748,12 +4979,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID
+          AccelByte user ID
     return_type: 'ModelsGetUserVisibilityResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4788,32 +5019,7 @@ symbols:
     name: 'UpdateLeaderboardConfigurationAdminV1'
     type: 'function'
     description: |-
-      Fields :
-
-
-
-
-
-
-        * Maximum length for leaderboard name is 128 characters.
-
-
-        * Start time must be follow RFC3339 standard. e.g. 2020-10-02T15:00:00.05Z
-
-
-        * Season period must be greater than 31 days.
-
-
-        * If seasonPeriod is filled, the LeaderboardConfig would have seasonal leaderboard.
-
-
-        * Reset Date must be a number 1 - 31. Default is '1'.
-
-
-        * Reset Day must be a number 0 - 6. 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday (day of week). Default is '0'.
-
-
-        * Reset time must be hours:minutes in 24 hours format e.g. 01:30, 10:30, 15:30, 23:15.
+      Updates the leaderboard configuration identified by the specified code. The name must not exceed 128 characters. Start time must follow RFC 3339 format (for example, `2020-10-02T15:00:00.05Z`). To enable seasonal tracking, set a season period greater than 31 days and configure the reset date (1â31), reset day (0 = Sunday through 6 = Saturday), and reset time in 24-hour HH:MM format (for example, `00:00`).
     arguments:
       'Body':
         type: 'ModelsUpdateLeaderboardConfigReq'
@@ -4822,12 +5028,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigResp'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4863,36 +5069,7 @@ symbols:
     name: 'UpdateLeaderboardConfigurationAdminV3'
     type: 'function'
     description: |-
-      Fields :
-
-
-
-
-        * leaderboardCode: unique leaderboard config code must be lowercase and maximum length is 48 characters. (required).
-
-
-        * name: leaderboard name, maximum length for leaderboard name is 128 characters. (required).
-
-
-        * description: leaderboard description, maximum length for leaderboard description is 2048 characters. (optional).
-
-
-        * iconURL: leaderboard icon image url. (optional).
-
-
-        * allTime: if true, all time leaderboard will be created. (required).
-
-
-        * descending: leaderboard order. If true, the points will be sorted in descending order. (required).
-
-
-        * statCode: Stat Code is related with statistic code in statistic service. (required).
-
-
-        * cycleIds: Statistic cycle ids that will be tracked in the leaderboard. (required).
-
-
-        * enableServerHiddenFilter: if true, the leaderboard will filter hidden users on server side. If false, the leaderboard will not filter hidden users. default is false. (optional).
+      Updates the leaderboard configuration identified by the specified code. Requires a name (up to 128 characters); description is optional (up to 2048 characters). Set `allTime` to true to enable all-time rankings, and `descending` to control sort order. The `statCode` must reference a valid statistic in the Statistics service, and `cycleIds` specifies the statistic cycle IDs to track.
     arguments:
       'Body':
         type: 'ModelsUpdateLeaderboardConfigReqV3'
@@ -4901,12 +5078,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          human readable unique code to indentify leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
     return_type: 'ModelsGetLeaderboardConfigRespV3'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4942,19 +5119,7 @@ symbols:
     name: 'UpdateUserPointAdminV1'
     type: 'function'
     description: |-
-      Update user point in a leaderboard. This endpoint uses for test utility only.
-
-
-
-
-      Other detail info:
-
-
-
-
-
-
-        * Returns: user ranking
+      Updates a user's point total in a leaderboard. Intended for test utility use only.
     arguments:
       'Body':
         type: 'ModelsUpdateUserPointAdminV1Request'
@@ -4963,17 +5128,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          the human readable unique code to identify the leaderboard. Must be lowercase and maximum length is 48
+          Human-readable unique code identifying the leaderboard. Must be lowercase, up to 48 characters.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace of the game
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User ID, should follow UUID version 4 without hyphen
+          AccelByte user ID
     return_type: 'ModelsUpdateUserPointAdminV1Response'
     imports:
       - 'using AccelByte.Sdk.Core;'

@@ -82,7 +82,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace, only accept alphabet and numeric
+          Game namespace
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclient/admin_v1'
     files:
@@ -97,7 +97,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace, only accept alphabet and numeric
+          Game namespace
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclient/admin_v1'
     files:
@@ -115,7 +115,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace, only accept alphabet and numeric
+          Game namespace
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclient/admin_v1'
     files:
@@ -130,7 +130,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace, only accept alphabet and numeric
+          Game namespace
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclient/ticket_v1'
     files:
@@ -145,7 +145,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace, only accept alphabet and numeric
+          Game namespace
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclient/ticket_v1'
     files:
@@ -159,31 +159,49 @@ symbols:
     id: 'ApimodelsConfigurationRequest@go.loginqueue.mod'
     name: 'ApimodelsConfigurationRequest'
     type: 'model'
+    description: |-
+      Login queue configuration values to create or replace for a namespace.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the namespace enforces the login queue.
       'MaxConcurrency':
         type: 'int32'
         required: true
+        description: |-
+          Upper limit on concurrent logged-in users.
       'MaxLoginRate':
         type: 'int32'
         required: true
+        description: |-
+          Upper limit on how many login attempts the queue can admit per second.
       'MinActivationPeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Lower limit on how many seconds the queue stays active once enabled.
       'PlayerPollingTimeInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Interval in seconds that clients should wait before polling the queue again.
       'PlayerReconnectGracePeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Grace period in seconds for a player to reconnect before losing queue progress.
       'QueueReconnectGracePeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Grace period in seconds before the queue stops accepting a reconnecting ticket.
       'SafetyMarginPercentage':
         type: 'int32'
         required: true
+        description: |-
+          Percentage of capacity reserved as a safety margin when admitting new logins.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -193,34 +211,54 @@ symbols:
     id: 'ApimodelsConfigurationResponse@go.loginqueue.mod'
     name: 'ApimodelsConfigurationResponse'
     type: 'model'
+    description: |-
+      Login queue configuration currently applied to a namespace.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether the namespace enforces the login queue.
       'MaxConcurrency':
         type: 'int32'
         required: true
+        description: |-
+          Upper limit on concurrent logged-in users.
       'MaxLoginRate':
         type: 'int32'
         required: true
+        description: |-
+          Upper limit on how many login attempts the queue can admit per second.
       'MinActivationPeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Lower limit on how many seconds the queue stays active once enabled.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the login queue configuration belongs to.
       'PlayerPollingTimeInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Interval in seconds that clients should wait before polling the queue again.
       'PlayerReconnectGracePeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Grace period in seconds for a player to reconnect before losing queue progress.
       'QueueReconnectGracePeriodInSecond':
         type: 'int32'
         required: true
+        description: |-
+          Grace period in seconds before the queue stops accepting a reconnecting ticket.
       'SafetyMarginPercentage':
         type: 'int32'
         required: true
+        description: |-
+          Percentage of capacity reserved as a safety margin when admitting new logins.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -230,13 +268,19 @@ symbols:
     id: 'ApimodelsLink@go.loginqueue.mod'
     name: 'ApimodelsLink'
     type: 'model'
+    description: |-
+      Hypermedia link for a follow-up login queue action.
     fields:
       'Action':
         type: 'string'
         required: true
+        description: |-
+          Action name that identifies what the linked operation does.
       'Href':
         type: 'string'
         required: true
+        description: |-
+          URI for the linked operation.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -246,22 +290,39 @@ symbols:
     id: 'ApimodelsQueueStatusResponse@go.loginqueue.mod'
     name: 'ApimodelsQueueStatusResponse'
     type: 'model'
+    description: |-
+      Current login queue activity and capacity metrics for a namespace.
     fields:
       'IsActive':
         type: 'bool'
         required: true
+        description: |-
+          Whether the login queue is currently active for the namespace.
       'LoggedUserCount':
         type: 'int32'
         required: true
+        description: |-
+          Number of users who are currently logged in.
       'LoginRPS':
         type: 'int32'
         required: true
+        description: |-
+          Current login throughput in requests per second.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the queue status belongs to.
       'QueueCount':
         type: 'int32'
         required: true
+        description: |-
+          Number of users currently waiting in the login queue.
+      'RejectedLoginCount':
+        type: 'int32'
+        required: true
+        description: |-
+          Number of distinct users rejected by the unsubscribed-studio login cap in the last 24 hours.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -271,6 +332,8 @@ symbols:
     id: 'ApimodelsRefreshTicketResponse@go.loginqueue.mod'
     name: 'ApimodelsRefreshTicketResponse'
     type: 'model'
+    description: |-
+      Current position and timing details for a refreshed login queue ticket.
     fields:
       'Cancel':
         type: '*ApimodelsLink'
@@ -278,18 +341,28 @@ symbols:
       'EstimatedWaitingTimeInSeconds':
         type: 'int32'
         required: true
+        description: |-
+          Estimated number of seconds remaining before the player can log in.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the refreshed ticket belongs to.
       'PlayerPollingTimeInSeconds':
         type: 'int32'
         required: true
+        description: |-
+          Interval in seconds that the client should wait before polling again.
       'Position':
         type: 'int32'
         required: true
+        description: |-
+          Current position of the player in the login queue.
       'ReconnectExpiredAt':
         type: 'int64'
         required: true
+        description: |-
+          Unix timestamp after which the ticket no longer allows reconnection.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -299,22 +372,34 @@ symbols:
     id: 'ResponseError@go.loginqueue.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error details returned by login queue operations.
     fields:
       'Attributes':
         type: 'map[string]string'
         required: false
+        description: |-
+          Error attributes returned for the failure.
       'ErrorCode':
         type: 'int32'
         required: true
+        description: |-
+          Numeric error code that identifies the failure type.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable explanation of the error condition.
       'Message':
         type: 'string'
         required: true
+        description: |-
+          General message describing the failed request.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Short name of the error category.
     imports:
       - 'github.com/AccelByte/accelbyte-go-sdk/loginqueue-sdk/pkg/loginqueueclientmodels'
     files:
@@ -329,8 +414,7 @@ symbols:
     name: 'AdminGetConfigurationShort'
     type: 'function'
     description: |-
-      This API is used to get log queue configuration of a namespace.
-      Calling this endpoint with namespace which has not set up configuration will return a valid configuration with default value
+      Gets the login queue configuration for the specified namespace. If the namespace does not have a saved configuration, the operation returns the default configuration values.
     struct: 'AdminV1Service'
     arguments:
       params:
@@ -363,7 +447,7 @@ symbols:
     name: 'AdminGetStatusShort'
     type: 'function'
     description: |-
-      Get login queue status
+      Returns the current status of the login queue for the specified namespace, including queue depth and processing metrics.
     struct: 'AdminV1Service'
     arguments:
       params:
@@ -396,26 +480,7 @@ symbols:
     name: 'AdminUpdateConfigurationShort'
     type: 'function'
     description: |-
-      This API is used to set/update log queue configuration of a namespace.
-      This endpoint has upsert behavior. Calling the endpoint to a namespace with no configuration will make the service to create a new configuration.
-      When creating new configuration, empty field will have default value:
-      * enabled = false
-      * maxConcurrency = 1000000
-      * maxLoginRate = 500
-      * safetyMarginPercentage = 5
-      * minActivationPeriodInSecond = 600
-      * playerReconnectGracePeriodInSecond = 300
-      * queueReconnectGracePeriodInSecond = 60
-      * playerPollingTimeInSecond = 20
-
-      Calling this endpoint with namespace that has configuration will replace the old configuration.
-
-      Input validation:
-      * maxConcurrency must be > 0 and <= 10000000 (0 < x <= 10000000)
-      * maxLoginRate must be > 0 and <= 100000 (0 < x <= 100000)
-      * minActivationPeriodInSecond, playerReconnectGracePeriodInSecond, playerPollingTimeInSecond and queueReconnectGracePeriodInSecond must be > 0 and <= 21600 (0 < x <= 21600)
-      * playerPollingTimeInSecond must be smaller than queueReconnectGracePeriodInSecond
-      * safetyMarginPercentage must be >= 0 and < 100 (0 <= x < 100)
+      Creates or updates the login queue configuration for the specified namespace. When the namespace does not already have a configuration, the operation creates one and applies default values to omitted fields. When a configuration already exists, the operation replaces it and enforces the documented numeric limits for concurrency, rate, grace periods, polling time, and safety margin percentage.
     struct: 'AdminV1Service'
     arguments:
       params:
@@ -448,7 +513,7 @@ symbols:
     name: 'CancelTicketShort'
     type: 'function'
     description: |-
-      Cancel ticket. This endpoint requires ticket to be placed in the authorization header with this format: "Bearer ticketID"
+      Cancels the current login queue ticket for the specified namespace. Supply the ticket in the `Authorization` header using the format `Bearer ticketID`.
     struct: 'TicketV1Service'
     arguments:
       params:
@@ -478,7 +543,7 @@ symbols:
     name: 'RefreshTicketShort'
     type: 'function'
     description: |-
-      Refresh ticket. This endpoint requires ticket to be placed in the authorization header with this format: "Bearer ticketID". When the ticketID is empty or not found the response status will be 401
+      Refreshes the current login queue ticket for the specified namespace. Supply the ticket in the `Authorization` header using the format `Bearer ticketID`. The operation returns `401 Unauthorized` when the ticket is empty or the service cannot find it.
     struct: 'TicketV1Service'
     arguments:
       params:

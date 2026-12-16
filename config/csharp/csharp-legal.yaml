@@ -5,22 +5,34 @@ symbols:
     id: 'AcceptAgreementRequest@cs.legal.mod'
     name: 'AcceptAgreementRequest'
     type: 'model'
+    description: |-
+      Policy version acceptance request submitted when accepting or revoking agreement terms.
     fields:
       'IsAccepted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user accepts the policy version.
       'LocalizedPolicyVersionId':
         type: 'string'
         required: true
+        description: |-
+          ID of the localized policy version the user is accepting.
       'PolicyId':
         type: 'string'
         required: true
+        description: |-
+          ID of the policy associated with the accepted version.
       'PolicyVersionId':
         type: 'string'
         required: true
+        description: |-
+          ID of the policy version the user is accepting.
       'IsNeedToSendEventMarketing':
         type: 'bool'
         required: false
+        description: |-
+          Whether to send a marketing event on acceptance.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -32,6 +44,8 @@ symbols:
     id: 'AcceptAgreementResponse@cs.legal.mod'
     name: 'AcceptAgreementResponse'
     type: 'model'
+    description: |-
+      Result of an agreement acceptance, indicating whether the user is now compliant with all required policies.
     fields:
       'Comply':
         type: 'bool'
@@ -54,46 +68,64 @@ symbols:
     id: 'CreateBasePolicyRequest@cs.legal.mod'
     name: 'CreateBasePolicyRequest'
     type: 'model'
+    description: |-
+      Request body for creating a new base policy.
     fields:
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'BasePolicyName':
         type: 'string'
         required: false
+        description: |-
+          The name used to identify this base policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'CountryType':
         type: 'string'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'IsHidden':
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace this policy belongs to.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          List of tags used to filter or categorize the policy.
       'TypeId':
         type: 'string'
         required: false
+        description: |-
+          ID of the policy type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -105,43 +137,59 @@ symbols:
     id: 'CreateBasePolicyRequestV2@cs.legal.mod'
     name: 'CreateBasePolicyRequestV2'
     type: 'model'
+    description: |-
+      Request body for creating a new base policy (v2).
     fields:
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'BasePolicyName':
         type: 'string'
         required: false
+        description: |-
+          The name used to identify this base policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'CountryType':
         type: 'string'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'IsHidden':
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          List of tags used to filter or categorize the policy.
       'TypeId':
         type: 'string'
         required: false
+        description: |-
+          ID of the policy type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -153,56 +201,84 @@ symbols:
     id: 'CreateBasePolicyResponse@cs.legal.mod'
     name: 'CreateBasePolicyResponse'
     type: 'model'
+    description: |-
+      Newly created base policy details.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'GlobalPolicyName':
         type: 'string'
         required: false
+        description: |-
+          Global name of the base policy.
       'IsHidden':
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the policy belongs to.
       'PolicyId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the policy.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          List of tags associated with the policy.
       'TypeId':
         type: 'string'
         required: false
+        description: |-
+          ID of the policy type.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -214,16 +290,24 @@ symbols:
     id: 'CreateLocalizedPolicyVersionRequest@cs.legal.mod'
     name: 'CreateLocalizedPolicyVersionRequest'
     type: 'model'
+    description: |-
+      Request body for creating a localized version of a policy.
     fields:
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'LocaleCode':
         type: 'string'
         required: false
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -235,22 +319,34 @@ symbols:
     id: 'CreateLocalizedPolicyVersionResponse@cs.legal.mod'
     name: 'CreateLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Newly created localized policy version details.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the localized version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'LocaleCode':
         type: 'string'
         required: false
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -262,36 +358,54 @@ symbols:
     id: 'CreatePolicyRequest@cs.legal.mod'
     name: 'CreatePolicyRequest'
     type: 'model'
+    description: |-
+      Request body for creating a country-specific policy under a base policy.
     fields:
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'CountryCode':
         type: 'string'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, applicable when country type is COUNTRY_GROUP.
       'CountryType':
         type: 'string'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'IsDefaultSelection':
         type: 'bool'
         required: false
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'IsMandatory':
         type: 'bool'
         required: false
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'PolicyName':
         type: 'string'
         required: false
+        description: |-
+          The name used to identify this policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: false
+        description: |-
+          Whether users receive notifications on policy updates.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -303,49 +417,79 @@ symbols:
     id: 'CreatePolicyResponse@cs.legal.mod'
     name: 'CreatePolicyResponse'
     type: 'model'
+    description: |-
+      Newly created country-specific policy details.
     fields:
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'PolicyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -357,16 +501,24 @@ symbols:
     id: 'CreatePolicyVersionRequest@cs.legal.mod'
     name: 'CreatePolicyVersionRequest'
     type: 'model'
+    description: |-
+      Request body for creating a new version of a policy.
     fields:
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'DisplayVersion':
         type: 'string'
         required: false
+        description: |-
+          Display label for this version shown to users (e.g. 1.0, 2024-Q1).
       'IsCommitted':
         type: 'bool'
         required: false
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -378,28 +530,44 @@ symbols:
     id: 'CreatePolicyVersionResponse@cs.legal.mod'
     name: 'CreatePolicyVersionResponse'
     type: 'model'
+    description: |-
+      Newly created policy version details.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'BasePolicyId':
         type: 'string'
         required: false
+        description: |-
+          ID of the base policy this version belongs to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'DisplayVersion':
         type: 'string'
         required: false
+        description: |-
+          Display label for this version shown to users.
       'IsCommitted':
         type: 'bool'
         required: false
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -411,17 +579,19 @@ symbols:
     id: 'DownloadExportedAgreementsInCSVResponse@cs.legal.mod'
     name: 'DownloadExportedAgreementsInCSVResponse'
     type: 'model'
+    description: |-
+      Status and download URL for an exported agreements CSV file.
     fields:
       'Done':
         type: 'bool'
         required: true
         description: |-
-          Flag indicating whether the export process has been completed.
+          Whether the export process has completed.
       'DownloadUrl':
         type: 'string'
         required: false
         description: |-
-          Download url for CSV file, only available once the export process has been completed.
+          Download URL for the CSV file. Available only after the export process has completed.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -433,27 +603,29 @@ symbols:
     id: 'ErrorEntity@cs.legal.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Standard error response returned by the API.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'ErrorMessage':
         type: 'string'
         required: true
         description: |-
-          error message
+          Human-readable message describing the error.
       'DevStackTrace':
         type: 'string'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'MessageVariables':
         type: 'Dictionary<string, string>'
         required: false
         description: |-
-          message variables
+          Map of template variable substitutions used in the error message.
       'RequiredPermission':
         type: 'Permission'
         required: false
@@ -468,22 +640,34 @@ symbols:
     id: 'FieldValidationError@cs.legal.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation failure details for a named request field, including the field path and error code.
     fields:
       'ErrorCode':
         type: 'string'
         required: false
+        description: |-
+          Error code identifying the validation failure.
       'ErrorField':
         type: 'string'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'ErrorMessage':
         type: 'string'
         required: false
+        description: |-
+          Human-readable message describing the validation error.
       'ErrorValue':
         type: 'string'
         required: false
+        description: |-
+          Value submitted for the field that failed validation.
       'MessageVariables':
         type: 'Dictionary<string, string>'
         required: false
+        description: |-
+          Map of template variable substitutions used in the error message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -495,6 +679,8 @@ symbols:
     id: 'InitiateExportAgreementsToCSVResponse@cs.legal.mod'
     name: 'InitiateExportAgreementsToCSVResponse'
     type: 'model'
+    description: |-
+      Response returned when initiating an export of user agreements to CSV.
     fields:
       'ExportId':
         type: 'string'
@@ -517,10 +703,14 @@ symbols:
     id: 'LegalReadinessStatusResponse@cs.legal.mod'
     name: 'LegalReadinessStatusResponse'
     type: 'model'
+    description: |-
+      Indicates whether the legal service data is ready to serve requests.
     fields:
       'IsReady':
         type: 'bool'
         required: false
+        description: |-
+          Whether the legal service data is fully loaded and ready.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -532,43 +722,69 @@ symbols:
     id: 'LocalizedPolicyVersionObject@cs.legal.mod'
     name: 'LocalizedPolicyVersionObject'
     type: 'model'
+    description: |-
+      Localized version of a policy containing locale-specific content and metadata.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this is the default localized version for its locale.
       'LocaleCode':
         type: 'string'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'AttachmentVersionIdentifier':
         type: 'string'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this localized version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this localized version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -580,10 +796,14 @@ symbols:
     id: 'PagedRetrieveUserAcceptedAgreementResponse@cs.legal.mod'
     name: 'PagedRetrieveUserAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      Paginated list of user-accepted agreement records.
     fields:
       'Data':
         type: 'List<RetrieveUserAcceptedAgreementResponse>'
         required: false
+        description: |-
+          List of accepted agreement records for the current page.
       'Paging':
         type: 'Paging'
         required: false
@@ -598,13 +818,19 @@ symbols:
     id: 'Paging@cs.legal.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'Next':
         type: 'string'
         required: false
+        description: |-
+          Cursor for forward pagination. Pass as the after parameter to retrieve the next page.
       'Previous':
         type: 'string'
         required: false
+        description: |-
+          Cursor for backward pagination. Pass as the before parameter to retrieve the previous page.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -616,13 +842,19 @@ symbols:
     id: 'Permission@cs.legal.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      IAM permission required to perform an action on a resource.
     fields:
       'Action':
         type: 'int'
         required: false
+        description: |-
+          Bitmask representing the allowed actions (e.g. CREATE, READ, UPDATE, DELETE).
       'Resource':
         type: 'string'
         required: false
+        description: |-
+          Resource identifier the permission applies to (e.g. NAMESPACE:{namespace}:LEGAL).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -634,52 +866,84 @@ symbols:
     id: 'PolicyObject@cs.legal.mod'
     name: 'PolicyObject'
     type: 'model'
+    description: |-
+      Country-specific policy with acceptance settings and version information.
     fields:
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'IsDefaultOpted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user has opted into this policy by default.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy defaults to selected when no country-specific policy matches.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory for users.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -691,34 +955,54 @@ symbols:
     id: 'PolicyVersionObject@cs.legal.mod'
     name: 'PolicyVersionObject'
     type: 'model'
+    description: |-
+      A specific version of a policy, tracking commit status and publication state.
     fields:
       'DisplayVersion':
         type: 'string'
         required: true
+        description: |-
+          Display label for this version shown to users.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'IsCommitted':
         type: 'bool'
         required: true
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'IsInEffect':
         type: 'bool'
         required: true
+        description: |-
+          Whether this version is currently in effect and presented to users.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -730,37 +1014,59 @@ symbols:
     id: 'PolicyVersionWithLocalizedVersionObject@cs.legal.mod'
     name: 'PolicyVersionWithLocalizedVersionObject'
     type: 'model'
+    description: |-
+      Policy version with its associated localized versions.
     fields:
       'DisplayVersion':
         type: 'string'
         required: true
+        description: |-
+          Display label for this version shown to users.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'IsCommitted':
         type: 'bool'
         required: true
+        description: |-
+          Whether this version is in the committed state and no longer accepts edits.
       'IsInEffect':
         type: 'bool'
         required: true
+        description: |-
+          Whether this version is currently in effect and presented to users.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of this policy version.
       'LocalizedPolicyVersions':
         type: 'List<LocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -772,58 +1078,92 @@ symbols:
     id: 'RetrieveAcceptedAgreementResponse@cs.legal.mod'
     name: 'RetrieveAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      Record of a user's accepted agreement, including the policy version and acceptance metadata.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for this acceptance record.
       'CountryCode':
         type: 'string'
         required: false
+        description: |-
+          ISO 3166-1 alpha-2 country code associated with the accepted policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group associated with the accepted policy.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for this acceptance record. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the accepted policy.
       'DisplayVersion':
         type: 'string'
         required: false
+        description: |-
+          Display label of the accepted policy version.
       'IsAccepted':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user has accepted the policy version.
       'LocalizedPolicyVersion':
         type: 'LocalizedPolicyVersionObject'
         required: false
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace where the user accepted the policy.
       'PolicyId':
         type: 'string'
         required: false
+        description: |-
+          ID of the accepted policy.
       'PolicyName':
         type: 'string'
         required: false
+        description: |-
+          Name of the accepted policy.
       'PolicyType':
         type: 'string'
         required: false
+        description: |-
+          Category for the accepted policy.
       'SigningDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Date when the user signed or accepted the policy. Format: ISO 8601 (RFC 3339).
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Tags associated with the accepted policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when this acceptance record was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID of the user who accepted the policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -835,50 +1175,74 @@ symbols:
     id: 'RetrieveBasePolicyResponse@cs.legal.mod'
     name: 'RetrieveBasePolicyResponse'
     type: 'model'
+    description: |-
+      Base policy details including its country-specific policies and type information.
     fields:
       'BasePolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this base policy.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the base policy belongs to.
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs this policy applies to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the base policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the base policy.
       'IsHidden':
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Policies':
         type: 'List<PolicyObject>'
         required: false
+        description: |-
+          List of country-specific policies under this base policy.
       'PolicyTypeId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the policy type.
       'PolicyTypeName':
         type: 'string'
         required: false
+        description: |-
+          The name used to identify the policy type.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          List of tags associated with the base policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the base policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -890,16 +1254,24 @@ symbols:
     id: 'RetrieveLocalizedPolicyVersionPublicResponse@cs.legal.mod'
     name: 'RetrieveLocalizedPolicyVersionPublicResponse'
     type: 'model'
+    description: |-
+      Publicly accessible localized policy version with content and attachment details.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'LocaleCode':
         type: 'string'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the localized policy version belongs to.
       'Policy':
         type: 'PolicyObject'
         required: true
@@ -909,36 +1281,58 @@ symbols:
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'AttachmentVersionIdentifier':
         type: 'string'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'BasePolicyId':
         type: 'string'
         required: false
+        description: |-
+          ID of the base policy this localized version belongs to.
       'BaseUrls':
         type: 'List<string>'
         required: false
+        description: |-
+          List of base URLs for content delivery.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'IsHidden':
         type: 'bool'
         required: false
+        description: |-
+          Whether to hide this localized version from public display.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Tags associated with this localized version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -950,43 +1344,65 @@ symbols:
     id: 'RetrieveLocalizedPolicyVersionResponse@cs.legal.mod'
     name: 'RetrieveLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Localized policy version details including content type and attachment information.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'LocaleCode':
         type: 'string'
         required: true
+        description: |-
+          Locale code identifying the language and region of this version (e.g. en-US, id-ID).
       'PolicyVersion':
         type: 'PolicyVersionObject'
         required: true
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the attached policy document for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          URL or path to the attached policy document.
       'AttachmentVersionIdentifier':
         type: 'string'
         required: false
+        description: |-
+          Version identifier for the policy document attachment.
       'BaseUrls':
         type: 'List<string>'
         required: false
+        description: |-
+          List of base URLs for content delivery.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for this localized version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the localized version.
       'Policy':
         type: 'PolicyObject'
         required: false
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when this localized version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -998,46 +1414,74 @@ symbols:
     id: 'RetrievePoliciesFromBasePolicyResponse@cs.legal.mod'
     name: 'RetrievePoliciesFromBasePolicyResponse'
     type: 'model'
+    description: |-
+      Country-specific policy derived from a base policy, with version and publication status.
     fields:
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'ActiveVersion':
         type: 'string'
         required: false
+        description: |-
+          The currently active version of this policy.
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'IsActive':
         type: 'List<string>'
         required: false
+        description: |-
+          Whether this policy is currently active.
       'LastPublished':
         type: 'string'
         required: false
+        description: |-
+          Timestamp of the most recent version publication. Format: ISO 8601 (RFC 3339).
       'PolicyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1049,61 +1493,99 @@ symbols:
     id: 'RetrievePolicyPublicResponse@cs.legal.mod'
     name: 'RetrievePolicyPublicResponse'
     type: 'model'
+    description: |-
+      Publicly accessible policy details including compliance settings and version information.
     fields:
       'BasePolicyId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the base policy from which this policy derives.
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'IsDefaultOpted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'PolicyType':
         type: 'string'
         required: true
+        description: |-
+          Type classification of the policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'BaseUrls':
         type: 'List<string>'
         required: false
+        description: |-
+          List of base URLs used for content delivery for this policy.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
+        description: |-
+          Human-readable description of the policy.
       'PolicyVersions':
         type: 'List<PolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Tags associated with this policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1115,55 +1597,87 @@ symbols:
     id: 'RetrievePolicyResponse@cs.legal.mod'
     name: 'RetrievePolicyResponse'
     type: 'model'
+    description: |-
+      Policy details including country assignments, versions, and compliance settings.
     fields:
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'IsDefaultOpted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes included in this policy.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Name of the country group, when the policy targets a country group.
       'CountryType':
         type: 'string'
         required: false
+        description: |-
+          Whether the policy applies to an individual country or a country group. Valid values: COUNTRY, COUNTRY_GROUP.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'PolicyVersions':
         type: 'List<PolicyVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1175,25 +1689,37 @@ symbols:
     id: 'RetrievePolicyTypeResponse@cs.legal.mod'
     name: 'RetrievePolicyTypeResponse'
     type: 'model'
+    description: |-
+      Policy type configuration defining whether a supporting document is mandatory.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy type.
       'IsNeedDocument':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy type requires a supporting document.
       'PolicyTypeName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy type.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy type. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy type was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1205,43 +1731,67 @@ symbols:
     id: 'RetrievePolicyVersionResponse@cs.legal.mod'
     name: 'RetrievePolicyVersionResponse'
     type: 'model'
+    description: |-
+      A specific version of a policy, including its publication status, localized content, and effect dates.
     fields:
       'DisplayVersion':
         type: 'string'
         required: true
+        description: |-
+          Human-readable version label displayed to users.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'IsCommitted':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy version is in the committed state and no longer accepts edits.
       'IsInEffect':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy version is currently in effect.
       'BasePolicyId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the base policy this version belongs to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'LocalizedPolicyVersions':
         type: 'List<LocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'PolicyId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the policy this version belongs to.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1253,49 +1803,77 @@ symbols:
     id: 'RetrieveSimplePolicyPublicResponseV2@cs.legal.mod'
     name: 'RetrieveSimplePolicyPublicResponseV2'
     type: 'model'
+    description: |-
+      Simplified publicly accessible policy details including compliance settings and version information.
     fields:
       'BasePolicyId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the base policy from which this policy derives.
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this policy defaults to selected when many policies are available.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'PolicyType':
         type: 'string'
         required: true
+        description: |-
+          Type classification of the policy.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'PolicyVersions':
         type: 'List<SimplePolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Tags associated with this policy.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1307,49 +1885,77 @@ symbols:
     id: 'RetrieveUserAcceptedAgreementResponse@cs.legal.mod'
     name: 'RetrieveUserAcceptedAgreementResponse'
     type: 'model'
+    description: |-
+      A record of a user's acceptance of a specific policy, including user details and acceptance metadata.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the acceptance record.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the acceptance record. Format: ISO 8601 (RFC 3339).
       'DisplayName':
         type: 'string'
         required: false
+        description: |-
+          Display name of the user who accepted the policy.
       'Email':
         type: 'string'
         required: false
+        description: |-
+          Email address of the user who accepted the policy.
       'IsAccepted':
         type: 'bool'
         required: false
+        description: |-
+          Whether the user has accepted this policy.
       'LocalizedPolicyVersion':
         type: 'LocalizedPolicyVersionObject'
         required: false
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the policy belongs to.
       'PolicyName':
         type: 'string'
         required: false
+        description: |-
+          Name of the accepted policy.
       'PolicyType':
         type: 'string'
         required: false
+        description: |-
+          Type classification of the accepted policy.
       'PublisherUserId':
         type: 'string'
         required: false
+        description: |-
+          User ID of the user in the publisher namespace.
       'SigningDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the user accepted the policy. Format: ISO 8601 (RFC 3339).
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the acceptance record was last updated. Format: ISO 8601 (RFC 3339).
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID.
       'Username':
         type: 'string'
         required: false
+        description: |-
+          Username of the user who accepted the policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1361,10 +1967,14 @@ symbols:
     id: 'RetrieveUserEligibilitiesIndirectResponse@cs.legal.mod'
     name: 'RetrieveUserEligibilitiesIndirectResponse'
     type: 'model'
+    description: |-
+      Compliance status for a user checked indirectly via a third-party platform.
     fields:
       'IsComply':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user has complied with all required policies.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1376,34 +1986,54 @@ symbols:
     id: 'RetrieveUserEligibilitiesResponse@cs.legal.mod'
     name: 'RetrieveUserEligibilitiesResponse'
     type: 'model'
+    description: |-
+      User eligibility status for a policy, including acceptance state and available policy versions.
     fields:
       'CountryCode':
         type: 'string'
         required: true
+        description: |-
+          ISO 3166-1 alpha-2 country code this policy applies to.
       'IsAccepted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user has accepted this policy.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the policy belongs to.
       'PolicyId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          The name used to identify this policy.
       'PolicyType':
         type: 'string'
         required: true
+        description: |-
+          Type classification of the policy.
       'BaseUrls':
         type: 'List<string>'
         required: false
+        description: |-
+          List of base URLs used for content delivery for this policy.
       'CountryGroupCode':
         type: 'string'
         required: false
+        description: |-
+          Code identifying the country group this policy belongs to.
       'Description':
         type: 'string'
         required: false
@@ -1411,13 +2041,17 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'PolicyVersions':
         type: 'List<PolicyVersionWithLocalizedVersionObject>'
         required: false
+        description: |-
+          List of policy versions associated with this policy.
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Human-readable unique identifier for the policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1429,13 +2063,19 @@ symbols:
     id: 'RetrieveUserInfoCacheStatusResponse@cs.legal.mod'
     name: 'RetrieveUserInfoCacheStatusResponse'
     type: 'model'
+    description: |-
+      Status of the user info cache for a namespace, including the last update timestamp.
     fields:
       'LastUpdatedAt':
         type: 'DateTime'
         required: true
+        description: |-
+          Timestamp when the user info cache was last updated. Format: ISO 8601 (RFC 3339).
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the user info cache belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1447,31 +2087,47 @@ symbols:
     id: 'SimpleLocalizedPolicyVersionObject@cs.legal.mod'
     name: 'SimpleLocalizedPolicyVersionObject'
     type: 'model'
+    description: |-
+      Simplified localized version of a policy, scoped to a specific locale.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'IsDefaultSelection':
         type: 'bool'
         required: true
+        description: |-
+          Whether this localized version is the default selection for its locale.
       'LocaleCode':
         type: 'string'
         required: true
+        description: |-
+          IETF BCP 47 locale code for this version.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the localized policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this localized version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this localized policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the localized policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1483,28 +2139,42 @@ symbols:
     id: 'SimplePolicyVersionWithLocalizedVersionObject@cs.legal.mod'
     name: 'SimplePolicyVersionWithLocalizedVersionObject'
     type: 'model'
+    description: |-
+      Simplified policy version with its associated localized versions.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'LocalizedPolicyVersions':
         type: 'List<SimpleLocalizedPolicyVersionObject>'
         required: false
+        description: |-
+          List of localized versions of this policy version.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1516,24 +2186,34 @@ symbols:
     id: 'UpdateBasePolicyRequest@cs.legal.mod'
     name: 'UpdateBasePolicyRequest'
     type: 'model'
+    description: |-
+      Fields to update on a base policy, including its name, affected countries, and visibility settings.
     fields:
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'BasePolicyName':
         type: 'string'
         required: false
+        description: |-
+          Updated name for the base policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'CountryType':
         type: 'string'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'Description':
         type: 'string'
         required: false
@@ -1541,18 +2221,22 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the base policy belongs to.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Updated tags for the base policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1564,24 +2248,34 @@ symbols:
     id: 'UpdateBasePolicyRequestV2@cs.legal.mod'
     name: 'UpdateBasePolicyRequestV2'
     type: 'model'
+    description: |-
+      Fields to update on a base policy, including its name, affected countries, and visibility settings.
     fields:
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'BasePolicyName':
         type: 'string'
         required: false
+        description: |-
+          Updated name for the base policy.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'CountryType':
         type: 'string'
         required: false
         description: |-
-          country type, only accept COUNTRY or COUNTRY_GROUP
+          Country type, only accept COUNTRY or COUNTRY_GROUP
       'Description':
         type: 'string'
         required: false
@@ -1589,15 +2283,17 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Updated tags for the base policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1609,50 +2305,72 @@ symbols:
     id: 'UpdateBasePolicyResponse@cs.legal.mod'
     name: 'UpdateBasePolicyResponse'
     type: 'model'
+    description: |-
+      Updated base policy details, including affected countries and policy type information.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the base policy.
       'AffectedClientIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of OAuth client IDs affected by this policy.
       'AffectedCountries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the base policy. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'GlobalPolicyName':
         type: 'string'
         required: false
+        description: |-
+          Global name of the base policy.
       'IsHidden':
         type: 'bool'
         required: false
         description: |-
-          active status of this policy, it will affect user's eligibility status check
+          Active status of this policy, it will affect user's eligibility status check
       'IsHiddenPublic':
         type: 'bool'
         required: false
         description: |-
-          hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
+          Hide the policy from public(e.g. legal website), it will NOT affect user's eligibility status check
       'Namespace':
         type: 'string'
         required: false
+        description: |-
+          Namespace the base policy belongs to.
       'PolicyId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the associated country-specific policy.
       'Tags':
         type: 'List<string>'
         required: false
+        description: |-
+          Tags associated with this base policy.
       'TypeId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the policy type.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the base policy was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1664,19 +2382,29 @@ symbols:
     id: 'UpdateLocalizedPolicyVersionRequest@cs.legal.mod'
     name: 'UpdateLocalizedPolicyVersionRequest'
     type: 'model'
+    description: |-
+      Fields to update on a localized policy version, including its content and attachment details.
     fields:
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the policy attachment for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          Storage location URL of the policy attachment.
       'AttachmentVersionIdentifier':
         type: 'string'
         required: false
+        description: |-
+          Version identifier for the attachment, used to track specific attachment revisions.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'Description':
         type: 'string'
         required: false
@@ -1691,34 +2419,52 @@ symbols:
     id: 'UpdateLocalizedPolicyVersionResponse@cs.legal.mod'
     name: 'UpdateLocalizedPolicyVersionResponse'
     type: 'model'
+    description: |-
+      Updated localized policy version details, including content type, attachment information, and locale.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the localized policy version.
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the policy attachment for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          Storage location URL of the policy attachment.
       'AttachmentVersionIdentifier':
         type: 'string'
         required: false
+        description: |-
+          Version identifier for the attachment, used to track specific attachment revisions.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the policy.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the localized policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'LocaleCode':
         type: 'string'
         required: false
+        description: |-
+          IETF BCP 47 locale code for this version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the localized policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1730,31 +2476,47 @@ symbols:
     id: 'UpdatePolicyRequest@cs.legal.mod'
     name: 'UpdatePolicyRequest'
     type: 'model'
+    description: |-
+      Fields to update on a country-specific policy, including name, compliance settings, and country assignments.
     fields:
       'IsDefaultOpted':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user opts in to this policy by default.
       'IsMandatory':
         type: 'bool'
         required: true
+        description: |-
+          Whether acceptance of this policy is mandatory.
       'PolicyName':
         type: 'string'
         required: true
+        description: |-
+          Updated name of the policy.
       'ShouldNotifyOnUpdate':
         type: 'bool'
         required: true
+        description: |-
+          Whether users receive notifications on policy updates.
       'Countries':
         type: 'List<string>'
         required: false
+        description: |-
+          List of country codes this policy applies to.
       'CountryGroupName':
         type: 'string'
         required: false
+        description: |-
+          Updated name of the country group for this policy.
       'Description':
         type: 'string'
         required: false
       'ReadableId':
         type: 'string'
         required: false
+        description: |-
+          Updated human-readable unique identifier for the policy.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1766,6 +2528,8 @@ symbols:
     id: 'UpdatePolicyVersionRequest@cs.legal.mod'
     name: 'UpdatePolicyVersionRequest'
     type: 'model'
+    description: |-
+      Fields to update on a policy version, including its description, display label, and commit status.
     fields:
       'Description':
         type: 'string'
@@ -1773,9 +2537,13 @@ symbols:
       'DisplayVersion':
         type: 'string'
         required: true
+        description: |-
+          Updated human-readable version label displayed to users.
       'IsCommitted':
         type: 'bool'
         required: true
+        description: |-
+          Whether to commit this policy version and prevent further edits.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1787,34 +2555,52 @@ symbols:
     id: 'UpdatePolicyVersionResponse@cs.legal.mod'
     name: 'UpdatePolicyVersionResponse'
     type: 'model'
+    description: |-
+      Updated policy version details including its commit and publication status.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the policy version.
       'BasePolicyId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier for the base policy this version belongs to.
       'CreatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Creation timestamp for the policy version. Format: ISO 8601 (RFC 3339).
       'Description':
         type: 'string'
         required: false
       'DisplayVersion':
         type: 'string'
         required: false
+        description: |-
+          Human-readable version label displayed to users.
       'IsCommitted':
         type: 'bool'
         required: false
+        description: |-
+          Whether this policy version is in the committed state and no longer accepts edits.
       'PublishedDate':
         type: 'DateTime'
         required: false
+        description: |-
+          Publication date for this version. Format: ISO 8601 (RFC 3339).
       'Status':
         type: 'string'
         required: false
+        description: |-
+          Publication status of this policy version.
       'UpdatedAt':
         type: 'DateTime'
         required: false
+        description: |-
+          Timestamp when the policy version was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1826,16 +2612,24 @@ symbols:
     id: 'UploadLocalizedPolicyVersionAttachmentResponse@cs.legal.mod'
     name: 'UploadLocalizedPolicyVersionAttachmentResponse'
     type: 'model'
+    description: |-
+      Result of uploading a policy attachment, including the upload URL and storage location.
     fields:
       'AttachmentChecksum':
         type: 'string'
         required: false
+        description: |-
+          Checksum of the uploaded attachment for integrity verification.
       'AttachmentLocation':
         type: 'string'
         required: false
+        description: |-
+          Storage location URL of the uploaded attachment.
       'AttachmentUploadUrl':
         type: 'string'
         required: false
+        description: |-
+          Pre-signed URL to upload the attachment directly to storage.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1847,13 +2641,19 @@ symbols:
     id: 'UploadPolicyVersionAttachmentRequest@cs.legal.mod'
     name: 'UploadPolicyVersionAttachmentRequest'
     type: 'model'
+    description: |-
+      Request to start a policy version attachment upload, specifying the content type and checksum.
     fields:
       'ContentMD5':
         type: 'string'
         required: false
+        description: |-
+          Base64-encoded MD5 checksum of the attachment content for integrity verification.
       'ContentType':
         type: 'string'
         required: false
+        description: |-
+          MIME content type for the attachment.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1872,12 +2672,12 @@ symbols:
         type: 'List<RetrieveAcceptedAgreementResponse>'
         required: false
         description: |-
-          agreement records
+          Agreement records
       'UserId':
         type: 'string'
         required: false
         description: |-
-          user id
+          AccelByte user ID.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1896,12 +2696,12 @@ symbols:
         type: 'List<string>'
         required: true
         description: |-
-          user ids, min size: 1, max size: 100
+          User ids, min size: 1, max size: 100
       'CurrentPublishedOnly':
         type: 'bool'
         required: false
         description: |-
-          if true, the result will only include the status of current published policies, default: false
+          If true, the result will only include the status of current published policies, default: false
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1913,20 +2713,24 @@ symbols:
     id: 'ValidationErrorEntity@cs.legal.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response returned when request validation fails, including field-level validation errors.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'ErrorMessage':
         type: 'string'
         required: true
         description: |-
-          error message
+          Human-readable description of the validation error.
       'Errors':
         type: 'List<FieldValidationError>'
         required: false
+        description: |-
+          List of field-level validation errors with details about which fields failed and why.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1949,7 +2753,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to accept.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1980,34 +2784,33 @@ symbols:
     name: 'AdminRetrieveEligibilities'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process only supports cross-namespace checking between game namespace and publisher namespace , that means if the active policy already accepted by the same user in publisher namespace, then it will also be considered as eligible in non-publisher namespace.
+      Retrieves active policies and their conformance status for a user. The service supports cross-namespace checking between the game namespace and publisher namespace: if an active policy also exists in the publisher namespace, the service checks conformance there.
     arguments:
       'ClientId':
         type: 'string'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code to scope the eligibility check.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PublisherUserId':
         type: 'string'
         required: false
         description: |-
-          Publisher user Id
+          AccelByte user ID of the publisher account, used for publisher legal scenarios.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'RetrieveUserEligibilitiesIndirectResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2046,13 +2849,13 @@ symbols:
     name: 'AnonymizeUserAgreement'
     type: 'function'
     description: |-
-      This API will anonymize agreement record for specified user.
+      Will anonymize agreement record for specified user.
     arguments:
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2123,7 +2926,7 @@ symbols:
     name: 'ChangePreferenceConsent'
     type: 'function'
     description: |-
-      This API will Update Preference Consent
+      Will Update Preference Consent
     arguments:
       'Body':
         type: 'List<AcceptAgreementRequest>'
@@ -2132,12 +2935,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2174,7 +2977,7 @@ symbols:
     name: 'CheckReadiness'
     type: 'function'
     description: |-
-      Readiness status defined as at least one legal basePolicy is present and having active basePolicy.
+      Readiness status defined as at least one legal base policy is present and having an active base policy.
     return_type: 'LegalReadinessStatusResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2215,12 +3018,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to create a localized version under.
     return_type: 'CreateLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2260,15 +3063,7 @@ symbols:
     name: 'CreatePolicy'
     type: 'function'
     description: |-
-      Create a legal policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'Body':
         type: 'CreateBasePolicyRequestV2'
@@ -2277,7 +3072,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'CreateBasePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2316,15 +3111,7 @@ symbols:
     name: 'CreatePolicyUnderBasePolicy'
     type: 'function'
     description: |-
-      Create policy under base policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP policy requires the countryGroupName and countries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a policy under a base legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP policy requires the caller to supply `countryGroupName` and `countries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'BasePolicyId':
         type: 'string'
@@ -2338,7 +3125,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'CreatePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2388,12 +3175,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyId':
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to create a version under.
     return_type: 'CreatePolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2432,11 +3219,7 @@ symbols:
     name: 'DeleteBasePolicy'
     type: 'function'
     description: |-
-      Delete base legal policy.Can only be deleted if match these criteria:
-
-
-        * Base policy don't have published policy version
-        * Policy version under base policy has never been accepted by any user
+      Deletes a base legal policy. Deletion succeeds only if the policy has no published versions and no user has accepted any version.
     arguments:
       'BasePolicyId':
         type: 'string'
@@ -2447,7 +3230,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2483,23 +3266,18 @@ symbols:
     name: 'DeleteLocalizedPolicy'
     type: 'function'
     description: |-
-      Delete localized version policy.
-      Can only be deleted if match these criteria:
-
-
-        * Policy Version that this localized policy version belongs to is not active
-        * Has never been accepted by any user
+      Deletes a localized policy version. Deletion succeeds only if the parent policy version is not active and no user has accepted the localized version.
     arguments:
       'LocalizedPolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2534,22 +3312,18 @@ symbols:
     name: 'DeletePolicy'
     type: 'function'
     description: |-
-      Delete policy.Can only be deleted if match these criteria:
-
-
-        * Policy is not default policy
-        * Policy version under policy has never been accepted by any user
+      Deletes a policy. Deletion succeeds only if the policy is not the default and no user has accepted any version under it.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyId':
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to delete.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2583,22 +3357,18 @@ symbols:
     name: 'DeletePolicyVersion'
     type: 'function'
     description: |-
-      Delete a policy version from policy.Can only be deleted if match these criteria:
-
-
-        * Policy version is not published
-        * Policy version has never been accepted by any user
+      Deletes a policy version. Deletion succeeds only if the version has no publication record and no user has accepted it.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to delete.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2633,19 +3403,18 @@ symbols:
     name: 'DownloadExportedAgreementsInCSV'
     type: 'function'
     description: |-
-      This API will check the status of export process.
-      If the export process has been completed, the response body will include the download url.
+      Checks the status of an export process. If the export is complete, returns a download URL for the CSV file.
     arguments:
       'ExportId':
         type: 'string'
         required: true
         description: |-
-          Export Id
+          ID of the export job to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'DownloadExportedAgreementsInCSVResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2682,13 +3451,13 @@ symbols:
     name: 'GetUserInfoStatus'
     type: 'function'
     description: |-
-      Get user info cache last updated time per namespace.
-      The query parameter namespaces can be a list of namespace separated by comma.
-      If query parameter namespaces is empty, user info cache status for all available namespaces will be returned.
+      Returns the user info cache last-updated time per namespace. The namespaces query parameter accepts a comma-separated list of namespaces. If omitted, returns cache status for all available namespaces.
     arguments:
       'Namespaces':
         type: 'string'
         required: false
+        description: |-
+          Comma-separated list of namespaces to filter. If omitted, returns status for all available namespaces.
     return_type: 'List<RetrieveUserInfoCacheStatusResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2723,7 +3492,7 @@ symbols:
     name: 'IndirectBulkAcceptVersionedPolicy'
     type: 'function'
     description: |-
-      Accepts many legal policy versions all at once. Supply with localized version policy id and userId to accept an agreement.
+      Accepts many legal policy versions all at once. Supply with localized version policy id and user ID to accept an agreement.
     arguments:
       'Body':
         type: 'List<AcceptAgreementRequest>'
@@ -2732,27 +3501,27 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code to scope the policy acceptance.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PublisherUserId':
         type: 'string'
         required: false
         description: |-
-          Publisher user Id
+          AccelByte user ID of the publisher account, used for publisher legal scenarios.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'AcceptAgreementResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2862,31 +3631,28 @@ symbols:
     name: 'InitiateExportAgreementsToCSV'
     type: 'function'
     description: |-
-      This API will initiate a worker to export list of users who has accepted a specific policy version into a CSV file.
-      To check the export state after initialize it, use `GET /admin/namespaces/{namespace}/agreements/policy-versions/users/export-csv/download` API.
-
-      This Initiate API is not allow multiple export worker running for the same namespace, it will return 409 http error if so.
+      Starts an export of users who have accepted a specific policy version into a CSV file. To check export status once started, use the download operation.
     arguments:
       'End':
-        type: 'string'
+        type: 'DateTime'
         required: false
         description: |-
-          End time of signed_date to retrieve, will use current time if not specified. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
+          End time of signing date to retrieve, will use current time if not specified. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to export accepted agreements for.
       'Start':
-        type: 'string'
+        type: 'DateTime'
         required: true
         description: |-
-          Start time of signed_date to retrieve. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
+          Start time of signing date to retrieve. Using ISO 8601 format yyyy-MM-dd'T'HH:mm:ss'Z', e.g. 2024-01-01T00:00:00Z
     return_type: 'InitiateExportAgreementsToCSVResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2978,7 +3744,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to create a localized version under.
     return_type: 'CreateLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3016,15 +3782,7 @@ symbols:
     name: 'OldCreatePolicy'
     type: 'function'
     description: |-
-      Create a legal policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Creates a legal policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'Body':
         type: 'CreateBasePolicyRequest'
@@ -3074,7 +3832,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to create a version for.
     return_type: 'CreatePolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3111,15 +3869,7 @@ symbols:
     name: 'OldPartialUpdatePolicy'
     type: 'function'
     description: |-
-      Update an existing base policy.
-      Note:
-
-
-        *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-        * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-
-
-      * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Updates an existing base policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'BasePolicyId':
         type: 'string'
@@ -3167,14 +3917,13 @@ symbols:
     name: 'OldPublicRetrieveSingleLocalizedPolicyVersion'
     type: 'function'
     description: |-
-      Retrieve specific localized policy version including the policy version and base policy version where the localized policy version located.
-      Other detail info:
+      Retrieves a specific localized policy version, including the parent policy version and base policy version.
     arguments:
       'LocalizedPolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
     return_type: 'RetrieveLocalizedPolicyVersionPublicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3215,12 +3964,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to publish.
       'ShouldNotify':
         type: 'bool'
         required: false
         description: |-
-          Should Notify
+          Whether to notify users when this version goes live.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3257,7 +4006,7 @@ symbols:
     name: 'OldRequestPresignedURL'
     type: 'function'
     description: |-
-      Request presigned URL for upload attachment for a particular localized version of base policy.
+      Requests a pre-signed URL for uploading an attachment for a particular localized version of a base policy.
     arguments:
       'Body':
         type: 'UploadPolicyVersionAttachmentRequest'
@@ -3266,7 +4015,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to attach a document to.
     return_type: 'UploadLocalizedPolicyVersionAttachmentResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3305,13 +4054,13 @@ symbols:
     name: 'OldRetrieveAcceptedAgreements'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for specified user
+      Will return all accepted Legal Agreements for specified user
     arguments:
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'List<RetrieveAcceptedAgreementResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3345,18 +4094,18 @@ symbols:
     name: 'OldRetrieveAllPolicyTypes'
     type: 'function'
     description: |-
-      Retrieve all supported policy types.
+      Retrieves all supported policy types. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'int'
         required: true
         description: |-
-          Limit
+          Number of results to return
       'Offset':
         type: 'int'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
     return_type: 'List<RetrievePolicyTypeResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3396,26 +4145,28 @@ symbols:
     name: 'OldRetrieveAllUsersByPolicyVersion'
     type: 'function'
     description: |-
-      This API will return users who has accepted a specific policy version.
+      Returns users who have accepted a specific policy version. Supports offset/limit pagination.
     arguments:
       'Keyword':
         type: 'string'
         required: false
         description: |-
-          display name or email or username
+          Display name or email or username
       'Limit':
         type: 'int'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Offset':
         type: 'int'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'PolicyVersionId':
         type: 'string'
         required: true
+        description: |-
+          ID of the policy version to filter accepted agreements by.
     return_type: 'PagedRetrieveUserAcceptedAgreementResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3457,53 +4208,43 @@ symbols:
     name: 'OldRetrieveLatestPoliciesByNamespaceAndCountryPublic'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a namespace and country.
-      Other detail info:
-
-        * Leave the policyType empty if you want to be responded with all policy type
-        *  Fill the tags if you want to filter the responded policy by tags
-        *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
-        *  Fill the alwaysIncludeDefault with true if you want to be responded with always include default policy. If there are duplicate policies (default policies and country specific policies with same base policy) it'll include policy with same country code, for example:
-          * Document 1 (default): Region US (default), UA
-          * Document 2 (default): Region US (default)
-          * Document 3 (default): Region US (default)
-          * User: Region UA
-          * Query: alwaysIncludeDefault: true
-          * Response: Document 1 (UA), Document 2 (US), Document 3 (US)
+      Retrieves active latest policies for the specified namespace and country. Filter by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy. Set alwaysIncludeDefault to true to always include default policies alongside country-specific ones.
     arguments:
       'AlwaysIncludeDefault':
         type: 'bool'
         required: false
         description: |-
-          Always include default
+          If true, always includes default policies alongside country-specific ones in the response.
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'DefaultOnEmpty':
         type: 'bool'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the requested country.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyType':
         type: 'string'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'Tags':
         type: 'string'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'VisibleOnly':
         type: 'bool'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3553,7 +4294,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to retrieve localized versions for.
     return_type: 'List<RetrieveLocalizedPolicyVersionResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3598,7 +4339,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
     return_type: 'RetrievePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3640,7 +4381,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
     return_type: 'RetrieveLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3724,12 +4465,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to retrieve versions for.
       'VersionId':
         type: 'string'
         required: false
         description: |-
-          Version Id
+          ID of a specific version to retrieve. Omit to retrieve all versions.
     return_type: 'List<RetrievePolicyVersionResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3773,7 +4514,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to set as default.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3814,7 +4555,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to set as default.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3857,7 +4598,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to update.
     return_type: 'UpdateLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3904,7 +4645,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to update.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3949,7 +4690,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to update.
     return_type: 'UpdatePolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3986,12 +4727,7 @@ symbols:
     name: 'PartialUpdatePolicy'
     type: 'function'
     description: |-
-      Update an existing base policy.
-      Note:
-
-          *  countryType field only accept COUNTRY or COUNTRY_GROUP.
-          * COUNTRY_GROUP countryType requires the countryGroupName and affectedCountries fields to be provided.
-        * policy with COUNTRY_GROUP type include multiple countries and apply the same policy across the entire list of countries
+      Updates an existing base policy. Note: the `countryType` field only accepts COUNTRY or COUNTRY_GROUP. COUNTRY_GROUP `countryType` requires the caller to supply `countryGroupName` and `affectedCountries` fields. Policies with COUNTRY_GROUP type cover many countries and apply the same policy to each.
     arguments:
       'BasePolicyId':
         type: 'string'
@@ -4005,7 +4741,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UpdateBasePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4130,19 +4866,18 @@ symbols:
     name: 'PublicRetrieveSingleLocalizedPolicyVersion'
     type: 'function'
     description: |-
-      Retrieve specific localized policy version including the policy version and base policy version where the localized policy version located.
-      Other detail info:
+      Retrieves a specific localized policy version within the namespace, including the parent policy version and base policy version.
     arguments:
       'LocalizedPolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveLocalizedPolicyVersionPublicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4184,17 +4919,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to publish.
       'ShouldNotify':
         type: 'bool'
         required: false
         description: |-
-          Should Notify
+          Whether to notify users when this version goes live.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4233,7 +4968,7 @@ symbols:
     name: 'RequestPresignedURL'
     type: 'function'
     description: |-
-      Request presigned URL for upload attachment for a particular localized version of base policy.
+      Requests a pre-signed URL for uploading an attachment for a particular localized version of a base policy.
     arguments:
       'Body':
         type: 'UploadPolicyVersionAttachmentRequest'
@@ -4242,12 +4977,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to attach a document to.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UploadLocalizedPolicyVersionAttachmentResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4288,23 +5023,23 @@ symbols:
     name: 'RetrieveAcceptedAgreements'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for specified user.
+      Will return all accepted Legal Agreements for specified user.
     arguments:
       'ExcludeOtherNamespacesPolicies':
         type: 'bool'
         required: false
         description: |-
-          If it is true, API will only query the policy in this path namespace
+          Whether to restrict the query to policies in this namespace only. Defaults to false.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'List<RetrieveAcceptedAgreementResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4343,7 +5078,7 @@ symbols:
     name: 'RetrieveAcceptedAgreementsForMultiUsers'
     type: 'function'
     description: |-
-      This API will return all accepted Legal Agreements for each user, including agreements of game users if publisher user has corresponding game account.
+      Returns all accepted legal agreements for each user, including agreements of game users when the publisher user has a corresponding game account.
     arguments:
       'Body':
         type: 'UsersAgreementsRequest'
@@ -4352,7 +5087,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<UserAgreementsResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4429,6 +5164,8 @@ symbols:
       'VisibleOnly':
         type: 'bool'
         required: false
+        description: |-
+          Whether to return only visible policies. Defaults to false.
     return_type: 'List<RetrieveBasePolicyResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4470,20 +5207,22 @@ symbols:
         type: 'int'
         required: false
         description: |-
-          Limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'Offset':
         type: 'int'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
       'VisibleOnly':
         type: 'bool'
         required: false
+        description: |-
+          Whether to return only visible policies. Defaults to false.
     return_type: 'List<RetrieveBasePolicyResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4536,7 +5275,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrievePoliciesFromBasePolicyResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4574,23 +5313,23 @@ symbols:
     name: 'RetrieveAllPolicyTypes'
     type: 'function'
     description: |-
-      Retrieve all supported policy types.
+      Retrieves all supported policy types. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'int'
         required: true
         description: |-
-          Limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'Offset':
         type: 'int'
         required: false
         description: |-
-          Offset
+          Number of results to skip for pagination
     return_type: 'List<RetrievePolicyTypeResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4632,36 +5371,38 @@ symbols:
     name: 'RetrieveAllUsersByPolicyVersion'
     type: 'function'
     description: |-
-      This API will return all users who has accepted a specific policy version.
+      Returns all users who have accepted a specific policy version. Supports offset/limit pagination.
     arguments:
       'ConvertGameUserId':
         type: 'bool'
         required: false
         description: |-
-          [Only for publisher legal scenario] If it is true, when a game user accept this publisher legal, API will return publisher user id
+          In the publisher legal scenario, whether to return the publisher user ID instead of the game user ID in the response.
       'Keyword':
         type: 'string'
         required: false
         description: |-
-          display name or email or username
+          Display name or email or username
       'Limit':
         type: 'int'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'Offset':
         type: 'int'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'PolicyVersionId':
         type: 'string'
         required: true
+        description: |-
+          ID of the policy version to filter accepted agreements by.
     return_type: 'PagedRetrieveUserAcceptedAgreementResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4738,14 +5479,13 @@ symbols:
     name: 'RetrieveEligibilitiesPublic'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process supports cross-namespace checking, that means if the active policy already accepted by the same user in other namespace, then it will be considered as eligible.
+      Retrieves active policies and their compliance status for the current user. Supports cross-namespace checking: if the user has already accepted a policy in another namespace, that acceptance counts as eligible.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrieveUserEligibilitiesResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4775,29 +5515,28 @@ symbols:
     name: 'RetrieveEligibilitiesPublicIndirect'
     type: 'function'
     description: |-
-      Retrieve the active policies and its conformance status by user.
-      This process only supports cross-namespace checking between game namespace and publisher namespace , that means if the active policy already accepted by the same user in publisher namespace, then it will also be considered as eligible in non-publisher namespace.
+      Retrieves active policies and their compliance status for a specific user. Supports cross-namespace checking between the game namespace and publisher namespace: if the user has accepted a policy in the publisher namespace, it also counts as eligible in non-publisher namespaces.
     arguments:
       'ClientId':
         type: 'string'
         required: true
         description: |-
-          Client Id
+          OAuth client ID
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'UserId':
         type: 'string'
         required: true
         description: |-
-          User Id
+          AccelByte user ID
     return_type: 'RetrieveUserEligibilitiesIndirectResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4828,35 +5567,33 @@ symbols:
     name: 'RetrieveLatestPolicies'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a country.
-      Other detail info:
-          * Leave the policyType empty if you want to be responded with all policy type
-          *  Fill the tags if you want to filter the responded policy by tags
-          *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
+      Retrieves the active latest policies for a country. Filter results by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy when the requested country has no active policies.
     arguments:
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'DefaultOnEmpty':
         type: 'bool'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the requested country.
       'PolicyType':
         type: 'string'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'Tags':
         type: 'string'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'VisibleOnly':
         type: 'bool'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4892,43 +5629,23 @@ symbols:
     name: 'RetrieveLatestPoliciesByNamespaceAndCountryPublic'
     type: 'function'
     description: |-
-      This API is used to list all the related doc in register page, include optional & mandatory (when env config APP_LEGAL_AGREEMENT_ALWAYS_INCLUDE_DEFAULT=true).
-      Other detail info: Here are the result of different cases
-            * Document 1, Region US (default, mandatory), UA (optional); clientID: [client_A]
-            * Document 2, Region US (default, optional), UA (mandatory); clientID: [client_A]
-            * Document 3, Region UA (default, mandatory); clientID: [client_A]
-            * Document 4, Region US (default, optional); clientID: [client_A]
-            * Document 5, Region US (default, optional); clientID: [client_B]
-            * Document 6, Region CA (mandatory, optional), UA (optional); clientID: [client_B]
-            * Query by: Region UA + client_A
-            * Response: Document 1 (UA, optional), Document 2 (UA, mandatory), Document 3 (UA, mandatory), Document 4 (US, optional)
-            * Query by: Region CA + client_A
-            * Response: Document 1 (US, mandatory), Document 2 (US, mandatory), Document 3 (UA, mandatory), Document 4 (US, optional)
-            * Query by: Region UA + client_B
-            * Response: Document 5 (US, optional), Document 6 (UA, optional)
-            * Query by: Region CN + client_B
-            * Response: Document 5 (US, optional), Document 6 (CA, mandatory)
-      Note: If APP_LEGAL_AGREEMENT_ALWAYS_INCLUDE_DEFAULT=false the behavior will be same with `/agreement/public/policies/namespaces/{namespace}/countries/{country_code}?defaultOnEmpty=true&visibleOnly;=true`;Here are the result of different cases
-            * Query by: Region UA + client_A
-            * Response: Document 1 (UA, optional), Document 2 (UA, mandatory), Document 3 (UA, mandatory)
-            * Query by: Region UA + client_B
-            * Response: Document 5 (US, optional)
+      Lists all active policies for the registration page, including both optional and mandatory documents, filtered by namespace, country, and client. The service resolves results per-client and includes country-specific and default policies based on the configuration.
     arguments:
       'ClientId':
         type: 'string'
         required: true
         description: |-
-          clientId, which used to login
+          OAuth client ID
       'CountryCode':
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<RetrieveSimplePolicyPublicResponseV2>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4965,47 +5682,38 @@ symbols:
     name: 'RetrieveLatestPoliciesPublic'
     type: 'function'
     description: |-
-      Retrieve all active latest policies based on a namespace and country. The country will be read from user token.
-      Other detail info:
-            * Leave the policyType empty if you want to be responded with all policy type
-            *  Fill the tags if you want to filter the responded policy by tags
-            *  Fill the defaultOnEmpty with true if you want to be responded with default country-specific policy if your requested country is not exist
-            *  Fill the alwaysIncludeDefault with true if you want to be responded with always include default policy. If there are duplicate policies (default policies and country specific policies with same base policy) it'll include policy with same country code, for example:
-              * Document 1 (default): Region US (default), UA
-              * Document 2 (default): Region US (default)
-              * Document 3 (default): Region US (default)
-              * User: Region UA
-              * Query: alwaysIncludeDefault: true
-              * Response: Document 1 (UA), Document 2 (US), Document 3 (US)
+      Retrieves active latest policies for the namespace, using the country from the user token. Filter by policy type or tags; set defaultOnEmpty to true to fall back to the default country-specific policy. Set alwaysIncludeDefault to true to always include default policies alongside country-specific ones.
     arguments:
       'AlwaysIncludeDefault':
         type: 'bool'
         required: false
         description: |-
-          Always include default
+          If true, always includes default policies alongside country-specific ones in the response.
       'DefaultOnEmpty':
         type: 'bool'
         required: false
         description: |-
-          Default On Empty
+          If true, returns the default country-specific policy when no active policies exist for the user's country.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyType':
         type: 'string'
         required: false
         description: |-
-          Policy Type
+          Filters results by policy type. Omit to return all policy types.
       'Tags':
         type: 'string'
         required: false
         description: |-
-          tags, separate multiple value by commas parameter
+          Comma-separated list of tags to filter policies by.
       'VisibleOnly':
         type: 'bool'
         required: false
+        description: |-
+          If true, returns only policies visible to end users.
     return_type: 'List<RetrievePolicyPublicResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5049,12 +5757,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to retrieve localized versions for.
     return_type: 'List<RetrieveLocalizedPolicyVersionResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5095,7 +5803,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
     return_type: 'List<RetrievePolicyResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5137,12 +5845,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Country Code
+          ISO 3166-1 alpha-2 country code.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrievePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5185,12 +5893,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to retrieve.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5238,7 +5946,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'RetrieveBasePolicyResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5281,17 +5989,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyId':
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to retrieve versions for.
       'VersionId':
         type: 'string'
         required: false
         description: |-
-          Version Id
+          ID of a specific version to retrieve. Omit to retrieve all versions.
     return_type: 'List<RetrievePolicyVersionResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5337,12 +6045,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to set as default.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5384,12 +6092,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyId':
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to set as default.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5460,20 +6168,18 @@ symbols:
     name: 'UnpublishPolicyVersion'
     type: 'function'
     description: |-
-      Un-publish a policy version from policy.Can only be un-publish if match these criteria:
-
-            * Policy version has never been accepted by any user
+      Removes the published status from a policy version. The revert succeeds only if no user has accepted it.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to revert to draft status.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5517,12 +6223,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Localized Policy Version Id
+          ID of the localized policy version to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'UpdateLocalizedPolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5571,12 +6277,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyId':
         type: 'string'
         required: true
         description: |-
-          Policy Id
+          ID of the policy to update.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5623,12 +6329,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'PolicyVersionId':
         type: 'string'
         required: true
         description: |-
-          Policy Version Id
+          ID of the policy version to update.
     return_type: 'UpdatePolicyVersionResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'

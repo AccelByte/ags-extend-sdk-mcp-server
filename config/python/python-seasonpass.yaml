@@ -5,10 +5,14 @@ symbols:
     id: 'BulkUserProgressionRequest@py.seasonpass.mod'
     name: 'BulkUserProgressionRequest'
     type: 'model'
+    description: |-
+      Request body for bulk-retrieving current season progression.
     fields:
       'user_ids':
         type: 'List[str]'
         required: false
+        description: |-
+          List of user IDs to retrieve season progression for.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -58,57 +62,57 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'created_at':
         type: 'str'
         required: true
         description: |-
-          created at
+          Creation timestamp for the user season record. Format: ISO 8601 (RFC 3339).
       'current_exp':
         type: 'int'
         required: true
         description: |-
-          gained exp for current tier
+          Gained exp for current tier
       'current_tier_index':
         type: 'int'
         required: true
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolled_at':
         type: 'str'
         required: true
         description: |-
-          enroll date time
+          Enroll date time
       'enrolled_passes':
         type: 'List[str]'
         required: true
         description: |-
-          enrolled passes
+          List of pass codes the user has enrolled in for this season.
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the user season record.
       'last_tier_index':
         type: 'int'
         required: true
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the user season belongs to.
       'required_exp':
         type: 'int'
         required: true
         description: |-
-          required exp for current tier
+          Required exp for current tier
       'season_id':
         type: 'str'
         required: true
         description: |-
-          season id
+          Unique identifier for the season.
       'to_claim_rewards':
         type: 'Dict[str, Any]'
         required: true
@@ -118,32 +122,32 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the user season record was last updated. Format: ISO 8601 (RFC 3339).
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          AccelByte user ID of the season participant.
       'season':
         type: 'SeasonSummary'
         required: false
         description: |-
-          season summary
+          Season summary
       'total_exp':
         type: 'int'
         required: false
         description: |-
-          total exp
+          Total experience points earned in the season.
       'total_paid_for_exp':
         type: 'int'
         required: false
         description: |-
-          total paid-for exp
+          Total paid-for exp
       'total_sweat_exp':
         type: 'int'
         required: false
         description: |-
-          total sweat exp
+          Total experience points earned through gameplay activity.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -156,27 +160,29 @@ symbols:
     id: 'ErrorEntity@py.seasonpass.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Error response envelope containing the error code, message, and optional permission information.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable description of the error.
       'dev_stack_trace':
         type: 'str'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'message_variables':
         type: 'Dict[str, str]'
         required: false
         description: |-
-          message variables
+          Key-value pairs substituted into the error message template.
       'required_permission':
         type: 'Permission'
         required: false
@@ -192,22 +198,24 @@ symbols:
     id: 'ExcessStrategy@py.seasonpass.mod'
     name: 'ExcessStrategy'
     type: 'model'
+    description: |-
+      Strategy for handling experience points earned beyond the final tier. Defines whether to convert excess EXP to virtual currency or discard it.
     fields:
       'method':
         type: 'Union[str, MethodEnum]'
         required: true
         description: |-
-          method while excess the final tier exp
+          Method while excess the final tier exp
       'currency':
         type: 'str'
         required: false
         description: |-
-          virtual currency for grant, required while method is CURRENCY
+          Virtual currency for grant, required while method is CURRENCY
       'percent_per_exp':
         type: 'int'
         required: false
         description: |-
-          percent per exp, required while method is CURRENCY
+          Percent per exp, required while method is CURRENCY
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -227,42 +235,42 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          acquired at
+          Acquired at
       'grant_exp':
         type: 'int'
         required: true
         description: |-
-          grant exp
+          Amount of experience points granted.
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the experience grant record.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the experience grant belongs to.
       'season_id':
         type: 'str'
         required: true
         description: |-
-          season id
+          Unique identifier for the season.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          AccelByte user ID of the recipient.
       'source':
         type: 'Union[str, SourceEnum]'
         required: false
         description: |-
-          id
+          Source that triggered the experience grant.
       'tags':
         type: 'List[str]'
         required: false
         description: |-
-          id
+          Reason tags associated with the experience grant.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -275,18 +283,22 @@ symbols:
     id: 'ExpGrantHistoryPagingSlicedResult@py.seasonpass.mod'
     name: 'ExpGrantHistoryPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing experience grant history entries.
     fields:
       'data':
         type: 'List[ExpGrantHistoryInfo]'
         required: true
         description: |-
-          data
+          List of experience grant history entries.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'int'
         required: false
+        description: |-
+          Total number of experience grant history entries matching the query.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -299,22 +311,34 @@ symbols:
     id: 'FieldValidationError@py.seasonpass.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation error for a specific field, including the field name, submitted value, and error details.
     fields:
       'error_code':
         type: 'str'
         required: false
+        description: |-
+          Error code identifying the validation failure category.
       'error_field':
         type: 'str'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'error_message':
         type: 'str'
         required: false
+        description: |-
+          Human-readable description of the validation error.
       'error_value':
         type: 'str'
         required: false
+        description: |-
+          The value submitted for the field that failed validation.
       'message_variables':
         type: 'Dict[str, str]'
         required: false
+        description: |-
+          Key-value pairs substituted into the error message template.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -334,42 +358,42 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'localizations':
         type: 'Dict[str, Localization]'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'passes':
         type: 'List[PassInfo]'
         required: true
         description: |-
-          passes info
+          List of passes available in the season.
       'rewards':
         type: 'Dict[str, RewardInfo]'
         required: true
         description: |-
-          rewards info
+          Map of reward definitions available in the season, keyed by reward code.
       'tiers':
         type: 'List[Tier]'
         required: true
         description: |-
-          tiers info
+          Ordered list of tier progression levels in the season.
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Season artwork for display across different resolutions.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -382,37 +406,39 @@ symbols:
     id: 'Image@py.seasonpass.mod'
     name: 'Image'
     type: 'model'
+    description: |-
+      Image asset with dimensions and URLs for standard and small sizes.
     fields:
       'height':
         type: 'int'
         required: true
         description: |-
-          height
+          Image height in pixels.
       'image_url':
         type: 'str'
         required: true
         description: |-
-          imageUrl
+          URL of the full-size image.
       'width':
         type: 'int'
         required: true
         description: |-
-          width
+          Image width in pixels.
       'as_':
         type: 'str'
         required: false
         description: |-
-          image for
+          Image for
       'caption':
         type: 'str'
         required: false
         description: |-
-          image caption
+          Image caption
       'small_image_url':
         type: 'str'
         required: false
         description: |-
-          smallImageUrl
+          URL of the small-size image.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -432,12 +458,12 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          module
+          Module or feature area the item belongs to.
       'references':
         type: 'List[Dict[str, Any]]'
         required: false
         description: |-
-          references
+          List of item references within the module.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -457,7 +483,7 @@ symbols:
         type: 'List[ItemReference]'
         required: false
         description: |-
-          item references
+          List of item references within this group.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -477,67 +503,67 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'default_language':
         type: 'str'
         required: true
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'end':
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tier_item_id':
         type: 'str'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tier_item_name':
         type: 'str'
         required: true
         description: |-
-          tier item name
+          Display name of the tier-upgrade ecommerce item.
       'updated_at':
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'pass_codes':
         type: 'List[str]'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'published_at':
         type: 'str'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -550,12 +576,14 @@ symbols:
     id: 'ListSeasonInfoPagingSlicedResult@py.seasonpass.mod'
     name: 'ListSeasonInfoPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of seasons with basic season info.
     fields:
       'data':
         type: 'List[ListSeasonInfo]'
         required: true
         description: |-
-          data
+          List of seasons returned by the query.
       'paging':
         type: 'Paging'
         required: false
@@ -578,47 +606,47 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'current_tier_index':
         type: 'int'
         required: true
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolled_at':
         type: 'str'
         required: true
         description: |-
-          enroll date time
+          Enroll date time
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the user season enrollment record.
       'last_tier_index':
         type: 'int'
         required: true
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the enrollment belongs to.
       'season_id':
         type: 'str'
         required: true
         description: |-
-          season id
+          Unique identifier of the season where the user participates.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          Unique identifier of the user.
       'season':
         type: 'SeasonSummary'
         required: false
         description: |-
-          season summary
+          Season summary
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -631,18 +659,22 @@ symbols:
     id: 'ListUserSeasonInfoPagingSlicedResult@py.seasonpass.mod'
     name: 'ListUserSeasonInfoPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of user season enrollment records.
     fields:
       'data':
         type: 'List[ListUserSeasonInfo]'
         required: true
         description: |-
-          data
+          List of user season enrollment records returned by the query.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'int'
         required: false
+        description: |-
+          Total number of user season enrollment records matching the query.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -655,6 +687,8 @@ symbols:
     id: 'Localization@py.seasonpass.mod'
     name: 'Localization'
     type: 'model'
+    description: |-
+      Localization data containing a title and description for a single locale.
     fields:
       'description':
         type: 'str'
@@ -665,7 +699,7 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          title info
+          Localized display title for the item.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -685,47 +719,47 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          autoEnroll
+          Whether users are automatically enrolled in this pass.
       'code':
         type: 'str'
         required: true
         description: |-
-          code
+          Unique code identifying the pass within the season.
       'created_at':
         type: 'str'
         required: true
         description: |-
-          created at
+          Pass creation timestamp. Format: ISO 8601 (RFC 3339).
       'display_order':
         type: 'str'
         required: true
         description: |-
-          displayOrder
+          Display order of the pass within the season.
       'language':
         type: 'str'
         required: true
         description: |-
-          current language
+          Language of the localized content. BCP 47 language tag (e.g. en, zh-Hans).
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the pass belongs to.
       'pass_item_id':
         type: 'str'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'season_id':
         type: 'str'
         required: true
         description: |-
-          season id
+          Unique identifier of the season this pass belongs to.
       'updated_at':
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the pass was last updated. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'str'
         required: false
@@ -735,12 +769,12 @@ symbols:
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the pass.
       'title':
         type: 'str'
         required: false
         description: |-
-          title info
+          Localized display title for the pass.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -760,72 +794,72 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'created_at':
         type: 'str'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'end':
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'language':
         type: 'str'
         required: true
         description: |-
-          current language
+          Language of the localized content. BCP 47 language tag (e.g. en, zh-Hans).
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'passes':
         type: 'List[LocalizedPassInfo]'
         required: true
         description: |-
-          passes info
+          Localized pass details available in the season.
       'rewards':
         type: 'Dict[str, RewardInfo]'
         required: true
         description: |-
-          rewards info
+          Rewards available in the season, keyed by reward code.
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tier_item_id':
         type: 'str'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tiers':
         type: 'List[Tier]'
         required: true
         description: |-
-          tiers info
+          Tiers in the season, in ascending order.
       'updated_at':
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'str'
         required: false
@@ -835,22 +869,22 @@ symbols:
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'pass_codes':
         type: 'List[str]'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'published_at':
         type: 'str'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
       'title':
         type: 'str'
         required: false
         description: |-
-          title info
+          Localized display title for the season.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -863,12 +897,14 @@ symbols:
     id: 'Ownership@py.seasonpass.mod'
     name: 'Ownership'
     type: 'model'
+    description: |-
+      Indicates whether a user owns a particular pass.
     fields:
       'owned':
         type: 'bool'
         required: true
         description: |-
-          ownership
+          Ownership
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -881,13 +917,19 @@ symbols:
     id: 'Paging@py.seasonpass.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'next_':
         type: 'str'
         required: false
+        description: |-
+          Cursor pointing to the next page of results. Absent when no further pages exist.
       'previous':
         type: 'str'
         required: false
+        description: |-
+          Cursor pointing to the previous page of results. Absent when on the first page.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -907,32 +949,32 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
+          Code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
       'display_order':
         type: 'int'
         required: true
         description: |-
-          displayOrder for frontend to arrange the pass
+          DisplayOrder for frontend to arrange the pass
       'localizations':
         type: 'Dict[str, Localization]'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'pass_item_id':
         type: 'str'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'auto_enroll':
         type: 'bool'
         required: false
         description: |-
-          autoEnroll for free pass, default false
+          Whether users are automatically enrolled in this pass. Applies to free passes only. Defaults to false.
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the pass.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -952,57 +994,57 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          autoEnroll
+          Whether users are automatically enrolled in this pass.
       'code':
         type: 'str'
         required: true
         description: |-
-          code
+          Unique code identifying the pass within the season.
       'created_at':
         type: 'str'
         required: true
         description: |-
-          created at
+          Pass creation timestamp. Format: ISO 8601 (RFC 3339).
       'display_order':
         type: 'str'
         required: true
         description: |-
-          displayOrder
+          Display order of the pass within the season.
       'localizations':
         type: 'Dict[str, Localization]'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the pass belongs to.
       'pass_item_id':
         type: 'str'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'pass_item_name':
         type: 'str'
         required: true
         description: |-
-          pass item name
+          Display name of the ecommerce item for this pass.
       'season_id':
         type: 'str'
         required: true
         description: |-
-          season id
+          Unique identifier of the season this pass belongs to.
       'updated_at':
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the pass was last updated. Format: ISO 8601 (RFC 3339).
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the pass.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1022,27 +1064,27 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          autoEnroll for free pass
+          Whether users are automatically enrolled in this pass. Applies to free passes only.
       'display_order':
         type: 'int'
         required: false
         description: |-
-          displayOrder for frontend to arrange the pass
+          DisplayOrder for frontend to arrange the pass
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the pass.
       'localizations':
         type: 'Dict[str, Localization]'
         required: false
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'pass_item_id':
         type: 'str'
         required: false
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1055,13 +1097,19 @@ symbols:
     id: 'Permission@py.seasonpass.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      A permission entry defining access to a resource with a specific action bitmask.
     fields:
       'action':
         type: 'int'
         required: false
+        description: |-
+          Action bitmask granted on the resource (e.g. 2 = read, 4 = write).
       'resource':
         type: 'str'
         required: false
+        description: |-
+          Resource identifier the permission applies to.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1081,7 +1129,7 @@ symbols:
         type: 'List[str]'
         required: true
         description: |-
-          tags
+          List of reason tags associated with the season pass.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1101,27 +1149,27 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
+          Code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
       'type_':
         type: 'Union[str, TypeEnum]'
         required: true
         description: |-
-          type, at current only support ITEM
+          Type, at current only support ITEM
       'currency':
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'item_id':
         type: 'str'
         required: false
         description: |-
-          itemId, required when reward type is ITEM, the item type should be one of: INGAMEITEM,COINS,BUNDLE
+          Unique identifier of the item granted as this reward. Required when type is ITEM. The item type must be one of: INGAMEITEM, COINS, BUNDLE.
       'quantity':
         type: 'int'
         required: false
@@ -1146,12 +1194,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          currency code, alphabet uppercase
+          Currency code, alphabet uppercase
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace, allowed values: game namespace or publisher namespace
+          Namespace, allowed values: game namespace or publisher namespace
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1171,52 +1219,52 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          code
+          Unique code identifying the reward within the season.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the reward belongs to.
       'season_id':
         type: 'str'
         required: true
         description: |-
-          seasonId
+          Unique identifier of the season this reward belongs to.
       'type_':
         type: 'Union[str, TypeEnum]'
         required: true
         description: |-
-          type
+          Reward category. Valid values: CURRENCY, ITEM.
       'currency':
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'item_id':
         type: 'str'
         required: false
         description: |-
-          itemId, required when reward type is ITEM
+          Unique identifier of the item granted as this reward. Present when type is ITEM.
       'item_name':
         type: 'str'
         required: false
         description: |-
-          itemName, required when reward type is ITEM
+          Display name of the item granted as this reward. Present when type is ITEM.
       'item_sku':
         type: 'str'
         required: false
         description: |-
-          itemSku, required when reward type is ITEM
+          SKU of the item granted as this reward. Present when type is ITEM.
       'item_type':
         type: 'Union[str, ItemTypeEnum]'
         required: false
         description: |-
-          itemType, required when reward type is ITEM
+          Item category for this reward. Present when type is ITEM.
       'quantity':
         type: 'int'
         required: false
@@ -1241,22 +1289,22 @@ symbols:
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'item_id':
         type: 'str'
         required: false
         description: |-
-          itemId, required when reward type is ITEM, the item type should be one of: INGAMEITEM,COINS,BUNDLE
+          Unique identifier of the item granted as this reward. Required when type is ITEM. The item type must be one of: INGAMEITEM, COINS, BUNDLE.
       'null_fields':
         type: 'List[str]'
         required: false
         description: |-
-          nullFields
+          List of field names to explicitly set to null in this update.
       'quantity':
         type: 'int'
         required: false
@@ -1266,7 +1314,7 @@ symbols:
         type: 'Union[str, TypeEnum]'
         required: false
         description: |-
-          type, at current only support ITEM
+          Type, at current only support ITEM
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1286,17 +1334,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1316,57 +1364,57 @@ symbols:
         type: 'int'
         required: true
         description: |-
-          default exp required for a tier
+          Default exp required for a tier
       'draft_store_id':
         type: 'str'
         required: true
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'localizations':
         type: 'Dict[str, Localization]'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'tier_item_id':
         type: 'str'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'auto_claim':
         type: 'bool'
         required: false
         description: |-
-          whether auto claim rewards, default true
+          Whether auto claim rewards, default true
       'default_language':
         type: 'str'
         required: false
         description: |-
-          default language, BCP 47 language tag, default is en
+          Default language, BCP 47 language tag, default is en
       'excess_strategy':
         type: 'ExcessStrategy'
         required: false
         description: |-
-          strategy while exceed final tier exp, default NONE
+          Strategy applied when the user's EXP exceeds the final tier threshold. Defaults to NONE.
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the season.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1386,97 +1434,97 @@ symbols:
         type: 'bool'
         required: true
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'created_at':
         type: 'str'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'default_language':
         type: 'str'
         required: true
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'default_required_exp':
         type: 'int'
         required: true
         description: |-
-          default required exp for a tier
+          Default required exp for a tier
       'draft_store_id':
         type: 'str'
         required: true
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'excess_strategy':
         type: 'ExcessStrategy'
         required: true
         description: |-
-          strategy while exceed final tier exp
+          Strategy applied when the user's EXP exceeds the final tier threshold.
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'localizations':
         type: 'Dict[str, Localization]'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tier_item_id':
         type: 'str'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tier_item_name':
         type: 'str'
         required: true
         description: |-
-          tier item name
+          Display name of the tier-upgrade ecommerce item.
       'updated_at':
         type: 'str'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'pass_codes':
         type: 'List[str]'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'published_at':
         type: 'str'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1496,47 +1544,47 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          end date time
+          End date time
       'id_':
         type: 'str'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'name':
         type: 'str'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'str'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'Union[str, StatusEnum]'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'pass_codes':
         type: 'List[str]'
         required: false
         description: |-
-          season pass codes
+          Season pass codes
       'previous':
         type: 'SeasonSummary'
         required: false
         description: |-
-          previous season, only present in some situation
+          Previous season, only present in some situation
       'published_at':
         type: 'str'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1556,57 +1604,57 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'default_language':
         type: 'str'
         required: false
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'default_required_exp':
         type: 'int'
         required: false
         description: |-
-          default exp required for a tier
+          Default exp required for a tier
       'draft_store_id':
         type: 'str'
         required: false
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'str'
         required: false
         description: |-
-          end date time
+          End date time
       'excess_strategy':
         type: 'ExcessStrategy'
         required: false
         description: |-
-          strategy while exceed final tier exp
+          Strategy applied when the user's EXP exceeds the final tier threshold.
       'images':
         type: 'List[Image]'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'localizations':
         type: 'Dict[str, Localization]'
         required: false
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'str'
         required: false
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'str'
         required: false
         description: |-
-          start date time
+          Start date time
       'tier_item_id':
         type: 'str'
         required: false
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1619,22 +1667,24 @@ symbols:
     id: 'Tier@py.seasonpass.mod'
     name: 'Tier'
     type: 'model'
+    description: |-
+      A single tier within a season, defining the required EXP threshold and rewards unlocked at that tier.
     fields:
       'id_':
         type: 'str'
         required: false
         description: |-
-          tier id, auto generated.
+          Tier id, auto generated.
       'required_exp':
         type: 'int'
         required: false
         description: |-
-          required exp for tier, it will automatically use season defaultRequiredExp if not set
+          Required exp for tier, it will automatically use season defaultRequiredExp if not set
       'rewards':
         type: 'Dict[str, List[str]]'
         required: false
         description: |-
-          rewards map, passCode as key, rewardCode list as value
+          Rewards unlocked at this tier, keyed by pass code with a list of reward codes as the value.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1654,17 +1704,17 @@ symbols:
         type: 'int'
         required: false
         description: |-
-          zero based tier index to be inserted at, -1 means appending to the end, default -1
+          Zero-based index position for the new tier. Use -1 to append to the end. Defaults to -1.
       'quantity':
         type: 'int'
         required: false
         description: |-
-          create tier quantity, default 1
+          Create tier quantity, default 1
       'tier':
         type: 'TierInput'
         required: false
         description: |-
-          tier content, default null tier
+          Tier content, default null tier
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1684,12 +1734,12 @@ symbols:
         type: 'int'
         required: false
         description: |-
-          required exp for tier, it will automatically use season defaultRequiredExp if not set
+          Required exp for tier, it will automatically use season defaultRequiredExp if not set
       'rewards':
         type: 'Dict[str, List[str]]'
         required: false
         description: |-
-          rewards map, passCode as key, rewardCode list as value
+          Rewards for this tier, keyed by pass code with a list of reward codes as the value.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1702,18 +1752,22 @@ symbols:
     id: 'TierPagingSlicedResult@py.seasonpass.mod'
     name: 'TierPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of season tiers.
     fields:
       'data':
         type: 'List[Tier]'
         required: true
         description: |-
-          data
+          List of tiers returned by the query.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'int'
         required: false
+        description: |-
+          Total number of tiers in the season.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1726,12 +1780,14 @@ symbols:
     id: 'TierReorder@py.seasonpass.mod'
     name: 'TierReorder'
     type: 'model'
+    description: |-
+      Request body for reordering a tier within the season.
     fields:
       'new_index':
         type: 'int'
         required: false
         description: |-
-          new index tier should be moved to, zero based, -1 means appending to the end
+          Target position for the tier after reordering. Zero-based. Use -1 to move the tier to the end.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1751,17 +1807,17 @@ symbols:
         type: 'int'
         required: false
         description: |-
-          exp to grant
+          Exp to grant
       'source':
         type: 'Union[str, SourceEnum]'
         required: false
         description: |-
-          source
+          Source of the EXP grant. Valid values: PAID_FOR, SWEAT.
       'tags':
         type: 'List[str]'
         required: false
         description: |-
-          tags
+          Optional tags to associate with this EXP grant for tracking purposes.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1781,12 +1837,12 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          pass code, required if passItemId null
+          Pass code, required if passItemId null
       'pass_item_id':
         type: 'str'
         required: false
         description: |-
-          pass item id, required if passCode null and ignored if passCode present
+          Unique identifier of the ecommerce item for this pass. Required when pass code is not provided; ignored when pass code is present.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1806,17 +1862,17 @@ symbols:
         type: 'str'
         required: false
         description: |-
-          pass item id
+          Unique identifier of the ecommerce item linked to this pass.
       'tier_item_count':
         type: 'int'
         required: false
         description: |-
-          tier item count, default 1
+          Tier item count, default 1
       'tier_item_id':
         type: 'str'
         required: false
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1836,17 +1892,17 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          pass code
+          Code of the pass that unlocks this reward.
       'reward_code':
         type: 'str'
         required: true
         description: |-
-          reward code
+          Code of the reward to claim.
       'tier_index':
         type: 'int'
         required: true
         description: |-
-          tier index
+          Zero-based index of the tier that unlocked this reward.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1866,67 +1922,67 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          namespace
+          Namespace the enrollment belongs to.
       'user_id':
         type: 'str'
         required: true
         description: |-
-          user id
+          Unique identifier of the user.
       'cleared':
         type: 'bool'
         required: false
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'created_at':
         type: 'str'
         required: false
         description: |-
-          created at
+          User season enrollment creation timestamp. Format: ISO 8601 (RFC 3339).
       'current_exp':
         type: 'int'
         required: false
         description: |-
-          gained exp for current tier
+          Gained exp for current tier
       'current_tier_index':
         type: 'int'
         required: false
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolled_at':
         type: 'str'
         required: false
         description: |-
-          enroll date time
+          Enroll date time
       'enrolled_passes':
         type: 'List[str]'
         required: false
         description: |-
-          enrolled passes
+          Pass codes the user participates in for this season.
       'id_':
         type: 'str'
         required: false
         description: |-
-          id
+          Unique identifier for the user season enrollment record.
       'last_tier_index':
         type: 'int'
         required: false
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'required_exp':
         type: 'int'
         required: false
         description: |-
-          required exp for current tier
+          Required exp for current tier
       'season_id':
         type: 'str'
         required: false
         description: |-
-          season id
+          Unique identifier of the season where the user participates.
       'updated_at':
         type: 'str'
         required: false
         description: |-
-          updated at
+          Timestamp when the enrollment record was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1946,17 +2002,17 @@ symbols:
         type: 'int'
         required: false
         description: |-
-          count to grant
+          Count to grant
       'source':
         type: 'Union[str, SourceEnum]'
         required: false
         description: |-
-          source
+          Source of the tier grant. Valid values: PAID_FOR, SWEAT.
       'tags':
         type: 'List[str]'
         required: false
         description: |-
-          tags
+          Optional tags to associate with this tier grant for tracking purposes.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -1969,20 +2025,24 @@ symbols:
     id: 'ValidationErrorEntity@py.seasonpass.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response returned when request validation fails.
     fields:
       'error_code':
         type: 'int'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'error_message':
         type: 'str'
         required: true
         description: |-
-          error message
+          Human-readable description of the validation error.
       'errors':
         type: 'List[FieldValidationError]'
         required: false
+        description: |-
+          List of field-level validation errors.
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
       - 'import accelbyte_py_sdk.api.seasonpass.models as seasonpass_models'
@@ -2000,11 +2060,7 @@ symbols:
     name: 'bulk_get_user_season_progression'
     type: 'function'
     description: |-
-      This API is used to bulk get user current season progression, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season progression
+      Retrieves the current season progression for a batch of users. Excludes publisher namespaces.
     arguments:
       'body':
         type: 'Optional[BulkUserProgressionRequest]'
@@ -2013,7 +2069,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, List[UserSeasonSummary]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2040,7 +2096,7 @@ symbols:
     name: 'check_season_purchasable'
     type: 'function'
     description: |-
-      This API is used to check pass or tier purchasable, season only located in non-publisher namespace.
+      Checks whether the specified pass or tier is purchasable for the user in the current season.
     arguments:
       'body':
         type: 'Optional[UserPurchasable]'
@@ -2049,10 +2105,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2077,11 +2135,7 @@ symbols:
     name: 'clone_season'
     type: 'function'
     description: |-
-      This API is used to clone a season.
-
-      Other detail info:
-
-        * Returns : cloned season info
+      Creates a copy of an existing season with a new time range.
     arguments:
       'body':
         type: 'Optional[SeasonCloneRequest]'
@@ -2089,9 +2143,13 @@ symbols:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to clone.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2115,11 +2173,7 @@ symbols:
     name: 'create_pass'
     type: 'function'
     description: |-
-      This API is used to create a pass for a draft season.
-
-      Other detail info:
-
-        * Returns : created pass
+      Creates a pass for a draft season.
     arguments:
       'body':
         type: 'Optional[PassCreate]'
@@ -2128,10 +2182,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, PassInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2155,11 +2211,7 @@ symbols:
     name: 'create_reward'
     type: 'function'
     description: |-
-      This API is used to create a reward for a draft season.
-
-      Other detail info:
-
-        * Returns : created reward
+      Creates a reward for a draft season.
     arguments:
       'body':
         type: 'Optional[RewardCreate]'
@@ -2168,10 +2220,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, RewardInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2195,11 +2249,7 @@ symbols:
     name: 'create_season'
     type: 'function'
     description: |-
-      This API is used to create a season, season only allowed in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : created season
+      Creates a season. Requires a non-publisher namespace.
     arguments:
       'body':
         type: 'Optional[SeasonCreate]'
@@ -2208,7 +2258,7 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2232,7 +2282,7 @@ symbols:
     name: 'create_tier'
     type: 'function'
     description: |-
-      This API is used to create tier for a draft season, can create multiple tiers at same time.
+      Creates one or more tiers for a draft season.
     arguments:
       'body':
         type: 'Optional[TierCreate]'
@@ -2241,10 +2291,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, List[Tier]], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2268,19 +2320,23 @@ symbols:
     name: 'delete_pass'
     type: 'function'
     description: |-
-      This API is used to delete a pass permanently, only draft season pass can be deleted.
+      Permanently deletes a pass. Requires the season to be in DRAFT status.
     arguments:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Pass code identifying the pass to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2304,21 +2360,23 @@ symbols:
     name: 'delete_reward'
     type: 'function'
     description: |-
-      This API is used to delete a reward permanently, only draft season reward can be deleted.
-
-      Other detail info:
+      Permanently deletes a reward. Requires the season to be in DRAFT status.
     arguments:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Reward code identifying the reward to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2342,16 +2400,18 @@ symbols:
     name: 'delete_season'
     type: 'function'
     description: |-
-      This API is used to delete a season permanently, only draft season can be deleted.
+      Permanently deletes a season. Requires the season to be in DRAFT status.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to delete.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2375,19 +2435,23 @@ symbols:
     name: 'delete_tier'
     type: 'function'
     description: |-
-      This API is used to delete a tier permanently, only draft season pass can be deleted.
+      Permanently deletes a tier. Requires the season to be in DRAFT status.
     arguments:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the tier to delete.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2411,23 +2475,23 @@ symbols:
     name: 'exists_any_pass_by_pass_codes'
     type: 'function'
     description: |-
-      [SERVICE COMMUNICATION ONLY]This API is used to get ownership for any pass codes, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : ownership
+      Checks whether the user owns any of the specified pass codes in the current season. Intended for internal service communication only.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'pass_codes':
         type: 'Optional[List[str]]'
         required: false
+        description: |-
+          List of pass codes to check ownership for.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, Ownership], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2455,13 +2519,13 @@ symbols:
     name: 'export_season'
     type: 'function'
     description: |-
-      This API is used to export all of season service data files with csv format.
+      Exports all season service data files in CSV format.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, Any], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2485,17 +2549,13 @@ symbols:
     name: 'get_current_season'
     type: 'function'
     description: |-
-      [SERVICE COMMUNICATION ONLY]This API is used to get current published season summary which includes previous published season summary if exists, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season summary data
+      Retrieves the current published season summary, including the previous season summary if one exists. Excludes publisher namespaces. Intended for internal service communication only.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, SeasonSummary], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2520,20 +2580,18 @@ symbols:
     name: 'get_current_user_season_progression'
     type: 'function'
     description: |-
-      This API is used to get current user season progression, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season progression
+      Retrieves the current season progression for the specified user. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserSeasonSummary], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2560,20 +2618,18 @@ symbols:
     name: 'get_full_season'
     type: 'function'
     description: |-
-      This API is used to get a season full content, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season data
+      Retrieves the full content of a season including passes, rewards, and tiers. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to retrieve.
     return_type: 'Tuple[Union[None, FullSeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2598,22 +2654,18 @@ symbols:
     name: 'get_item_references'
     type: 'function'
     description: |-
-      This API is used to get season pass ecommerce item references.
-
-      Other detail info:
-
-        * Returns : item references data
+      Retrieves season pass item references from the ecommerce store.
     arguments:
       'item_id':
         type: 'str'
         required: true
         description: |-
-          the id of the ecommerce item
+          The id of the ecommerce item
       'namespace':
         type: 'str'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'Tuple[Union[None, ItemReferenceInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2639,23 +2691,23 @@ symbols:
     name: 'get_pass'
     type: 'function'
     description: |-
-      This API is used to get a pass for a season.
-
-      Other detail info:
-
-        * Returns : pass data
+      Retrieves a pass for the specified season.
     arguments:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Pass code identifying the pass to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, PassInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2679,23 +2731,23 @@ symbols:
     name: 'get_reward'
     type: 'function'
     description: |-
-      This API is used to get a reward for a season.
-
-      Other detail info:
-
-        * Returns : reward data
+      Retrieves a reward for the specified season.
     arguments:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Reward code identifying the reward to retrieve.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, RewardInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2719,20 +2771,18 @@ symbols:
     name: 'get_season'
     type: 'function'
     description: |-
-      This API is used to get a season, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season data
+      Retrieves a season by ID. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to retrieve.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2756,30 +2806,28 @@ symbols:
     name: 'get_user_participated_seasons'
     type: 'function'
     description: |-
-      This API is used to get user participated season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user participated season data
+      Retrieves season data for seasons the user has participated in. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ListUserSeasonInfoPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2806,23 +2854,23 @@ symbols:
     name: 'get_user_season'
     type: 'function'
     description: |-
-      This API is used to get user season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves season data for the specified user and season. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ClaimableUserSeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2847,11 +2895,7 @@ symbols:
     name: 'grant_user_exp'
     type: 'function'
     description: |-
-      This API is used to grant exp to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants experience points to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'Optional[UserExpGrant]'
@@ -2860,10 +2904,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserSeasonSummary], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2889,11 +2935,7 @@ symbols:
     name: 'grant_user_pass'
     type: 'function'
     description: |-
-      This API is used to grant pass to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants a pass to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'Optional[UserPassGrant]'
@@ -2902,10 +2944,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserSeasonSummary], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2930,11 +2974,7 @@ symbols:
     name: 'grant_user_tier'
     type: 'function'
     description: |-
-      This API is used to grant tier to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants a tier to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'Optional[UserTierGrant]'
@@ -2943,10 +2983,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, UserSeasonSummary], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -2971,20 +3013,18 @@ symbols:
     name: 'public_bulk_claim_user_rewards'
     type: 'function'
     description: |-
-      This API is used to bulk claim all remained rewards, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Claims all unclaimed rewards across all tiers in the current season.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ClaimableRewards], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3012,11 +3052,7 @@ symbols:
     name: 'public_claim_user_reward'
     type: 'function'
     description: |-
-      This API is used to claim reward, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Claims a reward for the specified tier in the current season.
     arguments:
       'body':
         type: 'Optional[UserRewardClaim]'
@@ -3025,10 +3061,12 @@ symbols:
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ClaimableRewards], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3054,20 +3092,18 @@ symbols:
     name: 'public_get_current_season'
     type: 'function'
     description: |-
-      This API is used to get current published season, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : localized season data
+      Retrieves the current published season for the namespace, with fields localized to the requested language.
     arguments:
       'language':
         type: 'Optional[str]'
         required: false
+        description: |-
+          BCP 47 language tag for localizing season content. Defaults to the season's default language.
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'Tuple[Union[None, LocalizedSeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3091,20 +3127,18 @@ symbols:
     name: 'public_get_current_user_season'
     type: 'function'
     description: |-
-      This API is used to get current user season data, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves the current season data for the user. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ClaimableUserSeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3131,23 +3165,23 @@ symbols:
     name: 'public_get_user_season'
     type: 'function'
     description: |-
-      This API is used to get user season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves season data for the specified user and season.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ClaimableUserSeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3173,18 +3207,18 @@ symbols:
     name: 'publish_season'
     type: 'function'
     description: |-
-      This API is used to publish a draft season, only one published season allowed at same time in a namespace.
-
-      Other detail info:
-
-        * Returns : published season
+      Publishes a draft season. Each namespace may have at most one published season at a time.
     arguments:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to publish.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3208,18 +3242,18 @@ symbols:
     name: 'query_passes'
     type: 'function'
     description: |-
-      This API is used to query all passes for a season.
-
-      Other detail info:
-
-        * Returns : the list of passes
+      Lists all passes for a season. Supports offset/limit pagination.
     arguments:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, List[PassInfo]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3244,21 +3278,23 @@ symbols:
     name: 'query_rewards'
     type: 'function'
     description: |-
-      This API is used to query rewards for a season.
-
-      Other detail info:
-
-        * Returns : the list of rewards
+      Lists all rewards for a season. Supports offset/limit pagination.
     arguments:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'q':
         type: 'Optional[str]'
         required: false
+        description: |-
+          Filters rewards by name. Performs a partial match on the reward name.
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, List[RewardInfo]], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3283,28 +3319,28 @@ symbols:
     name: 'query_seasons'
     type: 'function'
     description: |-
-      This API is used to query seasons, seasons only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : the list of season basic info
+      Lists seasons in the namespace. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'status':
         type: 'Optional[Union[List[str], List[QuerySeasonsStatusEnum]]]'
         required: false
+        description: |-
+          Filters seasons by status. Valid values: DRAFT, PUBLISHED, RETIRED.
     return_type: 'Tuple[Union[None, ListSeasonInfoPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3329,28 +3365,28 @@ symbols:
     name: 'query_tiers'
     type: 'function'
     description: |-
-      This API is used to query paginated tiers for a season.
-
-      Other detail info:
-
-        * Returns : the list of passes
+      Lists tiers for a season. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, TierPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3375,56 +3411,53 @@ symbols:
     name: 'query_user_exp_grant_history'
     type: 'function'
     description: |-
-      This API is used to get user exp acquisition history, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * default will query from current active season
-        *  Returns : paginated grant history
+      Lists the user's experience acquisition history. Defaults to the current active season. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'from_':
         type: 'Optional[str]'
         required: false
         description: |-
-          section active range time start , using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
+          Section active range time start , using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
       'limit':
         type: 'Optional[int]'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Optional[int]'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'season_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          if not provide, will query current season
+          If not provide, will query current season
       'source':
         type: 'Optional[Union[str, QueryUserExpGrantHistorySourceEnum]]'
         required: false
         description: |-
-          exp grant source
+          Exp grant source
       'tags':
         type: 'Optional[List[str]]'
         required: false
         description: |-
-          exp grant tags
+          Exp grant tags
       'to':
         type: 'Optional[str]'
         required: false
         description: |-
-          section active range time end, using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
+          Section active range time end, using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ExpGrantHistoryPagingSlicedResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3452,26 +3485,23 @@ symbols:
     name: 'query_user_exp_grant_history_tag'
     type: 'function'
     description: |-
-      This API is used to get user exp acquisition history's tag list.
-
-      Other detail info:
-
-        * default will query from current active season
-        *  Returns : exp grant history tags list
+      Lists the reason tags used in the user's experience acquisition history. Defaults to the current active season.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'season_id':
         type: 'Optional[str]'
         required: false
         description: |-
-          if not provide, will query current season
+          If not provide, will query current season
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[Union[None, ReasonTagsResult], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3500,7 +3530,7 @@ symbols:
     name: 'reorder_tier'
     type: 'function'
     description: |-
-      This API is used to reorder a tier. Only draft season pass can be updated.
+      Reorders a tier within a draft season.
     arguments:
       'body':
         type: 'Optional[TierReorder]'
@@ -3508,12 +3538,18 @@ symbols:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the tier to reorder.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, Tier], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3537,16 +3573,18 @@ symbols:
     name: 'reset_user_season'
     type: 'function'
     description: |-
-      [TEST FACILITY ONLY] Forbidden in live environment. This API is used to reset user data in current season, it will not revoke the rewarded entitlements.
+      Resets a user's data in the current season. Rewarded entitlements are not revoked. Available in test environments only; not permitted in live namespaces.
     arguments:
       'namespace':
         type: 'str'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'user_id':
         type: 'str'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Tuple[None, Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3571,21 +3609,23 @@ symbols:
     name: 'retire_season'
     type: 'function'
     description: |-
-      This API is used to retire a published season, if the season has not ended it will report error except with force.
-
-      Other detail info:
-
-        * Returns : season info
+      Retires a published season. Fails if the season end date has not passed, unless force is true.
     arguments:
       'force':
         type: 'Optional[bool]'
         required: false
+        description: |-
+          When true, retires the season even if it has not ended. Defaults to false.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to retire.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3609,21 +3649,23 @@ symbols:
     name: 'unpublish_season'
     type: 'function'
     description: |-
-      This API is used to unpublish a published season, if the season already started it will report error except with force.
-
-      Other detail info:
-
-        * Returns : season info
+      Unpublishes a published season. Fails if the season has already started, unless force is true.
     arguments:
       'force':
         type: 'Optional[bool]'
         required: false
+        description: |-
+          When true, unpublishes the season even if it has already started. Defaults to false.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to unpublish.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3647,11 +3689,7 @@ symbols:
     name: 'update_pass'
     type: 'function'
     description: |-
-      This API is used to update a pass. Only draft season pass can be updated.
-
-      Other detail info:
-
-        * Returns : updated pass
+      Updates a pass. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'Optional[PassUpdate]'
@@ -3659,12 +3697,18 @@ symbols:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Pass code identifying the pass to update.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, PassInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3688,11 +3732,7 @@ symbols:
     name: 'update_reward'
     type: 'function'
     description: |-
-      This API is used to update a reward. Only draft season reward can be updated.
-
-      Other detail info:
-
-        * Returns : updated reward
+      Updates a reward. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'Optional[RewardUpdate]'
@@ -3700,12 +3740,18 @@ symbols:
       'code':
         type: 'str'
         required: true
+        description: |-
+          Reward code identifying the reward to update.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, RewardInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3729,11 +3775,7 @@ symbols:
     name: 'update_season'
     type: 'function'
     description: |-
-      This API is used to update a season. Only draft season can be updated.
-
-      Other detail info:
-
-        * Returns : updated season
+      Updates a season. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'Optional[SeasonUpdate]'
@@ -3741,9 +3783,13 @@ symbols:
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season to update.
     return_type: 'Tuple[Union[None, SeasonInfo], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'
@@ -3767,7 +3813,7 @@ symbols:
     name: 'update_tier'
     type: 'function'
     description: |-
-      This API is used to update a tier. Only draft season pass can be updated.
+      Updates a tier. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'Optional[TierInput]'
@@ -3775,12 +3821,18 @@ symbols:
       'id_':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the tier to update.
       'namespace':
         type: 'str'
         required: true
+        description: |-
+          Game namespace
       'season_id':
         type: 'str'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tuple[Union[None, Tier], Union[None, ErrorEntity, HttpResponse, ValidationErrorEntity]]'
     imports:
       - 'from typing import Any, Dict, List, Optional, Tuple, Union'

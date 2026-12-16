@@ -5,10 +5,14 @@ symbols:
     id: 'BulkUserProgressionRequest@jv.seasonpass.mod'
     name: 'BulkUserProgressionRequest'
     type: 'model'
+    description: |-
+      Request body for bulk-retrieving current season progression.
     fields:
       'userIds':
         type: 'List<String>'
         required: false
+        description: |-
+          List of user IDs to retrieve season progression for.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -54,57 +58,57 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'createdAt':
         type: 'String'
         required: true
         description: |-
-          created at
+          Creation timestamp for the user season record. Format: ISO 8601 (RFC 3339).
       'currentExp':
         type: 'Integer'
         required: true
         description: |-
-          gained exp for current tier
+          Gained exp for current tier
       'currentTierIndex':
         type: 'Integer'
         required: true
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolledAt':
         type: 'String'
         required: true
         description: |-
-          enroll date time
+          Enroll date time
       'enrolledPasses':
         type: 'List<String>'
         required: true
         description: |-
-          enrolled passes
+          List of pass codes the user has enrolled in for this season.
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the user season record.
       'lastTierIndex':
         type: 'Integer'
         required: true
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the user season belongs to.
       'requiredExp':
         type: 'Integer'
         required: true
         description: |-
-          required exp for current tier
+          Required exp for current tier
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          season id
+          Unique identifier for the season.
       'toClaimRewards':
         type: 'Map<String, ?>'
         required: true
@@ -114,32 +118,32 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the user season record was last updated. Format: ISO 8601 (RFC 3339).
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID of the season participant.
       'season':
         type: 'SeasonSummary'
         required: false
         description: |-
-          season summary
+          Season summary
       'totalExp':
         type: 'Long'
         required: false
         description: |-
-          total exp
+          Total experience points earned in the season.
       'totalPaidForExp':
         type: 'Long'
         required: false
         description: |-
-          total paid-for exp
+          Total paid-for exp
       'totalSweatExp':
         type: 'Long'
         required: false
         description: |-
-          total sweat exp
+          Total experience points earned through gameplay activity.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -150,27 +154,29 @@ symbols:
     id: 'ErrorEntity@jv.seasonpass.mod'
     name: 'ErrorEntity'
     type: 'model'
+    description: |-
+      Error response envelope containing the error code, message, and optional permission information.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'errorMessage':
         type: 'String'
         required: true
         description: |-
-          error message
+          Human-readable description of the error.
       'devStackTrace':
         type: 'String'
         required: false
         description: |-
-          internal server error stack trace in configured environment
+          Internal server error stack trace in configured environment
       'messageVariables':
         type: 'Map<String, String>'
         required: false
         description: |-
-          message variables
+          Key-value pairs substituted into the error message template.
       'requiredPermission':
         type: 'Permission'
         required: false
@@ -184,22 +190,24 @@ symbols:
     id: 'ExcessStrategy@jv.seasonpass.mod'
     name: 'ExcessStrategy'
     type: 'model'
+    description: |-
+      Strategy for handling experience points earned beyond the final tier. Defines whether to convert excess EXP to virtual currency or discard it.
     fields:
       'method':
         type: 'String'
         required: true
         description: |-
-          method while excess the final tier exp
+          Method while excess the final tier exp
       'currency':
         type: 'String'
         required: false
         description: |-
-          virtual currency for grant, required while method is CURRENCY
+          Virtual currency for grant, required while method is CURRENCY
       'percentPerExp':
         type: 'Integer'
         required: false
         description: |-
-          percent per exp, required while method is CURRENCY
+          Percent per exp, required while method is CURRENCY
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -217,42 +225,42 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          acquired at
+          Acquired at
       'grantExp':
         type: 'Long'
         required: true
         description: |-
-          grant exp
+          Amount of experience points granted.
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the experience grant record.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the experience grant belongs to.
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          season id
+          Unique identifier for the season.
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          AccelByte user ID of the recipient.
       'source':
         type: 'String'
         required: false
         description: |-
-          id
+          Source that triggered the experience grant.
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          id
+          Reason tags associated with the experience grant.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -263,18 +271,22 @@ symbols:
     id: 'ExpGrantHistoryPagingSlicedResult@jv.seasonpass.mod'
     name: 'ExpGrantHistoryPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing experience grant history entries.
     fields:
       'data':
         type: 'List<ExpGrantHistoryInfo>'
         required: true
         description: |-
-          data
+          List of experience grant history entries.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'Long'
         required: false
+        description: |-
+          Total number of experience grant history entries matching the query.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -285,22 +297,34 @@ symbols:
     id: 'FieldValidationError@jv.seasonpass.mod'
     name: 'FieldValidationError'
     type: 'model'
+    description: |-
+      Validation error for a specific field, including the field name, submitted value, and error details.
     fields:
       'errorCode':
         type: 'String'
         required: false
+        description: |-
+          Error code identifying the validation failure category.
       'errorField':
         type: 'String'
         required: false
+        description: |-
+          Name of the field that failed validation.
       'errorMessage':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the validation error.
       'errorValue':
         type: 'String'
         required: false
+        description: |-
+          The value submitted for the field that failed validation.
       'messageVariables':
         type: 'Map<String, String>'
         required: false
+        description: |-
+          Key-value pairs substituted into the error message template.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -318,42 +342,42 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'localizations':
         type: 'Map<String, Localization>'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'passes':
         type: 'List<PassInfo>'
         required: true
         description: |-
-          passes info
+          List of passes available in the season.
       'rewards':
         type: 'Map<String, RewardInfo>'
         required: true
         description: |-
-          rewards info
+          Map of reward definitions available in the season, keyed by reward code.
       'tiers':
         type: 'List<Tier>'
         required: true
         description: |-
-          tiers info
+          Ordered list of tier progression levels in the season.
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Season artwork for display across different resolutions.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -364,37 +388,39 @@ symbols:
     id: 'Image@jv.seasonpass.mod'
     name: 'Image'
     type: 'model'
+    description: |-
+      Image asset with dimensions and URLs for standard and small sizes.
     fields:
       'height':
         type: 'Integer'
         required: true
         description: |-
-          height
+          Image height in pixels.
       'imageUrl':
         type: 'String'
         required: true
         description: |-
-          imageUrl
+          URL of the full-size image.
       'width':
         type: 'Integer'
         required: true
         description: |-
-          width
+          Image width in pixels.
       'as':
         type: 'String'
         required: false
         description: |-
-          image for
+          Image for
       'caption':
         type: 'String'
         required: false
         description: |-
-          image caption
+          Image caption
       'smallImageUrl':
         type: 'String'
         required: false
         description: |-
-          smallImageUrl
+          URL of the small-size image.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -412,12 +438,12 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          module
+          Module or feature area the item belongs to.
       'references':
         type: 'List<Map<String, ?>>'
         required: false
         description: |-
-          references
+          List of item references within the module.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -435,7 +461,7 @@ symbols:
         type: 'List<ItemReference>'
         required: false
         description: |-
-          item references
+          List of item references within this group.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -453,67 +479,67 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'defaultLanguage':
         type: 'String'
         required: true
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'end':
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'String'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tierItemId':
         type: 'String'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tierItemName':
         type: 'String'
         required: true
         description: |-
-          tier item name
+          Display name of the tier-upgrade ecommerce item.
       'updatedAt':
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'passCodes':
         type: 'List<String>'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'publishedAt':
         type: 'String'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -524,12 +550,14 @@ symbols:
     id: 'ListSeasonInfoPagingSlicedResult@jv.seasonpass.mod'
     name: 'ListSeasonInfoPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of seasons with basic season info.
     fields:
       'data':
         type: 'List<ListSeasonInfo>'
         required: true
         description: |-
-          data
+          List of seasons returned by the query.
       'paging':
         type: 'Paging'
         required: false
@@ -550,47 +578,47 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'currentTierIndex':
         type: 'Integer'
         required: true
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolledAt':
         type: 'String'
         required: true
         description: |-
-          enroll date time
+          Enroll date time
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the user season enrollment record.
       'lastTierIndex':
         type: 'Integer'
         required: true
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the enrollment belongs to.
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          season id
+          Unique identifier of the season where the user participates.
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          Unique identifier of the user.
       'season':
         type: 'SeasonSummary'
         required: false
         description: |-
-          season summary
+          Season summary
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -601,18 +629,22 @@ symbols:
     id: 'ListUserSeasonInfoPagingSlicedResult@jv.seasonpass.mod'
     name: 'ListUserSeasonInfoPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of user season enrollment records.
     fields:
       'data':
         type: 'List<ListUserSeasonInfo>'
         required: true
         description: |-
-          data
+          List of user season enrollment records returned by the query.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'Long'
         required: false
+        description: |-
+          Total number of user season enrollment records matching the query.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -623,6 +655,8 @@ symbols:
     id: 'Localization@jv.seasonpass.mod'
     name: 'Localization'
     type: 'model'
+    description: |-
+      Localization data containing a title and description for a single locale.
     fields:
       'description':
         type: 'String'
@@ -633,7 +667,7 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          title info
+          Localized display title for the item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -651,47 +685,47 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          autoEnroll
+          Whether users are automatically enrolled in this pass.
       'code':
         type: 'String'
         required: true
         description: |-
-          code
+          Unique code identifying the pass within the season.
       'createdAt':
         type: 'String'
         required: true
         description: |-
-          created at
+          Pass creation timestamp. Format: ISO 8601 (RFC 3339).
       'displayOrder':
         type: 'String'
         required: true
         description: |-
-          displayOrder
+          Display order of the pass within the season.
       'language':
         type: 'String'
         required: true
         description: |-
-          current language
+          Language of the localized content. BCP 47 language tag (e.g. en, zh-Hans).
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the pass belongs to.
       'passItemId':
         type: 'String'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          season id
+          Unique identifier of the season this pass belongs to.
       'updatedAt':
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the pass was last updated. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
@@ -701,12 +735,12 @@ symbols:
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the pass.
       'title':
         type: 'String'
         required: false
         description: |-
-          title info
+          Localized display title for the pass.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -724,72 +758,72 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'createdAt':
         type: 'String'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'end':
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'language':
         type: 'String'
         required: true
         description: |-
-          current language
+          Language of the localized content. BCP 47 language tag (e.g. en, zh-Hans).
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'passes':
         type: 'List<LocalizedPassInfo>'
         required: true
         description: |-
-          passes info
+          Localized pass details available in the season.
       'rewards':
         type: 'Map<String, RewardInfo>'
         required: true
         description: |-
-          rewards info
+          Rewards available in the season, keyed by reward code.
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'String'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tierItemId':
         type: 'String'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tiers':
         type: 'List<Tier>'
         required: true
         description: |-
-          tiers info
+          Tiers in the season, in ascending order.
       'updatedAt':
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'description':
         type: 'String'
         required: false
@@ -799,22 +833,22 @@ symbols:
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'passCodes':
         type: 'List<String>'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'publishedAt':
         type: 'String'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
       'title':
         type: 'String'
         required: false
         description: |-
-          title info
+          Localized display title for the season.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -825,12 +859,14 @@ symbols:
     id: 'Ownership@jv.seasonpass.mod'
     name: 'Ownership'
     type: 'model'
+    description: |-
+      Indicates whether a user owns a particular pass.
     fields:
       'owned':
         type: 'Boolean'
         required: true
         description: |-
-          ownership
+          Ownership
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -841,13 +877,19 @@ symbols:
     id: 'Paging@jv.seasonpass.mod'
     name: 'Paging'
     type: 'model'
+    description: |-
+      Cursor-based pagination links for navigating result sets.
     fields:
       'next':
         type: 'String'
         required: false
+        description: |-
+          Cursor pointing to the next page of results. Absent when no further pages exist.
       'previous':
         type: 'String'
         required: false
+        description: |-
+          Cursor pointing to the previous page of results. Absent when on the first page.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -865,32 +907,32 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
+          Code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
       'displayOrder':
         type: 'Integer'
         required: true
         description: |-
-          displayOrder for frontend to arrange the pass
+          DisplayOrder for frontend to arrange the pass
       'localizations':
         type: 'Map<String, Localization>'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'passItemId':
         type: 'String'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'autoEnroll':
         type: 'Boolean'
         required: false
         description: |-
-          autoEnroll for free pass, default false
+          Whether users are automatically enrolled in this pass. Applies to free passes only. Defaults to false.
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the pass.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -908,57 +950,57 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          autoEnroll
+          Whether users are automatically enrolled in this pass.
       'code':
         type: 'String'
         required: true
         description: |-
-          code
+          Unique code identifying the pass within the season.
       'createdAt':
         type: 'String'
         required: true
         description: |-
-          created at
+          Pass creation timestamp. Format: ISO 8601 (RFC 3339).
       'displayOrder':
         type: 'String'
         required: true
         description: |-
-          displayOrder
+          Display order of the pass within the season.
       'localizations':
         type: 'Map<String, Localization>'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the pass belongs to.
       'passItemId':
         type: 'String'
         required: true
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
       'passItemName':
         type: 'String'
         required: true
         description: |-
-          pass item name
+          Display name of the ecommerce item for this pass.
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          season id
+          Unique identifier of the season this pass belongs to.
       'updatedAt':
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the pass was last updated. Format: ISO 8601 (RFC 3339).
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the pass.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -976,27 +1018,27 @@ symbols:
         type: 'Boolean'
         required: false
         description: |-
-          autoEnroll for free pass
+          Whether users are automatically enrolled in this pass. Applies to free passes only.
       'displayOrder':
         type: 'Integer'
         required: false
         description: |-
-          displayOrder for frontend to arrange the pass
+          DisplayOrder for frontend to arrange the pass
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the pass.
       'localizations':
         type: 'Map<String, Localization>'
         required: false
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'passItemId':
         type: 'String'
         required: false
         description: |-
-          pass item id
+          Identifier of the ecommerce item for this pass.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1007,13 +1049,19 @@ symbols:
     id: 'Permission@jv.seasonpass.mod'
     name: 'Permission'
     type: 'model'
+    description: |-
+      A permission entry defining access to a resource with a specific action bitmask.
     fields:
       'action':
         type: 'Integer'
         required: false
+        description: |-
+          Action bitmask granted on the resource (e.g. 2 = read, 4 = write).
       'resource':
         type: 'String'
         required: false
+        description: |-
+          Resource identifier the permission applies to.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1031,7 +1079,7 @@ symbols:
         type: 'List<String>'
         required: true
         description: |-
-          tags
+          List of reason tags associated with the season pass.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1049,27 +1097,27 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
+          Code, allowed characters from a-z0-9_:- and start/end in alphanumeric, max length is 255
       'type':
         type: 'String'
         required: true
         description: |-
-          type, at current only support ITEM
+          Type, at current only support ITEM
       'currency':
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'itemId':
         type: 'String'
         required: false
         description: |-
-          itemId, required when reward type is ITEM, the item type should be one of: INGAMEITEM,COINS,BUNDLE
+          Unique identifier of the item granted as this reward. Required when type is ITEM. The item type must be one of: INGAMEITEM, COINS, BUNDLE.
       'quantity':
         type: 'Integer'
         required: false
@@ -1092,12 +1140,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          currency code, alphabet uppercase
+          Currency code, alphabet uppercase
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace, allowed values: game namespace or publisher namespace
+          Namespace, allowed values: game namespace or publisher namespace
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1115,52 +1163,52 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          code
+          Unique code identifying the reward within the season.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the reward belongs to.
       'seasonId':
         type: 'String'
         required: true
         description: |-
-          seasonId
+          Unique identifier of the season this reward belongs to.
       'type':
         type: 'String'
         required: true
         description: |-
-          type
+          Reward category. Valid values: CURRENCY, ITEM.
       'currency':
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'itemId':
         type: 'String'
         required: false
         description: |-
-          itemId, required when reward type is ITEM
+          Unique identifier of the item granted as this reward. Present when type is ITEM.
       'itemName':
         type: 'String'
         required: false
         description: |-
-          itemName, required when reward type is ITEM
+          Display name of the item granted as this reward. Present when type is ITEM.
       'itemSku':
         type: 'String'
         required: false
         description: |-
-          itemSku, required when reward type is ITEM
+          SKU of the item granted as this reward. Present when type is ITEM.
       'itemType':
         type: 'String'
         required: false
         description: |-
-          itemType, required when reward type is ITEM
+          Item category for this reward. Present when type is ITEM.
       'quantity':
         type: 'Integer'
         required: false
@@ -1183,22 +1231,22 @@ symbols:
         type: 'RewardCurrency'
         required: false
         description: |-
-          currency, required when reward type is CURRENCY
+          Currency, required when reward type is CURRENCY
       'image':
         type: 'Image'
         required: false
         description: |-
-          image, thumbnail for reward
+          Thumbnail image displayed for the reward.
       'itemId':
         type: 'String'
         required: false
         description: |-
-          itemId, required when reward type is ITEM, the item type should be one of: INGAMEITEM,COINS,BUNDLE
+          Unique identifier of the item granted as this reward. Required when type is ITEM. The item type must be one of: INGAMEITEM, COINS, BUNDLE.
       'nullFields':
         type: 'List<String>'
         required: false
         description: |-
-          nullFields
+          List of field names to explicitly set to null in this update.
       'quantity':
         type: 'Integer'
         required: false
@@ -1208,7 +1256,7 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          type, at current only support ITEM
+          Type, at current only support ITEM
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1226,17 +1274,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1254,57 +1302,57 @@ symbols:
         type: 'Integer'
         required: true
         description: |-
-          default exp required for a tier
+          Default exp required for a tier
       'draftStoreId':
         type: 'String'
         required: true
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'localizations':
         type: 'Map<String, Localization>'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
       'tierItemId':
         type: 'String'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'autoClaim':
         type: 'Boolean'
         required: false
         description: |-
-          whether auto claim rewards, default true
+          Whether auto claim rewards, default true
       'defaultLanguage':
         type: 'String'
         required: false
         description: |-
-          default language, BCP 47 language tag, default is en
+          Default language, BCP 47 language tag, default is en
       'excessStrategy':
         type: 'ExcessStrategy'
         required: false
         description: |-
-          strategy while exceed final tier exp, default NONE
+          Strategy applied when the user's EXP exceeds the final tier threshold. Defaults to NONE.
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the season.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1322,97 +1370,97 @@ symbols:
         type: 'Boolean'
         required: true
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'createdAt':
         type: 'String'
         required: true
         description: |-
-          created at
+          Season creation timestamp. Format: ISO 8601 (RFC 3339).
       'defaultLanguage':
         type: 'String'
         required: true
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'defaultRequiredExp':
         type: 'Integer'
         required: true
         description: |-
-          default required exp for a tier
+          Default required exp for a tier
       'draftStoreId':
         type: 'String'
         required: true
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'excessStrategy':
         type: 'ExcessStrategy'
         required: true
         description: |-
-          strategy while exceed final tier exp
+          Strategy applied when the user's EXP exceeds the final tier threshold.
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'localizations':
         type: 'Map<String, Localization>'
         required: true
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'String'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'tierItemId':
         type: 'String'
         required: true
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
       'tierItemName':
         type: 'String'
         required: true
         description: |-
-          tier item name
+          Display name of the tier-upgrade ecommerce item.
       'updatedAt':
         type: 'String'
         required: true
         description: |-
-          updated at
+          Timestamp when the season was last updated. Format: ISO 8601 (RFC 3339).
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'passCodes':
         type: 'List<String>'
         required: false
         description: |-
-          pass codes
+          List of pass codes available in the season.
       'publishedAt':
         type: 'String'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1430,47 +1478,47 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          end date time
+          End date time
       'id':
         type: 'String'
         required: true
         description: |-
-          id
+          Unique identifier for the season.
       'name':
         type: 'String'
         required: true
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the season belongs to.
       'start':
         type: 'String'
         required: true
         description: |-
-          start date time
+          Start date time
       'status':
         type: 'String'
         required: true
         description: |-
-          status
+          Current status of the season. Valid values: DRAFT, PUBLISHED, RETIRED.
       'passCodes':
         type: 'List<String>'
         required: false
         description: |-
-          season pass codes
+          Season pass codes
       'previous':
         type: 'SeasonSummary'
         required: false
         description: |-
-          previous season, only present in some situation
+          Previous season, only present in some situation
       'publishedAt':
         type: 'String'
         required: false
         description: |-
-          publishedAt
+          Season publication timestamp. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1488,57 +1536,57 @@ symbols:
         type: 'Boolean'
         required: false
         description: |-
-          whether auto claim rewards
+          Whether auto claim rewards
       'defaultLanguage':
         type: 'String'
         required: false
         description: |-
-          default language, BCP 47 language tag
+          Default language, BCP 47 language tag
       'defaultRequiredExp':
         type: 'Integer'
         required: false
         description: |-
-          default exp required for a tier
+          Default exp required for a tier
       'draftStoreId':
         type: 'String'
         required: false
         description: |-
-          draft store id
+          Unique identifier of the draft store associated with this season.
       'end':
         type: 'String'
         required: false
         description: |-
-          end date time
+          End date time
       'excessStrategy':
         type: 'ExcessStrategy'
         required: false
         description: |-
-          strategy while exceed final tier exp
+          Strategy applied when the user's EXP exceeds the final tier threshold.
       'images':
         type: 'List<Image>'
         required: false
         description: |-
-          images
+          Images associated with the season.
       'localizations':
         type: 'Map<String, Localization>'
         required: false
         description: |-
-          localization, {language: localization} map
+          Localization, {language: localization} map
       'name':
         type: 'String'
         required: false
         description: |-
-          name, max length is 127
+          Name, max length is 127
       'start':
         type: 'String'
         required: false
         description: |-
-          start date time
+          Start date time
       'tierItemId':
         type: 'String'
         required: false
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1549,22 +1597,24 @@ symbols:
     id: 'Tier@jv.seasonpass.mod'
     name: 'Tier'
     type: 'model'
+    description: |-
+      A single tier within a season, defining the required EXP threshold and rewards unlocked at that tier.
     fields:
       'id':
         type: 'String'
         required: false
         description: |-
-          tier id, auto generated.
+          Tier id, auto generated.
       'requiredExp':
         type: 'Integer'
         required: false
         description: |-
-          required exp for tier, it will automatically use season defaultRequiredExp if not set
+          Required exp for tier, it will automatically use season defaultRequiredExp if not set
       'rewards':
         type: 'Map<String, List<String>>'
         required: false
         description: |-
-          rewards map, passCode as key, rewardCode list as value
+          Rewards unlocked at this tier, keyed by pass code with a list of reward codes as the value.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1582,17 +1632,17 @@ symbols:
         type: 'Integer'
         required: false
         description: |-
-          zero based tier index to be inserted at, -1 means appending to the end, default -1
+          Zero-based index position for the new tier. Use -1 to append to the end. Defaults to -1.
       'quantity':
         type: 'Integer'
         required: false
         description: |-
-          create tier quantity, default 1
+          Create tier quantity, default 1
       'tier':
         type: 'TierInput'
         required: false
         description: |-
-          tier content, default null tier
+          Tier content, default null tier
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1610,12 +1660,12 @@ symbols:
         type: 'Integer'
         required: false
         description: |-
-          required exp for tier, it will automatically use season defaultRequiredExp if not set
+          Required exp for tier, it will automatically use season defaultRequiredExp if not set
       'rewards':
         type: 'Map<String, List<String>>'
         required: false
         description: |-
-          rewards map, passCode as key, rewardCode list as value
+          Rewards for this tier, keyed by pass code with a list of reward codes as the value.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1626,18 +1676,22 @@ symbols:
     id: 'TierPagingSlicedResult@jv.seasonpass.mod'
     name: 'TierPagingSlicedResult'
     type: 'model'
+    description: |-
+      Paginated result containing a list of season tiers.
     fields:
       'data':
         type: 'List<Tier>'
         required: true
         description: |-
-          data
+          List of tiers returned by the query.
       'paging':
         type: 'Paging'
         required: false
       'total':
         type: 'Long'
         required: false
+        description: |-
+          Total number of tiers in the season.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1648,12 +1702,14 @@ symbols:
     id: 'TierReorder@jv.seasonpass.mod'
     name: 'TierReorder'
     type: 'model'
+    description: |-
+      Request body for reordering a tier within the season.
     fields:
       'newIndex':
         type: 'Integer'
         required: false
         description: |-
-          new index tier should be moved to, zero based, -1 means appending to the end
+          Target position for the tier after reordering. Zero-based. Use -1 to move the tier to the end.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1671,17 +1727,17 @@ symbols:
         type: 'Integer'
         required: false
         description: |-
-          exp to grant
+          Exp to grant
       'source':
         type: 'String'
         required: false
         description: |-
-          source
+          Source of the EXP grant. Valid values: PAID_FOR, SWEAT.
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          tags
+          Optional tags to associate with this EXP grant for tracking purposes.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1699,12 +1755,12 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          pass code, required if passItemId null
+          Pass code, required if passItemId null
       'passItemId':
         type: 'String'
         required: false
         description: |-
-          pass item id, required if passCode null and ignored if passCode present
+          Unique identifier of the ecommerce item for this pass. Required when pass code is not provided; ignored when pass code is present.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1722,17 +1778,17 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          pass item id
+          Unique identifier of the ecommerce item linked to this pass.
       'tierItemCount':
         type: 'Integer'
         required: false
         description: |-
-          tier item count, default 1
+          Tier item count, default 1
       'tierItemId':
         type: 'String'
         required: false
         description: |-
-          tier item id
+          Identifier of the ecommerce item for tier upgrades.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1750,17 +1806,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          pass code
+          Code of the pass that unlocks this reward.
       'rewardCode':
         type: 'String'
         required: true
         description: |-
-          reward code
+          Code of the reward to claim.
       'tierIndex':
         type: 'Integer'
         required: true
         description: |-
-          tier index
+          Zero-based index of the tier that unlocked this reward.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1778,67 +1834,67 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          namespace
+          Namespace the enrollment belongs to.
       'userId':
         type: 'String'
         required: true
         description: |-
-          user id
+          Unique identifier of the user.
       'cleared':
         type: 'Boolean'
         required: false
         description: |-
-          whether cleared all tiers
+          Whether cleared all tiers
       'createdAt':
         type: 'String'
         required: false
         description: |-
-          created at
+          User season enrollment creation timestamp. Format: ISO 8601 (RFC 3339).
       'currentExp':
         type: 'Integer'
         required: false
         description: |-
-          gained exp for current tier
+          Gained exp for current tier
       'currentTierIndex':
         type: 'Integer'
         required: false
         description: |-
-          current tier index, zero based
+          Current tier index, zero based
       'enrolledAt':
         type: 'String'
         required: false
         description: |-
-          enroll date time
+          Enroll date time
       'enrolledPasses':
         type: 'List<String>'
         required: false
         description: |-
-          enrolled passes
+          Pass codes the user participates in for this season.
       'id':
         type: 'String'
         required: false
         description: |-
-          id
+          Unique identifier for the user season enrollment record.
       'lastTierIndex':
         type: 'Integer'
         required: false
         description: |-
-          last tier index, zero based
+          Last tier index, zero based
       'requiredExp':
         type: 'Integer'
         required: false
         description: |-
-          required exp for current tier
+          Required exp for current tier
       'seasonId':
         type: 'String'
         required: false
         description: |-
-          season id
+          Unique identifier of the season where the user participates.
       'updatedAt':
         type: 'String'
         required: false
         description: |-
-          updated at
+          Timestamp when the enrollment record was last updated. Format: ISO 8601 (RFC 3339).
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1856,17 +1912,17 @@ symbols:
         type: 'Integer'
         required: false
         description: |-
-          count to grant
+          Count to grant
       'source':
         type: 'String'
         required: false
         description: |-
-          source
+          Source of the tier grant. Valid values: PAID_FOR, SWEAT.
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          tags
+          Optional tags to associate with this tier grant for tracking purposes.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1877,20 +1933,24 @@ symbols:
     id: 'ValidationErrorEntity@jv.seasonpass.mod'
     name: 'ValidationErrorEntity'
     type: 'model'
+    description: |-
+      Error response returned when request validation fails.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
         description: |-
-          numeric error code
+          Numeric error code
       'errorMessage':
         type: 'String'
         required: true
         description: |-
-          error message
+          Human-readable description of the validation error.
       'errors':
         type: 'List<FieldValidationError>'
         required: false
+        description: |-
+          List of field-level validation errors.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.seasonpass.models.*;'
@@ -1906,11 +1966,7 @@ symbols:
     name: 'BulkGetUserSeasonProgression'
     type: 'function'
     description: |-
-      This API is used to bulk get user current season progression, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season progression
+      Retrieves the current season progression for a batch of users. Excludes publisher namespaces.
     arguments:
       'body':
         type: 'BulkUserProgressionRequest'
@@ -1919,7 +1975,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<UserSeasonSummary>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1956,7 +2012,7 @@ symbols:
     name: 'CheckSeasonPurchasable'
     type: 'function'
     description: |-
-      This API is used to check pass or tier purchasable, season only located in non-publisher namespace.
+      Checks whether the specified pass or tier is purchasable for the user in the current season.
     arguments:
       'body':
         type: 'UserPurchasable'
@@ -1965,10 +2021,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2004,11 +2062,7 @@ symbols:
     name: 'CloneSeason'
     type: 'function'
     description: |-
-      This API is used to clone a season.
-
-      Other detail info:
-
-        * Returns : cloned season info
+      Creates a copy of an existing season with a new time range.
     arguments:
       'body':
         type: 'SeasonCloneRequest'
@@ -2016,9 +2070,13 @@ symbols:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to clone.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2053,11 +2111,7 @@ symbols:
     name: 'CreatePass'
     type: 'function'
     description: |-
-      This API is used to create a pass for a draft season.
-
-      Other detail info:
-
-        * Returns : created pass
+      Creates a pass for a draft season.
     arguments:
       'body':
         type: 'PassCreate'
@@ -2066,10 +2120,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'PassInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2104,11 +2160,7 @@ symbols:
     name: 'CreateReward'
     type: 'function'
     description: |-
-      This API is used to create a reward for a draft season.
-
-      Other detail info:
-
-        * Returns : created reward
+      Creates a reward for a draft season.
     arguments:
       'body':
         type: 'RewardCreate'
@@ -2117,10 +2169,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'RewardInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2155,11 +2209,7 @@ symbols:
     name: 'CreateSeason'
     type: 'function'
     description: |-
-      This API is used to create a season, season only allowed in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : created season
+      Creates a season. Requires a non-publisher namespace.
     arguments:
       'body':
         type: 'SeasonCreate'
@@ -2168,7 +2218,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2202,7 +2252,7 @@ symbols:
     name: 'CreateTier'
     type: 'function'
     description: |-
-      This API is used to create tier for a draft season, can create multiple tiers at same time.
+      Creates one or more tiers for a draft season.
     arguments:
       'body':
         type: 'TierCreate'
@@ -2211,10 +2261,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'List<Tier>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2249,19 +2301,23 @@ symbols:
     name: 'DeletePass'
     type: 'function'
     description: |-
-      This API is used to delete a pass permanently, only draft season pass can be deleted.
+      Permanently deletes a pass. Requires the season to be in DRAFT status.
     arguments:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Pass code identifying the pass to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2296,21 +2352,23 @@ symbols:
     name: 'DeleteReward'
     type: 'function'
     description: |-
-      This API is used to delete a reward permanently, only draft season reward can be deleted.
-
-      Other detail info:
+      Permanently deletes a reward. Requires the season to be in DRAFT status.
     arguments:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Reward code identifying the reward to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2345,16 +2403,18 @@ symbols:
     name: 'DeleteSeason'
     type: 'function'
     description: |-
-      This API is used to delete a season permanently, only draft season can be deleted.
+      Permanently deletes a season. Requires the season to be in DRAFT status.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to delete.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2388,19 +2448,23 @@ symbols:
     name: 'DeleteTier'
     type: 'function'
     description: |-
-      This API is used to delete a tier permanently, only draft season pass can be deleted.
+      Permanently deletes a tier. Requires the season to be in DRAFT status.
     arguments:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the tier to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2435,23 +2499,23 @@ symbols:
     name: 'ExistsAnyPassByPassCodes'
     type: 'function'
     description: |-
-      [SERVICE COMMUNICATION ONLY]This API is used to get ownership for any pass codes, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : ownership
+      Checks whether the user owns any of the specified pass codes in the current season. Intended for internal service communication only.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'passCodes':
         type: 'List<String>'
         required: false
+        description: |-
+          List of pass codes to check ownership for.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'Ownership'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2490,13 +2554,13 @@ symbols:
     name: 'ExportSeason'
     type: 'function'
     description: |-
-      This API is used to export all of season service data files with csv format.
+      Exports all season service data files in CSV format.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'File'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2529,17 +2593,13 @@ symbols:
     name: 'GetCurrentSeason'
     type: 'function'
     description: |-
-      [SERVICE COMMUNICATION ONLY]This API is used to get current published season summary which includes previous published season summary if exists, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season summary data
+      Retrieves the current published season summary, including the previous season summary if one exists. Excludes publisher namespaces. Intended for internal service communication only.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'SeasonSummary'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2573,20 +2633,18 @@ symbols:
     name: 'GetCurrentUserSeasonProgression'
     type: 'function'
     description: |-
-      This API is used to get current user season progression, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season progression
+      Retrieves the current season progression for the specified user. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'UserSeasonSummary'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2623,20 +2681,18 @@ symbols:
     name: 'GetFullSeason'
     type: 'function'
     description: |-
-      This API is used to get a season full content, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season data
+      Retrieves the full content of a season including passes, rewards, and tiers. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to retrieve.
     return_type: 'FullSeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2671,22 +2727,18 @@ symbols:
     name: 'GetItemReferences'
     type: 'function'
     description: |-
-      This API is used to get season pass ecommerce item references.
-
-      Other detail info:
-
-        * Returns : item references data
+      Retrieves season pass item references from the ecommerce store.
     arguments:
       'itemId':
         type: 'String'
         required: true
         description: |-
-          the id of the ecommerce item
+          The id of the ecommerce item
       'namespace':
         type: 'String'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ItemReferenceInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2722,23 +2774,23 @@ symbols:
     name: 'GetPass'
     type: 'function'
     description: |-
-      This API is used to get a pass for a season.
-
-      Other detail info:
-
-        * Returns : pass data
+      Retrieves a pass for the specified season.
     arguments:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Pass code identifying the pass to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'PassInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2773,23 +2825,23 @@ symbols:
     name: 'GetReward'
     type: 'function'
     description: |-
-      This API is used to get a reward for a season.
-
-      Other detail info:
-
-        * Returns : reward data
+      Retrieves a reward for the specified season.
     arguments:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Reward code identifying the reward to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'RewardInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2824,20 +2876,18 @@ symbols:
     name: 'GetSeason'
     type: 'function'
     description: |-
-      This API is used to get a season, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : season data
+      Retrieves a season by ID. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to retrieve.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2871,30 +2921,28 @@ symbols:
     name: 'GetUserParticipatedSeasons'
     type: 'function'
     description: |-
-      This API is used to get user participated season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user participated season data
+      Retrieves season data for seasons the user has participated in. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ListUserSeasonInfoPagingSlicedResult'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2933,23 +2981,23 @@ symbols:
     name: 'GetUserSeason'
     type: 'function'
     description: |-
-      This API is used to get user season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves season data for the specified user and season. Excludes publisher namespaces.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ClaimableUserSeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2985,11 +3033,7 @@ symbols:
     name: 'GrantUserExp'
     type: 'function'
     description: |-
-      This API is used to grant exp to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants experience points to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'UserExpGrant'
@@ -2998,10 +3042,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'UserSeasonSummary'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3038,11 +3084,7 @@ symbols:
     name: 'GrantUserPass'
     type: 'function'
     description: |-
-      This API is used to grant pass to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants a pass to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'UserPassGrant'
@@ -3051,10 +3093,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'UserSeasonSummary'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3090,11 +3134,7 @@ symbols:
     name: 'GrantUserTier'
     type: 'function'
     description: |-
-      This API is used to grant tier to user, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace, otherwise ignore.
-
-      Other detail info:
-
-        * Returns : user season data
+      Grants a tier to a user in the current season. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'body':
         type: 'UserTierGrant'
@@ -3103,10 +3143,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'UserSeasonSummary'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3142,20 +3184,18 @@ symbols:
     name: 'PublicBulkClaimUserRewards'
     type: 'function'
     description: |-
-      This API is used to bulk claim all remained rewards, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Claims all unclaimed rewards across all tiers in the current season.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ClaimableRewards'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3193,11 +3233,7 @@ symbols:
     name: 'PublicClaimUserReward'
     type: 'function'
     description: |-
-      This API is used to claim reward, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Claims a reward for the specified tier in the current season.
     arguments:
       'body':
         type: 'UserRewardClaim'
@@ -3206,10 +3242,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ClaimableRewards'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3246,20 +3284,18 @@ symbols:
     name: 'PublicGetCurrentSeason'
     type: 'function'
     description: |-
-      This API is used to get current published season, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : localized season data
+      Retrieves the current published season for the namespace, with fields localized to the requested language.
     arguments:
       'language':
         type: 'String'
         required: false
+        description: |-
+          BCP 47 language tag for localizing season content. Defaults to the season's default language.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'LocalizedSeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3293,20 +3329,18 @@ symbols:
     name: 'PublicGetCurrentUserSeason'
     type: 'function'
     description: |-
-      This API is used to get current user season data, it will auto enroll if there's no user season but active published season exist, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves the current season data for the user. Auto-enrolls the user if no active user season exists but a published season is active.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ClaimableUserSeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3343,23 +3377,23 @@ symbols:
     name: 'PublicGetUserSeason'
     type: 'function'
     description: |-
-      This API is used to get user season data, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : user season data
+      Retrieves season data for the specified user and season.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ClaimableUserSeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3396,18 +3430,18 @@ symbols:
     name: 'PublishSeason'
     type: 'function'
     description: |-
-      This API is used to publish a draft season, only one published season allowed at same time in a namespace.
-
-      Other detail info:
-
-        * Returns : published season
+      Publishes a draft season. Each namespace may have at most one published season at a time.
     arguments:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to publish.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3441,18 +3475,18 @@ symbols:
     name: 'QueryPasses'
     type: 'function'
     description: |-
-      This API is used to query all passes for a season.
-
-      Other detail info:
-
-        * Returns : the list of passes
+      Lists all passes for a season. Supports offset/limit pagination.
     arguments:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'List<PassInfo>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3487,21 +3521,23 @@ symbols:
     name: 'QueryRewards'
     type: 'function'
     description: |-
-      This API is used to query rewards for a season.
-
-      Other detail info:
-
-        * Returns : the list of rewards
+      Lists all rewards for a season. Supports offset/limit pagination.
     arguments:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'q':
         type: 'String'
         required: false
+        description: |-
+          Filters rewards by name. Performs a partial match on the reward name.
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'List<RewardInfo>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3537,28 +3573,28 @@ symbols:
     name: 'QuerySeasons'
     type: 'function'
     description: |-
-      This API is used to query seasons, seasons only located in non-publisher namespace.
-
-      Other detail info:
-
-        * Returns : the list of season basic info
+      Lists seasons in the namespace. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'status':
         type: 'List<String>'
         required: false
+        description: |-
+          Filters seasons by status. Valid values: DRAFT, PUBLISHED, RETIRED.
     return_type: 'ListSeasonInfoPagingSlicedResult'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3595,28 +3631,28 @@ symbols:
     name: 'QueryTiers'
     type: 'function'
     description: |-
-      This API is used to query paginated tiers for a season.
-
-      Other detail info:
-
-        * Returns : the list of passes
+      Lists tiers for a season. Supports offset/limit pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'TierPagingSlicedResult'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3653,56 +3689,53 @@ symbols:
     name: 'QueryUserExpGrantHistory'
     type: 'function'
     description: |-
-      This API is used to get user exp acquisition history, season only located in non-publisher namespace.
-
-      Other detail info:
-
-        * default will query from current active season
-        *  Returns : paginated grant history
+      Lists the user's experience acquisition history. Defaults to the current active season. Excludes publisher namespaces. Supports offset/limit pagination.
     arguments:
       'from':
         type: 'String'
         required: false
         description: |-
-          section active range time start , using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
+          Section active range time start , using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          limit
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'seasonId':
         type: 'String'
         required: false
         description: |-
-          if not provide, will query current season
+          If not provide, will query current season
       'source':
         type: 'String'
         required: false
         description: |-
-          exp grant source
+          Exp grant source
       'tags':
         type: 'List<String>'
         required: false
         description: |-
-          exp grant tags
+          Exp grant tags
       'to':
         type: 'String'
         required: false
         description: |-
-          section active range time end, using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
+          Section active range time end, using ISO 8601 format e.g. yyyy-MM-dd'T'HH:mm:ssZZ
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ExpGrantHistoryPagingSlicedResult'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3747,26 +3780,23 @@ symbols:
     name: 'QueryUserExpGrantHistoryTag'
     type: 'function'
     description: |-
-      This API is used to get user exp acquisition history's tag list.
-
-      Other detail info:
-
-        * default will query from current active season
-        *  Returns : exp grant history tags list
+      Lists the reason tags used in the user's experience acquisition history. Defaults to the current active season.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'seasonId':
         type: 'String'
         required: false
         description: |-
-          if not provide, will query current season
+          If not provide, will query current season
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'ReasonTagsResult'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3806,7 +3836,7 @@ symbols:
     name: 'ReorderTier'
     type: 'function'
     description: |-
-      This API is used to reorder a tier. Only draft season pass can be updated.
+      Reorders a tier within a draft season.
     arguments:
       'body':
         type: 'TierReorder'
@@ -3814,12 +3844,18 @@ symbols:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the tier to reorder.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tier'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3855,16 +3891,18 @@ symbols:
     name: 'ResetUserSeason'
     type: 'function'
     description: |-
-      [TEST FACILITY ONLY] Forbidden in live environment. This API is used to reset user data in current season, it will not revoke the rewarded entitlements.
+      Resets a user's data in the current season. Rewarded entitlements are not revoked. Available in test environments only; not permitted in live namespaces.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
+        description: |-
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3899,21 +3937,23 @@ symbols:
     name: 'RetireSeason'
     type: 'function'
     description: |-
-      This API is used to retire a published season, if the season has not ended it will report error except with force.
-
-      Other detail info:
-
-        * Returns : season info
+      Retires a published season. Fails if the season end date has not passed, unless force is true.
     arguments:
       'force':
         type: 'Boolean'
         required: false
+        description: |-
+          When true, retires the season even if it has not ended. Defaults to false.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to retire.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3948,21 +3988,23 @@ symbols:
     name: 'UnpublishSeason'
     type: 'function'
     description: |-
-      This API is used to unpublish a published season, if the season already started it will report error except with force.
-
-      Other detail info:
-
-        * Returns : season info
+      Unpublishes a published season. Fails if the season has already started, unless force is true.
     arguments:
       'force':
         type: 'Boolean'
         required: false
+        description: |-
+          When true, unpublishes the season even if it has already started. Defaults to false.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to unpublish.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3997,11 +4039,7 @@ symbols:
     name: 'UpdatePass'
     type: 'function'
     description: |-
-      This API is used to update a pass. Only draft season pass can be updated.
-
-      Other detail info:
-
-        * Returns : updated pass
+      Updates a pass. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'PassUpdate'
@@ -4009,12 +4047,18 @@ symbols:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Pass code identifying the pass to update.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'PassInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4050,11 +4094,7 @@ symbols:
     name: 'UpdateReward'
     type: 'function'
     description: |-
-      This API is used to update a reward. Only draft season reward can be updated.
-
-      Other detail info:
-
-        * Returns : updated reward
+      Updates a reward. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'RewardUpdate'
@@ -4062,12 +4102,18 @@ symbols:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Reward code identifying the reward to update.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'RewardInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4103,11 +4149,7 @@ symbols:
     name: 'UpdateSeason'
     type: 'function'
     description: |-
-      This API is used to update a season. Only draft season can be updated.
-
-      Other detail info:
-
-        * Returns : updated season
+      Updates a season. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'SeasonUpdate'
@@ -4115,9 +4157,13 @@ symbols:
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season to update.
     return_type: 'SeasonInfo'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -4152,7 +4198,7 @@ symbols:
     name: 'UpdateTier'
     type: 'function'
     description: |-
-      This API is used to update a tier. Only draft season pass can be updated.
+      Updates a tier. Requires the season to be in DRAFT status.
     arguments:
       'body':
         type: 'TierInput'
@@ -4160,12 +4206,18 @@ symbols:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the tier to update.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Game namespace
       'seasonId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the season.
     return_type: 'Tier'
     imports:
       - 'import net.accelbyte.sdk.core.*;'

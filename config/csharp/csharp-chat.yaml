@@ -5,10 +5,14 @@ symbols:
     id: 'ApiAddMemberParams@cs.chat.mod'
     name: 'ApiAddMemberParams'
     type: 'model'
+    description: |-
+      Parameters for adding a member to a topic.
     fields:
       'IsAdmin':
         type: 'bool'
         required: true
+        description: |-
+          Whether the member has admin privileges in the topic. Defaults to false when not specified.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -20,13 +24,19 @@ symbols:
     id: 'ApiCreateNamespaceTopicParams@cs.chat.mod'
     name: 'ApiCreateNamespaceTopicParams'
     type: 'model'
+    description: |-
+      Parameters for creating a namespace group topic.
     fields:
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the topic.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -38,31 +48,49 @@ symbols:
     id: 'ApiCreateTopicParams@cs.chat.mod'
     name: 'ApiCreateTopicParams'
     type: 'model'
+    description: |-
+      Parameters for creating a group chat topic.
     fields:
       'Admins':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to assign as topic admins.
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the topic.
       'IsChannel':
         type: 'bool'
         required: true
+        description: |-
+          Whether this topic is a channel rather than a direct group. Defaults to false when not specified.
       'IsJoinable':
         type: 'bool'
         required: true
+        description: |-
+          Whether users can join this topic freely. Defaults to false when not specified.
       'Members':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to add as initial members.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Topic type. Valid values: PERSONAL, GROUP.
       'ShardLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum shards for this topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -74,34 +102,54 @@ symbols:
     id: 'ApiCreateTopicResponse@cs.chat.mod'
     name: 'ApiCreateTopicResponse'
     type: 'model'
+    description: |-
+      Response returned after successfully creating a topic.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Topic creation timestamp. Format: ISO 8601.
       'CreatedBy':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Identifier of the user who created the topic.
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the topic.
       'IsChannel':
         type: 'bool'
         required: true
+        description: |-
+          Whether this topic is a channel.
       'IsJoinable':
         type: 'bool'
         required: true
+        description: |-
+          Whether users can join this topic freely.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Topic type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -113,16 +161,24 @@ symbols:
     id: 'ApiMutedTopicResponse@cs.chat.mod'
     name: 'ApiMutedTopicResponse'
     type: 'model'
+    description: |-
+      A topic where the current user is muted.
     fields:
       'ExpirationTime':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the mute expires. Format: ISO 8601.
       'RemainingTime':
         type: 'long'
         required: true
+        description: |-
+          Remaining mute duration in seconds.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -134,13 +190,19 @@ symbols:
     id: 'ApiMuteUserRequest@cs.chat.mod'
     name: 'ApiMuteUserRequest'
     type: 'model'
+    description: |-
+      Request to mute a user in a topic.
     fields:
       'Duration':
         type: 'int'
         required: true
+        description: |-
+          Mute duration in seconds.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user to mute.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -152,12 +214,16 @@ symbols:
     id: 'ApiSendChatParams@cs.chat.mod'
     name: 'ApiSendChatParams'
     type: 'model'
+    description: |-
+      Parameters for sending a system message to a topic.
     fields:
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Text content of the message.
       'Metadata':
-        type: 'string'
+        type: 'List<long>'
         required: true
     imports:
       - 'using System;'
@@ -170,10 +236,14 @@ symbols:
     id: 'ApiUnmuteUserRequest@cs.chat.mod'
     name: 'ApiUnmuteUserRequest'
     type: 'model'
+    description: |-
+      Request to unmute a user in a topic.
     fields:
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user to unmute.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -185,16 +255,24 @@ symbols:
     id: 'ApiUpdateTopicParams@cs.chat.mod'
     name: 'ApiUpdateTopicParams'
     type: 'model'
+    description: |-
+      Parameters for updating a group chat topic.
     fields:
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Updated description of the topic.
       'IsJoinable':
         type: 'bool'
         required: true
+        description: |-
+          Whether users can join this topic freely. Defaults to false when not specified.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Updated display name of the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -206,25 +284,39 @@ symbols:
     id: 'LogAppMessageDeclaration@cs.chat.mod'
     name: 'LogAppMessageDeclaration'
     type: 'model'
+    description: |-
+      Service log message declaration with code and categorisation metadata.
     fields:
       'Attributes':
         type: 'List<string>'
         required: true
+        description: |-
+          Additional context attributes the log message carries.
       'Code':
         type: 'string'
         required: true
+        description: |-
+          Numeric code identifying the log message type.
       'CodeName':
         type: 'string'
         required: true
+        description: |-
+          Human-readable name for the log message code.
       'Section':
         type: 'string'
         required: true
+        description: |-
+          Log message section or module identifier.
       'Service':
         type: 'string'
         required: true
+        description: |-
+          Service name that generated this log message.
       'Text':
         type: 'string'
         required: true
+        description: |-
+          Human-readable log message text.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -236,22 +328,34 @@ symbols:
     id: 'LogconfigConfiguration@cs.chat.mod'
     name: 'LogconfigConfiguration'
     type: 'model'
+    description: |-
+      Log configuration settings for the chat service.
     fields:
       'InternalAccessLogEnabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether access logging is active for internal operations.
       'LogLevel':
         type: 'string'
         required: false
+        description: |-
+          Log level for the service. Valid values: trace, debug, info, warning, error, fatal, panic.
       'LogLevelDB':
         type: 'string'
         required: false
+        description: |-
+          Log level for database queries. Valid values: trace, debug, info, warning, error, fatal, panic.
       'SlowQueryThreshold':
         type: 'long'
         required: false
+        description: |-
+          Threshold in nanoseconds above which the service logs database queries as slow.
       'SocketLogEnabled':
         type: 'bool'
         required: false
+        description: |-
+          Whether socket connection logging is active.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -263,16 +367,24 @@ symbols:
     id: 'MessageActionAddUserToTopicResult@cs.chat.mod'
     name: 'MessageActionAddUserToTopicResult'
     type: 'model'
+    description: |-
+      Result of adding a user to a topic.
     fields:
       'Processed':
         type: 'long'
         required: true
+        description: |-
+          Whether the action was successfully processed.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the user.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -284,13 +396,19 @@ symbols:
     id: 'MessageActionDeleteTopicResult@cs.chat.mod'
     name: 'MessageActionDeleteTopicResult'
     type: 'model'
+    description: |-
+      Result of deleting a topic.
     fields:
       'Processed':
         type: 'long'
         required: true
+        description: |-
+          Whether the deletion was successfully processed.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the deleted topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -302,28 +420,42 @@ symbols:
     id: 'ModelsAddInboxCategoryRequest@cs.chat.mod'
     name: 'ModelsAddInboxCategoryRequest'
     type: 'model'
+    description: |-
+      Request to add an inbox category.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether this inbox category is active.
       'ExpiresIn':
         type: 'long'
         required: true
+        description: |-
+          Time in nanoseconds after which messages in this category expire (minimum 1s = 1000000000).
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the inbox category.
       'SaveInbox':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service saves messages in this category to the inbox.
       'SendNotification':
         type: 'bool'
         required: true
+        description: |-
+          Whether to send push notifications for messages in this category. Defaults to false when not specified.
       'Hook':
         type: 'ModelsCategoryHook'
         required: false
       'JsonSchema':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          JSON schema for validating message content in this category.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -335,28 +467,42 @@ symbols:
     id: 'ModelsAddInboxCategoryResponse@cs.chat.mod'
     name: 'ModelsAddInboxCategoryResponse'
     type: 'model'
+    description: |-
+      Response after adding an inbox category.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether this inbox category is active.
       'ExpiresIn':
         type: 'long'
         required: true
+        description: |-
+          Time in nanoseconds after which messages in this category expire (minimum 1s = 1000000000).
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the inbox category.
       'SaveInbox':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service saves messages in this category to the inbox.
       'SendNotification':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service sends push notifications for messages in this category.
       'Hook':
         type: 'ModelsCategoryHook'
         required: false
       'JsonSchema':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          JSON schema for validating message content in this category.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -368,10 +514,14 @@ symbols:
     id: 'ModelsBanTopicMemberParam@cs.chat.mod'
     name: 'ModelsBanTopicMemberParam'
     type: 'model'
+    description: |-
+      Parameters for banning members from a topic.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to ban.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -383,10 +533,14 @@ symbols:
     id: 'ModelsBanTopicMemberResult@cs.chat.mod'
     name: 'ModelsBanTopicMemberResult'
     type: 'model'
+    description: |-
+      Result of banning members from a topic.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs of members banned from the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -398,13 +552,19 @@ symbols:
     id: 'ModelsCategoryHook@cs.chat.mod'
     name: 'ModelsCategoryHook'
     type: 'model'
+    description: |-
+      Webhook hook configuration for an inbox category.
     fields:
       'Driver':
         type: 'string'
         required: false
+        description: |-
+          Webhook driver type.
       'Params':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Parameters for the webhook driver.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -416,40 +576,64 @@ symbols:
     id: 'ModelsChannelTopicResponse@cs.chat.mod'
     name: 'ModelsChannelTopicResponse'
     type: 'model'
+    description: |-
+      Details of a channel-type topic.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Topic creation timestamp. Format: ISO 8601.
       'CreatedBy':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Identifier of the user who created the topic.
       'Description':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the topic.
       'IsJoinable':
         type: 'bool'
         required: true
+        description: |-
+          Whether users can join this topic freely.
       'MessagePerMinutes':
         type: 'double'
         required: true
+        description: |-
+          Maximum message throughput per minute.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'ShardLimit':
         type: 'int'
         required: true
+        description: |-
+          Maximum shards for this topic.
       'ShardNumber':
         type: 'int'
         required: true
+        description: |-
+          Current number of shards used by this topic.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
       'TotalMember':
         type: 'int'
         required: true
+        description: |-
+          Total number of members in this topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -461,13 +645,19 @@ symbols:
     id: 'ModelsChannelTopicSummaryResponse@cs.chat.mod'
     name: 'ModelsChannelTopicSummaryResponse'
     type: 'model'
+    description: |-
+      Summary statistics for channel-type topics.
     fields:
       'TotalChannel':
         type: 'int'
         required: true
+        description: |-
+          Total number of channel topics.
       'TotalShard':
         type: 'int'
         required: true
+        description: |-
+          Total number of shards across all channel topics.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -479,16 +669,22 @@ symbols:
     id: 'ModelsChannelTopicWithPaginationResponse@cs.chat.mod'
     name: 'ModelsChannelTopicWithPaginationResponse'
     type: 'model'
+    description: |-
+      Paginated list of channel-type topics.
     fields:
       'Data':
         type: 'List<ModelsChannelTopicResponse>'
         required: true
+        description: |-
+          List of channel topics.
       'Paging':
         type: 'ModelsPagination'
         required: true
       'TotalData':
         type: 'int'
         required: true
+        description: |-
+          Total number of channel topics matching the query.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -500,28 +696,42 @@ symbols:
     id: 'ModelsChatMessageResponse@cs.chat.mod'
     name: 'ModelsChatMessageResponse'
     type: 'model'
+    description: |-
+      A single chat message within a topic.
     fields:
       'From':
         type: 'string'
         required: true
+        description: |-
+          User ID of the message sender.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the chat message.
       'Message':
         type: 'string'
         required: true
-      'Metadata':
-        type: 'string'
-        required: true
+        description: |-
+          Text content of the chat message.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the topic this message belongs to.
+      'Metadata':
+        type: 'List<long>'
+        required: false
       'ReadAt':
         type: 'long'
         required: false
+        description: |-
+          Unix timestamp in milliseconds of when the user read the message.
       'ReceivedAt':
         type: 'long'
         required: false
+        description: |-
+          Unix timestamp in milliseconds of when the server received the message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -533,16 +743,22 @@ symbols:
     id: 'ModelsChatMessageWithPaginationResponse@cs.chat.mod'
     name: 'ModelsChatMessageWithPaginationResponse'
     type: 'model'
+    description: |-
+      Paginated list of chat messages.
     fields:
       'Data':
         type: 'List<ModelsChatMessageResponse>'
         required: true
+        description: |-
+          List of chat messages.
       'Paging':
         type: 'ModelsPagination'
         required: true
       'TotalData':
         type: 'int'
         required: true
+        description: |-
+          Total number of messages matching the query.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -554,19 +770,29 @@ symbols:
     id: 'ModelsChatSnapshotMessage@cs.chat.mod'
     name: 'ModelsChatSnapshotMessage'
     type: 'model'
+    description: |-
+      A single message entry within a chat snapshot.
     fields:
       'ChatId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the chat message.
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Message creation timestamp. Format: ISO 8601.
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Text content of the chat message.
       'SenderId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the user who sent the message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -578,31 +804,49 @@ symbols:
     id: 'ModelsChatSnapshots@cs.chat.mod'
     name: 'ModelsChatSnapshots'
     type: 'model'
+    description: |-
+      A snapshot of chat activity for a topic, including messages and member information.
     fields:
       'ChatId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the chat message that anchors this snapshot.
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Snapshot creation timestamp. Format: ISO 8601.
       'JoinedTopics':
         type: 'List<string>'
         required: true
+        description: |-
+          List of topic IDs the sender has joined.
       'Messages':
         type: 'List<ModelsChatSnapshotMessage>'
         required: true
+        description: |-
+          List of messages captured in this snapshot.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the snapshot belongs to.
       'SenderId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the user who sent the chat.
       'TicketId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the moderation ticket associated with this snapshot.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic this snapshot belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -614,76 +858,122 @@ symbols:
     id: 'ModelsConfig@cs.chat.mod'
     name: 'ModelsConfig'
     type: 'model'
+    description: |-
+      Chat service configuration for a namespace.
     fields:
       'ChatRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum chat messages in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the chat rate limit window in milliseconds.
       'ConcurrentUsersLimit':
         type: 'int'
         required: true
+        description: |-
+          Maximum concurrent users in the namespace.
       'EnableProfanityFilter':
         type: 'bool'
         required: true
+        description: |-
+          Whether the profanity filter is active for this namespace.
       'FilterAppName':
         type: 'string'
         required: true
+        description: |-
+          Name of the external profanity filter application.
       'FilterParam':
         type: 'string'
         required: true
+        description: |-
+          Configuration parameter passed to the external profanity filter.
       'FilterType':
         type: 'string'
         required: true
+        description: |-
+          Profanity filter type.
       'GeneralRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum general requests in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the general rate limit window in milliseconds.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
       'ShardCapacityLimit':
         type: 'int'
         required: true
+        description: |-
+          Maximum user capacity per shard.
       'ShardDefaultLimit':
         type: 'int'
         required: true
+        description: |-
+          Default number of shards created per topic.
       'ShardHardLimit':
         type: 'int'
         required: true
+        description: |-
+          Maximum shards per topic.
       'SpamChatBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum messages a user may send before spam detection triggers.
       'SpamChatDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the spam detection window in milliseconds.
       'SpamMuteDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration in milliseconds the service mutes a user after detecting spam.
       'DefaultDictionaryLoaded':
         type: 'bool'
         required: false
+        description: |-
+          Whether the service has loaded the default profanity dictionary for this namespace.
       'EnableClanChat':
         type: 'bool'
         required: false
+        description: |-
+          Whether clan chat is active for this namespace.
       'EnableManualTopicCreation':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can manually create topics in this namespace.
       'EnablePmSendPlatformId':
         type: 'bool'
         required: false
+        description: |-
+          Whether the platform ID accompanies outgoing private messages.
       'MaxChatMessageLength':
         type: 'int'
         required: false
+        description: |-
+          Maximum characters per chat message.
       'MaxChatMetadataSize':
         type: 'int'
         required: false
       'UseDefaultDictionary':
         type: 'bool'
         required: false
+        description: |-
+          Whether the service uses the default profanity dictionary.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -695,64 +985,104 @@ symbols:
     id: 'ModelsConfigExport@cs.chat.mod'
     name: 'ModelsConfigExport'
     type: 'model'
+    description: |-
+      Exported chat service configuration for a namespace.
     fields:
       'ChatRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum chat messages in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the chat rate limit window in milliseconds.
       'ConcurrentUsersLimit':
         type: 'int'
         required: true
+        description: |-
+          Maximum concurrent users in the namespace.
       'GeneralRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum general requests in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the general rate limit window in milliseconds.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the configuration belongs to.
       'EnableClanChat':
         type: 'bool'
         required: false
+        description: |-
+          Whether clan chat is active for this namespace.
       'EnableManualTopicCreation':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can manually create topics in this namespace.
       'EnablePmSendPlatformId':
         type: 'bool'
         required: false
+        description: |-
+          Whether the platform ID accompanies outgoing private messages.
       'EnableProfanityFilter':
         type: 'bool'
         required: false
+        description: |-
+          Whether the profanity filter is active for this namespace.
       'FilterAppName':
         type: 'string'
         required: false
+        description: |-
+          Name of the external profanity filter application.
       'FilterParam':
         type: 'string'
         required: false
+        description: |-
+          Configuration parameter passed to the external profanity filter.
       'FilterType':
         type: 'string'
         required: false
+        description: |-
+          Profanity filter type.
       'ShardCapacityLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum user capacity per shard.
       'ShardDefaultLimit':
         type: 'int'
         required: false
+        description: |-
+          Default number of shards created per topic.
       'ShardHardLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum shards per topic.
       'SpamChatBurst':
         type: 'int'
         required: false
+        description: |-
+          Maximum messages a user may send before spam detection triggers.
       'SpamChatDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration of the spam detection window in milliseconds.
       'SpamMuteDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in milliseconds the service mutes a user after detecting spam.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -764,10 +1094,14 @@ symbols:
     id: 'ModelsConfigList@cs.chat.mod'
     name: 'ModelsConfigList'
     type: 'model'
+    description: |-
+      List of chat service configurations across namespaces.
     fields:
       'Configs':
         type: 'List<ModelsConfig>'
         required: true
+        description: |-
+          List of namespace configurations.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -779,67 +1113,107 @@ symbols:
     id: 'ModelsConfigResponse@cs.chat.mod'
     name: 'ModelsConfigResponse'
     type: 'model'
+    description: |-
+      Chat service configuration for a namespace.
     fields:
       'ChatRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Maximum chat messages in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration of the chat rate limit window in milliseconds.
       'ConcurrentUsersLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum concurrent users in the namespace.
       'EnableClanChat':
         type: 'bool'
         required: false
+        description: |-
+          Whether clan chat is active for this namespace.
       'EnableManualTopicCreation':
         type: 'bool'
         required: false
+        description: |-
+          Whether users can manually create topics in this namespace.
       'EnablePmSendPlatformId':
         type: 'bool'
         required: false
+        description: |-
+          Whether the platform ID accompanies outgoing private messages.
       'EnableProfanityFilter':
         type: 'bool'
         required: false
+        description: |-
+          Whether the profanity filter is active for this namespace.
       'FilterAppName':
         type: 'string'
         required: false
+        description: |-
+          Name of the external profanity filter application.
       'FilterParam':
         type: 'string'
         required: false
+        description: |-
+          Configuration parameter passed to the external profanity filter.
       'FilterType':
         type: 'string'
         required: false
+        description: |-
+          Profanity filter type.
       'GeneralRateLimitBurst':
         type: 'int'
         required: false
+        description: |-
+          Maximum general requests in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration of the general rate limit window in milliseconds.
       'MaxChatMessageLength':
         type: 'int'
         required: false
+        description: |-
+          Maximum characters per chat message.
       'MaxChatMetadataSize':
         type: 'int'
         required: false
       'ShardCapacityLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum user capacity per shard.
       'ShardDefaultLimit':
         type: 'int'
         required: false
+        description: |-
+          Default number of shards created per topic.
       'ShardHardLimit':
         type: 'int'
         required: false
+        description: |-
+          Maximum shards per topic.
       'SpamChatBurst':
         type: 'int'
         required: false
+        description: |-
+          Maximum messages a user may send before spam detection triggers.
       'SpamChatDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration of the spam detection window in milliseconds.
       'SpamMuteDuration':
         type: 'long'
         required: false
+        description: |-
+          Duration in milliseconds the service mutes a user after detecting spam.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -851,22 +1225,34 @@ symbols:
     id: 'ModelsDictionary@cs.chat.mod'
     name: 'ModelsDictionary'
     type: 'model'
+    description: |-
+      A profanity dictionary entry.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the dictionary entry.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the dictionary entry belongs to.
       'Word':
         type: 'string'
         required: true
+        description: |-
+          The profanity word or phrase.
       'WordType':
         type: 'string'
         required: true
+        description: |-
+          Classification of the word within the profanity filter.
       'ParentId':
         type: 'string'
         required: false
+        description: |-
+          Identifier of the parent dictionary entry, if this word is a variant.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -878,13 +1264,19 @@ symbols:
     id: 'ModelsDictionaryChild@cs.chat.mod'
     name: 'ModelsDictionaryChild'
     type: 'model'
+    description: |-
+      A variant or child entry of a profanity dictionary word.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the dictionary child entry.
       'Word':
         type: 'string'
         required: true
+        description: |-
+          The variant word or phrase.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -896,10 +1288,14 @@ symbols:
     id: 'ModelsDictionaryExport@cs.chat.mod'
     name: 'ModelsDictionaryExport'
     type: 'model'
+    description: |-
+      Exported profanity dictionary data.
     fields:
       'Dictionaries':
         type: 'List<ModelsDictionaryExportItem>'
         required: true
+        description: |-
+          List of exported dictionary entries.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -911,16 +1307,24 @@ symbols:
     id: 'ModelsDictionaryExportItem@cs.chat.mod'
     name: 'ModelsDictionaryExportItem'
     type: 'model'
+    description: |-
+      A single dictionary entry in the export, including its false-negative and false-positive variants.
     fields:
       'Word':
         type: 'string'
         required: true
+        description: |-
+          The profanity word or phrase.
       'FalseNegative':
         type: 'List<string>'
         required: false
+        description: |-
+          List of words incorrectly excluded by the filter (false negatives).
       'FalsePositive':
         type: 'List<string>'
         required: false
+        description: |-
+          List of words incorrectly flagged by the filter (false positives).
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -932,13 +1336,19 @@ symbols:
     id: 'ModelsDictionaryGroup@cs.chat.mod'
     name: 'ModelsDictionaryGroup'
     type: 'model'
+    description: |-
+      A group of profanity dictionary entries sharing a common word type.
     fields:
       'Count':
         type: 'int'
         required: true
+        description: |-
+          Number of dictionary entries in this group.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the word-type group.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -950,6 +1360,8 @@ symbols:
     id: 'ModelsDictionaryImportResult@cs.chat.mod'
     name: 'ModelsDictionaryImportResult'
     type: 'model'
+    description: |-
+      Result of a profanity dictionary import operation, listing word changes.
     fields:
       'Words':
         type: 'ModelsDictionaryWordChanges'
@@ -965,10 +1377,14 @@ symbols:
     id: 'ModelsDictionaryInsertBulkRequest@cs.chat.mod'
     name: 'ModelsDictionaryInsertBulkRequest'
     type: 'model'
+    description: |-
+      Request to add profanity dictionary entries in bulk.
     fields:
       'Dictionaries':
         type: 'List<ModelsDictionaryInsertRequest>'
         required: true
+        description: |-
+          List of dictionary entries to insert.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -980,19 +1396,29 @@ symbols:
     id: 'ModelsDictionaryInsertRequest@cs.chat.mod'
     name: 'ModelsDictionaryInsertRequest'
     type: 'model'
+    description: |-
+      Request to add a single profanity dictionary entry.
     fields:
       'FalseNegative':
         type: 'List<string>'
         required: true
+        description: |-
+          List of words to mark as false negatives (incorrectly excluded by the filter).
       'FalsePositive':
         type: 'List<string>'
         required: true
+        description: |-
+          List of words to mark as false positives (incorrectly flagged by the filter).
       'Word':
         type: 'string'
         required: true
+        description: |-
+          The profanity word or phrase to add.
       'WordType':
         type: 'string'
         required: true
+        description: |-
+          Classification of the word within the profanity filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1004,16 +1430,24 @@ symbols:
     id: 'ModelsDictionaryQueryResult@cs.chat.mod'
     name: 'ModelsDictionaryQueryResult'
     type: 'model'
+    description: |-
+      Paginated query result for profanity dictionary entries.
     fields:
       'Data':
         type: 'List<ModelsDictionaryWithChildren>'
         required: true
+        description: |-
+          List of dictionary entries matching the query.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor for forward pagination.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor for backward pagination.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1025,19 +1459,29 @@ symbols:
     id: 'ModelsDictionaryUpdateRequest@cs.chat.mod'
     name: 'ModelsDictionaryUpdateRequest'
     type: 'model'
+    description: |-
+      Request to update an existing profanity dictionary entry.
     fields:
       'FalseNegative':
         type: 'List<string>'
         required: true
+        description: |-
+          Updated list of words to mark as false negatives.
       'FalsePositive':
         type: 'List<string>'
         required: true
+        description: |-
+          Updated list of words to mark as false positives.
       'Word':
         type: 'string'
         required: true
+        description: |-
+          Updated profanity word or phrase.
       'WordType':
         type: 'string'
         required: true
+        description: |-
+          Updated classification of the word within the profanity filter.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1049,28 +1493,44 @@ symbols:
     id: 'ModelsDictionaryWithChildren@cs.chat.mod'
     name: 'ModelsDictionaryWithChildren'
     type: 'model'
+    description: |-
+      A profanity dictionary entry including its false-negative and false-positive variants.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the dictionary entry.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the dictionary entry belongs to.
       'Word':
         type: 'string'
         required: true
+        description: |-
+          The profanity word or phrase.
       'WordType':
         type: 'string'
         required: true
+        description: |-
+          Classification of the word within the profanity filter.
       'FalseNegatives':
         type: 'List<ModelsDictionaryChild>'
         required: false
+        description: |-
+          List of variant entries marked as false negatives.
       'FalsePositives':
         type: 'List<ModelsDictionaryChild>'
         required: false
+        description: |-
+          List of variant entries marked as false positives.
       'ParentId':
         type: 'string'
         required: false
+        description: |-
+          Identifier of the parent dictionary entry, if this word is a variant.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1082,22 +1542,34 @@ symbols:
     id: 'ModelsDictionaryWordChanges@cs.chat.mod'
     name: 'ModelsDictionaryWordChanges'
     type: 'model'
+    description: |-
+      Summary of changes made during a profanity dictionary import.
     fields:
       'Added':
         type: 'List<string>'
         required: true
+        description: |-
+          Words that were successfully added.
       'Failed':
         type: 'List<string>'
         required: true
+        description: |-
+          Words the importer could not process due to errors.
       'Ignored':
         type: 'List<string>'
         required: true
+        description: |-
+          Words skipped during import.
       'Replaced':
         type: 'List<string>'
         required: true
+        description: |-
+          Words that replaced existing entries.
       'Unchanged':
         type: 'List<string>'
         required: true
+        description: |-
+          Words that were already present and unchanged.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1109,28 +1581,42 @@ symbols:
     id: 'ModelsGetInboxCategoriesResponseItem@cs.chat.mod'
     name: 'ModelsGetInboxCategoriesResponseItem'
     type: 'model'
+    description: |-
+      An inbox category configuration item.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether this inbox category is active.
       'ExpiresIn':
         type: 'long'
         required: true
+        description: |-
+          Duration in nanoseconds before inbox messages in this category expire (minimum 1s = 1000000000).
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Name of the inbox category.
       'SaveInbox':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service saves messages in this category to the user's inbox.
       'SendNotification':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service sends a notification when a message arrives in this category.
       'Hook':
         type: 'ModelsCategoryHook'
         required: false
       'JsonSchema':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          JSON Schema definition for validating messages in this category.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1142,16 +1628,24 @@ symbols:
     id: 'ModelsGetInboxMessagesResponse@cs.chat.mod'
     name: 'ModelsGetInboxMessagesResponse'
     type: 'model'
+    description: |-
+      Paginated list of inbox messages.
     fields:
       'Data':
         type: 'List<ModelsGetInboxMessagesResponseData>'
         required: true
+        description: |-
+          List of inbox messages.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor for forward pagination.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor for backward pagination.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1163,37 +1657,59 @@ symbols:
     id: 'ModelsGetInboxMessagesResponseData@cs.chat.mod'
     name: 'ModelsGetInboxMessagesResponseData'
     type: 'model'
+    description: |-
+      A single inbox message record.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Message creation timestamp. Format: ISO 8601.
       'ExpiredAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the message expires. Format: ISO 8601.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the inbox message.
       'Scope':
         type: 'string'
         required: true
+        description: |-
+          Scope of the message delivery.
       'SenderId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the user or system that sent the message.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Delivery status of the inbox message.
       'UpdatedAt':
         type: 'long'
         required: true
+        description: |-
+          Timestamp when the message was last updated. Format: ISO 8601.
       'Category':
         type: 'string'
         required: false
+        description: |-
+          Inbox category the message belongs to.
       'Message':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Message content object.
       'UserIds':
         type: 'List<string>'
         required: false
+        description: |-
+          List of user IDs targeted by this message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1205,10 +1721,14 @@ symbols:
     id: 'ModelsGetInboxStatsResponse@cs.chat.mod'
     name: 'ModelsGetInboxStatsResponse'
     type: 'model'
+    description: |-
+      Statistics for a user's inbox messages.
     fields:
       'Data':
         type: 'List<ModelsMessageStats>'
         required: true
+        description: |-
+          List of inbox statistics entries.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1220,16 +1740,24 @@ symbols:
     id: 'ModelsGetInboxUsersResponse@cs.chat.mod'
     name: 'ModelsGetInboxUsersResponse'
     type: 'model'
+    description: |-
+      Paginated list of users who received an inbox message.
     fields:
       'Data':
         type: 'List<ModelsUserInbox>'
         required: true
+        description: |-
+          List of user inbox records.
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor for forward pagination.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor for backward pagination.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1241,10 +1769,14 @@ symbols:
     id: 'ModelsGetListTopicKafkaResponse@cs.chat.mod'
     name: 'ModelsGetListTopicKafkaResponse'
     type: 'model'
+    description: |-
+      List of Kafka topic names used by the inbox system.
     fields:
       'TopicName':
         type: 'List<string>'
         required: true
+        description: |-
+          List of Kafka topic names.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1256,19 +1788,29 @@ symbols:
     id: 'ModelsImportConfigResponse@cs.chat.mod'
     name: 'ModelsImportConfigResponse'
     type: 'model'
+    description: |-
+      Result of a chat configuration import operation.
     fields:
       'FailedConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces whose configuration failed to import.
       'IgnoredConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces whose configuration the import skipped.
       'NewConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces that received a new configuration.
       'ReplacedConfigs':
         type: 'List<string>'
         required: true
+        description: |-
+          Namespaces whose existing configuration the import replaced.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1280,6 +1822,8 @@ symbols:
     id: 'ModelsJSONSchemaType@cs.chat.mod'
     name: 'ModelsJSONSchemaType'
     type: 'model'
+    description: |-
+      An arbitrary JSON Schema object for validating inbox message payloads.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1291,22 +1835,34 @@ symbols:
     id: 'ModelsMessageRequest@cs.chat.mod'
     name: 'ModelsMessageRequest'
     type: 'model'
+    description: |-
+      Request to send a chat message to a topic.
     fields:
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Text content of the chat message.
       'Timestamp':
         type: 'long'
         required: false
+        description: |-
+          Message creation Unix timestamp in milliseconds.
       'TopicId':
         type: 'string'
         required: false
+        description: |-
+          Unique identifier of the topic to send the message to.
       'TopicType':
         type: 'string'
         required: false
+        description: |-
+          Topic type.
       'UserId':
         type: 'string'
         required: false
+        description: |-
+          AccelByte user ID of the message sender.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1318,31 +1874,49 @@ symbols:
     id: 'ModelsMessageResultWithAttributes@cs.chat.mod'
     name: 'ModelsMessageResultWithAttributes'
     type: 'model'
+    description: |-
+      Result of a message processing operation, including profanity filter attributes.
     fields:
       'Action':
         type: 'string'
         required: true
+        description: |-
+          Action taken on the message by the profanity filter.
       'FinalMessage':
         type: 'string'
         required: true
+        description: |-
+          Message text after profanity filtering.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the message.
       'Timestamp':
         type: 'long'
         required: true
+        description: |-
+          Unix timestamp in milliseconds of message processing.
       'Attributes':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Additional attributes from the profanity filter.
       'CencoredWords':
         type: 'List<string>'
         required: false
+        description: |-
+          Words censored from the message.
       'Classifications':
         type: 'List<string>'
         required: false
+        description: |-
+          List of profanity classifications applied to the message.
       'ReferenceId':
         type: 'string'
         required: false
+        description: |-
+          Reference identifier linking this result to the original message request.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1354,19 +1928,29 @@ symbols:
     id: 'ModelsMessageStats@cs.chat.mod'
     name: 'ModelsMessageStats'
     type: 'model'
+    description: |-
+      Delivery statistics for an inbox message.
     fields:
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the inbox message.
       'MessageRead':
         type: 'int'
         required: true
+        description: |-
+          Number of users who have read the message.
       'MessageStored':
         type: 'int'
         required: true
+        description: |-
+          Number of users whose inbox contains this message.
       'NotificationSent':
         type: 'int'
         required: true
+        description: |-
+          Number of notifications sent for this message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1378,13 +1962,19 @@ symbols:
     id: 'ModelsPagination@cs.chat.mod'
     name: 'ModelsPagination'
     type: 'model'
+    description: |-
+      Pagination cursors for navigating result sets.
     fields:
       'Next':
         type: 'string'
         required: true
+        description: |-
+          Cursor for forward pagination.
       'Previous':
         type: 'string'
         required: true
+        description: |-
+          Cursor for backward pagination.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1396,10 +1986,14 @@ symbols:
     id: 'ModelsPublicBanTopicMembersRequest@cs.chat.mod'
     name: 'ModelsPublicBanTopicMembersRequest'
     type: 'model'
+    description: |-
+      Request to ban one or more users from a topic.
     fields:
       'UserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to ban from the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1411,10 +2005,14 @@ symbols:
     id: 'ModelsPublicBanTopicMembersResponse@cs.chat.mod'
     name: 'ModelsPublicBanTopicMembersResponse'
     type: 'model'
+    description: |-
+      Result of a topic member ban operation.
     fields:
       'UserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs that were successfully banned.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1426,34 +2024,54 @@ symbols:
     id: 'ModelsPublicConfigResponse@cs.chat.mod'
     name: 'ModelsPublicConfigResponse'
     type: 'model'
+    description: |-
+      Publicly accessible chat configuration for a namespace.
     fields:
       'ChatRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum chat messages in a burst before rate limiting applies.
       'ChatRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the chat rate limit window in milliseconds.
       'GeneralRateLimitBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum general requests in a burst before rate limiting applies.
       'GeneralRateLimitDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the general rate limit window in milliseconds.
       'MaxChatMessageLength':
         type: 'int'
         required: true
+        description: |-
+          Maximum characters per chat message.
       'SpamChatBurst':
         type: 'int'
         required: true
+        description: |-
+          Maximum messages a user may send before spam detection triggers.
       'SpamChatDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration of the spam detection window in milliseconds.
       'SpamMuteDuration':
         type: 'long'
         required: true
+        description: |-
+          Duration in milliseconds the service mutes a user after detecting spam.
       'EnablePmSendPlatformId':
         type: 'bool'
         required: false
+        description: |-
+          Whether the platform ID accompanies outgoing private messages.
       'MaxChatMetadataSize':
         type: 'int'
         required: false
@@ -1468,10 +2086,14 @@ symbols:
     id: 'ModelsPublicUnbanTopicMembersRequest@cs.chat.mod'
     name: 'ModelsPublicUnbanTopicMembersRequest'
     type: 'model'
+    description: |-
+      Request to unban one or more users from a topic.
     fields:
       'UserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to unban from the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1483,10 +2105,14 @@ symbols:
     id: 'ModelsPublicUnbanTopicMembersResponse@cs.chat.mod'
     name: 'ModelsPublicUnbanTopicMembersResponse'
     type: 'model'
+    description: |-
+      Result of a topic member unban operation.
     fields:
       'UserIDs':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs that were successfully unbanned.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1498,25 +2124,39 @@ symbols:
     id: 'ModelsSaveInboxMessageRequest@cs.chat.mod'
     name: 'ModelsSaveInboxMessageRequest'
     type: 'model'
+    description: |-
+      Request to create or save an inbox message for delivery.
     fields:
       'ExpiredAt':
         type: 'long'
         required: true
+        description: |-
+          Unix timestamp (milliseconds) when the message expires.
       'Message':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Message content object.
       'Scope':
         type: 'string'
         required: true
+        description: |-
+          Delivery scope of the message.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the message.
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to receive the message.
       'Category':
         type: 'string'
         required: false
+        description: |-
+          Inbox category the message belongs to.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1528,28 +2168,44 @@ symbols:
     id: 'ModelsSaveInboxMessageResponse@cs.chat.mod'
     name: 'ModelsSaveInboxMessageResponse'
     type: 'model'
+    description: |-
+      The saved inbox message record.
     fields:
       'ExpiredAt':
         type: 'long'
         required: true
+        description: |-
+          Unix timestamp (milliseconds) when the message expires.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the inbox message.
       'Scope':
         type: 'string'
         required: true
+        description: |-
+          Delivery scope of the message.
       'Status':
         type: 'string'
         required: true
+        description: |-
+          Current status of the message.
       'Category':
         type: 'string'
         required: false
+        description: |-
+          Inbox category the message belongs to.
       'Message':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          Message content object.
       'UserIDs':
         type: 'List<string>'
         required: false
+        description: |-
+          List of user IDs targeted by this message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1561,6 +2217,8 @@ symbols:
     id: 'ModelsSendInboxMessageRequest@cs.chat.mod'
     name: 'ModelsSendInboxMessageRequest'
     type: 'model'
+    description: |-
+      Request to dispatch a saved inbox message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1572,6 +2230,8 @@ symbols:
     id: 'ModelsSendInboxMessageResponse@cs.chat.mod'
     name: 'ModelsSendInboxMessageResponse'
     type: 'model'
+    description: |-
+      Result of sending an inbox message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1583,28 +2243,44 @@ symbols:
     id: 'ModelsTopicInfo@cs.chat.mod'
     name: 'ModelsTopicInfo'
     type: 'model'
+    description: |-
+      Information about a chat topic.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Topic creation timestamp. Format: ISO 8601.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
       'SubType':
         type: 'string'
         required: true
+        description: |-
+          Sub-classification of the topic type.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Topic type.
       'DeletedAt':
         type: 'long'
         required: false
+        description: |-
+          Topic deletion timestamp, if applicable. Format: ISO 8601.
       'Members':
         type: 'List<TopicInfoMember>'
         required: false
+        description: |-
+          List of user IDs who are members of this topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1616,28 +2292,44 @@ symbols:
     id: 'ModelsTopicLogItem@cs.chat.mod'
     name: 'ModelsTopicLogItem'
     type: 'model'
+    description: |-
+      A single entry in the topic message log.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Log entry creation timestamp. Format: ISO 8601.
       'Id':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the log entry.
       'Message':
         type: 'string'
         required: true
+        description: |-
+          Text content of the logged message.
       'SenderId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the user who sent the message.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier of the topic this log entry belongs to.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Log entry type.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID associated with this log entry.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1649,10 +2341,14 @@ symbols:
     id: 'ModelsTopicLogWithPaginationResponse@cs.chat.mod'
     name: 'ModelsTopicLogWithPaginationResponse'
     type: 'model'
+    description: |-
+      Paginated list of topic log entries.
     fields:
       'Data':
         type: 'List<ModelsTopicLogItem>'
         required: true
+        description: |-
+          List of topic log entries.
       'Paging':
         type: 'ModelsPagination'
         required: true
@@ -1667,19 +2363,29 @@ symbols:
     id: 'ModelsTopicMemberResponse@cs.chat.mod'
     name: 'ModelsTopicMemberResponse'
     type: 'model'
+    description: |-
+      Details of a single topic member.
     fields:
       'IsAdmin':
         type: 'bool'
         required: true
+        description: |-
+          Whether this member has admin privileges in the topic.
       'IsBanned':
         type: 'bool'
         required: true
+        description: |-
+          Whether this member is currently banned from the topic.
       'ShardId':
         type: 'string'
         required: true
+        description: |-
+          Identifier of the shard assigned to this member.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the topic member.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1691,16 +2397,22 @@ symbols:
     id: 'ModelsTopicMemberWithPaginationResponse@cs.chat.mod'
     name: 'ModelsTopicMemberWithPaginationResponse'
     type: 'model'
+    description: |-
+      Paginated list of topic members.
     fields:
       'Data':
         type: 'List<ModelsTopicMemberResponse>'
         required: true
+        description: |-
+          List of topic members.
       'Paging':
         type: 'ModelsPagination'
         required: true
       'TotalData':
         type: 'int'
         required: true
+        description: |-
+          Total number of members in the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1712,28 +2424,44 @@ symbols:
     id: 'ModelsTopicResponse@cs.chat.mod'
     name: 'ModelsTopicResponse'
     type: 'model'
+    description: |-
+      Details of a chat topic.
     fields:
       'CreatedAt':
         type: 'long'
         required: true
+        description: |-
+          Topic creation timestamp. Format: ISO 8601.
       'CreatedBy':
-        type: 'string'
+        type: 'DateTime'
         required: true
+        description: |-
+          Identifier of the user who created the topic.
       'LastMessageAt':
         type: 'long'
         required: true
+        description: |-
+          Unix timestamp (milliseconds) of the most recent message in this topic.
       'Name':
         type: 'string'
         required: true
+        description: |-
+          Display name of the topic.
       'Namespace':
         type: 'string'
         required: true
+        description: |-
+          Namespace the topic belongs to.
       'TopicId':
         type: 'string'
         required: true
+        description: |-
+          Unique identifier for the topic.
       'Type':
         type: 'string'
         required: true
+        description: |-
+          Topic type.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1745,10 +2473,14 @@ symbols:
     id: 'ModelsUnbanTopicMemberParam@cs.chat.mod'
     name: 'ModelsUnbanTopicMemberParam'
     type: 'model'
+    description: |-
+      Parameters for unbanning members from a topic.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs to unban from the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1760,10 +2492,14 @@ symbols:
     id: 'ModelsUnbanTopicMemberResult@cs.chat.mod'
     name: 'ModelsUnbanTopicMemberResult'
     type: 'model'
+    description: |-
+      Result of a topic member unban operation.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          List of user IDs that were successfully unbanned.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1775,10 +2511,14 @@ symbols:
     id: 'ModelsUnsendInboxMessageRequest@cs.chat.mod'
     name: 'ModelsUnsendInboxMessageRequest'
     type: 'model'
+    description: |-
+      Request to retract a sent inbox message from specific users.
     fields:
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          User IDs to retract the message from.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1790,6 +2530,8 @@ symbols:
     id: 'ModelsUnsendInboxMessageResponse@cs.chat.mod'
     name: 'ModelsUnsendInboxMessageResponse'
     type: 'model'
+    description: |-
+      Result of an inbox message retraction operation.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1801,25 +2543,37 @@ symbols:
     id: 'ModelsUpdateInboxCategoryRequest@cs.chat.mod'
     name: 'ModelsUpdateInboxCategoryRequest'
     type: 'model'
+    description: |-
+      Request to update an inbox category configuration.
     fields:
       'Enabled':
         type: 'bool'
         required: true
+        description: |-
+          Whether this inbox category is active.
       'ExpiresIn':
         type: 'long'
         required: true
+        description: |-
+          Duration in nanoseconds before inbox messages in this category expire (minimum 1s = 1000000000).
       'Hook':
         type: 'ModelsCategoryHook'
         required: true
       'SaveInbox':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service saves messages in this category to the user's inbox.
       'SendNotification':
         type: 'bool'
         required: true
+        description: |-
+          Whether the service sends a notification when a message arrives in this category.
       'JsonSchema':
         type: 'Dictionary<string, object>'
         required: false
+        description: |-
+          JSON Schema definition for validating messages in this category.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1831,19 +2585,29 @@ symbols:
     id: 'ModelsUpdateInboxMessageRequest@cs.chat.mod'
     name: 'ModelsUpdateInboxMessageRequest'
     type: 'model'
+    description: |-
+      Request to update an existing inbox message.
     fields:
       'ExpiredAt':
         type: 'long'
         required: true
+        description: |-
+          Updated Unix timestamp (milliseconds) when the message expires.
       'Message':
         type: 'Dictionary<string, object>'
         required: true
+        description: |-
+          Updated message content object.
       'Scope':
         type: 'string'
         required: true
+        description: |-
+          Updated delivery scope of the message.
       'UserIds':
         type: 'List<string>'
         required: true
+        description: |-
+          Updated list of user IDs to receive the message.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1855,16 +2619,24 @@ symbols:
     id: 'ModelsUserInbox@cs.chat.mod'
     name: 'ModelsUserInbox'
     type: 'model'
+    description: |-
+      A user's inbox record for a specific message.
     fields:
       'Keep':
         type: 'bool'
         required: true
+        description: |-
+          Whether the user has marked this message to keep after expiry.
       'ReadAt':
         type: 'long'
         required: true
+        description: |-
+          Unix timestamp (milliseconds) when the user read the message.
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the inbox owner.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1872,17 +2644,72 @@ symbols:
     files:
       - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Chat/Model/ModelsUserInbox.cs'
 
+  'ModelsUsersTopic@cs.chat.mod':
+    id: 'ModelsUsersTopic@cs.chat.mod'
+    name: 'ModelsUsersTopic'
+    type: 'model'
+    description: |-
+      A topic the user is or was a member of.
+    fields:
+      'CreatedAt':
+        type: 'long'
+        required: false
+        description: |-
+          Creation time (Unix timestamp).
+      'CreatedBy':
+        type: 'string'
+        required: false
+        description: |-
+          User ID of the creator.
+      'Id':
+        type: 'string'
+        required: false
+        description: |-
+          Topic ID.
+      'LeftAt':
+        type: 'long'
+        required: false
+        description: |-
+          Time the user left the topic; 0 while the user is a member.
+      'Name':
+        type: 'string'
+        required: false
+        description: |-
+          Topic name.
+      'SubType':
+        type: 'string'
+        required: false
+        description: |-
+          Topic sub type.
+      'Type':
+        type: 'string'
+        required: false
+        description: |-
+          Topic type.
+    imports:
+      - 'using System;'
+      - 'using System.Collections.Generic;'
+      - 'using AccelByte.Sdk.Api.Chat.Model;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-csharp-sdk/blob/main/AccelByte.Sdk/Api/Chat/Model/ModelsUsersTopic.cs'
+
   'ResponseError@cs.chat.mod':
     id: 'ResponseError@cs.chat.mod'
     name: 'ResponseError'
     type: 'model'
+    description: |-
+      Standard error response.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          AccelByte error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1894,13 +2721,19 @@ symbols:
     id: 'RestapiErrorResponseBody@cs.chat.mod'
     name: 'RestapiErrorResponseBody'
     type: 'model'
+    description: |-
+      Standard error response.
     fields:
       'ErrorCode':
         type: 'int'
         required: true
+        description: |-
+          AccelByte error code identifying the specific error condition.
       'ErrorMessage':
         type: 'string'
         required: true
+        description: |-
+          Human-readable description of the error.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1912,13 +2745,19 @@ symbols:
     id: 'TopicInfoMember@cs.chat.mod'
     name: 'TopicInfoMember'
     type: 'model'
+    description: |-
+      Membership record for a user within a topic.
     fields:
       'UserId':
         type: 'string'
         required: true
+        description: |-
+          AccelByte user ID of the topic member.
       'LeftAt':
         type: 'long'
         required: false
+        description: |-
+          Unix timestamp (milliseconds) when the user left the topic.
     imports:
       - 'using System;'
       - 'using System.Collections.Generic;'
@@ -1944,7 +2783,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsAddInboxCategoryResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -1986,17 +2825,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that will added user to
+          Topic ID that will added user to
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID that will be added to topic
+          AccelByte user ID
     return_type: 'MessageActionAddUserToTopicResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2038,12 +2877,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
     return_type: 'ModelsBanTopicMemberResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2076,18 +2915,18 @@ symbols:
     name: 'AdminChannelTopicInfo'
     type: 'function'
     description: |-
-      Get chat list of topic in a namespace.
+      Returns configuration and metadata for the specified channel topic, including its settings and current state.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'ModelsChannelTopicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2120,28 +2959,28 @@ symbols:
     name: 'AdminChannelTopicList'
     type: 'function'
     description: |-
-      Get channel chat list of topic in a namespace.
+      Lists channel-type chat topics in a namespace. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'TopicName':
         type: 'string'
         required: false
         description: |-
-          name
+          Filters results to topics whose name contains this string.
     return_type: 'ModelsChannelTopicWithPaginationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2179,13 +3018,13 @@ symbols:
     name: 'AdminChannelTopicSummary'
     type: 'function'
     description: |-
-      Get chat list of topic in a namespace.
+      Returns aggregated statistics and metadata for channel topics in the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsChannelTopicSummaryResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2218,68 +3057,68 @@ symbols:
     name: 'AdminChatHistory'
     type: 'function'
     description: |-
-      Get chat history in a namespace.
+      Retrieves the message history across all topics in a namespace. Supports offset/limit pagination; use the `next` and `previous` cursor fields in the response to navigate pages.
     arguments:
       'ChatId':
         type: 'List<string>'
         required: false
         description: |-
-          chat ID of chat
+          Filters results to messages with the specified chat IDs.
       'EndCreatedAt':
         type: 'long'
         required: false
         description: |-
-          end date
+          End date
       'Keyword':
         type: 'string'
         required: false
         description: |-
-          keyword containing in message
+          Keyword containing in message
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Order':
         type: 'string'
         required: false
         description: |-
-          anyof: createdAt:asc / createdAt:desc
+          Sort order for results. Valid values: createdAt:asc, createdAt:desc.
       'SenderUserId':
         type: 'string'
         required: false
         description: |-
-          sender user ID
+          Filters results to messages sent by this user.
       'ShardId':
         type: 'string'
         required: false
         description: |-
-          shard id
+          Filters results to messages from the specified shard.
       'StartCreatedAt':
         type: 'long'
         required: false
         description: |-
-          start date
+          Start date
       'Topic':
         type: 'List<string>'
         required: false
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
       'Unfiltered':
         type: 'bool'
         required: false
         description: |-
-          unfiltered chat messages
+          Unfiltered chat messages
     return_type: 'ModelsChatMessageWithPaginationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2334,7 +3173,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ApiCreateTopicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2376,7 +3215,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ApiCreateTopicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2414,17 +3253,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          chat ID od the chat
+          Chat ID od the chat
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID of the chat
+          Topic ID of the chat
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2463,12 +3302,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          id of the chat
+          Unique identifier of the chat.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2502,18 +3341,18 @@ symbols:
     name: 'AdminDeleteInboxCategory'
     type: 'function'
     description: |-
-      Delete inbox category
+      Permanently removes the specified inbox category from the namespace.
     arguments:
       'Category':
         type: 'string'
         required: true
         description: |-
-          category
+          Name of the category to delete.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2552,17 +3391,17 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          only for testing purposes, to force delete data
+          Only for testing purposes, to force delete data
       'MessageId':
         type: 'string'
         required: true
         description: |-
-          message
+          Unique identifier of the inbox message.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2605,12 +3444,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
     return_type: 'MessageActionDeleteTopicResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2651,12 +3490,12 @@ symbols:
         type: 'bool'
         required: false
         description: |-
-          To show what filter driver is used
+          Includes filter driver details in the response when set to true.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsMessageResultWithAttributes'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2734,12 +3573,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          category
+          Name of the category.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsJSONSchemaType'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2779,12 +3618,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          id of the chat
+          Unique identifier of the chat.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsChatSnapshots'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2824,7 +3663,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2857,13 +3696,13 @@ symbols:
     name: 'AdminGetInboxCategories'
     type: 'function'
     description: |-
-      Get inbox categories
+      Returns all inbox message categories configured for the namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ModelsGetInboxCategoriesResponseItem>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -2896,63 +3735,63 @@ symbols:
     name: 'AdminGetInboxMessages'
     type: 'function'
     description: |-
-      Get inbox messages
+      Lists inbox messages for a namespace. Supports offset/limit pagination.
     arguments:
       'ActiveOnly':
         type: 'bool'
         required: false
         description: |-
-          active only
+          When true, returns only active messages.
       'EndCreatedAt':
         type: 'long'
         required: false
         description: |-
-          end created at
+          Upper bound for the message creation timestamp (Unix epoch).
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'MessageId':
         type: 'List<string>'
         required: false
         description: |-
-          message ids
+          Filters results to the specified message IDs.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Order':
         type: 'string'
         required: false
         description: |-
-          anyof: createdAt:asc / createdAt:desc
+          Sort order for results. Valid values: createdAt:asc, createdAt:desc.
       'Scope':
         type: 'string'
         required: false
         description: |-
-          message scope
+          Message scope
       'StartCreatedAt':
         type: 'long'
         required: false
         description: |-
-          start created at
+          Lower bound for the message creation timestamp (Unix epoch).
       'Status':
         type: 'string'
         required: false
         description: |-
-          message status
+          Message status
       'Transient':
         type: 'bool'
         required: false
         description: |-
-          transient message filter
+          Transient message filter
     return_type: 'ModelsGetInboxMessagesResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3003,12 +3842,12 @@ symbols:
         type: 'List<string>'
         required: false
         description: |-
-          message ids
+          Filters stats to the specified message IDs.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetInboxStatsResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3044,38 +3883,38 @@ symbols:
     name: 'AdminGetInboxUsers'
     type: 'function'
     description: |-
-      Get inbox users
+      Lists users who received an inbox message. Supports offset/limit pagination.
     arguments:
       'Inbox':
         type: 'string'
         required: true
         description: |-
-          message id
+          Message id
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Status':
         type: 'string'
         required: false
         description: |-
-          message status
+          Message status
       'UserId':
         type: 'string'
         required: false
         description: |-
-          userId
+          AccelByte user ID
     return_type: 'ModelsGetInboxUsersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3115,12 +3954,7 @@ symbols:
     name: 'AdminGetLogConfig'
     type: 'function'
     description: |-
-      Get Log Configuration
-      logLevel use for logging in service, the value can use is trace|debug|info|warning|error|fatal|panic
-      socketLogEnabled is use for enable socket log
-      internalAccessLogEnabled is for enabling access log for internal endpoint
-      logLevelDB use for logging in DB, the value can use is trace|debug|info|warning|error|fatal|panic
-      slowQueryThreshold use for logging slow threshold in time measure is nano second
+      Returns the current log configuration for the chat service, including log levels, socket logging, and database query logging settings.
     return_type: 'LogconfigConfiguration'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3159,7 +3993,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsGetListTopicKafkaResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3193,12 +4027,7 @@ symbols:
     name: 'AdminPatchUpdateLogConfig'
     type: 'function'
     description: |-
-      Update Log Configuration
-      logLevel use for logging in service, the value can use is trace|debug|info|warning|error|fatal|panic
-      socketLogEnabled is use for enable socket log
-      internalAccessLogEnabled is for enabling access log for internal endpoint
-      logLevelDB use for logging in DB, the value can use is trace|debug|info|warning|error|fatal|panic
-      slowQueryThreshold use for logging slow threshold in time measure is nano second
+      Updates the log configuration for the chat service. Omit fields to perform a partial update.
     arguments:
       'Body':
         type: 'LogconfigConfiguration'
@@ -3245,7 +4074,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsDictionary'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3286,7 +4115,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3325,12 +4154,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          id of the dictionary
+          Id of the dictionary
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3368,7 +4197,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsDictionaryExport'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3400,23 +4229,23 @@ symbols:
     name: 'AdminProfanityGroup'
     type: 'function'
     description: |-
-      Get profanity words group.
+      Lists profanity word groups for a namespace. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          default: 100
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
     return_type: 'List<ModelsDictionaryGroup>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3458,25 +4287,22 @@ symbols:
         type: 'string'
         required: false
         description: |-
-          The action when same words already exists</br>
-          								<b>REPLACE</b>: replace all same words with imported false positives and false negatives, existing non-imported words won't be removed</br>
-                                          <b>FULLREPLACE</b>: replace all words with imported data and remove existing non-imported words, list words will be exactly same with imported data</br>
-                                          <b>LEAVEOUT</b>: ignore imported same words, false positives and false negatives won't be replaced with imported data'
+          Conflict resolution strategy for duplicate words. Valid values: REPLACE (update existing), FULLREPLACE (replace all and remove non-imported), LEAVEOUT (skip duplicates).
       'File':
         type: 'Stream'
         required: true
         description: |-
-          file to be imported
+          The profanity word list file to import.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'ShowResult':
         type: 'bool'
         required: false
         description: |-
-          When showResult=true, this endpoint with returns imported words result
+          When true, returns the list of imported words in the response.
     return_type: 'ModelsDictionaryImportResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3513,48 +4339,48 @@ symbols:
     name: 'AdminProfanityQuery'
     type: 'function'
     description: |-
-      Query all profanity words.
+      Queries the profanity word dictionary for a namespace. Supports offset/limit pagination.
     arguments:
       'FilterMask':
         type: 'string'
         required: false
         description: |-
-          filter mask
+          Glob pattern to filter words by.
       'IncludeChildren':
         type: 'bool'
         required: false
         description: |-
-          include false positives and false negatives
+          Include false positives and false negatives
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'ParentId':
         type: 'string'
         required: false
         description: |-
-          parent ID of the word
+          Parent ID of the word
       'StartWith':
         type: 'string'
         required: false
         description: |-
-          word start with
+          Word start with
       'WordType':
         type: 'string'
         required: false
         description: |-
-          type of the word: PROFANITY, FALSEPOSITIVE, FALSENEGATIVE
+          The word classification. Valid values: PROFANITY, FALSEPOSITIVE, FALSENEGATIVE.
     return_type: 'ModelsDictionaryQueryResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3604,12 +4430,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          id of the dictionary
+          Id of the dictionary
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsDictionary'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3641,58 +4467,58 @@ symbols:
     name: 'AdminQueryTopic'
     type: 'function'
     description: |-
-      Get topics in a namespace.
+      Lists topics in a namespace. Supports offset/limit pagination.
     arguments:
       'IncludeMembers':
         type: 'bool'
         required: false
         description: |-
-          include topic's members
+          Include topic's members
       'IncludePastMembers':
         type: 'bool'
         required: false
         description: |-
-          include past members (user that had left topic)
+          Include past members (user that had left topic)
       'IncludePastTopics':
         type: 'bool'
         required: false
         description: |-
-          include topic that has been removed.<br/><b>NOTE:</b> only soft deleted topics are available
+          Includes soft-deleted topics in the results.
       'Limit':
         type: 'long'
         required: false
         description: |-
-          default: 100
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'Topic':
         type: 'List<string>'
         required: false
         description: |-
-          topic
+          Filters results to the specified topic ID.
       'TopicSubType':
         type: 'string'
         required: false
         description: |-
-          topicSubType
+          Filters results to topics with the specified sub-type.
       'TopicType':
         type: 'string'
         required: false
         description: |-
-          topicType
+          Filters results to topics with the specified type.
       'UserId':
         type: 'string'
         required: false
         description: |-
-          userId
+          AccelByte user ID
     return_type: 'List<ModelsTopicInfo>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3735,53 +4561,53 @@ symbols:
     name: 'AdminQueryTopicLog'
     type: 'function'
     description: |-
-      Get chat log of topic in a namespace.
+      Queries the topic activity log for a namespace. Supports offset/limit pagination.
     arguments:
       'EndCreatedAt':
         type: 'long'
         required: false
         description: |-
-          end date
+          End date
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'SenderUserId':
         type: 'string'
         required: false
         description: |-
-          senderUserId (actor, can be admin or the user itself)
+          User ID of the message sender to filter results by.
       'StartCreatedAt':
         type: 'long'
         required: false
         description: |-
-          start date
+          Start date
       'TopicId':
         type: 'string'
         required: false
         description: |-
-          topicId
+          Filters results to the specified topic.
       'TopicIds':
         type: 'List<string>'
         required: false
         description: |-
-          topicIds
+          Filters results to the specified topics.
       'UserId':
         type: 'string'
         required: false
         description: |-
-          userId
+          AccelByte user ID
     return_type: 'ModelsTopicLogWithPaginationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3824,44 +4650,44 @@ symbols:
     name: 'AdminQueryUsersTopic'
     type: 'function'
     description: |-
-      Get user's topics in a namespace.
+      Lists topics a user belongs to in a namespace. Supports offset/limit pagination.
     arguments:
       'IncludePastTopics':
         type: 'bool'
         required: false
         description: |-
-          when true will include topics that user already left
+          When true will include topics that user already left
       'Limit':
         type: 'long'
         required: false
         description: |-
-          default: 100
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'TopicSubType':
         type: 'string'
         required: false
         description: |-
-          topicSubType
+          Filters results to topics with the specified sub-type.
       'TopicType':
         type: 'string'
         required: false
         description: |-
-          topicType
+          Filters results to topics with the specified type.
       'UserId':
         type: 'string'
         required: true
         description: |-
-          userId
-    return_type: 'ModelsTopicLogWithPaginationResponse'
+          AccelByte user ID
+    return_type: 'List<ModelsUsersTopic>'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Chat.Model;'
@@ -3907,17 +4733,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that will removed user from
+          Topic ID that will removed user from
       'UserId':
         type: 'string'
         required: true
         description: |-
-          user ID that will be removed from topic
+          AccelByte user ID
     return_type: 'MessageActionAddUserToTopicResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -3959,7 +4785,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsSaveInboxMessageResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4001,13 +4827,13 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
-    return_type: 'List<ModelsChatMessageResponse>'
+          Topic ID that receives the chat
+    return_type: 'ModelsChatMessageResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Chat.Model;'
@@ -4048,12 +4874,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          message
+          Unique identifier of the inbox message to send.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsSendInboxMessageResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4086,7 +4912,7 @@ symbols:
     name: 'AdminTopicChatHistory'
     type: 'function'
     description: |-
-      Get chat history in a namespace.
+      Returns a paginated list of chat messages posted in the specified topic within the namespace.
     arguments:
       'EndCreatedAt':
         type: 'long'
@@ -4137,7 +4963,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
       'Unfiltered':
         type: 'bool'
         required: false
@@ -4187,23 +5013,23 @@ symbols:
     name: 'AdminTopicList'
     type: 'function'
     description: |-
-      Get chat list of topic in a namespace.
+      Lists chat topics in a namespace. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'TopicType':
         type: 'string'
         required: false
@@ -4245,43 +5071,43 @@ symbols:
     name: 'AdminTopicMembers'
     type: 'function'
     description: |-
-      Get topic members.
+      Lists members of a topic. Supports offset/limit pagination.
     arguments:
       'IsBanned':
         type: 'bool'
         required: false
         description: |-
-          only show banned member
+          Only show banned member
       'IsModerator':
         type: 'bool'
         required: false
         description: |-
-          only show moderator member
+          Only show moderator member
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'ShardId':
         type: 'string'
         required: false
         description: |-
-          shard ID
+          Filters results to members on the specified shard.
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'ModelsTopicMemberWithPaginationResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4327,12 +5153,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'List<string>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4373,12 +5199,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
     return_type: 'ModelsUnbanTopicMemberResult'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4420,12 +5246,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          message
+          Message
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsUnsendInboxMessageResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4467,7 +5293,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4509,12 +5335,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          category
+          Name of the category to update.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4556,12 +5382,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          message
+          Unique identifier of the inbox message.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4603,12 +5429,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
     return_type: 'ApiCreateTopicResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4640,14 +5466,14 @@ symbols:
     name: 'ExportConfig'
     type: 'function'
     description: |-
-      Export chat configuration to a json file. The file can then be imported from the /import endpoint.
+      Exports the chat configuration for a namespace as a JSON file. The exported file can be re-imported using the import operation.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
-    return_type: 'List<ModelsConfigExport>'
+          Game namespace
+    return_type: 'ModelsConfigExport'
     imports:
       - 'using AccelByte.Sdk.Core;'
       - 'using AccelByte.Sdk.Api.Chat.Model;'
@@ -4677,19 +5503,18 @@ symbols:
     name: 'ImportConfig'
     type: 'function'
     description: |-
-      Import config configuration from file. The existing configuration will be replaced.
-      The json file to import can be obtained from the /export endpoint.
+      Imports chat configuration from a JSON file, replacing the existing configuration. Use the export operation to download a file in the correct format.
     arguments:
       'File':
         type: 'Stream'
         required: false
         description: |-
-          file to be imported
+          The JSON configuration file to import.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsImportConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4732,12 +5557,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'ModelsPublicBanTopicMembersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4768,33 +5593,33 @@ symbols:
     name: 'PublicChatHistory'
     type: 'function'
     description: |-
-      get chat history in a namespace.
+      Get chat history in a namespace.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Order':
         type: 'string'
         required: false
         description: |-
-          anyof: createdAt:asc / createdAt:desc
+          Sort order for results. Valid values: createdAt:asc, createdAt:desc.
       'StartCreatedAt':
         type: 'long'
         required: false
         description: |-
-          lastChatCreatedAt
+          Filters results to messages created at or after this Unix timestamp (milliseconds).
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID that receive the chat
+          Topic ID that receives the chat
     return_type: 'List<ModelsChatMessageResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4837,17 +5662,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          chat ID od the chat
+          Chat ID od the chat
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID of the chat
+          Topic ID of the chat
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4884,17 +5709,17 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          id of the chat
+          Unique identifier of the chat.
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic
+          Unique identifier of the topic.
     return_type: 'ModelsChatSnapshots'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4932,7 +5757,7 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'ModelsPublicConfigResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4963,7 +5788,7 @@ symbols:
     name: 'PublicGetMessages'
     type: 'function'
     description: |-
-      get the list of messages.
+      Get the list of messages.
     return_type: 'List<LogAppMessageDeclaration>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -4993,13 +5818,13 @@ symbols:
     name: 'PublicGetMutedTopics'
     type: 'function'
     description: |-
-      get chat muted topics in a namespace.
+      Get chat muted topics in a namespace.
     arguments:
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
     return_type: 'List<ApiMutedTopicResponse>'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5040,12 +5865,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5076,23 +5901,23 @@ symbols:
     name: 'PublicTopicList'
     type: 'function'
     description: |-
-      get chat list of topic in a namespace.
+      Lists chat topics in a namespace. Supports offset/limit pagination.
     arguments:
       'Limit':
         type: 'long'
         required: false
         description: |-
-          limit
+          Number of results to return
       'Namespace':
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Offset':
         type: 'long'
         required: false
         description: |-
-          offset
+          Number of results to skip for pagination
       'TopicType':
         type: 'string'
         required: false
@@ -5141,12 +5966,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'ModelsPublicUnbanTopicMembersResponse'
     imports:
       - 'using AccelByte.Sdk.Core;'
@@ -5186,12 +6011,12 @@ symbols:
         type: 'string'
         required: true
         description: |-
-          namespace
+          Game namespace
       'Topic':
         type: 'string'
         required: true
         description: |-
-          topic ID
+          Unique identifier of the topic.
     return_type: 'void'
     imports:
       - 'using AccelByte.Sdk.Core;'

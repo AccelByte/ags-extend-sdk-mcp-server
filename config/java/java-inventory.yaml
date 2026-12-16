@@ -5,48 +5,142 @@ symbols:
     id: 'ApimodelsAdminUpdateItemReq@jv.inventory.mod'
     name: 'ApimodelsAdminUpdateItemReq'
     type: 'model'
+    description: |-
+      Request body for updating inventory item fields in bulk.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom attributes to store on the updated item.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes to store on the updated item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to assign to the updated inventory item.
       'type':
         type: 'String'
         required: false
+        description: |-
+          Inventory item type to apply when updating the item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
     files:
       - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/models/ApimodelsAdminUpdateItemReq.java'
 
+  'ApimodelsBulkConsumeItemReq@jv.inventory.mod':
+    id: 'ApimodelsBulkConsumeItemReq@jv.inventory.mod'
+    name: 'ApimodelsBulkConsumeItemReq'
+    type: 'model'
+    fields:
+      'qty':
+        type: 'Integer'
+        required: true
+        description: |-
+          Quantity of the item to consume.
+      'slotId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
+      'sourceItemId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
+      'options':
+        type: 'List<String>'
+        required: false
+        description: |-
+          Selected item IDs used when consuming an OPTIONBOX item.
+      'transactionId':
+        type: 'String'
+        required: false
+        description: |-
+          Optional client-supplied identifier. Retrying this exact item with the same transactionId will not consume it a second time.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.inventory.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/models/ApimodelsBulkConsumeItemReq.java'
+
+  'ApimodelsBulkConsumeItemResp@jv.inventory.mod':
+    id: 'ApimodelsBulkConsumeItemResp@jv.inventory.mod'
+    name: 'ApimodelsBulkConsumeItemResp'
+    type: 'model'
+    fields:
+      'slotId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier of the slot for the item that was updated.
+      'sourceItemId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier of the source item record for the item that was updated.
+      'success':
+        type: 'Boolean'
+        required: true
+        description: |-
+          Whether the requested inventory item update completed successfully.
+      'errorDetails':
+        type: 'ApimodelsErrorResponse'
+        required: false
+      'item':
+        type: 'ApimodelsItemResp'
+        required: false
+        description: |-
+          Inventory item after consumption. Present only when success is true.
+    imports:
+      - 'import java.util.*;'
+      - 'import net.accelbyte.sdk.api.inventory.models.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/models/ApimodelsBulkConsumeItemResp.java'
+
   'ApimodelsBulkSaveItemError@jv.inventory.mod':
     id: 'ApimodelsBulkSaveItemError@jv.inventory.mod'
     name: 'ApimodelsBulkSaveItemError'
     type: 'model'
+    description: |-
+      Error details for a single item in a bulk save response.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
+        description: |-
+          Application-specific error code returned for the failed bulk save item.
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable explanation of why the bulk save item failed.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot referenced by the failed bulk save item.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item referenced by the failed bulk save item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -57,10 +151,14 @@ symbols:
     id: 'ApimodelsBulkSaveItemResp@jv.inventory.mod'
     name: 'ApimodelsBulkSaveItemResp'
     type: 'model'
+    description: |-
+      Result entry for a single item in a bulk save response.
     fields:
       'success':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether this bulk save item stores successfully.
       'errorDetails':
         type: 'ApimodelsBulkSaveItemError'
         required: false
@@ -77,16 +175,24 @@ symbols:
     id: 'ApimodelsChainingOperationReq@jv.inventory.mod'
     name: 'ApimodelsChainingOperationReq'
     type: 'model'
+    description: |-
+      Request body for replaying or submitting chained inventory operations.
     fields:
       'message':
         type: 'String'
         required: true
+        description: |-
+          Client-supplied message that describes the chained operation request.
       'operations':
         type: 'List<ApimodelsOperation>'
         required: true
+        description: |-
+          Ordered list of inventory operations to execute as part of the chained request.
       'requestId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the chained operation request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -97,19 +203,27 @@ symbols:
     id: 'ApimodelsChainingOperationResp@jv.inventory.mod'
     name: 'ApimodelsChainingOperationResp'
     type: 'model'
+    description: |-
+      Response body returned after processing a chained inventory operation request.
     fields:
       'message':
         type: 'String'
         required: true
+        description: |-
+          Status message that summarizes the chained operation result.
       'errorDetails':
         type: 'ApimodelsErrorResponse'
         required: false
       'replayed':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether this response came from a replayed chained operation request.
       'requestId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the chained operation request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -120,25 +234,39 @@ symbols:
     id: 'ApimodelsConsumeItem@jv.inventory.mod'
     name: 'ApimodelsConsumeItem'
     type: 'model'
+    description: |-
+      Consume-item request that includes inventory selection and item identifiers.
     fields:
       'inventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory that contains the item to consume.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to consume.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
       'dateRangeValidation':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether to check the item's date-range restrictions before consuming it.
       'options':
         type: 'List<String>'
         required: false
+        description: |-
+          Selected item IDs used when consuming an `OPTIONBOX` item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -149,21 +277,29 @@ symbols:
     id: 'ApimodelsConsumeItemReq@jv.inventory.mod'
     name: 'ApimodelsConsumeItemReq'
     type: 'model'
+    description: |-
+      Request body for consuming an item from an inventory.
     fields:
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to consume.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item to consume.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item to consume.
       'options':
         type: 'List<String>'
         required: false
         description: |-
-          options, it is only available when item type is OPTIONBOX and value should be item id.
+          Selected item IDs used when consuming an `OPTIONBOX` item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -174,16 +310,24 @@ symbols:
     id: 'ApimodelsCreateIntegrationConfigurationReq@jv.inventory.mod'
     name: 'ApimodelsCreateIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory integration configuration.
     fields:
       'serviceName':
         type: 'String'
         required: true
+        description: |-
+          Name of the external service used by this integration configuration.
       'targetInventoryCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code that receives items from this integration.
       'mapItemType':
         type: 'List<String>'
         required: false
+        description: |-
+          List of item types that the integration configuration maps to the target inventory.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -194,25 +338,39 @@ symbols:
     id: 'ApimodelsCreateInventoryConfigurationReq@jv.inventory.mod'
     name: 'ApimodelsCreateInventoryConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory configuration.
     fields:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'initialMaxSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Initial slot limit for inventories created from this configuration.
       'maxInstancesPerUser':
         type: 'Integer'
         required: true
+        description: |-
+          Inventory limit per user for this configuration.
       'maxUpgradeSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Upgrade slot limit for inventories created from this configuration.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the inventory configuration.
       'name':
         type: 'String'
         required: false
+        description: |-
+          Human-readable name of the inventory configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -223,13 +381,19 @@ symbols:
     id: 'ApimodelsCreateInventoryReq@jv.inventory.mod'
     name: 'ApimodelsCreateInventoryReq'
     type: 'model'
+    description: |-
+      Request body for creating an inventory for a user.
     fields:
       'inventoryConfigurationCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code used to create the inventory.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user who will own the new inventory.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -240,43 +404,69 @@ symbols:
     id: 'ApimodelsCreateItem@jv.inventory.mod'
     name: 'ApimodelsCreateItem'
     type: 'model'
+    description: |-
+      Request body for creating an inventory item.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom attributes to store on the created item.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to create.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes to store on the created item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot that will contain the created item.
       'slotUsed':
         type: 'Integer'
         required: true
+        description: |-
+          Number of slots consumed by the created item.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the created inventory item.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to assign to the created inventory item.
       'toSpecificInventory':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether to create the item in a specific inventory instead of resolving one from configuration.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type to create.
       'inventoryConfigurationCode':
         type: 'String'
         required: false
+        description: |-
+          Inventory configuration code used to resolve the target inventory.
       'inventoryId':
         type: 'String'
         required: false
+        description: |-
+          Unique identifier for the inventory that receives the created item.
       'source':
         type: 'String'
         required: false
+        description: |-
+          Source system that produced the created item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -287,10 +477,14 @@ symbols:
     id: 'ApimodelsCreateItemTypeReq@jv.inventory.mod'
     name: 'ApimodelsCreateItemTypeReq'
     type: 'model'
+    description: |-
+      Request body for creating an item type.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Unique name of the item type to create.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -301,16 +495,24 @@ symbols:
     id: 'ApimodelsCreateItemTypeResp@jv.inventory.mod'
     name: 'ApimodelsCreateItemTypeResp'
     type: 'model'
+    description: |-
+      Response body returned after creating an item type.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when this item type was created.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the created item type.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the created item type.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -321,13 +523,19 @@ symbols:
     id: 'ApimodelsCreateTagReq@jv.inventory.mod'
     name: 'ApimodelsCreateTagReq'
     type: 'model'
+    description: |-
+      Request body for creating a tag.
     fields:
       'name':
         type: 'String'
         required: true
+        description: |-
+          Unique name of the tag to create.
       'owner':
         type: 'String'
         required: true
+        description: |-
+          Owner scope of the tag. Valid values are `CLIENT` and `SERVER`.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -338,19 +546,29 @@ symbols:
     id: 'ApimodelsCreateTagResp@jv.inventory.mod'
     name: 'ApimodelsCreateTagResp'
     type: 'model'
+    description: |-
+      Response body returned after creating a tag.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when this tag was created.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Name of the created tag.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the created tag.
       'owner':
         type: 'String'
         required: true
+        description: |-
+          Owner scope of the created tag. Valid values are `CLIENT` and `SERVER`.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -361,10 +579,14 @@ symbols:
     id: 'ApimodelsDeleteInventoryReq@jv.inventory.mod'
     name: 'ApimodelsDeleteInventoryReq'
     type: 'model'
+    description: |-
+      Request body for deleting an inventory.
     fields:
       'message':
         type: 'String'
         required: true
+        description: |-
+          Reason or audit message recorded for the inventory deletion request.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -375,13 +597,19 @@ symbols:
     id: 'ApimodelsErrorResponse@jv.inventory.mod'
     name: 'ApimodelsErrorResponse'
     type: 'model'
+    description: |-
+      Standard error response returned when an inventory request fails.
     fields:
       'errorCode':
         type: 'Integer'
         required: true
+        description: |-
+          Application-specific numeric error code.
       'errorMessage':
         type: 'String'
         required: true
+        description: |-
+          Human-readable error message describing the failure.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -412,31 +640,49 @@ symbols:
     id: 'ApimodelsIntegrationConfigurationResp@jv.inventory.mod'
     name: 'ApimodelsIntegrationConfigurationResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory integration configuration.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when this integration configuration was created.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the integration configuration.
       'itemTypes':
         type: 'List<String>'
         required: true
+        description: |-
+          Item types mapped by this integration configuration.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the integration configuration.
       'serviceName':
         type: 'String'
         required: true
+        description: |-
+          Name of the external service used by the integration configuration.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the integration configuration.
       'targetInventoryCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code that receives items from this integration.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the integration configuration was last updated.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -447,10 +693,14 @@ symbols:
     id: 'ApimodelsInventoryConfig@jv.inventory.mod'
     name: 'ApimodelsInventoryConfig'
     type: 'model'
+    description: |-
+      Inventory configuration details included in purchase validation requests.
     fields:
       'slotUsed':
         type: 'Integer'
         required: false
+        description: |-
+          Number of inventory slots used by the item in the referenced inventory configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -461,25 +711,39 @@ symbols:
     id: 'ApimodelsInventoryConfigurationReq@jv.inventory.mod'
     name: 'ApimodelsInventoryConfigurationReq'
     type: 'model'
+    description: |-
+      Request body for updating an inventory configuration.
     fields:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'initialMaxSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of slots available when an inventory of this configuration is first created.
       'maxInstancesPerUser':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of inventories of this configuration that a single user can own.
       'maxUpgradeSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of additional slots that inventories of this configuration can gain through upgrades.
       'description':
         type: 'String'
         required: false
+        description: |-
+          Human-readable description of the inventory configuration.
       'name':
         type: 'String'
         required: false
+        description: |-
+          Human-readable name of the inventory configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -490,40 +754,64 @@ symbols:
     id: 'ApimodelsInventoryConfigurationResp@jv.inventory.mod'
     name: 'ApimodelsInventoryConfigurationResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory configuration.
     fields:
       'code':
         type: 'String'
         required: true
+        description: |-
+          Unique code that identifies the inventory configuration.
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory configuration was created.
       'description':
         type: 'String'
         required: true
+        description: |-
+          Human-readable description of the inventory configuration.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory configuration.
       'initialMaxSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of slots available when an inventory of this configuration is first created.
       'maxInstancesPerUser':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of inventories of this configuration that a single user can own.
       'maxUpgradeSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of additional slots that inventories of this configuration can gain through upgrades.
       'name':
         type: 'String'
         required: true
+        description: |-
+          Human-readable name of the inventory configuration.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the inventory configuration.
       'status':
         type: 'String'
         required: true
+        description: |-
+          Current status of the inventory configuration.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory configuration was last updated.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -534,37 +822,59 @@ symbols:
     id: 'ApimodelsInventoryResp@jv.inventory.mod'
     name: 'ApimodelsInventoryResp'
     type: 'model'
+    description: |-
+      Response body that describes a user's inventory.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory was created.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory.
       'inventoryConfigurationCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code used to create the inventory.
       'inventoryConfigurationId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory configuration associated with the inventory.
       'maxSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of slots currently available in the inventory.
       'maxUpgradeSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Maximum number of additional slots that the inventory can gain through upgrades.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the inventory.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory was last updated.
       'usedCountSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Number of inventory slots currently occupied.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user who owns the inventory.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -575,58 +885,99 @@ symbols:
     id: 'ApimodelsItemResp@jv.inventory.mod'
     name: 'ApimodelsItemResp'
     type: 'model'
+    description: |-
+      Response body that describes an inventory item.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory item was created.
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom attributes stored on the inventory item.
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory item.
       'inventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the inventory that contains the item.
       'itemInfo':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Resolved item metadata associated with the inventory item.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the inventory item.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Current quantity stored for the inventory item.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes stored on the inventory item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the slot that contains the item.
       'slotUsed':
         type: 'Integer'
         required: true
+        description: |-
+          Number of slots consumed by the inventory item.
       'source':
         type: 'String'
         required: true
+        description: |-
+          Source system that produced the inventory item.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source item associated with the inventory item.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags assigned to the inventory item.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type.
       'updatedAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the inventory item was last updated.
       'userId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the user who owns the inventory item.
+      'entitlementId':
+        type: 'String'
+        required: false
+        description: |-
+          Unique identifier of the platform entitlement backing this inventory item. Omitted when the item is not linked to an entitlement.
       'platformAvailable':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the inventory item is available on the current platform.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -637,10 +988,14 @@ symbols:
     id: 'ApimodelsListIntegrationConfigurationsResp@jv.inventory.mod'
     name: 'ApimodelsListIntegrationConfigurationsResp'
     type: 'model'
+    description: |-
+      Paginated response containing integration configurations.
     fields:
       'data':
         type: 'List<ApimodelsIntegrationConfigurationResp>'
         required: true
+        description: |-
+          List of integration configurations in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -654,10 +1009,14 @@ symbols:
     id: 'ApimodelsListInventoryConfigurationsResp@jv.inventory.mod'
     name: 'ApimodelsListInventoryConfigurationsResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventory configurations.
     fields:
       'data':
         type: 'List<ApimodelsInventoryConfigurationResp>'
         required: true
+        description: |-
+          List of inventory configurations in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -671,10 +1030,14 @@ symbols:
     id: 'ApimodelsListInventoryResp@jv.inventory.mod'
     name: 'ApimodelsListInventoryResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventories.
     fields:
       'data':
         type: 'List<ApimodelsInventoryResp>'
         required: true
+        description: |-
+          List of inventories in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -688,10 +1051,14 @@ symbols:
     id: 'ApimodelsListItemResp@jv.inventory.mod'
     name: 'ApimodelsListItemResp'
     type: 'model'
+    description: |-
+      Paginated response containing inventory items.
     fields:
       'data':
         type: 'List<ApimodelsItemResp>'
         required: true
+        description: |-
+          List of inventory items in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -705,10 +1072,14 @@ symbols:
     id: 'ApimodelsListItemTypesResp@jv.inventory.mod'
     name: 'ApimodelsListItemTypesResp'
     type: 'model'
+    description: |-
+      Paginated response containing item types.
     fields:
       'data':
         type: 'List<ApimodelsCreateItemTypeResp>'
         required: true
+        description: |-
+          List of item types in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -722,10 +1093,14 @@ symbols:
     id: 'ApimodelsListTagsResp@jv.inventory.mod'
     name: 'ApimodelsListTagsResp'
     type: 'model'
+    description: |-
+      Paginated response containing tags.
     fields:
       'data':
         type: 'List<ApimodelsCreateTagResp>'
         required: true
+        description: |-
+          List of tags in the current result page.
       'paging':
         type: 'ApimodelsPaging'
         required: true
@@ -739,13 +1114,19 @@ symbols:
     id: 'ApimodelsMoveItemsReq@jv.inventory.mod'
     name: 'ApimodelsMoveItemsReq'
     type: 'model'
+    description: |-
+      Request body for moving items from one inventory to another.
     fields:
       'items':
         type: 'List<ApimodelsTradeItem>'
         required: true
+        description: |-
+          Items to move from the source inventory to the destination inventory.
       'srcInventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source inventory that currently contains the items.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -756,22 +1137,34 @@ symbols:
     id: 'ApimodelsMoveItemsResp@jv.inventory.mod'
     name: 'ApimodelsMoveItemsResp'
     type: 'model'
+    description: |-
+      Result of moving items between two inventories.
     fields:
       'createdAt':
         type: 'String'
         required: true
+        description: |-
+          Timestamp when the item move was processed.
       'dstInventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the destination inventory that received the moved items.
       'items':
         type: 'List<ApimodelsTradeItemResp>'
         required: true
+        description: |-
+          List of item records created or updated in the destination inventory as part of the move.
       'namespace':
         type: 'String'
         required: true
+        description: |-
+          Namespace that owns the inventories involved in the move.
       'srcInventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the source inventory.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -782,22 +1175,34 @@ symbols:
     id: 'ApimodelsOperation@jv.inventory.mod'
     name: 'ApimodelsOperation'
     type: 'model'
+    description: |-
+      Composite operation that defines item changes for a target user.
     fields:
       'consumeItems':
         type: 'List<ApimodelsConsumeItem>'
         required: true
+        description: |-
+          List of item consume actions to apply as part of the operation.
       'createItems':
         type: 'List<ApimodelsCreateItem>'
         required: true
+        description: |-
+          List of item creation actions to perform for the target user.
       'removeItems':
         type: 'List<ApimodelsRemoveItem>'
         required: true
+        description: |-
+          List of item removal actions to execute for the target user.
       'targetUserId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the user that the operation applies to.
       'updateItems':
         type: 'List<ApimodelsUpdateItem>'
         required: true
+        description: |-
+          List of item update actions to apply to existing user inventory items.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -808,19 +1213,29 @@ symbols:
     id: 'ApimodelsPaging@jv.inventory.mod'
     name: 'ApimodelsPaging'
     type: 'model'
+    description: |-
+      Pagination links describing how to navigate between result pages.
     fields:
       'first':
         type: 'String'
         required: true
+        description: |-
+          Link or cursor reference for the first page of results.
       'last':
         type: 'String'
         required: true
+        description: |-
+          Link or cursor reference for the last page of results.
       'next':
         type: 'String'
         required: true
+        description: |-
+          Link or cursor reference for the next page of results, if available.
       'previous':
         type: 'String'
         required: true
+        description: |-
+          Link or cursor reference for the previous page of results, if available.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -831,31 +1246,47 @@ symbols:
     id: 'ApimodelsPurchaseValidationItemReq@jv.inventory.mod'
     name: 'ApimodelsPurchaseValidationItemReq'
     type: 'model'
+    description: |-
+      Individual inventory item to validate during purchase processing.
     fields:
       'bundledQty':
         type: 'Integer'
         required: true
+        description: |-
+          Number of units bundled with this purchased item.
       'entitlementType':
         type: 'String'
         required: true
+        description: |-
+          Entitlement category that determines how the purchased item is granted.
       'inventoryConfig':
         type: 'ApimodelsInventoryConfig'
         required: true
       'itemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier for the catalog item being validated.
       'itemType':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type expected for the purchased item.
       'sku':
         type: 'String'
         required: true
+        description: |-
+          Store SKU associated with the purchased item entitlement.
       'stackable':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the granted item can stack with existing inventory entries.
       'useCount':
         type: 'Integer'
         required: false
+        description: |-
+          Number of uses available when the granted item is consumable.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -866,34 +1297,52 @@ symbols:
     id: 'ApimodelsPurchaseValidationReq@jv.inventory.mod'
     name: 'ApimodelsPurchaseValidationReq'
     type: 'model'
+    description: |-
+      Request payload for validating whether a purchase can be granted into inventory.
     fields:
       'itemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the catalog item being purchased.
       'itemType':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type expected for the purchased entitlement.
       'quantity':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity requested for the purchase transaction.
       'sku':
         type: 'String'
         required: true
+        description: |-
+          Store SKU associated with the purchase being validated.
       'entitlementType':
         type: 'String'
         required: false
+        description: |-
+          Entitlement category used to evaluate how the purchase should be granted.
       'inventoryConfig':
         type: 'ApimodelsInventoryConfig'
         required: false
       'items':
         type: 'List<ApimodelsPurchaseValidationItemReq>'
         required: false
+        description: |-
+          List of individual item grant entries to validate for this purchase.
       'stackable':
         type: 'Boolean'
         required: false
+        description: |-
+          Whether the purchased item should stack with an existing inventory entry.
       'useCount':
         type: 'Integer'
         required: false
+        description: |-
+          Number of uses to assign when the purchased item is consumable.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -904,13 +1353,19 @@ symbols:
     id: 'ApimodelsRemoveInventoryItemReq@jv.inventory.mod'
     name: 'ApimodelsRemoveInventoryItemReq'
     type: 'model'
+    description: |-
+      Request payload identifying a specific inventory item to remove from an inventory.
     fields:
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot holding the item to remove.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record to remove.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -921,16 +1376,24 @@ symbols:
     id: 'ApimodelsRemoveItem@jv.inventory.mod'
     name: 'ApimodelsRemoveItem'
     type: 'model'
+    description: |-
+      Request payload describing an item to remove from a specific inventory.
     fields:
       'inventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the inventory that contains the item to remove.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the inventory slot holding the item to remove.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record to remove.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -941,37 +1404,59 @@ symbols:
     id: 'ApimodelsSaveItemReq@jv.inventory.mod'
     name: 'ApimodelsSaveItemReq'
     type: 'model'
+    description: |-
+      Request payload for saving an item into a user's inventory using an inventory configuration code.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to store on the saved item.
       'inventoryConfigurationCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code identifying which inventory type should receive the saved item.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to save.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes to persist alongside the saved item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot where the item should be stored.
       'slotUsed':
         type: 'Integer'
         required: true
+        description: |-
+          Number of inventory slots consumed by the saved item.
       'source':
         type: 'String'
         required: true
+        description: |-
+          Origin of the item being saved into inventory.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with this save request.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to associate with the saved inventory item.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type to assign to the saved item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -982,34 +1467,54 @@ symbols:
     id: 'ApimodelsSaveItemToInventoryReq@jv.inventory.mod'
     name: 'ApimodelsSaveItemToInventoryReq'
     type: 'model'
+    description: |-
+      Request payload for saving an item into a specific inventory.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to store on the saved item.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to save into the target inventory.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes to persist alongside the saved item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot where the item should be stored.
       'slotUsed':
         type: 'Integer'
         required: true
+        description: |-
+          Number of inventory slots consumed by the saved item.
       'source':
         type: 'String'
         required: true
+        description: |-
+          Origin of the item being saved into inventory.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with this save request.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to associate with the saved inventory item.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type to assign to the saved item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1020,16 +1525,24 @@ symbols:
     id: 'ApimodelsTradeItem@jv.inventory.mod'
     name: 'ApimodelsTradeItem'
     type: 'model'
+    description: |-
+      Request payload identifying an item and quantity to trade between inventories.
     fields:
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item to include in the trade.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the inventory slot holding the item being traded.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record included in the trade.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1040,19 +1553,29 @@ symbols:
     id: 'ApimodelsTradeItemResp@jv.inventory.mod'
     name: 'ApimodelsTradeItemResp'
     type: 'model'
+    description: |-
+      Response payload describing an item entry produced by an inventory trade.
     fields:
       'id':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the traded inventory item record.
       'qty':
         type: 'Integer'
         required: true
+        description: |-
+          Quantity of the item represented by this trade response entry.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the inventory slot associated with the traded item.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record associated with the traded item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1063,16 +1586,24 @@ symbols:
     id: 'ApimodelsUpdateIntegrationConfigurationReq@jv.inventory.mod'
     name: 'ApimodelsUpdateIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request payload for updating an integration configuration.
     fields:
       'serviceName':
         type: 'String'
         required: true
+        description: |-
+          External service name associated with the integration configuration.
       'targetInventoryCode':
         type: 'String'
         required: true
+        description: |-
+          Inventory configuration code that items from this integration should be routed into.
       'mapItemType':
         type: 'List<String>'
         required: false
+        description: |-
+          List of item types that should be mapped to this integration configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1083,10 +1614,14 @@ symbols:
     id: 'ApimodelsUpdateInventoryReq@jv.inventory.mod'
     name: 'ApimodelsUpdateInventoryReq'
     type: 'model'
+    description: |-
+      Request payload for updating inventory capacity settings.
     fields:
       'incMaxSlots':
         type: 'Integer'
         required: true
+        description: |-
+          Number of additional item slots to add to the inventory capacity.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1097,28 +1632,44 @@ symbols:
     id: 'ApimodelsUpdateItem@jv.inventory.mod'
     name: 'ApimodelsUpdateItem'
     type: 'model'
+    description: |-
+      Request payload describing updates to apply to an existing inventory item.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to update on the inventory item.
       'inventoryId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the inventory containing the item to update.
       'serverCustomAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Server-managed custom attributes to update on the inventory item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot containing the item to update.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record to update.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to apply to the updated inventory item.
       'type':
         type: 'String'
         required: true
+        description: |-
+          Inventory item type to assign after the update.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1129,19 +1680,29 @@ symbols:
     id: 'ApimodelsUpdateItemReq@jv.inventory.mod'
     name: 'ApimodelsUpdateItemReq'
     type: 'model'
+    description: |-
+      Request payload for updating a specific inventory item entry.
     fields:
       'customAttributes':
         type: 'Map<String, ?>'
         required: true
+        description: |-
+          Custom item attributes supplied by the caller to update on the inventory item.
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot containing the item to update.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record to update.
       'tags':
         type: 'List<String>'
         required: true
+        description: |-
+          Tags to apply to the updated inventory item.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1152,16 +1713,24 @@ symbols:
     id: 'ApimodelsUpdateItemResp@jv.inventory.mod'
     name: 'ApimodelsUpdateItemResp'
     type: 'model'
+    description: |-
+      Response payload describing the result of an inventory item update attempt.
     fields:
       'slotId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the slot for the item that was updated.
       'sourceItemId':
         type: 'String'
         required: true
+        description: |-
+          Unique identifier of the source item record for the item that was updated.
       'success':
         type: 'Boolean'
         required: true
+        description: |-
+          Whether the requested inventory item update completed successfully.
       'errorDetails':
         type: 'ApimodelsErrorResponse'
         required: false
@@ -1175,10 +1744,14 @@ symbols:
     id: 'ApimodelsUpdateStatusIntegrationConfigurationReq@jv.inventory.mod'
     name: 'ApimodelsUpdateStatusIntegrationConfigurationReq'
     type: 'model'
+    description: |-
+      Request payload for updating the status of an integration configuration.
     fields:
       'status':
         type: 'String'
         required: true
+        description: |-
+          Target status to assign to the integration configuration.
     imports:
       - 'import java.util.*;'
       - 'import net.accelbyte.sdk.api.inventory.models.*;'
@@ -1189,14 +1762,69 @@ symbols:
 
   # region functions
 
+  'AdminBulkConsumeItems@jv.inventory.fun':
+    id: 'AdminBulkConsumeItems@jv.inventory.fun'
+    name: 'AdminBulkConsumeItems'
+    type: 'function'
+    description: |-
+      Consumes one or more items from the user's inventory in a single request. If an item's type is `OPTIONBOX`, include the selected item ID in that item's `options`. This operation is not atomic: each item is consumed independently, so partial success is expected, and items already consumed are not rolled back if another item in the same request fails. Do not retry the entire batch after a timeout or network error without first confirming item state, since already-consumed items would be consumed again. Request parsing and validation failures return HTTP 400 with a single error body before any item is processed; item-level failures (not found, forbidden, insufficient quantity, etc.) are instead reported per item inside the HTTP 200 response body's `errorDetails` field, so the documented HTTP 404 and 500 responses are not expected in practice for this operation. Each successful entry also includes `item`, the inventory item after consumption, with the same fields the single consume endpoint returns; its `qty` is the quantity left, which is 0 when the item was fully consumed and removed from the inventory. `item` is omitted for failed entries, and also when a retry with the same `transactionId` finds that the item was already fully consumed.
+    arguments:
+      'body':
+        type: 'List<ApimodelsBulkConsumeItemReq>'
+        required: true
+      'inventoryId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the inventory that contains the items to consume.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+      'userId':
+        type: 'String'
+        required: true
+        description: |-
+          AccelByte user ID
+    return_type: 'List<ApimodelsBulkConsumeItemResp>'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.inventory.models.*;'
+      - 'import net.accelbyte.sdk.api.inventory.operations.admin_items.*;'
+      - 'import net.accelbyte.sdk.api.inventory.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/wrappers/AdminItems.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/operations/admin_items/AdminBulkConsumeItems.java'
+    example: |-
+      try {
+          final AdminBulkConsumeItems operation = AdminBulkConsumeItems.builder()
+              .build(
+                  body,
+                  inventoryId,
+                  namespace,
+                  userId,
+              );
+
+          final AdminItems wrapper = new AdminItems(sdk);
+          final List<ApimodelsBulkConsumeItemResp> response = wrapper.adminBulkConsumeItems(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'admin'
+      - 'bulk'
+      - 'consume'
+      - 'items'
+    permissions:
+      - 'ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]'
+
   'AdminBulkRemoveItems@jv.inventory.fun':
     id: 'AdminBulkRemoveItems@jv.inventory.fun'
     name: 'AdminBulkRemoveItems'
     type: 'function'
     description: |-
-      Bulk remove user's own items'.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [DELETE]
+      Removes items from the user's inventory in a single request.
     arguments:
       'body':
         type: 'List<ApimodelsRemoveInventoryItemReq>'
@@ -1205,17 +1833,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to remove.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'List<ApimodelsUpdateItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1253,25 +1881,7 @@ symbols:
     name: 'AdminBulkSaveItem'
     type: 'function'
     description: |-
-      **This endpoint is used used for bulk saving purchased items to the playerâs inventory based on the inventoryConfigurationCode with the following conditions:**
-      - If the player doesn't have the inventory for the specified inventoryConfigurationCode, a new inventory will be created for the player.
-      - If the player already has one, it will be added to the existing inventory.
-      >- If the same item exists within the inventory, the quantity (qty) will be increased.
-      >- If the inventory is full, the item cannot be added and the request will return the âFailedâ response.
-      >- If a player has more than one inventory and the initial inventory is full, the service will check the available slot in the other inventory following the order of their creation date and time (createdAt).
-
-      - For E-commerce items:
-      >- Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      >- Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      >- The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      - A maximum of 10 items can be saved in a single bulk call.
-
-      You must have this permission to access this endpoint:
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves items to the user's inventory in a bulk request using the provided `inventoryConfigurationCode` values. If the user does not already have an inventory for a configuration, the service creates one. If an item already exists, the quantity increases. When an inventory is full, the service checks the user's other inventories in creation order for an available slot. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. A single bulk request can save up to 10 items.
     arguments:
       'body':
         type: 'List<ApimodelsSaveItemReq>'
@@ -1280,12 +1890,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'List<ApimodelsBulkSaveItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1323,18 +1933,7 @@ symbols:
     name: 'AdminBulkSaveItemToInventory'
     type: 'function'
     description: |-
-      **This endpoint is used for bulk saving purchased items to a specific inventory of the player, with the following conditions for E-commerce items:**
-      - Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      - Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      - The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      - A maximum of 10 items can be saved in a single bulk call.
-
-      You must have this permission to access this endpoint:
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM[CREATE]**
+      Saves items to a specific inventory for the user in one bulk request. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. For `OTHER` items, you can define the item type directly in each request item. A single bulk request can save up to 10 items.
     arguments:
       'body':
         type: 'List<ApimodelsSaveItemToInventoryReq>'
@@ -1343,17 +1942,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          inventoryID
+          Unique identifier for the inventory that will receive the saved items.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'List<ApimodelsBulkSaveItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1394,10 +1993,7 @@ symbols:
     name: 'AdminBulkUpdateMyItems'
     type: 'function'
     description: |-
-      Bulk Updating user's own items.
-      Tags will be auto-created.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Updates items in the user's inventory in a single request. The operation creates referenced tags automatically when needed.
     arguments:
       'body':
         type: 'List<ApimodelsAdminUpdateItemReq>'
@@ -1406,17 +2002,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'List<ApimodelsUpdateItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1455,9 +2051,7 @@ symbols:
     name: 'AdminConsumeUserItem'
     type: 'function'
     description: |-
-      Consume user's own item
-      Client should pass item ID in options if item type is OPTIONBOX
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Consumes an item from the user's inventory. If the item type is `OPTIONBOX`, include the selected item ID in `options`.
     arguments:
       'body':
         type: 'ApimodelsConsumeItemReq'
@@ -1466,22 +2060,22 @@ symbols:
         type: 'String'
         required: false
         description: |-
-          default is false
+          Whether to check the item's date-range restrictions. Defaults to `false`.
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item to consume.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1521,22 +2115,7 @@ symbols:
     name: 'AdminCreateChainingOperations'
     type: 'function'
     description: |-
-      ## The endpoint is going to be deprecated
-      Create chaining Operations.
-      This process will run sequentially
-      1. remove item process
-      2. consume item process
-      3. update item process
-      4. create item process
-      if toSpecificInventory set as true, then inventoryId field will be mandatory, vice versa
-
-      The behavior of each process is same with current admin level endpoint
-
-      requestId: Request id(Optional), client should provide a unique request id to perform at most once execution, When a request id is resubmitted,
-      it will return original successful response
-      replayed : replayed, if true,the response is original successful response. This will not be included in response if client have not pass request id.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]
+      Creates a chained inventory operation that runs item removal, item consumption, item updates, and item creation in sequence. If `toSpecificInventory` is true, include `inventoryId` in the relevant operation payloads. Provide a unique `requestId` to make the request idempotent; resubmitting the same request ID returns the original successful response and sets `replayed` to true.
     arguments:
       'body':
         type: 'ApimodelsChainingOperationReq'
@@ -1545,7 +2124,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsChainingOperationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1581,10 +2160,7 @@ symbols:
     name: 'AdminCreateIntegrationConfiguration'
     type: 'function'
     description: |-
-      Creating integration configuration.
-      There cannot be one duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [CREATE]
+      Creates an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsCreateIntegrationConfigurationReq'
@@ -1593,7 +2169,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsIntegrationConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1630,12 +2206,7 @@ symbols:
     name: 'AdminCreateInventory'
     type: 'function'
     description: |-
-      Creating an inventory.
-      The inventory configuration must exists otherwise it will fail.
-      The max slots and max upgrade slots of an inventory will be initialized according to the inventory configuration it used,
-      but it can be changed later when using AdminUpdateInventory endpoint.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [CREATE]
+      Creates an inventory for a user in the namespace. The referenced inventory configuration must already exist and sets the initial slot and upgrade-slot limits for the new inventory. You can update those limits later with the inventory update operation.
     arguments:
       'body':
         type: 'ApimodelsCreateInventoryReq'
@@ -1644,7 +2215,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1680,10 +2251,7 @@ symbols:
     name: 'AdminCreateInventoryConfiguration'
     type: 'function'
     description: |-
-      Creating inventory configuration.
-      There cannot be one inventory configuration duplicate code per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [CREATE]
+      Creates an inventory configuration in the namespace. Each namespace can have only one configuration with a given code.
     arguments:
       'body':
         type: 'ApimodelsCreateInventoryConfigurationReq'
@@ -1692,7 +2260,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1729,11 +2297,7 @@ symbols:
     name: 'AdminCreateItemType'
     type: 'function'
     description: |-
-      This endpoint will create a new itemtype.
-      The itemtype name must be unique per namespace.
-      It is safe to call this endpoint even if the itemtype already exists.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [CREATE]
+      Creates a new item type in the namespace. The item type name must be unique within the namespace, and you can call this operation safely even if the item type already exists.
     arguments:
       'body':
         type: 'ApimodelsCreateItemTypeReq'
@@ -1742,7 +2306,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsCreateItemTypeResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1779,11 +2343,7 @@ symbols:
     name: 'AdminCreateTag'
     type: 'function'
     description: |-
-      This endpoint will create a new tag.
-      The tag name must be unique per namespace.
-      It is safe to call this endpoint even if the tag already exists.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [CREATE]
+      Creates a new tag in the namespace. The tag name must be unique within the namespace, and you can call this operation safely even if the tag already exists.
     arguments:
       'body':
         type: 'ApimodelsCreateTagReq'
@@ -1792,7 +2352,7 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsCreateTagResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1828,21 +2388,18 @@ symbols:
     name: 'AdminDeleteInventoryConfiguration'
     type: 'function'
     description: |-
-      Deleting an inventory configuration.
-      If an inventory already reference this type (i.e. STATUS is "TIED"), then the type cannot be deleted anymore.
-
-      ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [DELETE]
+      Deletes an inventory configuration from the namespace. You cannot delete a configuration while any inventory still references it, such as when its status is `TIED`.
     arguments:
       'inventoryConfigurationId':
         type: 'String'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1879,21 +2436,18 @@ symbols:
     name: 'AdminDeleteItemType'
     type: 'function'
     description: |-
-      This endpoint will delete a item type by itemtypeName in a specified namespace.
-      If the itemtypeName doesn't exist in a namespace, it'll return not found.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [DELETE]
+      Deletes the specified item type from the namespace. If the item type does not exist in the namespace, the operation returns `404 Not Found`.
     arguments:
       'itemTypeName':
         type: 'String'
         required: true
         description: |-
-          ItemTypeName
+          Name of the item type to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1930,21 +2484,18 @@ symbols:
     name: 'AdminDeleteTag'
     type: 'function'
     description: |-
-      This endpoint will delete a tag by tagName in a specified namespace.
-      If the tagName doesn't exist in a namespace, it'll return not found.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [DELETE]
+      Deletes the specified tag from the namespace. If the tag does not exist in the namespace, the operation returns `404 Not Found`.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'tagName':
         type: 'String'
         required: true
         description: |-
-          TagName
+          Name of the tag to delete.
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -1980,20 +2531,18 @@ symbols:
     name: 'AdminGetInventory'
     type: 'function'
     description: |-
-      Getting an inventory info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [READ]
+      Retrieves inventory details for the specified inventory in the namespace.
     arguments:
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2029,20 +2578,18 @@ symbols:
     name: 'AdminGetInventoryConfiguration'
     type: 'function'
     description: |-
-      Getting an inventory configuration info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]
+      Retrieves the specified inventory configuration in the namespace.
     arguments:
       'inventoryConfigurationId':
         type: 'String'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to retrieve.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2079,30 +2626,28 @@ symbols:
     name: 'AdminGetInventoryItem'
     type: 'function'
     description: |-
-      Getting an item info.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [READ]
+      Retrieves the inventory item that matches the specified inventory, slot, and source item identifiers.
     arguments:
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'slotId':
         type: 'String'
         required: true
         description: |-
-          slotID
+          Unique identifier for the slot that contains the item.
       'sourceItemId':
         type: 'String'
         required: true
         description: |-
-          sourceItemID
+          Unique identifier for the source item associated with the inventory item.
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2141,29 +2686,28 @@ symbols:
     name: 'AdminListIntegrationConfigurations'
     type: 'function'
     description: |-
-      Listing all integration configurations in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [READ]
+      Lists integration configurations in the namespace. Results use standard offset-based pagination. You can filter them with `limit`, `offset`, and `sortBy`.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, and `createdAt:desc`. Defaults to `createdAt`.
     return_type: 'ApimodelsListIntegrationConfigurationsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2201,39 +2745,38 @@ symbols:
     name: 'AdminListInventories'
     type: 'function'
     description: |-
-      Listing all inventories in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [READ]
+      Lists inventories in the namespace. Results use standard offset-based pagination. You can filter them by inventory configuration, user, and sort order.
     arguments:
       'inventoryConfigurationCode':
         type: 'String'
         required: false
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code used to filter the returned inventories.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `inventoryConfigurationCode`, `inventoryConfigurationCode:asc`, `inventoryConfigurationCode:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
       'userId':
         type: 'String'
         required: false
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'ApimodelsListInventoryResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2272,34 +2815,33 @@ symbols:
     name: 'AdminListInventoryConfigurations'
     type: 'function'
     description: |-
-      Listing all inventory configurations in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]
+      Lists inventory configurations in the namespace. Results use standard offset-based pagination. You can filter them by configuration code.
     arguments:
       'code':
         type: 'String'
         required: false
         description: |-
-          will partially match inventoryConfigurationCode
+          Configuration code filter. Matches inventory configurations whose code contains the provided value.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `code`, `code:asc`, `code:desc`, `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
     return_type: 'ApimodelsListInventoryConfigurationsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2338,44 +2880,43 @@ symbols:
     name: 'AdminListItems'
     type: 'function'
     description: |-
-      Listing all items in an inventory.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [READ]
+      Lists items in the specified inventory. Results use standard offset-based pagination. You can filter them by source item and tags.
     arguments:
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory whose items to list.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `updatedAt`, `updatedAt:asc`, and `updatedAt:desc`. Defaults to `createdAt`.
       'sourceItemId':
         type: 'String'
         required: false
         description: |-
-          SourceItemID
+          Source item identifier used to filter the returned inventory items.
       'tags':
         type: 'String'
         required: false
         description: |-
-          Tags
+          Tag filter applied when listing inventory items.
     return_type: 'ApimodelsListItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2415,29 +2956,28 @@ symbols:
     name: 'AdminListItemTypes'
     type: 'function'
     description: |-
-      This endpoint will list all item types in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [READ]
+      Lists item types in the namespace. Results use standard offset-based pagination.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `name`, `name:asc`, and `name:desc`. Defaults to `createdAt`.
     return_type: 'ApimodelsListItemTypesResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2475,34 +3015,33 @@ symbols:
     name: 'AdminListTags'
     type: 'function'
     description: |-
-      This endpoint will list all tags in a namespace.
-      The response body will be in the form of standard pagination.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:TAG [READ]
+      Lists tags in the namespace. Results use standard offset-based pagination. You can filter them by owner.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'owner':
         type: 'String'
         required: false
         description: |-
-          supported parameter SERVER or CLIENT
+          Owner filter for the returned tags. Valid values are `SERVER` and `CLIENT`.
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Sort order for the results. Valid values are `createdAt`, `createdAt:asc`, `createdAt:desc`, `name`, `name:asc`, and `name:desc`. Defaults to `createdAt`.
     return_type: 'ApimodelsListTagsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2540,9 +3079,7 @@ symbols:
     name: 'AdminPurchasable'
     type: 'function'
     description: |-
-      Validate purchase ecommerce item.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Checks whether the user's inventory has enough capacity for the requested e-commerce item order.
     arguments:
       'body':
         type: 'ApimodelsPurchaseValidationReq'
@@ -2551,12 +3088,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2592,19 +3129,7 @@ symbols:
     name: 'AdminSaveItem'
     type: 'function'
     description: |-
-      **This endpoint is used to save items to the playerâs inventory based on the inventoryConfigurationCode with the following conditions:**
-      - If the player doesn't have the inventory for the specified inventoryConfigurationCode, a new inventory will be created.
-      - If the user already has one, it will be added to the existing inventory.
-      - If the same item exists within the inventory, the quantity (qty) will be increased.
-      - If the inventory is full, the item cannot be added and the request will return the âFailedâ response.
-      - If a player has more than one inventory and the initial inventory is full, the service will check the available slot in the other inventory following the order of their creation date and time (createdAt).
-      - For Ecommerce items:
-      >- Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      >- Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      >- The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      You must have this permission to access this endpoint:
-      **Permission:ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves an item to the user's inventory using the provided `inventoryConfigurationCode`. If the user does not already have an inventory for that configuration, the service creates one. If the item already exists, the quantity increases. When an inventory is full, the service checks the user's other inventories in creation order for an available slot. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity.
     arguments:
       'body':
         type: 'ApimodelsSaveItemReq'
@@ -2613,12 +3138,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2655,17 +3180,7 @@ symbols:
     name: 'AdminSaveItemToInventory'
     type: 'function'
     description: |-
-      **This endpoint is used to save purchased items to a specific inventory of the player, with the following conditions for E-commerce items:**
-      - Attributes such as slotUsed, serverCustomAttributes, customAttributes, and type will be overridden by the attributes configured in the AccelByte Gaming Services (AGS) Store.
-      - Storing E-commerce items in a particular slot will follow its entitlement and item configuration, such as durable, consumable, stackable and non-stackable.
-      - The quantity is dynamically set based on an itemâs useCount configured in Store. When saving an item, the specified quantity will be multiplied by configured useCount for that particular item. For example, if an Item is configured with a useCount of 5 in the AGS Store and it is saved with a qty of 2, the itemâs quantity will be stored as 10 in the playerâs inventory.
-
-      **When configuring your request, note the following:**
-      - The source field is mandatory for determining the source of the item. The supported values are OTHER (for items coming from other sources) and E-commerce for items coming from the E-commerce integration.
-      - For other-sourced items, the type can be manually defined when saving the item.
-      You must have this permission to access this endpoint:
-
-      **Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [CREATE]**
+      Saves items to a specific inventory for the user. For `ECOMMERCE` items, store-configured values can override fields such as `slotUsed`, `serverCustomAttributes`, `customAttributes`, and `type`, and the item's configured `useCount` multiplies the stored quantity. For `OTHER` items, you can define the item type directly in the request.
     arguments:
       'body':
         type: 'ApimodelsSaveItemToInventoryReq'
@@ -2674,17 +3189,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          inventoryID
+          Unique identifier for the inventory that will receive the saved items.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2724,20 +3239,18 @@ symbols:
     name: 'AdminSyncUserEntitlements'
     type: 'function'
     description: |-
-      Sync user's entitlement from e-commerce service to inventory for non exist item at user inventory.
-      will skip the item if already exist at user inventory.
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY:ITEM [UPDATE]
+      Synchronizes entitlements from the e-commerce service into the user's inventory for items that do not already exist there. The operation skips existing inventory items.
     arguments:
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          userID
+          AccelByte user ID
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2774,10 +3287,7 @@ symbols:
     name: 'AdminUpdateIntegrationConfiguration'
     type: 'function'
     description: |-
-      to update integration configuration
-      There cannot be duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [UPDATE]
+      Updates an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsUpdateIntegrationConfigurationReq'
@@ -2786,12 +3296,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          integrationConfigurationID
+          Unique identifier for the integration configuration to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsIntegrationConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2829,12 +3339,7 @@ symbols:
     name: 'AdminUpdateInventory'
     type: 'function'
     description: |-
-      Updating an inventory.
-      Positive value will increase MaxSlots from existing value
-      Negative value will decrease MaxSlots from existing value
-      Limited slots can not be changed to unlimited, vice versa
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Updates the slot capacity for an inventory. Positive `incMaxSlots` values increase the current slot limit, and negative values reduce it. You cannot switch between limited and unlimited slots through this operation.
     arguments:
       'body':
         type: 'ApimodelsUpdateInventoryReq'
@@ -2843,12 +3348,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2885,10 +3390,7 @@ symbols:
     name: 'AdminUpdateInventoryConfiguration'
     type: 'function'
     description: |-
-      Updating inventory configuration.
-      There cannot be duplicate code per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [UPDATE]
+      Updates an inventory configuration in the namespace. Each namespace can have only one configuration with a given code.
     arguments:
       'body':
         type: 'ApimodelsInventoryConfigurationReq'
@@ -2897,12 +3399,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryConfigurationID
+          Unique identifier for the inventory configuration to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsInventoryConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2940,10 +3442,7 @@ symbols:
     name: 'AdminUpdateStatusIntegrationConfiguration'
     type: 'function'
     description: |-
-      to update status integration configuration to be Active / Not Active.
-      There cannot be duplicate serviceName per namespace.
-
-      Permission: ADMIN:NAMESPACE:{namespace}:INVENTORY:INTEGRATIONCONFIGURATION [UPDATE]
+      Updates the status of an integration configuration in the namespace. Each namespace can have only one configuration for a given `serviceName`.
     arguments:
       'body':
         type: 'ApimodelsUpdateStatusIntegrationConfigurationReq'
@@ -2952,12 +3451,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          integrationConfigurationID
+          Unique identifier for the integration configuration to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsIntegrationConfigurationResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -2996,12 +3495,7 @@ symbols:
     name: 'AdminUpdateUserInventoriesByInventoryCode'
     type: 'function'
     description: |-
-      Updating user inventories.
-      Positive value will increase MaxSlots from existing value
-      Negative value will decrease MaxSlots from existing value
-      Limited slots can not be changed to unlimited, vice versa
-
-      Permission: ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [UPDATE]
+      Updates the user's inventories that use the specified inventory configuration code. Positive values increase `maxSlots`, negative values decrease it, and you cannot switch between limited and unlimited slot modes with this update.
     arguments:
       'body':
         type: 'ApimodelsUpdateInventoryReq'
@@ -3010,17 +3504,17 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code shared by the user's inventories to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'userId':
         type: 'String'
         required: true
         description: |-
-          UserID
+          AccelByte user ID
     return_type: 'List<ApimodelsInventoryResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3061,10 +3555,7 @@ symbols:
     name: 'DeleteInventory'
     type: 'function'
     description: |-
-      Deleting an inventory.
-      If an inventory still has items, it cannot be deleted.
-
-      ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [DELETE]
+      Deletes an inventory from the namespace. Remove all items from the inventory before calling this operation.
     arguments:
       'body':
         type: 'ApimodelsDeleteInventoryReq'
@@ -3073,12 +3564,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory to delete.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'void'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3110,12 +3601,62 @@ symbols:
     permissions:
       - 'ADMIN:NAMESPACE:{namespace}:USER:{userId}:INVENTORY [DELETE]'
 
+  'PublicBulkConsumeMyItems@jv.inventory.fun':
+    id: 'PublicBulkConsumeMyItems@jv.inventory.fun'
+    name: 'PublicBulkConsumeMyItems'
+    type: 'function'
+    description: |-
+      Consumes one or more items from the current user's inventory in a single request. If an item's type is `OPTIONBOX`, include the selected item ID in that item's `options`. This operation is not atomic: each item is consumed independently, so partial success is expected, and items already consumed are not rolled back if another item in the same request fails. Do not retry the entire batch after a timeout or network error without first confirming item state, since already-consumed items would be consumed again. Request parsing and validation failures return HTTP 400 with a single error body before any item is processed; item-level failures (not found, forbidden, insufficient quantity, etc.) are instead reported per item inside the HTTP 200 response body's `errorDetails` field, so the documented HTTP 404 and 500 responses are not expected in practice for this operation. Each successful entry also includes `item`, the inventory item after consumption, with the same fields the single consume endpoint returns; its `qty` is the quantity left, which is 0 when the item was fully consumed and removed from the inventory. `item` is omitted for failed entries, and also when a retry with the same `transactionId` finds that the item was already fully consumed.
+    arguments:
+      'body':
+        type: 'List<ApimodelsBulkConsumeItemReq>'
+        required: true
+      'inventoryId':
+        type: 'String'
+        required: true
+        description: |-
+          Unique identifier for the inventory that contains the items to consume.
+      'namespace':
+        type: 'String'
+        required: true
+        description: |-
+          Game namespace
+    return_type: 'List<ApimodelsBulkConsumeItemResp>'
+    imports:
+      - 'import net.accelbyte.sdk.core.*;'
+      - 'import net.accelbyte.sdk.api.inventory.models.*;'
+      - 'import net.accelbyte.sdk.api.inventory.operations.public_items.*;'
+      - 'import net.accelbyte.sdk.api.inventory.wrappers.*;'
+    files:
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/wrappers/PublicItems.java'
+      - 'https://github.com/AccelByte/accelbyte-java-sdk/blob/main/src/main/java/net/accelbyte/sdk/api/inventory/operations/public_items/PublicBulkConsumeMyItems.java'
+    example: |-
+      try {
+          final PublicBulkConsumeMyItems operation = PublicBulkConsumeMyItems.builder()
+              .build(
+                  body,
+                  inventoryId,
+                  namespace,
+              );
+
+          final PublicItems wrapper = new PublicItems(sdk);
+          final List<ApimodelsBulkConsumeItemResp> response = wrapper.publicBulkConsumeMyItems(operation);
+      }
+      catch (HttpResponseException e) { /* Handle exceptions. */ }
+      catch (Exception e)             { /* Handle exceptions. */ }
+    tags:
+      - 'bulk'
+      - 'consume'
+      - 'items'
+      - 'my'
+      - 'public'
+
   'PublicBulkRemoveMyItems@jv.inventory.fun':
     id: 'PublicBulkRemoveMyItems@jv.inventory.fun'
     name: 'PublicBulkRemoveMyItems'
     type: 'function'
     description: |-
-      Bulk remove user's own items.
+      Removes one or more items from the current user's inventory in a single request.
     arguments:
       'body':
         type: 'List<ApimodelsRemoveInventoryItemReq>'
@@ -3124,12 +3665,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to remove.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<ApimodelsUpdateItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3159,13 +3700,17 @@ symbols:
       - 'my'
       - 'public'
       - 'remove'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [DELETE]'
+    scopes:
+      - 'social'
 
   'PublicBulkUpdateMyItems@jv.inventory.fun':
     id: 'PublicBulkUpdateMyItems@jv.inventory.fun'
     name: 'PublicBulkUpdateMyItems'
     type: 'function'
     description: |-
-      Bulk Updating user's own items.
+      Updates one or more items in the current user's inventory in a single request.
     arguments:
       'body':
         type: 'List<ApimodelsUpdateItemReq>'
@@ -3174,12 +3719,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the items to update.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'List<ApimodelsUpdateItemResp>'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3209,14 +3754,17 @@ symbols:
       - 'my'
       - 'public'
       - 'update'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'PublicConsumeMyItem@jv.inventory.fun':
     id: 'PublicConsumeMyItem@jv.inventory.fun'
     name: 'PublicConsumeMyItem'
     type: 'function'
     description: |-
-      Consume user's own item.
-      Client should pass item ID in options if item type is OPTIONBOX
+      Consumes an item from the current user's inventory. If the item type is `OPTIONBOX`, include the selected item ID in `options`.
     arguments:
       'body':
         type: 'ApimodelsConsumeItemReq'
@@ -3225,12 +3773,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item to consume.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3260,34 +3808,38 @@ symbols:
       - 'items'
       - 'my'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'PublicGetItem@jv.inventory.fun':
     id: 'PublicGetItem@jv.inventory.fun'
     name: 'PublicGetItem'
     type: 'function'
     description: |-
-      Getting an user's owned item info.
+      Retrieves details of a specific item in the current user's inventory.
     arguments:
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory that contains the item.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'slotId':
         type: 'String'
         required: true
         description: |-
-          slotID
+          Unique identifier for the slot that contains the item.
       'sourceItemId':
         type: 'String'
         required: true
         description: |-
-          sourceItemID
+          Unique identifier for the source item associated with the inventory item.
     return_type: 'ApimodelsItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3317,38 +3869,43 @@ symbols:
       - 'item'
       - 'items'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
 
   'PublicListInventories@jv.inventory.fun':
     id: 'PublicListInventories@jv.inventory.fun'
     name: 'PublicListInventories'
     type: 'function'
     description: |-
-      Listing all my inventories in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists the current user's inventories in the namespace. The response uses the standard paginated format.
     arguments:
       'inventoryConfigurationCode':
         type: 'String'
         required: false
         description: |-
-          InventoryConfigurationCode
+          Inventory configuration code filter for the returned inventories.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventories. Defaults to `createdAt`.
     return_type: 'ApimodelsListInventoryResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3378,38 +3935,43 @@ symbols:
       - 'inventories'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY [READ]'
+    scopes:
+      - 'social'
 
   'PublicListInventoryConfigurations@jv.inventory.fun':
     id: 'PublicListInventoryConfigurations@jv.inventory.fun'
     name: 'PublicListInventoryConfigurations'
     type: 'function'
     description: |-
-      Listing all inventory configurations in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists inventory configurations in the namespace. The response uses the standard paginated format.
     arguments:
       'code':
         type: 'String'
         required: false
         description: |-
-          will partially match inventoryConfigurationCode
+          Will partially match inventoryConfigurationCode
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventory configurations. Defaults to `createdAt`.
     return_type: 'ApimodelsListInventoryConfigurationsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3440,48 +4002,53 @@ symbols:
       - 'inventory'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:CONFIGURATION [READ]'
+    scopes:
+      - 'social'
 
   'PublicListItems@jv.inventory.fun':
     id: 'PublicListItems@jv.inventory.fun'
     name: 'PublicListItems'
     type: 'function'
     description: |-
-      Listing all user's owned items in an inventory.
-      The response body will be in the form of standard pagination.
+      Lists items owned by the current user in the specified inventory. The response uses the standard paginated format.
     arguments:
       'inventoryId':
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the inventory whose items to list.
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned inventory items. Defaults to `createdAt`.
       'sourceItemId':
         type: 'String'
         required: false
         description: |-
-          SourceItemID
+          Source item identifier filter for the returned inventory items.
       'tags':
         type: 'String'
         required: false
         description: |-
-          Tags
+          Comma-separated tag filter for the returned inventory items.
     return_type: 'ApimodelsListItemResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3513,33 +4080,38 @@ symbols:
       - 'items'
       - 'list'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [READ]'
+    scopes:
+      - 'social'
 
   'PublicListItemTypes@jv.inventory.fun':
     id: 'PublicListItemTypes@jv.inventory.fun'
     name: 'PublicListItemTypes'
     type: 'function'
     description: |-
-      This endpoint will list all item types in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists item types in the namespace. The response uses the standard paginated format.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned item types. Defaults to `createdAt`.
     return_type: 'ApimodelsListItemTypesResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3569,33 +4141,38 @@ symbols:
       - 'list'
       - 'public'
       - 'types'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEMTYPE [READ]'
+    scopes:
+      - 'social'
 
   'PublicListTags@jv.inventory.fun':
     id: 'PublicListTags@jv.inventory.fun'
     name: 'PublicListTags'
     type: 'function'
     description: |-
-      This endpoint will list all tags in a namespace.
-      The response body will be in the form of standard pagination.
+      Lists tags in the namespace. The response uses the standard paginated format.
     arguments:
       'limit':
         type: 'Integer'
         required: false
         description: |-
-          default 25
+          Number of results to return
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
       'offset':
         type: 'Integer'
         required: false
+        description: |-
+          Number of results to skip for pagination
       'sortBy':
         type: 'String'
         required: false
         description: |-
-          Only support one level of sortBy; default createdAt
+          Field and direction used to sort the returned tags. Defaults to `createdAt`.
     return_type: 'ApimodelsListTagsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3624,15 +4201,17 @@ symbols:
       - 'list'
       - 'public'
       - 'tags'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:TAG [READ]'
+    scopes:
+      - 'social'
 
   'PublicMoveMyItems@jv.inventory.fun':
     id: 'PublicMoveMyItems@jv.inventory.fun'
     name: 'PublicMoveMyItems'
     type: 'function'
     description: |-
-      Move items between inventories that is owned by the same user.
-
-      For Ecommerce items, the *qty* is *useCount*. For example, moving 2 of an item's *qty* will move 2 of the entitlement's *useCount*.
+      Moves items between inventories owned by the same user. For `ECOMMERCE` items, `qty` represents the entitlement `useCount`. For example, moving a quantity of 2 moves 2 units of the entitlement use count.
     arguments:
       'body':
         type: 'ApimodelsMoveItemsReq'
@@ -3641,12 +4220,12 @@ symbols:
         type: 'String'
         required: true
         description: |-
-          InventoryID
+          Unique identifier for the source inventory that contains the items to move.
       'namespace':
         type: 'String'
         required: true
         description: |-
-          Namespace
+          Game namespace
     return_type: 'ApimodelsMoveItemsResp'
     imports:
       - 'import net.accelbyte.sdk.core.*;'
@@ -3675,4 +4254,8 @@ symbols:
       - 'move'
       - 'my'
       - 'public'
+    permissions:
+      - 'NAMESPACE:{namespace}:INVENTORY:ITEM [UPDATE]'
+    scopes:
+      - 'social'
   # endregion functions
