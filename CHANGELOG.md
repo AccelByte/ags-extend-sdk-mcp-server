@@ -1,5 +1,12 @@
 # Changelog
 
+## v2026.7.0
+
+* Updated the SDK reference (C#, Go, Java, Python) to the latest Extend SDK spec. It now includes the inventory bulk consume operations (`AdminBulkConsumeItems`, `PublicBulkConsumeMyItems`).
+* Added `RATE_LIMIT_MAX` and `RATE_LIMIT_WINDOW_MINS` to configure the HTTP rate limit per client IP (defaults unchanged: 100 requests per 15 minutes). Raise it for a hosted deployment that many users reach through one gateway.
+* The `search-symbols` and `describe-symbols` tools now declare themselves read-only, non-destructive, idempotent and closed-world.
+* Security: updated dependencies, including zod 4.6.7 and the MCP SDK 1.32.2.
+
 ## v2026.4.1
 
 * Security: the image now runs Node.js 24.22.1 on base image `node-24:1.0.3-alpine3.23`. Images up to and including v2026.4.0 run Node.js 20.20.2, which is end-of-life and affected by CVE-2026-111497, an out-of-bounds write in the Brotli decoder that can lead to remote code execution. The HTTP transport decompresses `Content-Encoding: br` request bodies, so a client can reach the decoder without signing in. Self-hosted deployments should move to this release.
